@@ -7,15 +7,14 @@ export interface NavSection extends NavTarget {
 }
 
 /**
- * The shell's jump list, in Google's language rather
- * than the report's own system-derived kit — a deliberate one-off, per
- * request, styled against a nav-rail reference: a tonal surface with no hairline border, and the current
- * section carried by a full pill fill rather than the system's square card +
- * left-border accent. `.a11y-shell-nav*` in styles.css defines the
- * Material color roles and shape tokens this reads from, scoped to this
- * component so the rest of the report's tokens are untouched.
+ * The shell's jump list, set apart from the rest of the report's kit — a
+ * deliberate one-off, per request: a tonal surface with no hairline
+ * border, and the current section carried by a full fill rather than a
+ * square card with a left-border accent. `.a11y-shell-nav*` in styles.css
+ * defines the colour roles and shape tokens this reads from, scoped to
+ * this component so the rest of the report's tokens are untouched.
  *
- * The links stay real `<a>` elements rather than a Material-flavoured
+ * The links stay real `<a>` elements rather than a styled
  * Button: nothing in this app's Button can forward `href`, `aria-current`,
  * or a ref, so it can't be a real link, can't carry current-section state,
  * and can't be the target `document.activeElement` checks land on.
