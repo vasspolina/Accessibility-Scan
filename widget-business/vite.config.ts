@@ -49,6 +49,9 @@ export default defineConfig(({ mode }) => ({
       formats: ["iife"],
       fileName: () => (mode === "chat-app" ? "widget-business-chat-app.js" : "widget-business.js"),
     },
+    // The chat-app build runs after the product build in the Docker image and
+    // must not wipe dist/widget-business.js on its way.
+    emptyOutDir: mode !== "chat-app",
     rollupOptions: {
       output: {
         extend: true,
