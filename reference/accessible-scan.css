@@ -9,14 +9,14 @@
 @font-face { font-family: "PP Telegraf"; src: url("../assets/fonts/PPTelegraf-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
 
 /* ===== tokens/colors.css ===== */
-/* Colour layer built on the design system colour system.
-   Ramps below are the system's, unchanged. Semantic tokens use the system's names and values, with two
+/* Colour layer built on an open-source colour system (Apache 2.0).
+   Ramps below are that system's, unchanged. Semantic tokens use its names and values, with two
    deliberate brand deviations, marked BRAND: interactive/link/focus/button-primary are black rather
    than Blue 60, and --accent-red is this system's own display red.
    Light theme (White) on :root, dark theme (Gray 100) on [data-theme="dark"].
    Every text/background pair below meets WCAG 2.2 AA (4.5:1) or better. */
 :root {
-  /* ── ramps ─────────────────────────────────────────── */
+  /* ── Colour ramps ────────────────────────────────────────── */
   --white: #ffffff;
   --gray-10: #f4f4f4; --gray-20: #e0e0e0; --gray-30: #c6c6c6; --gray-40: #a8a8a8; --gray-50: #8d8d8d;
   --gray-60: #6f6f6f; --gray-70: #525252; --gray-80: #393939; --gray-90: #262626; --gray-100: #161616;
@@ -48,7 +48,7 @@
   --teal-10: #d9fbfb; --teal-20: #9ef0f0; --teal-30: #3ddbd9; --teal-40: #08bdba; --teal-50: #009d9a;
   --teal-60: #007d79; --teal-70: #005d5d; --teal-80: #004144; --teal-90: #022b30; --teal-100: #081a1c;
 
-  /* ── semantic — White theme ────────────────────────── */
+  /* ── Semantic — White theme ───────────────────────────────── */
   --background: var(--white);
   --background-hover: #e8e8e8;
   --background-inverse: var(--gray-100);
@@ -79,7 +79,7 @@
   --skeleton-background: #e8e8e8;
   --skeleton-element: var(--gray-30);
 
-  /* BRAND: the system puts Blue 60 here; this system uses black for interactive, links and focus. */
+  /* BRAND: the source system puts Blue 60 here; this system uses black for interactive, links and focus. */
   --link-primary: var(--text-primary);
   --link-primary-hover: var(--gray-70);
   --link-visited: var(--purple-70);
@@ -144,7 +144,7 @@
   --tag-green-text: var(--green-70);     --tag-green-bg: var(--green-20);
 }
 
-/* ── semantic — Gray 100 theme ───────────────────────── */
+/* ── Semantic — Gray 100 theme ──────────────────────────────── */
 [data-theme="dark"] {
   --background: var(--gray-100);
   --background-hover: #333333;
