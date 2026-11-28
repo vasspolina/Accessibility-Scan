@@ -1822,9 +1822,6 @@
 ) {
   margin-inline-end: var(--cds-spacing-03);
 }
-:where(.a11y-widget-biz .a11y-w22-list) {
-  border-bottom: 1px solid var(--ink);
-}
 :where(.a11y-widget-biz .a11y-next-list > li code) {
   color: inherit;
 }
@@ -6503,6 +6500,17 @@
   letter-spacing: 1px;
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-num) {
+  font-size: 43px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues) {
+  display: block;
+  container: a11y-sum-issues / inline-size;
+}
+
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-standard > strong) {
   font-weight: 400;
@@ -6545,17 +6553,6 @@
   line-height: 1.1;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-num) {
-  font-size: 43px;
-  line-height: 1;
-  letter-spacing: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues) {
-  display: block;
-  container: a11y-sum-issues / inline-size;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -15046,6 +15043,9 @@
 }
 :where(.a11y-widget-biz :is(.a11y-legal-caret[data-open] > .a11y-legal-row, .a11y-dn-caret[data-open] .a11y-dn-caret-head > .a11y-dn-bar)) {
   margin-inline: 0;
+}
+:where(.a11y-widget-biz .a11y-w22-list) {
+  border-bottom: 0;
 }
 
 /* ── Findings and the opened finding, continued ── */
