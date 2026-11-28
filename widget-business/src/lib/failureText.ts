@@ -15,7 +15,7 @@ export function failureText(message: string, reason?: FailureReason): string {
     switch (reason.code) {
       case "refused":
         return tf(
-          "{host} turned our scanner away (HTTP {status}). Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is.",
+          "{host} refused our scanner (HTTP {status}). Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is.",
           { host: reason.host, status: reason.status }
         );
       case "challenge":

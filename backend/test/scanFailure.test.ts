@@ -26,7 +26,7 @@ describe("describeScanFailure", () => {
     const f = describeScanFailure(new SiteBlockedError("www.w3.org", { kind: "refused", status: 403 }));
     expect(f.reason).toEqual({ code: "refused", host: "www.w3.org", status: 403 });
     expect(f.message).toBe(
-      "www.w3.org turned our scanner away (HTTP 403). Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is."
+      "www.w3.org refused our scanner (HTTP 403). Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is."
     );
   });
 
@@ -74,7 +74,7 @@ describe("describeScanFailure", () => {
   it("tells a crashed tab apart from a broken site", () => {
     const f = describeScanFailure(new Error("page.goto: Target crashed"));
     expect(f.status).toBe(503);
-    expect(f.message).toMatch(/ran out of room/i);
+    expect(f.message).toMatch(/ran out of memory/i);
     expect(f.timedOut).toBeUndefined();
   });
 

@@ -28,13 +28,13 @@ const finding = (overrides: Partial<AccessibilityFinding> = {}): AccessibilityFi
 describe("failureText", () => {
   it("words a refusal from its values, in the reader's language", () => {
     setLang("de");
-    const text = failureText("www.w3.org turned our scanner away (HTTP 403). …", {
+    const text = failureText("www.w3.org refused our scanner (HTTP 403). …", {
       code: "refused",
       host: "www.w3.org",
       status: 403,
     });
     expect(text).toMatch(/^www\.w3\.org hat unseren Scanner abgewiesen \(HTTP 403\)\./);
-    expect(text).not.toMatch(/turned our scanner away/);
+    expect(text).not.toMatch(/refused our scanner/);
   });
 
   // The backend's English sentence and the widget's must not drift: an
