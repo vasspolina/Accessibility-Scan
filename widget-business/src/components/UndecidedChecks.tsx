@@ -137,26 +137,35 @@ export function UndecidedChecks({
                     onClick={() => toggle(r.ruleId)}
                   >
                     <Icon name="caret--right" className="a11y-undecided-caret" />
+                    {/* The places, over the title while the row is open, as
+                        an opened finding's facts stand over its title
+                        (user's instruction, 28 Nov 2026, "type set this like
+                        these"). */}
+                    <span className="a11y-undecided-facts">
+                      <span>{`${t("Places")}${colon} ${r.count}`}</span>
+                      {most && <span>{t("Most places")}</span>}
+                    </span>
                     <span className="a11y-undecided-what">{lead}</span>
                     <span className={`a11y-undecided-kind a11y-kind-${fix.key}`}>{t(fix.label)}</span>
                   </button>
                   <div className="a11y-undecided-answer" id={answerId} hidden={!isOpen}>
-                    <p className="a11y-fd-meta">
-                      <span>{`${t("Places")}${colon} ${r.count}`}</span>
-                      {most && <span>{t("Most places")}</span>}
-                    </p>
-                    {/* The rest of what the checker saw: the row keeps its
-                        first sentence, one line, and the answer opens on
-                        the others. */}
-                    {rest && <p className="a11y-undecided-ask">{rest}</p>}
+                    {/* An info block, as the opened finding: the rest of
+                        what the checker saw is the lede at the left, what to
+                        ask for a labelled part at the right with Learn more
+                        under it. With no lede the part runs the full
+                        width. */}
+                    {rest && <p className="a11y-undecided-lede">{rest}</p>}
+                    <div className="a11y-undecided-parts">
                     {e && (
-                      <p className="a11y-undecided-ask">
-                        <strong className="a11y-sr-only">{t("What to ask for:")} </strong>
+                      <div className="a11y-undecided-part">
+                        <strong className="a11y-undecided-label">
+                          {t("What to ask for:").replace(/\s*[:\uFF1A]\s*$/, "")}
+                        </strong>
                         {/* Each answer says its own advice: "Same as item 2"
                             pointed at the numbers, which are gone (user's
                             instruction, 25 Nov 2026, "delete numbers"). */}
-                        {e.ask}
-                      </p>
+                        <p className="a11y-undecided-ask">{e.ask}</p>
+                      </div>
                     )}
                     {r.helpUrl && (
                       <a
@@ -176,6 +185,7 @@ export function UndecidedChecks({
                         <span className="a11y-sr-only">{learnMoreRest}</span>
                       </a>
                     )}
+                    </div>
                   </div>
                 </li>
               );
