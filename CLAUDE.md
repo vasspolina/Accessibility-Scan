@@ -226,6 +226,8 @@ Comments in the backend and the components record what was measured and why a va
 - **A lone fact stands under the opened row's title** ("content fix can be below title in this case"): where the facts line holds one item (a dark pattern's or design note's Content fix), it moves under the title, 4px below, and the severity word and arrow go back to the row's top; rows with WCAG, level, fix and instances keep the facts over the title.
 - **The settings panel in the conversation stands 32px under the block before it** ("make this space 30% less in this case", under Make a conformance report): 64px before (84px to the panel's words, now 53px). Only before This scan; other blocks keep 64px.
 
+- **The screen reader simulation's Show fewer follows the scroll at the right** ("add a scrollable button collapse on these long text", "on the right"): once the list is opened in full, the button is sticky 16px over the window's foot at the list's right edge, on the paper, until the list's end, where it rests under the last line; shut, Show all stays where it was. In the conversation it stands over the pinned chat box: `ScanChat` writes the dock's height to `--sr-collapse-foot` on the chat. Markup order unchanged.
+
 - **Your words in the conversation are a plain chat bubble** ("make this into normal chat buble"): at the right, `--bubble` grey with its ink, 20px corners, 12px 16px inside, up to 68ch or 75% of the column (85% on a phone); no tilt, no tail, and the You label kept for screen readers only. The one exception to 8px corners. This replaces the leaning cream note with a tail.
 
 ## Titles are not slogans (user's instruction, 28 Nov 2026, "this title is a slop make titles not be slogans", on "Fix once, fix everywhere")
