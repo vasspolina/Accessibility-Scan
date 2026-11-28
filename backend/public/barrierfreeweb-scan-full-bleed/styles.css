@@ -2336,3 +2336,20 @@ main.wrap > .title.title--lede h1 { max-width: 27em; margin: 0; }
 @media (max-width: 671px) {
   main.wrap > .title.title--lede { min-height: 0; padding-top: var(--s06); }
 }
+
+/* The home page's opening title set as the Services slider's title, in
+   Jokker (user's instruction, 28 Nov 2026, "make opening title like this
+   but use joker and keep the form", on the Services title large at the
+   top left, and on the home title in Jokker's thinnest): the slider's
+   size (--fs-96), set left at the top of the band on its 48px, the band
+   60svh tall (50svh on a phone), lines balanced; Jokker wght 100 on a
+   1.0 line, tracking 0. The yellow band and the request form under it
+   are unchanged. This replaces the regular paragraph of the same day. */
+main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
+  font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
+  font-size: var(--fs-96); line-height: 1; letter-spacing: 0; text-wrap: balance;
+}
+main.wrap > .title.title--lede { min-height: 60svh; padding-top: var(--s09); }
+@media (max-width: 671px) {
+  main.wrap > .title.title--lede { min-height: 50svh; padding-top: var(--s07); }
+}
