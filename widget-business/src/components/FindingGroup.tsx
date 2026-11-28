@@ -1043,9 +1043,9 @@ export function findingRow(
         </span>
       )}
       <span className="a11y-finding-title">{title}</span>
-      {(keyboardCheck || fromAi || (rep.triage && rep.triage.state !== "open")) && (
+      {((keyboardCheck && asNotes) || fromAi || (rep.triage && rep.triage.state !== "open")) && (
         <span className="a11y-finding-meta-line">
-          {keyboardCheck && (
+          {keyboardCheck && asNotes && (
             <span className="a11y-method-badge a11y-method-keyboard">{t("Keyboard test")}</span>
           )}
           {/* The method beside the claim (reviewer's note, 22 Nov 2026):
@@ -1068,6 +1068,13 @@ export function findingRow(
       : [
           issueCell,
           <span key="sev" className={`a11y-finding-sev-word a11y-finding-sev-${rep.severity}`}>
+            {/* The method beside the severity, at its size, a comma between
+                (user's instruction, 28 Nov 2026). */}
+            {keyboardCheck && (
+              <span className="a11y-method-badge a11y-method-keyboard a11y-finding-sev-method">
+                {t("Keyboard test")},{" "}
+              </span>
+            )}
             {t(severityLabel[rep.severity])}
           </span>,
         ],
