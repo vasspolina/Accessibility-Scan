@@ -8604,17 +8604,17 @@
   letter-spacing: 1px;
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-hist-card > .a11y-hist-facts > li:first-child) {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* ── Screen reader simulation and vision, continued ── */
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-list > li) {
   display: flex;
   min-width: 0;
   margin: 0;
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-hist-card > .a11y-hist-facts > li:first-child) {
-  border-top: 0;
-  padding-top: 0;
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -9878,10 +9878,6 @@
 ) {
   display: none;
 }
-:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar[data-active]) {
-  padding-block: var(--cds-spacing-04);
-  background: var(--sr-brand);
-}
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-bar :is(.a11y-sr-status, .a11y-sr-keys)) {
   flex-basis: 100%;
   margin: 0;
@@ -10717,17 +10713,17 @@
   margin-inline: 0 auto;
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-stmt .a11y-stmt-form .a11y-stmt-card > .a11y-stmt-code a) {
+  color: #000;
+}
+
 /* ── Screen reader simulation and vision, continued ── */
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-bar .a11y-sr-filter > svg) {
   flex: none;
   font-size: 16px;
   letter-spacing: 1px;
   color: currentColor;
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-stmt .a11y-stmt-form .a11y-stmt-card > .a11y-stmt-code a) {
-  color: #000;
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -13174,6 +13170,9 @@
 :where(.a11y-widget-biz .a11y-sim > .a11y-sim-note) {
   margin-top: var(--cds-spacing-05);
 }
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar[data-active] :is(.a11y-sr-status, .a11y-sr-keys)) {
+  text-align: end;
+}
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-report h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head) > :is(span:first-child, .a11y-w22-head-words)) {
@@ -13955,14 +13954,6 @@
   line-height: 1.35;
 }
 
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz .a11y-print-row > .a11y-sr-status) {
-  color: var(--prompt-line);
-  font-size: 16px;
-  letter-spacing: 1px;
-  line-height: 1.35;
-}
-
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section-desc) {
   font-size: 16px;
@@ -13994,6 +13985,14 @@
   font-size: 22px;
   letter-spacing: 0;
   line-height: 1.15;
+}
+
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-print-row > .a11y-sr-status) {
+  color: var(--prompt-line);
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.35;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -14371,6 +14370,14 @@
   }
 }
 
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar[data-active] .a11y-sr-transport) {
+  justify-content: flex-end;
+}
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar[data-active] :is(.a11y-sr-play, .a11y-sr-ctl):not(:hover, [aria-pressed="true"])) {
+  background: var(--paper);
+}
+
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) h2.a11y-section-title:not(.a11y-accordion-title):not(.a11y-w22-title) > .a11y-section-count) {
   padding: 0;
@@ -14678,6 +14685,13 @@
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-findings-head > h2.a11y-section-title) {
   margin: 0;
   text-box: trim-both cap text;
+}
+
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar[data-active]) {
+  justify-content: flex-end;
+  padding-block: var(--cds-spacing-04);
+  background: var(--paper);
 }
 
 /* ── Designer and developer list, design notes, continued ── */
