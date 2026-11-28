@@ -106,6 +106,19 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
                     role="region"
                     aria-labelledby={`a11y-dn-note-${id}`}
                     hidden={!open}
+                    /* A tap anywhere in an open note shuts it (user's
+                       instruction, 28 Nov 2026, "close it on tap
+                       everywhere"), since the whole note hovers as one. Not
+                       on a control inside it, and not at the end of a text
+                       selection. The bar's button stays the keyboard's and
+                       the screen reader's way to shut it. */
+                    onClick={(e) => {
+                      const target = e.target as Element;
+                      if (target.closest("a, button, summary, input, textarea, select, label, img")) return;
+                      const picked = window.getSelection();
+                      if (picked && !picked.isCollapsed) return;
+                      toggle(id);
+                    }}
                   >
                     {open && <FindingDetails findings={group} asNotes />}
                   </div>
