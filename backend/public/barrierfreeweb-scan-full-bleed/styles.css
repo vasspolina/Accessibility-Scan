@@ -2268,3 +2268,15 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
    serif"): the title, the sentence and the address line are Serrif Light,
    the site's serif for call-outs, at the sizes they had. */
 .news, .news__input { font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; letter-spacing: 0; }
+
+/* The scanner link in the chat's title on yellow (user's instruction, 28
+   Nov 2026, "make it yellow", on the slanted "accessibility scanner"): the
+   notes' pale yellow #fff5c2 behind it with black words (19.1:1) in both
+   themes, no underline; hover and focus turn it ink with the paper's
+   words. */
+.chat__label a {
+  padding: 0 0.12em; background: #fff5c2; color: #000; text-decoration: none;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.chat__label a:is(:hover, :focus-visible) { background: var(--ink); color: var(--paper); }
+@media (forced-colors: active) { .chat__label a { text-decoration: underline; } }
