@@ -1828,6 +1828,19 @@ main.wrap > .title {
   }
 }
 
+/* The first row of that index stands as far under its rule as the rows
+   after it (user's instruction, 28 Nov 2026, "add space above focused so
+   its consistent with whats below it"). A later row's capitals are its
+   12px padding plus 6.5px under its rule: the space over the capitals in
+   an untrimmed line of Serrif Light at 24px on 1.3 (half the leading,
+   plus ascender less cap height, 0.269em, measured on the file). The
+   trimmed first row takes the same 6.5px, and so does the title beside
+   it, so the two still share a top line. */
+@container content (min-width: 900.02px) {
+  .cols:has(> .text > h2:first-child) > .text > h2 + .terms > div:first-child > :is(dt, dd),
+  .cols > .text > h2:first-child:has(+ .terms) { padding-top: 6.5px; }
+}
+
 /* A section's index of terms in the serif (user's instruction, 28 Nov
    2026, "this can be in serriff", on Focused / User-centered /
    Future-proof): Serrif Light for the terms and their descriptions, at
@@ -2111,3 +2124,64 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
    phone. */
 .acc .acc__panel { padding-top: var(--s09); }
 @media (max-width: 671px) { .acc .acc__panel { padding-top: var(--s06); } }
+
+/* Our team as a full-bleed band, with the request form in it (user's
+   instructions, 28 Nov 2026, "design this like this", then "add reqwest
+   and audit form"; the violet note in the text column is gone). The
+   note's violet #5226e6 from one window edge to the other, in both
+   themes, every word white (7.6:1). Two rows, each two columns on the
+   page's own halves, the words on the page's margin: the team at the
+   left and the contact at the right in the call-outs' size; then, under
+   a hairline, the form's title at the left and at the right its sentence
+   over the fields. A field is its label at 16px over a line to write on,
+   24px words, a 1px white line under it; Send request is a white button
+   with violet words, the pale yellow with black words on hover. The form
+   is the home page's request form (data-signup): its questions open in
+   the panel under the band, on the page's paper. One column on a phone.
+   The colour is a real background-color as well as the border image, so
+   a contrast check reads the words against it. */
+.band {
+  --ink: #fff; --focus: #fff;
+  margin: var(--s12) 0; padding: var(--s05) 0 var(--s12);
+  background-color: #5226e6; border-image: linear-gradient(#5226e6 0 0) fill 0 / 0 / 0 100vw;
+  color: #fff;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: -0.01em;
+}
+.band + .request { margin-bottom: var(--s12); }
+.band__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; }
+.band__row + .band__row { margin-top: var(--s12); padding-top: var(--s05); border-top: 1px solid #b9a8ff; }
+.band :is(h2, h3, p) { margin: 0; max-width: none; color: inherit; font: inherit; letter-spacing: inherit; text-wrap: pretty; }
+.band p a {
+  color: #fff; background: none; border-radius: 0; padding: 0;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em;
+}
+.band p a:hover { background: #fff5c2; color: #000; }
+.band a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.band__form { display: grid; gap: var(--s07); max-width: 420px; margin-top: var(--s10); }
+.band__field { display: grid; gap: var(--s02); }
+.band__field label { font-size: 16px; line-height: 1.2; letter-spacing: 0; }
+.band__input {
+  width: 100%; min-height: 44px; margin: 0; padding: var(--s02) 0;
+  border: 0; border-bottom: 1px solid #fff; border-radius: 0;
+  background: transparent; color: #fff; caret-color: #fff;
+  font: inherit; font-size: 24px; line-height: 1.2; letter-spacing: 0;
+}
+.band__input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.band__btn {
+  justify-self: start; min-height: 48px; padding: var(--s03) var(--s06);
+  border: 1px solid #fff; border-radius: 6px; background: #fff; color: #5226e6;
+  font: inherit; font-size: 24px; line-height: 1.2; letter-spacing: 0; cursor: pointer;
+}
+.band__btn:is(:hover, :focus-visible) { border-color: #fff5c2; background: #fff5c2; color: #000; }
+.band__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 671px) {
+  .band { margin: var(--s10) 0; padding-bottom: var(--s10); font-size: 24px; letter-spacing: 0; }
+  .band__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s06); }
+  .band__row + .band__row { margin-top: var(--s10); }
+  .band__form { margin-top: var(--s07); max-width: none; }
+  .band__input, .band__btn { font-size: 16px; }
+}
+@media (forced-colors: active) {
+  .band { border-image: none; border-block: 1px solid CanvasText; }
+}
