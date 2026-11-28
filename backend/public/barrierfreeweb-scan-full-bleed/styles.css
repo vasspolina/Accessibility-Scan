@@ -2316,3 +2316,23 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
 @media (forced-colors: active) {
   .cols.cols--eaa > .card > .action:nth-child(n) { border-image: none; border-block: 1px solid CanvasText; }
 }
+
+/* The home page's opening title as a paragraph at the top left (user's
+   instruction, 28 Nov 2026, "should be like this but keep yellow
+   background", on a site's intro set left in a regular weight over open
+   space): Jokker wght 400, clamp(28px, 3.6vw, 60px) on a 1.2 line,
+   tracking 0, set left on the page's left edge 32px under the menu, about
+   three lines on a 27em measure, the band's open space under it. The
+   yellow band, the form and the other pages' titles are unchanged. */
+main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
+  font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+  font-size: clamp(28px, 3.6vw, 60px); line-height: 1.2; letter-spacing: 0;
+  text-align: left; text-wrap: pretty;
+}
+main.wrap > .title.title--lede {
+  align-items: flex-start; justify-content: flex-start; min-height: 48svh; padding-top: var(--s07);
+}
+main.wrap > .title.title--lede h1 { max-width: 27em; margin: 0; }
+@media (max-width: 671px) {
+  main.wrap > .title.title--lede { min-height: 0; padding-top: var(--s06); }
+}
