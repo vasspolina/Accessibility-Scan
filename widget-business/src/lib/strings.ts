@@ -272,7 +272,7 @@ export const CHROME_KEYS: string[] = [
   "The AI review reads the page",
   "Writing the report",
   // The design-notes lead (DesignNotesPanel).
-  "Observations on the design. They are not rule failures.",
+  "Problems with type, layout and wording that are not WCAG failures.",
   // The conversational front (ScanChat).
   "Ask anything, or name a site to check",
   "Scan your website",
@@ -540,7 +540,7 @@ export const CHROME_KEYS: string[] = [
   "Content",
   "1 criterion with nothing found",
   "{count} criteria with nothing found",
-  "Where your site nudges people instead of letting them choose.",
+  "Design that makes one choice easier than the others, such as a cookie banner with no way to refuse.",
   "What a screen reader can't read aloud in this document, grouped by the four questions the standard asks. More at {link}.",
   "Book a fix-it consultation",
   "In progress",
