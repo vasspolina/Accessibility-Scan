@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { checkNames, t, tf } from "./lib/strings";
+import { checkNames, countTitle, t, tf } from "./lib/strings";
 import type { RefObject } from "react";
 import { flushSync } from "react-dom";
 import { UrlForm, type ScanMode } from "./components/UrlForm";
@@ -753,6 +753,7 @@ export function App({
           !isDocument && findingsByCategory.darkPattern.length > 0 ? (
             <ReportSection
               title="Misleading design"
+              heading={countTitle(findingsByCategory.darkPattern.length, "1 part of the design misleads people", "{count} parts of the design mislead people")}
               description={t(
                 "Where your site nudges people instead of letting them choose."
               )}
@@ -781,8 +782,9 @@ export function App({
                   tabIndex={-1}
                   data-nav-label={t("What people can't use")}
                 >
-                  {t("What people can't use")}{" "}
-                  <span className="a11y-section-count a11y-count-dot">{findingsByCategory.accessibility.length}</span>
+                  {isDocument
+                    ? countTitle(findingsByCategory.accessibility.length, "1 problem stops people using this document", "{count} problems stop people using this document")
+                    : countTitle(findingsByCategory.accessibility.length, "1 problem stops people using this page", "{count} problems stop people using this page")}
                 </h2>
                 {!(professional && !isDocument) && (
                   <FindingsCsvButton report={report} describedBy="a11y-accessibility-heading" />

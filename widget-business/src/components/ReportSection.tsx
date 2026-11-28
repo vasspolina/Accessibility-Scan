@@ -5,6 +5,7 @@ import { SectionHeader } from "./SectionHeader";
 
 export function ReportSection({
   title,
+  heading,
   description,
   variant,
   findings,
@@ -12,6 +13,8 @@ export function ReportSection({
   id,
 }: {
   title: string;
+  /** The visible title as one sentence with its count; the rail keeps `title`. */
+  heading?: string;
   description: string;
   variant: "default" | "redflag";
   findings: AccessibilityFinding[];
@@ -35,7 +38,11 @@ export function ReportSection({
       <section className="a11y-section a11y-section-concern" aria-labelledby={id}>
         <div className="a11y-section-tint">
           <h2 className="a11y-section-title" id={id} data-nav-label={t(title)}>
-            {t(title)} <span className="a11y-section-count a11y-count-dot">{findings.length}</span>
+            {heading ?? (
+              <>
+                {t(title)} <span className="a11y-section-count a11y-count-dot">{findings.length}</span>
+              </>
+            )}
           </h2>
           <p className="a11y-section-desc">{description}</p>
         </div>
