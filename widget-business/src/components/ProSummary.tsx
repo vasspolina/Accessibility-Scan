@@ -100,7 +100,7 @@ export function ProSummary({
           </h3>
           {clean.length === 0 ? (
             <p className="a11y-pro-empty">
-              {t("No check came back clean on this page.")}
+              {t("No check on this page finished with nothing found.")}
             </p>
           ) : (
             <ul className="a11y-pro-rows" aria-labelledby="a11y-pro-clean-heading">

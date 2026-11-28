@@ -236,7 +236,7 @@ export function ConformanceView({
               <>
                 {" "}
                 {t(
-                  "In Germany the BFSG points at it."
+                  "In Germany the BFSG refers to it."
                 )}
               </>
             )}

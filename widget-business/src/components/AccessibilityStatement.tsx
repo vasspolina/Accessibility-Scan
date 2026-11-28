@@ -214,7 +214,7 @@ ${t(
 )}
 
 - ${t(
-    "**Where it lives.** Annex V says the assessment belongs in your general terms and conditions, or an equivalent document. That assessment explains how the service meets the accessibility requirements. A published page like this one is a good start; it does not on its own satisfy that."
+    "**Where it is published.** Annex V says the assessment belongs in your general terms and conditions, or an equivalent document. That assessment explains how the service meets the accessibility requirements. A published page like this one does not satisfy that on its own."
   )}
 - ${t(
     "**What format it is in.** The information has to be available *in written and oral format*. It must also be in a form people with disabilities can use. In practice that means this page must itself be accessible. There must also be a way to get the same information from a person directly."
@@ -232,7 +232,7 @@ ${t("Annex V also asks for the following. [Add or link to them here.]")}
   )}*
 
 *${t(
-    'Complete anything in brackets and have it checked before you publish. Two of the three "non-accessible content" headings above are declarations only you can make. A statement is a public, dated, formal declaration. Under the European Accessibility Act, an inaccurate one is its own exposure.'
+    'Complete anything in brackets and have it checked before you publish. Two of the three "non-accessible content" headings above are declarations only you can make. A statement is a public, dated, formal declaration. Under the European Accessibility Act, an inaccurate one is itself a legal risk.'
   )}*
 `;
 }

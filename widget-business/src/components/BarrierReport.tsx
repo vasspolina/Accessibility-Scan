@@ -641,8 +641,8 @@ class Talk {
           const why: Record<string, string> = {
             not_configured: t("The language model is off. Your report can go as you wrote it."),
             timeout: t("The language model was still starting. It is usually ready now."),
-            scan_failed: t("We couldn’t scan that page. Change your last answer to say what happened, or send just the address."),
-            scan_clean: t("The scan found nothing it could measure. Change your last answer to say what happened, or send just the address."),
+            scan_failed: t("We couldn’t scan that page. Change your last answer to say what happened, or send only the address."),
+            scan_clean: t("The scan found nothing it could measure. Change your last answer to say what happened, or send only the address."),
           };
           // Worth another go when the model was slow or slipped once; not
           // when it is off, or the scan could not read the page.
