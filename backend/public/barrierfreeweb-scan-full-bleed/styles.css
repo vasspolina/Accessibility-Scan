@@ -2339,3 +2339,40 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: n
    statement's row; they were 24px and 16px. */
 .cols.cols--eaa > .card > .action:nth-child(n), .cols.cols--statement > .card > p:nth-child(n) { font-size: var(--fs-32); line-height: 1.15; }
 .cols.cols--eaa .action .btn { font-size: inherit; line-height: inherit; }
+
+/* The EAA statement's audit row set as the EAA line over the statements
+   (user's instruction, 28 Nov 2026, "make this like this but no black
+   line", on "The European Accessibility Act has applied…" with its arrow
+   at the far end): one line at 24px, the label in ink and the link's
+   words right after it in the link grey, the arrow at the row's far end
+   at the EAA line's 28px, no hairline over the row. The whole rest of
+   the row is the link. On a phone the link's words run under the label.
+   This replaces the two columns and the 32px of the same day for this
+   row; the other statements' label rows are unchanged. */
+.cols.cols--eaa > .card > .action:nth-child(n) {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; row-gap: var(--s02);
+  padding-top: var(--s05); border-top: 0; font-size: 24px; line-height: 1.15;
+}
+.cols.cols--eaa .action .btn {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s05);
+  padding-left: 0; font-size: inherit; line-height: inherit;
+}
+.cols.cols--eaa .action .btn::after { flex: none; width: 28px; height: 28px; margin: 0; background: #8d8d8d; }
+.cols.cols--eaa .action .btn:is(:hover, :focus-visible)::after { background: var(--ink); }
+@media (max-width: 671px) {
+  .cols.cols--eaa > .card > .action:nth-child(n) { font-size: 16px; }
+  .cols.cols--eaa .action .btn::after { width: 20px; height: 20px; }
+}
+@media (forced-colors: active) {
+  .cols.cols--eaa .action .btn::after { background: LinkText; }
+}
+
+/* The space under the opening title is the space over it (user's
+   instruction, 28 Nov 2026, "make bottom height same as above text"):
+   the band is as tall as the title asks, no 60svh floor, and the title
+   has the same 48px under it as over it (32px on a phone) before the
+   request form. */
+main.wrap > .title.title--lede { min-height: 0; padding-bottom: var(--s09); }
+@media (max-width: 671px) {
+  main.wrap > .title.title--lede { min-height: 0; padding-bottom: var(--s07); }
+}
