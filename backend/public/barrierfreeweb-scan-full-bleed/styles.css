@@ -2353,3 +2353,10 @@ main.wrap > .title.title--lede { min-height: 60svh; padding-top: var(--s09); }
 @media (max-width: 671px) {
   main.wrap > .title.title--lede { min-height: 50svh; padding-top: var(--s07); }
 }
+
+/* The opening title is not ragged (user's instruction, 28 Nov 2026, "do
+   not rag this", on its three balanced lines): each line runs to the
+   band's right margin before it breaks; no balancing. The last line
+   never holds one word alone (text-wrap: pretty; "use." stood alone on a
+   phone). */
+main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: none; text-wrap: pretty; }
