@@ -2331,3 +2331,11 @@ main.wrap > .title.title--lede { min-height: 60svh; padding-top: var(--s09); }
    never holds one word alone (text-wrap: pretty; "use." stood alone on a
    phone). */
 main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: none; text-wrap: pretty; }
+
+/* A statement's label row is a size up (user's instruction, 28 Nov 2026,
+   "make font size like this", on Accessibility audit / Request an
+   accessibility audit beside a row of larger links): 32px (24px on a
+   phone) for the label and its link, on the EAA statement and on every
+   statement's row; they were 24px and 16px. */
+.cols.cols--eaa > .card > .action:nth-child(n), .cols.cols--statement > .card > p:nth-child(n) { font-size: var(--fs-32); line-height: 1.15; }
+.cols.cols--eaa .action .btn { font-size: inherit; line-height: inherit; }
