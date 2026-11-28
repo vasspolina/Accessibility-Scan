@@ -90,13 +90,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "landmark-banner-is-top-level": {
     plain: "Cabecera metida dentro de otra zona",
     found: () =>
-      `La cabecera está metida dentro de otra región en vez de al lado.`,
+      `La cabecera está dentro de otra región en vez de al lado.`,
     impact: "Quien usa un lector de pantalla no puede saltar directo a ella como espera.",
   },
   "landmark-contentinfo-is-top-level": {
     plain: "Pie metido dentro de otra zona",
     found: () =>
-      `El pie está metido dentro de otra región en vez de al lado.`,
+      `El pie está dentro de otra región en vez de al lado.`,
     impact: "Quien usa un lector de pantalla no puede saltar directo a él como espera.",
   },
   "skip-link": {
@@ -117,7 +117,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "La descripción repite el texto de al lado",
     found: (n) =>
       `${n} ${n === 1 ? "imagen repite, en su texto alternativo, las palabras que ya están escritas a su lado" : "imágenes repiten, en su texto alternativo, las palabras que ya están escritas a su lado"}.`,
-    impact: "Quien usa un lector de pantalla oye lo mismo dos veces, y pierde tiempo para nada.",
+    impact: "Quien usa un lector de pantalla oye lo mismo dos veces, y pierde tiempo.",
   },
   "color-contrast": {
     research:
@@ -181,7 +181,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   label: {
     research:
-      "Los campos de formulario sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio. En el estudio británico Click-Away Pound, la mayor parte de la clientela que se topó con una barrera así se marchó sin decir nada. Se llevó su dinero a otra parte.",
+      "Los campos de formulario sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio. En el estudio británico Click-Away Pound, la mayor parte de la clientela que se topó con una barrera así se marchó sin quejarse. Compró en otra parte.",
     plain: "Los campos del formulario no tienen etiqueta",
     found: (n) =>
       `${n} ${n === 1 ? "campo del formulario no está unido" : "campos del formulario no están unidos"} a una etiqueta en el código. Las palabras pueden estar justo al lado del campo en pantalla, pero nada une las dos cosas.`,
@@ -336,13 +336,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Décadas de investigación sobre usabilidad, buena parte del Nielsen Norman Group, llegan siempre a la misma conclusión. El acceso por teclado sirve tanto a quien domina el sistema como a quien no puede sostener un ratón.",
     plain: "Un control que el teclado no alcanza",
     impact:
-      "Aquí no hay apaño que valga. Quien no puede usar el ratón no puede hacer lo que hace este control. Si es un botón de compra o un paso del formulario, la visita se acaba ahí.",
+      "No hay alternativa. Quien no puede usar el ratón no puede hacer lo que hace este control. Si es un botón de compra o un paso del formulario, no puede terminar.",
   },
   "keyboard-no-visible-focus": {
     found: (n) => (n === 1 ? "Al recorrer la página con el tabulador, hay controles que no cambian a la vista. Ni contorno ni resalte muestran dónde se está." : "{n} controles no cambian a la vista cuando el tabulador llega a ellos. Ni contorno ni resalte muestran dónde se está.".replace("{n}", String(n))),
     plain: "Nada muestra dónde está el teclado",
     impact:
-      "Mucha gente no toca nunca un ratón. Sin un resalte visible no saben dónde están, y acaban rindiéndose.",
+      "Mucha gente usa solo el teclado. Sin un resalte visible no saben dónde están, y acaban rindiéndose.",
   },
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "El texto de esta página exige más o menos nivel universitario. Se mide por la longitud de frases y palabras." : "{n} textos de esta página exigen más o menos nivel universitario. Se mide por la longitud de frases y palabras.".replace("{n}", String(n))),
@@ -487,7 +487,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: () =>
       `Las cabeceras, avisos o barras de herramientas fijas ocupan más de un tercio de la pantalla en ancho de móvil.`,
     impact:
-      "Las barras fijas tapan parte de la página que se está leyendo. Lo que reciba el foco del teclado puede acabar escondido tras las barras. Las WCAG 2.2 ya lo exigen exactamente así; la ley todavía no remite a ellas.",
+      "Las barras fijas tapan parte de la página que se está leyendo. Lo que reciba el foco del teclado puede acabar escondido tras las barras. Las WCAG 2.2 lo exigen; la ley todavía no exige las WCAG 2.2.",
   },
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "En ancho de móvil, un elemento sobresale del borde de la pantalla. Toda la página se desplaza de lado." : "En ancho de móvil, {n} elementos sobresalen del borde de la pantalla. Toda la página se desplaza de lado.".replace("{n}", String(n))),
@@ -549,7 +549,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un aviso de esta página anuncia pocas existencias o mucha demanda. Quien lo lee no puede comprobar si es cierto." : "{n} avisos de esta página anuncian pocas existencias o mucha demanda. Quien los lee no puede comprobar si son ciertos.".replace("{n}", String(n))),
     plain: "Avisos de pocas existencias como presión",
     impact:
-      "Los reguladores persiguen la escasez falsa. La clientela ha aprendido a desconfiar. Los números inventados cuestan más ventas de las que ganan.",
+      "Los reguladores persiguen la escasez falsa, y la clientela desconfía de ella.",
   },
   "dark-fake-urgency": {
     found: (n) => (n === 1 ? "Un mensaje de esta página mete prisa, pero no da ninguna fecha. Quien lo lee no puede comprobar si el plazo es real." : "{n} mensajes de esta página meten prisa, pero no dan ninguna fecha. Quien los lee no puede comprobar si los plazos son reales.".replace("{n}", String(n))),
@@ -659,7 +659,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "typo-line-length-short": {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura con líneas de menos de 25 caracteres de media." : "En {n} lugares de esta página hay texto de lectura con líneas de menos de 25 caracteres de media.".replace("{n}", String(n))),
     plain: "Las líneas se cortan demasiado",
-    impact: "Cuando casi cada frase salta a una línea nueva, el ritmo de lectura se rompe. El contenido parece más difícil de lo que es.",
+    impact: "Cuando casi cada frase salta a una línea nueva, el texto cuesta más de leer.",
   },
   "typo-justified-no-hyphens": {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura justificado, sin partición automática de palabras. Para llenar cada línea, el navegador estira los espacios entre palabras." : "En {n} lugares de esta página hay texto de lectura justificado, sin partición automática de palabras. Para llenar cada línea, el navegador estira los espacios entre palabras.".replace("{n}", String(n))),
@@ -670,7 +670,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "typo-font-size-small": {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura de menos de 13 px." : "En {n} lugares de esta página hay texto de lectura de menos de 13 px.".replace("{n}", String(n))),
     plain: "Texto de lectura muy pequeño",
-    impact: "El texto pequeño aparta a quien lee en el móvil, con poca luz, a cierta distancia o con una vista que no es perfecta.",
+    impact: "El texto pequeño cuesta de leer en el móvil, con poca luz, a cierta distancia o con una vista que no es perfecta.",
   },
   "typo-typeface-count": {
     found: (n) => (n === 1 ? "El diseño de esta página usa más de cuatro tipografías distintas para el texto." : "El diseño de esta página usa más de cuatro tipografías distintas para el texto. La comprobación lo ha señalado {n} veces.".replace("{n}", String(n))),
@@ -688,13 +688,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura en cursiva por párrafos enteros, no solo en palabras sueltas." : "En {n} lugares hay texto de lectura en cursiva por párrafos enteros, no solo en palabras sueltas.".replace("{n}", String(n))),
     plain: "Pasajes enteros en cursiva",
     impact:
-      "Las letras inclinadas cuestan pasadas unas pocas palabras. Una barrera real con dislexia o con la vista débil.",
+      "Las letras inclinadas cuestan de leer pasadas unas pocas palabras, más aún con dislexia o con la vista débil.",
   },
   "typo-allcaps-block": {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura de 60 caracteres o más, todo en mayúsculas." : "En {n} lugares de esta página hay texto de lectura de 60 caracteres o más, todo en mayúsculas.".replace("{n}", String(n))),
     plain: "Pasajes largos EN MAYÚSCULAS",
     impact:
-      "Las mayúsculas borran la forma de palabra con la que leemos. Lento y cansado, y peor para quien tiene dislexia.",
+      "Las mayúsculas borran la forma de palabra con la que leemos. Leerlas es lento y cansado, sobre todo con dislexia.",
   },
   "typo-thin-weight": {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura en un grosor muy fino: 200 o menos. Lo normal es 400." : "En {n} lugares de esta página hay texto de lectura en un grosor muy fino: 200 o menos. Lo normal es 400.".replace("{n}", String(n))),
@@ -796,8 +796,8 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Parta los párrafos largos.", "Use encabezados y listas para dar estructura al texto.",
   ],
   "reading-order-mismatch": [
-    "Vuelva a poner el orden interno de la página a la par de lo que ve la gente.",
-    "Mueva el contenido en sí, en vez de retocar el orden de tabulación para compensar.",
+    "Haga que el orden interno de la página coincida con lo que ve la gente.",
+    "Mueva el contenido en sí, en vez de cambiar el orden de tabulación para compensar.",
   ],
   "forced-colors-focus-lost": [
     "Pruebe la página en el modo de alto contraste de Windows.",
@@ -805,7 +805,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
   ],
   "forced-colors-icon-lost": [
     "Pruebe la página en el modo de alto contraste de Windows.",
-    "Dé a los botones de solo icono un borde real o texto, para que sobrevivan a ese modo.",
+    "Dé a los botones de solo icono un borde real o texto, para que sigan visibles en ese modo.",
   ],
   "keyboard-focus-order": "Pida a su equipo de desarrollo que el orden de tabulación siga el orden de la página. Lo habitual es que el CSS reordene el contenido solo a la vista, o que un script mueva el foco.",
   "keyboard-focus-trap": [

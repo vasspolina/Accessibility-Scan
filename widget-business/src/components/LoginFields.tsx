@@ -110,7 +110,7 @@ export function LoginFields({
 
           <p className="a11y-login-note">
             {t(
-              "Use a test account, not your own. We sign in and scan the page, then throw the session away. The page we photograph will show whatever that account can see."
+              "Use a test account, not your own. We sign in, scan the page and delete the session. The page we photograph shows what that account can see."
             )}
           </p>
 
