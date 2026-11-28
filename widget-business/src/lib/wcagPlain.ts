@@ -136,7 +136,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "timing-meta-refresh": {
     plain: "The page reloads on a timer",
     impact:
-      "Anyone still reading, or part way through the form, is thrown back to the start with no warning. It is worst for people who read slowly.",
+      "Anyone still reading, or part way through the form, is sent back to the start with no warning. It is worst for people who read slowly.",
   },
   "aria-allowed-role": {
     plain: "A role the element can't have",
@@ -198,13 +198,13 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "landmark-banner-is-top-level": {
     plain: "Header nested inside another area",
     found: () =>
-      `The header is tucked inside another region rather than alongside it.`,
+      `The header sits inside another region rather than beside it.`,
     impact: "Screen reader users can't jump straight to it the way they expect.",
   },
   "landmark-contentinfo-is-top-level": {
     plain: "Footer nested inside another area",
     found: () =>
-      `The footer is tucked inside another region rather than alongside it.`,
+      `The footer sits inside another region rather than beside it.`,
     impact: "Screen reader users can't jump straight to it the way they expect.",
   },
   "skip-link": {
@@ -225,7 +225,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Image description repeats nearby text",
     found: (n) =>
       `${n} ${n === 1 ? "image repeats, in its alt text, the words already printed beside it" : "images repeat, in their alt text, the words already printed beside them"}.`,
-    impact: "Screen reader users hear the same thing twice, which slows them down for nothing.",
+    impact: "Screen reader users hear the same thing twice, which slows them down.",
   },
   "color-contrast": {
     research:
@@ -291,7 +291,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   label: {
     research:
-      "Missing form labels sit near the top of WebAIM's annual survey of a million homepages. In the UK's Click-Away Pound research, most shoppers who met such a barrier left without a word. They took their spending elsewhere.",
+      "Missing form labels sit near the top of WebAIM's annual survey of a million homepages. In the UK's Click-Away Pound research, most shoppers who met such a barrier left without complaining and bought elsewhere.",
     plain: "Form fields have no label",
     found: (n) =>
       `${n} form ${n === 1 ? "field is" : "fields are"} not joined to a label in the code. The words may sit right beside the field on screen, but nothing connects the two.`,
@@ -451,12 +451,12 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     // saying so is both more accurate and more confident than "something".
     plain: "A control the keyboard can't reach",
     impact:
-      "There is no workaround for this one. Anyone who can't use a mouse can't do whatever this control does. If it's a Buy button or a form step, that's the end of the visit.",
+      "There is no workaround. Anyone who can't use a mouse can't do what this control does. If it's a Buy button or a form step, they can't finish.",
   },
   "keyboard-no-visible-focus": {
     plain: "You can't see which item has keyboard focus",
     impact:
-      "Plenty of people never touch a mouse. Without a visible highlight they can't tell where they are, and they give up.",
+      "Many people use only the keyboard. Without a visible highlight they can't tell where they are, and they give up.",
   },
   "readability-dense-prose": {
     plain: "The writing needs university-level reading",
@@ -498,7 +498,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     // paragraph below is where it gets explained.
     plain: "Keyboard marker too faint to see",
     impact:
-      "Tab moves an invisible cursor, and the outline is the only thing showing where it has reached. Too faint, and a keyboard user can't tell what they are about to activate. Testing often misses it, because an outline does exist.",
+      "Tab moves an invisible cursor, and the outline is the only thing showing where it has reached. If it is too faint, a keyboard user can't tell what they are about to activate. Testing often misses it, because an outline does exist.",
   },
   // A short title of its own (user's screenshot, 26 Nov 2026): without one
   // the backend's whole description stood as the title, and the opened
@@ -601,7 +601,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: () =>
       `Pinned headers, banners or toolbars hold more than a third of the screen at phone width.`,
     impact:
-      "The pinned bars cover part of the page the visitor is reading. Anything the keyboard focuses can end up hidden behind the bars. WCAG 2.2 already makes that a requirement; the law does not point at it yet.",
+      "The pinned bars cover part of the page the visitor is reading. Anything the keyboard focuses can end up hidden behind the bars. WCAG 2.2 makes that a requirement; the law does not require WCAG 2.2 yet.",
   },
   "mobile-horizontal-scroll": {
     plain: "The page scrolls sideways on phones",
@@ -657,7 +657,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dark-fake-scarcity": {
     plain: "Low-stock claims used as pressure",
     impact:
-      "Regulators pursue fake scarcity. Shoppers have learned to distrust it. Invented numbers cost more sales than they win.",
+      "Regulators pursue fake scarcity, and shoppers distrust it.",
   },
   "dark-fake-urgency": {
     plain: "Deadlines used as pressure",
@@ -754,7 +754,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "typo-line-length-short": {
     plain: "Lines chopped too short",
-    impact: "When almost every phrase breaks onto a new line, reading rhythm falls apart. The content feels harder than it is.",
+    impact: "When almost every phrase breaks onto a new line, the text is harder to read.",
   },
   "typo-justified-no-hyphens": {
     plain: "Justified text without hyphenation",
@@ -763,7 +763,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "typo-font-size-small": {
     plain: "Body text set very small",
-    impact: "Small text pushes away anyone reading on a phone, in poor light, at arm's length, or with imperfect eyesight.",
+    impact: "Small text is hard to read on a phone, in poor light, at arm's length, or with imperfect eyesight.",
   },
   "typo-typeface-count": {
     plain: "Too many typefaces",
@@ -780,12 +780,12 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "typo-italic-body": {
     plain: "Whole passages in italics",
     impact:
-      "Slanted letters get hard past a few words. A real barrier with dyslexia or weak eyesight.",
+      "Slanted letters are hard to read past a few words, more so with dyslexia or weak eyesight.",
   },
   "typo-allcaps-block": {
     plain: "Long passages in ALL CAPITALS",
     impact:
-      "Capitals strip out the word shapes people read by. Slow and tiring, worst for dyslexic readers.",
+      "Capitals remove the word shapes people read by. Reading them is slow and tiring, most of all for dyslexic readers.",
   },
   "typo-thin-weight": {
     plain: "Body text in hairline weight",
@@ -978,8 +978,8 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Use headings and lists to carry the structure.",
   ],
   "reading-order-mismatch": [
-    "Put the page's underlying order back in step with what people see.",
-    "Move the content itself rather than nudging the tab order to compensate.",
+    "Make the page's underlying order match what people see.",
+    "Move the content itself rather than changing the tab order to compensate.",
   ],
   "forced-colors-focus-lost": [
     "Test the page in Windows High Contrast mode.",
@@ -987,7 +987,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "forced-colors-icon-lost": [
     "Test the page in Windows High Contrast mode.",
-    "Give icon-only buttons a real border or text so they survive it.",
+    "Give icon-only buttons a real border or text so they stay visible in that mode.",
   ],
   "keyboard-focus-order": [
     "Ask your developer to make the tab order follow the order of the page.",

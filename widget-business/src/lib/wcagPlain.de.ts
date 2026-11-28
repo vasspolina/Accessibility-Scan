@@ -110,7 +110,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Bildbeschreibung wiederholt den Text daneben",
     found: (n) =>
       `${n} ${n === 1 ? "Bild wiederholt" : "Bilder wiederholen"} im Alt-Text die Wörter, die schon daneben stehen.`,
-    impact: "Wer einen Screenreader nutzt, hört dasselbe zweimal und verliert Zeit ohne Gewinn.",
+    impact: "Wer einen Screenreader nutzt, hört dasselbe zweimal und verliert Zeit.",
   },
   "color-contrast": {
     research: "Zu blasser Text ist der häufigste Fehler in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Viele Menschen sehen weniger scharf als das Design-Team, das die Farben gewählt hat.",
@@ -164,7 +164,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer einen Screenreader nutzt, weiß vor dem Klick nicht, was passiert. Ein häufiger Grund, aufzugeben.",
   },
   label: {
-    research: "Fehlende Feldbeschriftungen stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. In der britischen Click-Away-Pound-Studie verließen die meisten Kundinnen und Kunden, die auf so eine Hürde stießen, den Shop wortlos. Ihr Geld gaben sie woanders aus.",
+    research: "Fehlende Feldbeschriftungen stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. In der britischen Click-Away-Pound-Studie verließen die meisten Kundinnen und Kunden, die auf so eine Hürde stießen, den Shop ohne Beschwerde. Sie kauften woanders.",
     plain: "Formularfelder ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Formularfeld ist" : "Formularfelder sind"} im Code nicht mit einer Beschriftung verbunden. Auf dem Bildschirm stehen die Wörter vielleicht direkt daneben, aber nichts verknüpft beides.`,
@@ -311,12 +311,12 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Ein Bedienelement reagiert auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht es nicht, oder Enter und Leertaste bewirken dort nichts." : "{n} Bedienelemente reagieren auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht sie nicht, oder Enter und Leertaste bewirken dort nichts.".replace("{n}", String(n))),
     research: "Jahrzehnte an Usability-Forschung, vieles davon von der Nielsen Norman Group, kommen immer wieder zum selben Schluss. Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
     plain: "Ein Bedienelement, das die Tastatur nicht erreicht",
-    impact: "Hier gibt es keinen Umweg. Wer keine Maus benutzen kann, kann nicht tun, was dieses Element tut. Ist es der Kaufen-Knopf oder ein Formularschritt, endet der Besuch hier.",
+    impact: "Hier gibt es keinen Umweg. Wer keine Maus benutzen kann, kann nicht tun, was dieses Element tut. Ist es der Kaufen-Knopf oder ein Formularschritt, kommt man nicht weiter.",
   },
   "keyboard-no-visible-focus": {
     found: (n) => (n === 1 ? "Mindestens ein Bedienelement dieser Seite verändert sich sichtbar nicht, wenn die Tab-Taste darauf landet. Weder Rahmen noch Hervorhebung zeigen, wo man steht." : "{n} Bedienelemente verändern sich sichtbar nicht, wenn die Tab-Taste auf ihnen landet. Weder Rahmen noch Hervorhebung zeigen, wo man steht.".replace("{n}", String(n))),
     plain: "Nichts zeigt, wo die Tastatur steht",
-    impact: "Viele Menschen fassen nie eine Maus an. Ohne sichtbare Markierung wissen sie nicht, wo sie sind, und sie geben auf.",
+    impact: "Viele Menschen nutzen nur die Tastatur. Ohne sichtbare Markierung wissen sie nicht, wo sie sind, und sie geben auf.",
   },
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "Der Fließtext dieser Seite verlangt etwa Hochschulniveau. Gemessen wird an der Länge der Sätze und Wörter." : "{n} Textabschnitte verlangen etwa Hochschulniveau. Gemessen wird an der Länge der Sätze und Wörter.".replace("{n}", String(n))),
@@ -439,7 +439,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Fixierte Leisten füllen den Handybildschirm",
     found: () =>
       `Fixierte Kopfzeilen, Banner oder Werkzeugleisten belegen in Handybreite mehr als ein Drittel des Bildschirms.`,
-    impact: "Die fixierten Leisten verdecken einen Teil der Seite, die man gerade liest. Was die Tastatur fokussiert, kann hinter den Leisten verschwinden. WCAG 2.2 macht genau das schon zur Pflicht; das Gesetz verweist nur noch nicht darauf.",
+    impact: "Die fixierten Leisten verdecken einen Teil der Seite, die man gerade liest. Was die Tastatur fokussiert, kann hinter den Leisten verschwinden. WCAG 2.2 macht das zur Pflicht; das Gesetz verlangt WCAG 2.2 noch nicht.",
   },
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "In Handybreite ragt ein Element über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts." : "In Handybreite ragen {n} Elemente über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts.".replace("{n}", String(n))),
@@ -491,7 +491,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dark-fake-scarcity": {
     found: (n) => (n === 1 ? "Eine Angabe auf dieser Seite meldet knappen Bestand oder große Nachfrage. Wer sie liest, kann nicht prüfen, ob sie stimmt." : "{n} Angaben auf dieser Seite melden knappen Bestand oder große Nachfrage. Wer sie liest, kann nicht prüfen, ob sie stimmen.".replace("{n}", String(n))),
     plain: "Knappheitsangaben als Druckmittel",
-    impact: "Behörden gehen gegen erfundene Knappheit vor. Die Kundschaft hat gelernt, ihr zu misstrauen. Erfundene Zahlen kosten mehr Verkäufe, als sie bringen.",
+    impact: "Behörden gehen gegen erfundene Knappheit vor, und die Kundschaft misstraut ihr.",
   },
   "dark-fake-urgency": {
     found: (n) => (n === 1 ? "Ein Hinweis auf dieser Seite macht Zeitdruck, nennt aber kein Datum. Wer ihn liest, kann nicht prüfen, ob die Frist echt ist." : "{n} Hinweise auf dieser Seite machen Zeitdruck, nennen aber kein Datum. Wer sie liest, kann nicht prüfen, ob die Fristen echt sind.".replace("{n}", String(n))),
@@ -585,7 +585,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "typo-line-length-short": {
     found: (n) => (n === 1 ? "Auf dieser Seite steht Fließtext in Zeilen, die im Schnitt kürzer als 25 Zeichen sind." : "An {n} Stellen auf dieser Seite steht Fließtext in Zeilen, die im Schnitt kürzer als 25 Zeichen sind.".replace("{n}", String(n))),
     plain: "Zeilen sind zu kurz abgehackt",
-    impact: "Wenn fast jede Wortgruppe in eine neue Zeile rutscht, zerfällt der Lesefluss. Der Inhalt wirkt schwerer, als er ist.",
+    impact: "Wenn fast jede Wortgruppe in eine neue Zeile rutscht, ist der Text schwerer zu lesen.",
   },
   "typo-justified-no-hyphens": {
     found: (n) => (n === 1 ? "Fließtext auf dieser Seite steht im Blocksatz, ohne automatische Silbentrennung. Damit jede Zeile voll wird, dehnt der Browser die Wortabstände." : "An {n} Stellen auf dieser Seite steht Fließtext im Blocksatz, ohne automatische Silbentrennung. Damit jede Zeile voll wird, dehnt der Browser die Wortabstände.".replace("{n}", String(n))),
@@ -595,7 +595,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "typo-font-size-small": {
     found: (n) => (n === 1 ? "Fließtext auf dieser Seite ist kleiner als 13 px gesetzt." : "An {n} Stellen auf dieser Seite ist Fließtext kleiner als 13 px gesetzt.".replace("{n}", String(n))),
     plain: "Fließtext sehr klein gesetzt",
-    impact: "Kleine Schrift vertreibt alle, die am Handy, bei schlechtem Licht oder mit nicht perfekten Augen lesen.",
+    impact: "Kleine Schrift ist am Handy, bei schlechtem Licht oder mit nicht perfekten Augen schwer zu lesen.",
   },
   "typo-typeface-count": {
     found: (n) => (n === 1 ? "Die Gestaltung dieser Seite sieht für den Text mehr als vier verschiedene Schriftarten vor." : "Die Gestaltung dieser Seite sieht für den Text mehr als vier verschiedene Schriftarten vor.".replace("{n}", String(n))),
@@ -611,12 +611,12 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "typo-italic-body": {
     found: (n) => (n === 1 ? "Fließtext auf dieser Seite ist absatzweise kursiv gesetzt, nicht nur in einzelnen Wörtern." : "An {n} Stellen auf dieser Seite ist Fließtext absatzweise kursiv gesetzt, nicht nur in einzelnen Wörtern.".replace("{n}", String(n))),
     plain: "Ganze Absätze in Kursiv",
-    impact: "Schräge Buchstaben werden nach ein paar Wörtern anstrengend. Mit Legasthenie oder schwachen Augen eine echte Hürde.",
+    impact: "Schräge Buchstaben sind nach ein paar Wörtern schwer zu lesen, mit Legasthenie oder schwachen Augen noch mehr.",
   },
   "typo-allcaps-block": {
     found: (n) => (n === 1 ? "Auf dieser Seite steht Fließtext von 60 Zeichen und mehr ganz in Großbuchstaben." : "An {n} Stellen auf dieser Seite steht Fließtext von 60 Zeichen und mehr ganz in Großbuchstaben.".replace("{n}", String(n))),
     plain: "Lange Passagen in GROSSBUCHSTABEN",
-    impact: "Großbuchstaben nehmen die Wortbilder weg, an denen wir uns beim Lesen orientieren. Langsam und ermüdend, am schlimmsten bei Legasthenie.",
+    impact: "Großbuchstaben nehmen die Wortbilder weg, an denen wir uns beim Lesen orientieren. Das Lesen ist langsam und ermüdend, am meisten bei Legasthenie.",
   },
   "typo-thin-weight": {
     found: (n) => (n === 1 ? "Für Fließtext auf dieser Seite ist eine sehr dünne Schriftstärke eingestellt: 200 oder weniger. Normal ist 400." : "An {n} Stellen auf dieser Seite ist für Fließtext eine sehr dünne Schriftstärke eingestellt: 200 oder weniger. Normal ist 400.".replace("{n}", String(n))),
@@ -716,8 +716,8 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Teilen Sie lange Absätze auf und nutzen Sie Überschriften und Listen.",
   ],
   "reading-order-mismatch": [
-    "Bringen Sie die Reihenfolge im Code wieder in Einklang mit dem, was man sieht.",
-    "Verschieben Sie den Inhalt selbst, statt die Tab-Reihenfolge nachzubessern.",
+    "Passen Sie die Reihenfolge im Code an das an, was man sieht.",
+    "Verschieben Sie den Inhalt selbst, statt die Tab-Reihenfolge zu ändern.",
   ],
   "forced-colors-focus-lost": [
     "Prüfen Sie die Seite im Windows-Modus für hohen Kontrast.",
@@ -725,7 +725,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   ],
   "forced-colors-icon-lost": [
     "Prüfen Sie die Seite im Windows-Modus für hohen Kontrast.",
-    "Geben Sie reinen Symbol-Schaltflächen einen echten Rahmen oder Text, damit sie das überstehen.",
+    "Geben Sie reinen Symbol-Schaltflächen einen echten Rahmen oder Text, damit sie in diesem Modus sichtbar bleiben.",
   ],
   "keyboard-focus-order": "Bitten Sie Ihr Entwicklungsteam, die Tab-Reihenfolge an die Reihenfolge der Seite anzupassen. Meist ordnet CSS Inhalte nur optisch um, oder ein Skript verschiebt den Fokus.",
   "keyboard-focus-trap": [
