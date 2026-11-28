@@ -15315,6 +15315,18 @@
   font-feature-settings: normal;
   font-variation-settings: normal;
 }
+:where(.a11y-widget-biz .a11y-finding-sev-word > .a11y-finding-sev-method) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--word-purple);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
 
 /* ── Designer and developer list, design notes, continued ── */
 :where(.a11y-widget-biz .a11y-undecided-answer > .a11y-undecided-lede) {
