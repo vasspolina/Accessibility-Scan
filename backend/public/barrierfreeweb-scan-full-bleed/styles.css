@@ -1844,3 +1844,13 @@ main.wrap > .title {
 .cols:has(> .text > h2:first-child) > .text > :is(p, ul, ol, h3):not(.statement) {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300;
 }
+
+/* Nothing is underlined on hover (user's instruction, 28 Nov 2026, "do
+   not underline anythinh on ghover", on a note's link with the yellow
+   highlight and a thick line under it): a hovered link or button draws no
+   line, whatever it had at rest; hover is said by the highlight or the
+   colour change each one already has. A link's underline at rest is
+   unchanged, so links in running text are still told apart without
+   colour. One rule with !important, since some twenty hover rules set a
+   line or thicken one. */
+:is(a, button):hover, :is(a, button):hover * { text-decoration: none !important; }
