@@ -13633,7 +13633,7 @@
 :where(.a11y-widget-biz .a11y-chat-stale > .a11y-chat-stale-note) {
   color: var(--prompt-line);
   font-size: 16px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-list) {
