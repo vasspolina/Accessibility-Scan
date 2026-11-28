@@ -1441,6 +1441,24 @@ export function ScanChat({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language]);
 
+  // The screen reader simulation's Show fewer sticks to the window's foot
+  // while its long list scrolls. In the conversation the pinned box is there,
+  // so the button stands over it: the dock's height goes to the chat as
+  // --sr-collapse-foot. offsetHeight is in the widget's own px, as the CSS is.
+  useEffect(() => {
+    const dock = dockRef.current;
+    const host = dock?.parentElement;
+    if (!dock || !host || typeof ResizeObserver === "undefined") return;
+    const set = () => host.style.setProperty("--sr-collapse-foot", `${dock.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(dock);
+    return () => {
+      ro.disconnect();
+      host.style.removeProperty("--sr-collapse-foot");
+    };
+  }, [barrier]);
+
   /** WCAG 2.4.11: the pinned composer must never cover what the keyboard
    *  is on. Anything that takes focus underneath it is scrolled clear.
    *  Keyboard focus only (:focus-visible): a press focuses its control too,
