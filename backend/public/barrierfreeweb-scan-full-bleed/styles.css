@@ -2275,3 +2275,8 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
 @media (forced-colors: active) {
   .news { border-image: none; border-block: 1px solid CanvasText; }
 }
+
+/* Stay in touch in the serif (user's instruction, 28 Nov 2026, "make it
+   serif"): the title, the sentence and the address line are Serrif Light,
+   the site's serif for call-outs, at the sizes they had. */
+.news, .news__input { font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; letter-spacing: 0; }
