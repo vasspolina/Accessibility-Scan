@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { splitLead, undecidedExplanation } from "../lib/wcagPlain";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
 import { fixKindForRule } from "../lib/testMethod";
 import { DataTable } from "./DataTable";
@@ -79,8 +79,7 @@ export function UndecidedChecks({
       <div className="a11y-section-head">
       {/* h2: this is a top-level section of the report, same as its siblings. */}
       <h2 className="a11y-section-title" id="a11y-undecided-heading" data-nav-label={t("Designer and developer")}>
-        {t("For Your Designer and Developer")}{" "}
-        <span className="a11y-section-count a11y-count-dot">{rows.length}</span>
+        {countTitle(rows.length, "Your designer and developer have 1 check to make", "Your designer and developer have {count} checks to make")}
       </h2>
       {/* No line under the title: "The scan couldn't decide these." was
           deleted as over-explaining (user's word, 28 Nov 2026), and the

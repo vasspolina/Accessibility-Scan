@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ProView } from "./ProSummary";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import { expandRowOnClick } from "../lib/rowExpand";
 import type { AccessibilityFinding, ConformanceSummary } from "../api/scanClient";
 import { plainForRule } from "../lib/wcagPlain";
@@ -180,7 +180,7 @@ export function ProfessionalTable({
           table and the rail listed the section as nameless. */}
       <div className="a11y-findings-head">
         <h2 className="a11y-section-title" id="a11y-pro-findings-heading">
-          {t("Findings")} <span className="a11y-section-count a11y-count-dot">{grouped.length}</span>
+          {countTitle(grouped.length, "The scan found 1 issue", "The scan found {count} issues")}
         </h2>
         {action}
       </div>
