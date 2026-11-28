@@ -653,16 +653,7 @@ export function FindingDetails({
     <div className="a11y-fd">
       {meta && (
         <p className="a11y-fd-meta">
-          {[
-            !asNotes && criterion ? `${t("WCAG:")} ${criterion}` : "",
-            !asNotes && rep.wcagLevel ? levelFraming(rep.wcagLevel) : "",
-            // The fix kind alone ("Content fix"): a "Fix:" key before it said
-            // fix twice (user's instruction, 25 Nov 2026).
-            !asNotes ? fix.label : "",
-            // French sets a space before the colon, as its "WCAG :" key does.
-            count > 1 ? `${t("Instances")}${getLang() === "fr" ? " :" : ":"} ${count}` : "",
-          ]
-            .filter(Boolean)
+          {findingFacts(findings, asNotes)
             .map((item) => (
               <span key={item}>{item}</span>
             ))}
@@ -997,6 +988,29 @@ export function CountPill({ count }: { count: number }) {
 // the answer opening under it in a round bubble). Two cells: the issue, and
 // the severity as a coloured word at the end of the row; the list is sorted
 // by severity, so the words run in groups.
+// The opened finding's facts: WCAG criterion, level, fix kind and count.
+// The schedule sets them as a small row over the opened row's title
+// (findingRow); the meta strip of FindingDetails uses the same list.
+export function findingFacts(findings: AccessibilityFinding[], asNotes = false): string[] {
+  const rep = findings[0];
+  const count = findings.length;
+  // Blank on the same terms as FindingDetails' criterion: best-practice
+  // rules arrive as "WCAG (see rule help)", which names no criterion.
+  const criterion =
+    rep.wcagCriterion && rep.wcagCriterion !== "N/A"
+      ? (rep.wcagCriterion.match(/^\d\.\d+\.\d+/)?.[0] ?? "")
+      : "";
+  return [
+    !asNotes && criterion ? `${t("WCAG:")} ${criterion}` : "",
+    !asNotes && rep.wcagLevel ? levelFraming(rep.wcagLevel) : "",
+    // The fix kind alone ("Content fix"): a "Fix:" key before it said
+    // fix twice (user's instruction, 25 Nov 2026).
+    !asNotes ? fixKindForFinding(rep).label : "",
+    // French sets a space before the colon, as its "WCAG :" key does.
+    count > 1 ? `${t("Instances")}${getLang() === "fr" ? " :" : ":"} ${count}` : "",
+  ].filter(Boolean);
+}
+
 // The WCAG criterion, level, fix kind and count that had columns of their
 // own are now the first line of the opened finding (FindingDetails' meta
 // strip), set "Key: value" in a mono face. asNotes keeps its count column
@@ -1013,10 +1027,21 @@ export function findingRow(
   const title = findingTitle(rep);
   const keyboardCheck = isKeyboardCheck(rep);
   const fromAi = isAiFinding(rep);
+  const facts = findingFacts(findings, asNotes);
 
   const issueCell = (
     // data-finding: the score summary's links find this row by it (lib/openFinding).
     <span className="a11y-finding-issue" data-finding={rep.id}>
+      {/* Shown only while the row is open (CSS): the facts as a small row
+          over a hairline, the title large under it (user's instruction,
+          28 Nov 2026, "typeset this like this"). */}
+      {facts.length > 0 && (
+        <span className="a11y-finding-facts">
+          {facts.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </span>
+      )}
       <span className="a11y-finding-title">{title}</span>
       {(keyboardCheck || fromAi || (rep.triage && rep.triage.state !== "open")) && (
         <span className="a11y-finding-meta-line">
@@ -1046,7 +1071,7 @@ export function findingRow(
             {t(severityLabel[rep.severity])}
           </span>,
         ],
-    expand: <FindingDetails findings={findings} asNotes={asNotes} meta badged />,
+    expand: <FindingDetails findings={findings} asNotes={asNotes} badged />,
   };
 }
 
