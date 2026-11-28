@@ -15,7 +15,7 @@ export function ReportSection({
   title: string;
   /** The visible title as one sentence with its count; the rail keeps `title`. */
   heading?: string;
-  description: string;
+  description?: string;
   variant: "default" | "redflag";
   findings: AccessibilityFinding[];
   // Renders the section as remarks on the design rather than as a defect
@@ -44,7 +44,7 @@ export function ReportSection({
               </>
             )}
           </h2>
-          <p className="a11y-section-desc">{description}</p>
+          {description && <p className="a11y-section-desc">{description}</p>}
         </div>
         <FindingsList findings={findings} asNotes={asNotes} />
       </section>
@@ -59,7 +59,7 @@ export function ReportSection({
         id={id}
         navLabel={title}
       />
-      <p className="a11y-section-desc">{description}</p>
+      {description && <p className="a11y-section-desc">{description}</p>}
       <FindingsList findings={findings} asNotes={asNotes} />
     </section>
   );
