@@ -1041,6 +1041,7 @@ export const CHROME_KEYS: string[] = [
   "The scan found nothing it could measure. Change your last answer to say what happened, or send only the address.",
   "The writing step is down.",
   "Try again",
+  "Reply stopped.",
   "Type an answer, or pick one.",
   "Type or paste the address.",
   "Type what to change, or send the report.",

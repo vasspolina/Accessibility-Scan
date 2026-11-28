@@ -988,6 +988,7 @@ export const STRINGS_DE: Record<string, string> = {
   "The scan found nothing it could measure. Change your last answer to say what happened, or send only the address.": "Der Scan fand nichts, was er messen konnte. Ändern Sie Ihre letzte Antwort und sagen Sie, was passiert ist, oder senden Sie nur die Adresse.",
   "The writing step is down.": "Der Schreibschritt ist ausgefallen.",
   "Try again": "Erneut versuchen",
+  "Reply stopped.": "Antwort angehalten.",
   "Type an answer, or pick one.": "Tippen Sie eine Antwort, oder wählen Sie eine.",
   "Type or paste the address.": "Tippen oder fügen Sie die Adresse ein.",
   "Type what to change, or send the report.": "Tippen Sie, was sich ändern soll, oder senden Sie den Bericht.",
