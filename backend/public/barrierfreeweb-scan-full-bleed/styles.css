@@ -2083,3 +2083,24 @@ main.wrap > .title, main.wrap > .title h1 {
 main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; font-variation-settings: normal; letter-spacing: 0;
 }
+
+/* The section links on one line on a desktop (user's instruction, 28 Nov
+   2026, "make these be always folded like these so it cal go in one line
+   on desctop", on the links in two rows of four, each folded onto two
+   lines): from 1400px every link of the page stands in one row, 16px
+   apart, each column as wide as its words ask for a share of, so a link
+   folds onto two lines at most, lines balanced (measured on Services'
+   eight links at 1400 and 1440px). Under 1400px eight links would fold to
+   three lines, so the links keep four columns, two under 900px. */
+@media (min-width: 1400px) {
+  .top .toc ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; column-gap: var(--s05); }
+  .top .toc a { text-wrap: balance; }
+}
+
+/* No capitals (user's instruction, 28 Nov 2026, "do not use capitals",
+   on the scanner panel's CLOSE): nothing on the site is set in capital
+   letters any more. The small headings in the text, the footer's column
+   labels, the terms and the scanner panel's Close button show their words
+   as written, with the letter spacing capitals needed taken off. */
+*, *::before, *::after { text-transform: none !important; }
+.text h3, .foot__label, .scanpanel__close { letter-spacing: 0; }
