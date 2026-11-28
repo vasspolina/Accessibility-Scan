@@ -1954,16 +1954,16 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
    filled, the opening mark hung into the margin so the words keep the
    left edge, the closing phrase slanted. */
 .plates--quotes { margin: var(--s10) 0; }
-.plates--quotes .plate:nth-child(n) p,
-.plates--quotes .plate:nth-child(4n + 1) p, .plates--quotes .plate:nth-child(4n + 2) p,
-.plates--quotes .plate:nth-child(4n + 3) p, .plates--quotes .plate:nth-child(4n + 4) p {
+.plates.plates--quotes:not(.plates--hero) .plate:nth-child(n) p,
+.plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 1) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 2) p,
+.plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 3) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 4) p {
   max-width: none; white-space: normal; text-wrap: pretty; text-align: left; text-indent: -0.4em;
   font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em;
 }
-.plates--quotes .plate p em { display: inline; }
-.plates--quotes .plate:nth-child(n)::after { content: counter(plate) "/3" / ""; }
+.plates.plates--quotes:not(.plates--hero) .plate p em { display: inline; }
+.plates.plates--quotes:not(.plates--hero) .plate:nth-child(n)::after { content: counter(plate) "/3" / ""; }
 @media (max-width: 671px) {
-  .plates--quotes .plate:nth-child(n) p { font-size: 24px; text-indent: -0.35em; }
+  .plates.plates--quotes:not(.plates--hero) .plate:nth-child(n) p { font-size: 24px; text-indent: -0.35em; }
 }
 
 /* The yellow band back on the home page (user's instruction, 28 Nov 2026,
