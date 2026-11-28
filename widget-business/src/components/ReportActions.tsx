@@ -69,9 +69,13 @@ export function ReportActions({
           address field, the send a black pill under it, Download in PDF a
           small pill at the foot. The notes that sat under the two controls
           are gone; the status line stays for the outcome of a send. */}
+      {/* Two columns (user's instruction, 28 Nov 2026, "typeset this in
+          two column too"): the title at the left, the field and the two
+          buttons at the right. */}
       <div className="a11y-ra-panel">
+        <h3 className="a11y-ra-head">{t("Email me this report")}</h3>
+        <div className="a11y-ra-body">
         <form className="a11y-ra-email-form" onSubmit={send}>
-          <h3 className="a11y-ra-head">{t("Email me this report")}</h3>
           <div className="a11y-ra-field">
             <label className="a11y-ra-field-label" htmlFor={emailId}>
               {t("Your email address")}
@@ -126,6 +130,7 @@ export function ReportActions({
           {t("Download in PDF")}
           <Icon name="download" className="a11y-ra-pdf-icon" />
         </button>
+        </div>
       </div>
 
       {/* The run stats, "Do this first" and the jump to the findings all
