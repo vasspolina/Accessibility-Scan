@@ -4001,6 +4001,15 @@
   }
 }
 
+/* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-prompts .a11y-prompt-go) {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+}
+
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-conf-row .a11y-conf-status) {
   grid-column: 2;
@@ -4020,13 +4029,6 @@
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz .a11y-prompts .a11y-prompt-go) {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  visibility: hidden;
-}
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt) {
   position: relative;
   box-sizing: border-box;
@@ -15333,6 +15335,12 @@
   letter-spacing: inherit;
   line-height: inherit;
   white-space: nowrap;
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz :is(.a11y-w22-list > .a11y-w22-row + .a11y-w22-row, .a11y-undecided-cell + .a11y-undecided-cell)) {
+  margin-top: calc(var(--cds-spacing-05) * -1);
+  padding-top: var(--cds-spacing-05);
 }
 
 /* ── Designer and developer list, design notes, continued ── */
