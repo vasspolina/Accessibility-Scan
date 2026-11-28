@@ -23,14 +23,14 @@ main.wrap > form.signup { margin-bottom: 0; }
      is the column (the window less the two 32px gutters and the arrow's
      52px with its gap) over 57em. 15% larger than 1.6vw would be wider
      than any window. */
-  font-size: max(18px, calc((100vw - 116px) / 57));
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: #000;
   border-image: linear-gradient(white 0 0) fill 0 / 0 / 0 100vw;
 }
-@media (min-width: 1150px) { .act-statement { white-space: nowrap; } }
+@media (min-width: 1150px) { .act-statement { white-space: nowrap; font-size: 24px; } }
 .act-statement a { display: flex; align-items: center; gap: var(--s06); color: #000; text-decoration: none; }
 .act-statement a:hover { background: none; color: #000; }
 .act-statement__text { flex: 1 1 auto; min-width: 0; }
