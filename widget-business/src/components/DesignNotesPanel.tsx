@@ -53,14 +53,8 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
       >
         {countTitle(groups.length, "The scan has 1 note on the design", "The scan has {count} notes on the design")}
       </h2>
-      {/* The lead used to be three clipped thoughts with no throughline —
-          "remarks rather than faults", "judgement rather than measurement" —
-          which read as random to the person it was written for. Now it says
-          what the section is, then why it matters, and it is translated,
-          which the old lead never was. */}
-      <p className="a11y-section-desc">
-        {t("Problems with type, layout and wording that are not WCAG failures.")}
-      </p>
+      {/* No line under the title (user's instruction, 28 Nov 2026, "remove
+          all slogans from text"): the title says what the section is. */}
 
       {/* Professional mode gets the notes as cards only — the black panel is
           the business reading of them, and the pro screen already lists every
