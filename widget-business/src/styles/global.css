@@ -517,6 +517,9 @@
   outline: 2px solid var(--focus);
   outline-offset: -6px;
 }
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title)::after {
+  border-radius: 0;
+}
 
 
 /* ═══ Chat, conversations and Report a barrier ══════════════════════════════ */
@@ -1371,23 +1374,6 @@
   white-space: nowrap;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz :is(table, [role="table"], .a11y-sum-dial-num, .a11y-legal-count, .a11y-section-count, .a11y-shell-nav-count, .a11y-pro-row-num)) {
-  font-variant-numeric: tabular-nums;
-}
-:where(.a11y-widget-biz :is(small, .a11y-issue-row-meta, .a11y-conf-cap, .a11y-input-help, .a11y-input-label)) {
-  font-size: 16px;
-  letter-spacing: 1px;
-  line-height: 1.1;
-}
-:where(.a11y-widget-biz .a11y-sum-specs > .a11y-sum-spec)::before {
-  content: none;
-}
-:where(.a11y-widget-biz :is(.a11y-sum-spec-pill, .a11y-count-dot, .a11y-section-count, .a11y-fd-meta > *, .a11y-sev, .a11y-rule-chip, .a11y-level-badge, .a11y-conf-status, .a11y-next-count, .a11y-method-badge, .a11y-chats-open))::after {
-  content: none;
-  display: none;
-}
-
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz :is(.a11y-stmt-toggle, .a11y-accordion-head, .a11y-w22-head, .a11y-undecided-q):focus-visible) {
   outline: 2px solid var(--focus);
@@ -1411,6 +1397,23 @@
   .a11y-widget-biz .a11y-hist .a11y-hist-runs > li[class]
 )::before {
   content: none;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz :is(table, [role="table"], .a11y-sum-dial-num, .a11y-legal-count, .a11y-section-count, .a11y-shell-nav-count, .a11y-pro-row-num)) {
+  font-variant-numeric: tabular-nums;
+}
+:where(.a11y-widget-biz :is(small, .a11y-issue-row-meta, .a11y-conf-cap, .a11y-input-help, .a11y-input-label)) {
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+:where(.a11y-widget-biz .a11y-sum-specs > .a11y-sum-spec)::before {
+  content: none;
+}
+:where(.a11y-widget-biz :is(.a11y-sum-spec-pill, .a11y-count-dot, .a11y-section-count, .a11y-fd-meta > *, .a11y-sev, .a11y-rule-chip, .a11y-level-badge, .a11y-conf-status, .a11y-next-count, .a11y-method-badge, .a11y-chats-open))::after {
+  content: none;
+  display: none;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -1878,6 +1881,34 @@
   rotate: 180deg;
 }
 
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sr-list) {
+  list-style: none;
+  padding: 0;
+}
+:where(.a11y-widget-biz .a11y-sr-row) {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: start;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+:where(.a11y-widget-biz .a11y-sr-num) {
+  font-size: 16px;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+:where(.a11y-widget-biz .a11y-sr-status) {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+:where(.a11y-widget-biz section.a11y-sr .a11y-sr-filter)::after {
+  content: none;
+  display: none;
+}
+
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-spec-label) {
   font-size: 16px;
@@ -1906,34 +1937,6 @@
 }
 :where(.a11y-widget-biz .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible)) .a11y-sum-spec-go) {
   visibility: visible;
-}
-
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz .a11y-sr-list) {
-  list-style: none;
-  padding: 0;
-}
-:where(.a11y-widget-biz .a11y-sr-row) {
-  display: grid;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: start;
-  border: 0;
-  background: none;
-  color: var(--ink);
-}
-:where(.a11y-widget-biz .a11y-sr-num) {
-  font-size: 16px;
-  letter-spacing: 1px;
-  font-weight: 400;
-}
-:where(.a11y-widget-biz .a11y-sr-status) {
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-:where(.a11y-widget-biz section.a11y-sr .a11y-sr-filter)::after {
-  content: none;
-  display: none;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -2218,6 +2221,10 @@
   :where(.a11y-widget-biz .a11y-sum-run) {
     padding-inline: 0;
   }
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-card > .a11y-sum-dial) {
+  width: var(--dial);
+  height: var(--dial);
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -2879,6 +2886,23 @@
   margin-inline: 0.3em;
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-spec-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--cds-spacing-08) var(--cds-grid-gutter-narrow);
+  align-items: start;
+  margin: 0 0 var(--cds-spacing-07);
+  padding: 0;
+  list-style: none;
+  row-gap: var(--cds-spacing-10);
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-pill + .a11y-sum-spec-pill)::before {
+  content: "—" / "";
+  display: inline;
+  margin: 0 0.3em;
+}
+
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(
   .a11y-widget-biz .a11y-next-list,
@@ -2901,16 +2925,6 @@
 }
 
 /* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-spec-grid) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: var(--cds-spacing-08) var(--cds-grid-gutter-narrow);
-  align-items: start;
-  margin: 0 0 var(--cds-spacing-07);
-  padding: 0;
-  list-style: none;
-  row-gap: var(--cds-spacing-10);
-}
 :where(.a11y-widget-biz .a11y-sum-grid > * + *) {
   margin-top: var(--cds-spacing-10);
 }
@@ -3209,29 +3223,6 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-dial svg) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-shot) {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2;
-  object-fit: cover;
-  background: #fff;
-}
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
-  border: 0;
-  color: var(--ink);
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-weight: 400;
-  line-height: 1.1;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-tabhint > kbd) {
   flex: none;
@@ -3274,8 +3265,48 @@
     display: none;
   }
 }
-:where(.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn) {
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-dial svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
+  max-height: none;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-shot) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  background: #fff;
+}
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
+  border: 0;
+  color: var(--ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+:where(.a11y-widget-biz :is(.a11y-sum-run, .a11y-sum-actions) :is(p, h3)) {
+  margin-inline: 0;
+}
+
+/* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz .a11y-settings-row > .a11y-settings-state) {
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+:where(.a11y-widget-biz .a11y-tester > .a11y-tester-rows) {
+  display: grid;
+}
+:where(.a11y-widget-biz .a11y-tester > .a11y-url-submit > .a11y-url-submit-note) {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+:where(.a11y-widget-biz .a11y-blocked .a11y-blocked-action) {
+  margin: var(--cds-spacing-07) 0 0;
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -3348,6 +3379,9 @@
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn) {
+  max-width: none;
+}
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat-composer .a11y-chat-suggest) {
     overflow-x: auto;
@@ -3632,25 +3666,6 @@
   }
 }
 
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz .a11y-settings-row > .a11y-settings-state) {
-  font-size: 16px;
-  letter-spacing: 1px;
-  line-height: 1.1;
-}
-:where(.a11y-widget-biz .a11y-tester > .a11y-tester-rows) {
-  display: grid;
-}
-:where(.a11y-widget-biz .a11y-tester > .a11y-url-submit > .a11y-url-submit-note) {
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz :is(.a11y-sum-run, .a11y-sum-actions) :is(p, h3)) {
-  margin-inline: 0;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-box > .a11y-chat-label) {
   display: block;
@@ -3716,15 +3731,6 @@
   }
 }
 
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz .a11y-blocked .a11y-blocked-action) {
-  margin: var(--cds-spacing-07) 0 0;
-}
-:where(.a11y-widget-biz .a11y-url-error:not(:empty)) {
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz .a11y-stmt .a11y-stmt-step + *) {
   margin-top: var(--cds-spacing-06);
@@ -3765,6 +3771,10 @@
 }
 
 /* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz .a11y-url-error:not(:empty)) {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
 :where(.a11y-widget-biz .a11y-settings ~ .a11y-settings-row) {
   margin-top: var(--cds-spacing-08);
 }
@@ -5208,6 +5218,17 @@
   }
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+:where(
+  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p,
+  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p *,
+  .a11y-widget-biz .a11y-fd .a11y-pro-line:not(:has(> strong:first-child)),
+  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) + p,
+  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p:has(> strong:only-child)
+) {
+  text-indent: 0;
+}
+
 /* ── Score summary, continued ── */
 :where(
   .a11y-widget-biz .a11y-spec-grid > .a11y-spec-card a,
@@ -5219,17 +5240,6 @@
   :where(.a11y-widget-biz .a11y-sum-spec) {
     break-inside: avoid;
   }
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-:where(
-  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p,
-  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p *,
-  .a11y-widget-biz .a11y-fd .a11y-pro-line:not(:has(> strong:first-child)),
-  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) + p,
-  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p:has(> strong:only-child)
-) {
-  text-indent: 0;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -5612,6 +5622,10 @@
 }
 :where(.a11y-widget-biz .a11y-sum-grid > .a11y-sum-actions) {
   margin-top: var(--cds-spacing-06);
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run) {
+  display: block;
+  padding: 0;
 }
 
 /* ── Designer and developer list, design notes, continued ── */
@@ -6526,6 +6540,17 @@
   text-underline-offset: 0.12em;
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-num) {
+  font-size: 43px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues) {
+  display: block;
+  container: a11y-sum-issues / inline-size;
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-tester .a11y-seg) {
   position: relative;
@@ -6582,11 +6607,6 @@
 }
 
 /* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-num) {
-  font-size: 43px;
-  line-height: 1;
-  letter-spacing: 0;
-}
 :where(.a11y-widget-biz .a11y-sum-grid > :is(.a11y-sum-issues, .a11y-score-clean)) {
   margin-top: var(--cds-spacing-10);
   padding-top: var(--cds-spacing-06);
@@ -6902,6 +6922,9 @@
     grid-column: 1 / -1;
   }
 }
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
+  padding: 0;
+}
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-acr .a11y-section-head > .a11y-acr-make) {
@@ -7190,28 +7213,8 @@
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-actions) {
   display: flex;
-  justify-content: center;
   margin: var(--cds-spacing-04) 0 0;
   padding: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run) {
-  display: block;
-  margin: var(--cds-spacing-08) 0 0;
-  padding: 0;
-  text-align: center;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues) {
-  display: block;
-  margin-top: var(--cds-spacing-12);
-  padding: 0;
-  border: 0;
-  text-align: center;
-  container: a11y-sum-issues / inline-size;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues) {
-    margin-top: var(--cds-spacing-10);
-  }
 }
 :where(.a11y-widget-biz .a11y-sum-specs > .a11y-sum-spec) {
   --ink: #000;
@@ -7649,11 +7652,6 @@
 :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-actions > .a11y-score-copy) {
   margin: 0;
 }
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
-  max-width: 24em;
-  margin: var(--cds-spacing-07) auto 0;
-  text-align: center;
-}
 
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd .a11y-occurrence) {
@@ -7781,27 +7779,6 @@
   :where(.a11y-widget-biz .a11y-undecided-ledger > .a11y-undecided-table > .a11y-undecided-cell.a11y-undecided-folded) {
     display: block;
   }
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-dial-card) {
-  --dial: 336px;
-  display: block;
-  position: relative;
-  height: var(--dial);
-  margin: 0;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-dial-card) {
-    --dial: 240px;
-  }
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
-  margin: 0 0 var(--cds-spacing-07);
-  padding: 0;
-  font-size: 16px;
-  letter-spacing: 1px;
-  line-height: 1.1;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -7947,6 +7924,20 @@
 }
 :where(.a11y-widget-biz .a11y-url-form > .a11y-url-submit > .a11y-url-submit-note) {
   color: #000;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-dial-card) {
+  display: block;
+  position: relative;
+  height: var(--dial);
+  margin: 0;
+  --dial: 240px;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-dial-card) {
+    --dial: 160px;
+  }
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -8185,19 +8176,6 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-run > .a11y-sum-dial-card .a11y-sum-dial) {
-  margin: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run:first-child) {
-  margin-top: var(--cds-spacing-06);
-}
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-card > .a11y-sum-dial) {
-  width: var(--dial);
-  height: var(--dial);
-  margin: 0 auto;
-}
-
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz .a11y-stmt .a11y-stmt-step > .a11y-stmt-copy) {
   flex: none;
@@ -8391,6 +8369,11 @@
 }
 :where(.a11y-widget-biz .a11y-conf-status[data-status="needs-review"]) {
   color: var(--word-ochre);
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-run > .a11y-sum-dial-card .a11y-sum-dial) {
+  margin: 0;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -8786,17 +8769,6 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-value > .a11y-spec-gloss) {
-  margin-top: var(--cds-spacing-02);
-}
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-label) {
-  margin: 0 0 var(--cds-spacing-02);
-  padding: 0;
-  border: 0;
-  color: #000;
-}
-
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz .a11y-section:is(.a11y-sr, .a11y-acr):has(.a11y-accordion-head[aria-expanded="true"])) {
   --paper: var(--bubble);
@@ -8833,6 +8805,17 @@
   padding: 0;
   border-radius: 0;
   background: none;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-value > .a11y-spec-gloss) {
+  margin-top: var(--cds-spacing-02);
+}
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-label) {
+  margin: 0 0 var(--cds-spacing-02);
+  padding: 0;
+  border: 0;
+  color: #000;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -8966,13 +8949,6 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible)) :is(.a11y-sum-spec-title, .a11y-sum-spec-pill)) {
-  color: var(--hl-blue-ink);
-  border-color: var(--hl-blue-ink);
-  text-decoration: none;
-}
-
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz .a11y-url-form .a11y-login:not([hidden])) {
   box-sizing: border-box;
@@ -8996,6 +8972,13 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible)) :is(.a11y-sum-spec-title, .a11y-sum-spec-pill)) {
+  color: var(--hl-blue-ink);
+  border-color: var(--hl-blue-ink);
+  text-decoration: none;
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -10117,15 +10100,6 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-specs > .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible))) {
-  --ink: #fff;
-  --paper: var(--hl-blue);
-  --focus: #fff;
-  background: var(--hl-blue);
-  color: var(--hl-blue-ink);
-}
-
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz .a11y-settings .a11y-settings-opt) {
   box-sizing: border-box;
@@ -10139,9 +10113,6 @@
     flex-wrap: wrap;
     padding-inline: var(--cds-spacing-04) var(--cds-spacing-05);
   }
-}
-:where(.a11y-widget-biz :is(:is(.a11y-url-form, .a11y-manual-form, .a11y-triage-form) :is(.a11y-input, .a11y-select2, .a11y-textarea), .a11y-url-form .a11y-login .a11y-stmt-field, :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-stmt-fields > .a11y-stmt-field)[class]) {
-  --focus: #198038;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -10209,6 +10180,25 @@
   white-space: nowrap;
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specs > .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible))) {
+  --ink: #fff;
+  --paper: var(--hl-blue);
+  --focus: #fff;
+  background: var(--hl-blue);
+  color: var(--hl-blue-ink);
+}
+
+/* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz :is(:is(.a11y-url-form, .a11y-manual-form, .a11y-triage-form) :is(.a11y-input, .a11y-select2, .a11y-textarea), .a11y-url-form .a11y-login .a11y-stmt-field, :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-stmt-fields > .a11y-stmt-field)[class]) {
+  --focus: #198038;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-settings :is(.a11y-settings-opt, .a11y-select2-field, .a11y-input-shell)) {
+    border: 1px solid CanvasText;
+  }
+}
+
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz .a11y-fd .a11y-tech-details[open] > summary) {
   width: auto;
@@ -10231,13 +10221,6 @@
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-fd .a11y-tech-details[open] > summary) {
     margin: 0 calc(var(--cds-spacing-05) * -1) var(--cds-spacing-03) calc(calc(var(--cds-spacing-05) * -1) - var(--caret-col));
-  }
-}
-
-/* ── Scan form and settings, continued ── */
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-settings :is(.a11y-settings-opt, .a11y-select2-field, .a11y-input-shell)) {
-    border: 1px solid CanvasText;
   }
 }
 
@@ -10284,51 +10267,6 @@
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > :is(.a11y-fd-meta, .a11y-tech-details, .a11y-fd-learn)) {
   margin-block: 0;
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-score .a11y-sum-specimen :is(.a11y-sum-run > .a11y-sum-verdict, .a11y-sum-issues > .a11y-sum-label)) {
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-synthesis: none;
-  text-transform: none;
-  text-align: center;
-  line-height: 1.1;
-  letter-spacing: 0;
-}
-:where(.a11y-widget-biz .a11y-score .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
-  font-size: inherit;
-}
-@media (max-width: 640px) {
-  :where(.a11y-widget-biz .a11y-score .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
-    font-size: inherit;
-  }
-}
-:where(.a11y-widget-biz .a11y-score .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-spec-card > .a11y-spec-label) {
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-synthesis: none;
-}
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > .a11y-spec-grid) {
-  width: 100%;
-  margin: 0;
-  padding: var(--cds-spacing-07) 0 0;
-  border: 0;
-  border-top: 1px solid #fff;
-  border-radius: 0;
-  background: none;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > .a11y-spec-grid) {
-    border: 0;
-    border-top: 1px solid CanvasText;
-  }
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -10378,6 +10316,39 @@
   --ink: #000;
   color: #000;
   margin-inline-start: 0;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-score .a11y-sum-specimen :is(.a11y-sum-run > .a11y-sum-verdict, .a11y-sum-issues > .a11y-sum-label)) {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  text-transform: none;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-spec-card > .a11y-spec-label) {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > .a11y-spec-grid) {
+  width: 100%;
+  margin: 0;
+  padding: var(--cds-spacing-07) 0 0;
+  border: 0;
+  border-top: 1px solid #fff;
+  border-radius: 0;
+  background: none;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > .a11y-spec-grid) {
+    border: 0;
+    border-top: 1px solid CanvasText;
+  }
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -12218,18 +12189,6 @@
   text-overflow: ellipsis;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-label) {
-  font-size: 16px;
-  letter-spacing: 1px;
-  line-height: 1.2;
-}
-:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
-  font-size: 22px;
-  letter-spacing: 0;
-  line-height: 1.2;
-}
-
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz .a11y-stmt-form :is(.a11y-stmt-step-head, .a11y-spec-label, .a11y-spec-value, .a11y-spec-card, .a11y-stmt-field, .a11y-conf-caveat)) {
   color: #000;
@@ -12425,6 +12384,18 @@
 :where(.a11y-widget-biz .a11y-ra-panel :is(.a11y-ra-send, .a11y-ra-pdf)) {
   flex: none;
   margin: 0;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-label) {
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
 /* ── Designer and developer list, design notes, continued ── */
@@ -12636,6 +12607,73 @@
   }
 }
 
+/* ── Buttons, fields and shared controls, continued ── */
+:where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea)) {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #000;
+  box-shadow: none;
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea)) {
+    border-color: CanvasText;
+    background-color: Field;
+    color: FieldText;
+  }
+}
+:where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell, .a11y-ra-field, .a11y-stmt-field):focus-within) {
+  outline: 0;
+  box-shadow: none;
+}
+:where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea):focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-tester-choices > label.a11y-seg.a11y-seg-on) {
+  background: var(--prompt-line);
+  color: #fff;
+}
+:where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-tester-choices > label.a11y-seg:not(.a11y-seg-on)) {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-tester-choices > label.a11y-seg.a11y-seg-on) {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz section.a11y-sr .a11y-sr-filter > input) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz :is(.a11y-url-form, .a11y-ra-panel, .a11y-note, .a11y-stmt-form, .a11y-code-fix, .a11y-sum-spec)) {
+  border-radius: 8px;
+}
+
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-stmt-form :is(small, .a11y-spec-card p, .a11y-spec-card span)) {
   color: #000;
@@ -12743,54 +12781,6 @@
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
-:where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea)) {
-  flex: 1 1 auto;
-  min-width: 0;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 9px 12px;
-  border: 1px solid #000;
-  border-radius: 8px;
-  background-color: #fff;
-  color: #000;
-  box-shadow: none;
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea)) {
-    border-color: CanvasText;
-    background-color: Field;
-    color: FieldText;
-  }
-}
-:where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell, .a11y-ra-field, .a11y-stmt-field):focus-within) {
-  outline: 0;
-  box-shadow: none;
-}
-:where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea):focus-visible) {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-:where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-tester-choices > label.a11y-seg.a11y-seg-on) {
-  background: var(--prompt-line);
-  color: #fff;
-}
-:where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-tester-choices > label.a11y-seg:not(.a11y-seg-on)) {
-  background: var(--ink);
-  color: var(--paper);
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-tester-choices > label.a11y-seg.a11y-seg-on) {
-    background: Highlight;
-    color: HighlightText;
-  }
-}
 :where(.a11y-widget-biz .a11y-code-fix > .a11y-code-fix-label) {
   display: block;
   margin: 0 0 var(--cds-spacing-03);
@@ -12813,25 +12803,6 @@
   letter-spacing: 0;
   line-height: 1.25;
 }
-
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz section.a11y-sr .a11y-sr-filter > input) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-  appearance: none;
-}
-
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz :is(.a11y-url-form, .a11y-ra-panel, .a11y-note, .a11y-stmt-form, .a11y-code-fix, .a11y-sum-spec)) {
-  border-radius: 8px;
-}
-
-/* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz form.a11y-url-form.a11y-tester :is(.a11y-input-label, .a11y-select2-label)) {
   position: static;
   margin: 0;
@@ -13296,14 +13267,6 @@
   margin-bottom: var(--cds-spacing-05);
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
-  text-transform: uppercase;
-  font-size: 16px;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-stmt > .a11y-conf-caveat) {
   margin-top: var(--cds-spacing-05);
@@ -13316,6 +13279,14 @@
   margin-inline-start: 0;
   justify-self: start;
   grid-column: 1 / -1;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
+  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -13779,14 +13750,6 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-how) {
-  color: var(--prompt-line);
-  font-size: 16px;
-  letter-spacing: 1px;
-  line-height: 1.35;
-}
-
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz .a11y-chat-blockbody .a11y-section-desc) {
   margin: 0 0 var(--cds-spacing-06);
@@ -13837,6 +13800,14 @@
 /* ── Designer and developer list, design notes, continued ── */
 :where(.a11y-widget-biz .a11y-dn-caret > .a11y-dn-detail) {
   padding-top: 0;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-how) {
+  color: var(--prompt-line);
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.35;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -13945,12 +13916,6 @@
   margin: var(--cds-spacing-06) 0 0;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-lead) {
-  margin: 0 0 var(--cds-spacing-03);
-  line-height: 1.25;
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-legal-carets > .a11y-legal-caret > .a11y-legal-group > .a11y-conf-list) {
   display: block;
@@ -13988,6 +13953,12 @@
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-findings-table .a11y-datatable) {
   margin-bottom: 0;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-lead) {
+  margin: 0 0 var(--cds-spacing-03);
+  line-height: 1.25;
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -14875,22 +14846,39 @@
   gap: var(--cds-spacing-03);
 }
 
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-label) {
-  grid-column: 1;
-  grid-row: 1;
-  margin: 0;
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specimen) {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--cds-grid-gutter);
+  align-items: start;
 }
-:where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-value) {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-value) {
-    grid-column: 1 / -1;
-    grid-row: 2;
+@media (max-width: 1055px) {
+  :where(.a11y-widget-biz .a11y-sum-specimen) {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > :is(.a11y-sum-actions, .a11y-sum-plains)) {
+  grid-column: 1 / -1;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-actions) {
+  justify-content: flex-start;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-specs) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cds-spacing-06);
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec :is(.a11y-sum-spec-shot, .a11y-sum-spec-go)) {
+  display: none;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title) {
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible)) :is(.a11y-sum-spec-title, .a11y-sum-spec-pill)) {
+  color: var(--row-hover);
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -14912,6 +14900,24 @@
   ) {
     font-size: 29px;
     letter-spacing: 0;
+  }
+}
+
+/* ── Findings and the opened finding, continued ── */
+:where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-label) {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+:where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-value) {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-value) {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 
@@ -15004,13 +15010,6 @@
   margin-top: var(--cds-spacing-04);
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
-  margin: 0 0 var(--cds-spacing-03);
-  padding: 0;
-  border-bottom: 0;
-}
-
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz .a11y-fd .a11y-affected-label > strong) {
   letter-spacing: 0;
@@ -15091,6 +15090,111 @@
 }
 :where(.a11y-widget-biz .a11y-chat-blockbody section.a11y-sr .a11y-sr-log ~ .a11y-show-all[aria-expanded="true"]) {
   bottom: var(--sr-collapse-foot, var(--cds-spacing-05));
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
+  margin: 0 0 var(--cds-spacing-03);
+  padding: 0;
+  border-bottom: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run) {
+  grid-column: 1;
+  margin: var(--cds-spacing-07) 0 0;
+  text-align: start;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > :is(.a11y-sum-issues, .a11y-score-clean)) {
+  grid-column: 2;
+  margin: var(--cds-spacing-07) 0 0;
+  padding: 0;
+  border: 0;
+  text-align: start;
+}
+@media (max-width: 1055px) {
+  :where(.a11y-widget-biz .a11y-sum-specimen > :is(.a11y-sum-issues, .a11y-score-clean)) {
+    margin-top: var(--cds-spacing-09);
+  }
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-card > .a11y-sum-dial) {
+  margin: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
+  max-width: none;
+  margin: var(--cds-spacing-06) 0 0;
+  text-align: start;
+  color: var(--ink);
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-size: 29px;
+  letter-spacing: 0;
+  line-height: 1.15;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
+    font-size: 22px;
+  }
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
+  margin: 0 0 var(--cds-spacing-06);
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-specs > .a11y-sum-spec) {
+  --ink: inherit;
+  --paper: inherit;
+  --focus: inherit;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-specs > .a11y-sum-spec:is(:hover, :has(.a11y-sum-spec-title:focus-visible))) {
+  --ink: inherit;
+  --paper: inherit;
+  --focus: inherit;
+  background: none;
+  color: var(--ink);
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-cap) {
+  display: block;
+  margin: var(--cds-spacing-02) 0 0;
+  color: var(--prompt-line);
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-pill) {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--prompt-line);
+  font-size: inherit;
+  letter-spacing: 0;
+  line-height: inherit;
+}
+@media (max-width: 1055px) {
+  :where(.a11y-widget-biz .a11y-sum-specimen > :is(.a11y-sum-run, .a11y-sum-issues, .a11y-score-clean)) {
+    grid-column: 1;
+  }
+}
+
+/* ── Findings and the opened finding, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-pill > .a11y-sev) {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  transform: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
 }
 
 /* ── Designer and developer list, design notes, continued ── */
