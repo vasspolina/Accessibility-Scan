@@ -124,7 +124,7 @@ export function describeScanFailure(err: unknown): ScanFailure {
   if (/target crashed|page crashed|browser has been closed/i.test(String(err))) {
     return {
       message:
-        "The checker ran out of room on this page, which can happen with very heavy ones. Please try again.",
+        "The checker ran out of memory on this page. This happens with very heavy pages. Please try again.",
       status: 503,
       logLevel: "warn",
     };
