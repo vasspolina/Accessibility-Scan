@@ -1,5 +1,5 @@
 import type { SiteAudit } from "../api/scanClient";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import { ConformanceView } from "./ConformanceView";
 import { plainForRule } from "../lib/wcagPlain";
 import { getLang } from "../lib/i18n";
@@ -88,8 +88,7 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
             id="a11y-audit-consistency-heading"
             data-nav-label={t("Differences between pages")}
           >
-            {t("Differences between pages")}{" "}
-            <span className="a11y-section-count a11y-count-dot">{(audit.consistency ?? []).length}</span>
+            {countTitle((audit.consistency ?? []).length, "The pages differ in 1 way", "The pages differ in {count} ways")}
           </h2>
           <p className="a11y-section-desc">
             {t(
@@ -133,8 +132,7 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
       {audit.siteWide.length > 0 && (
         <section className="a11y-section a11y-section-concern" aria-labelledby="a11y-audit-siteWide-heading">
           <h2 className="a11y-section-title" id="a11y-audit-siteWide-heading" data-nav-label={t("Problems on every page")}>
-            {t("Problems on every page")}{" "}
-            <span className="a11y-section-count a11y-count-dot">{audit.siteWide.length}</span>
+            {countTitle(audit.siteWide.length, "1 problem is on every page", "{count} problems are on every page")}
           </h2>
           <p className="a11y-section-desc">
             {t("They are in the template, not the content. Start here.")}
