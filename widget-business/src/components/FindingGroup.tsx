@@ -1075,7 +1075,7 @@ export function findingRow(
                 {t("Keyboard test")},{" "}
               </span>
             )}
-            {t(severityLabel[rep.severity])}
+            <span className="a11y-finding-sev-label">{t(severityLabel[rep.severity])}</span>
           </span>,
         ],
     expand: <FindingDetails findings={findings} asNotes={asNotes} badged />,
