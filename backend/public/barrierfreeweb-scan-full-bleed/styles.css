@@ -1854,3 +1854,13 @@ main.wrap > .title {
    colour. One rule with !important, since some twenty hover rules set a
    line or thicken one. */
 :is(a, button):hover, :is(a, button):hover * { text-decoration: none !important; }
+
+/* A titled section's title smaller (user's instruction, 28 Nov 2026,
+   "use smaller font size here", on "The EAA deadline has passed." at the
+   logo's size, 3.4vw up to 56px, breaking into two lines beside its
+   words): 32px at every width from 672px (24px on a phone), 1.1, the thin
+   weight and the grey unchanged (#575757, 7.2:1 on white). */
+.cols:has(> .text > h2:first-child) > .text > h2 { font-size: 32px; line-height: 1.1; }
+@media (max-width: 671px) {
+  .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 24px; }
+}
