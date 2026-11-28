@@ -8695,17 +8695,6 @@
   --paper: var(--hl-cap-a);
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-value > .a11y-spec-gloss) {
-  margin-top: var(--cds-spacing-02);
-}
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-label) {
-  margin: 0 0 var(--cds-spacing-02);
-  padding: 0;
-  border: 0;
-  color: #000;
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz :is(.a11y-conf-list .a11y-conf-row > .a11y-conf-status, .a11y-w22-list .a11y-w22-row > .a11y-w22-call, .a11y-w22-list .a11y-w22-row .a11y-next-status)) {
   position: static;
@@ -8795,6 +8784,17 @@
     grid-template-columns: subgrid;
     container-type: normal;
   }
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-value > .a11y-spec-gloss) {
+  margin-top: var(--cds-spacing-02);
+}
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-card > .a11y-spec-label) {
+  margin: 0 0 var(--cds-spacing-02);
+  padding: 0;
+  border: 0;
+  color: #000;
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -13296,6 +13296,14 @@
   margin-bottom: var(--cds-spacing-05);
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
+  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-stmt > .a11y-conf-caveat) {
   margin-top: var(--cds-spacing-05);
@@ -13932,24 +13940,15 @@
   margin-bottom: 0;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
-  margin: 0 0 var(--cds-spacing-04);
-  padding: 0 0 var(--cds-spacing-03);
-  border-bottom: 1px solid var(--ink);
-  text-transform: uppercase;
-  font-size: 16px;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-lead) {
-  margin: 0 0 var(--cds-spacing-03);
-  line-height: 1.25;
-}
-
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form) {
   margin: var(--cds-spacing-06) 0 0;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-lead) {
+  margin: 0 0 var(--cds-spacing-03);
+  line-height: 1.25;
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -15003,6 +15002,13 @@
 }
 :where(.a11y-widget-biz .a11y-w22-detail > * + *) {
   margin-top: var(--cds-spacing-04);
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-first-fix .a11y-first-fix-label) {
+  margin: 0 0 var(--cds-spacing-03);
+  padding: 0;
+  border-bottom: 0;
 }
 
 /* ── Findings and the opened finding, continued ── */
