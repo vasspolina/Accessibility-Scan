@@ -2232,3 +2232,46 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0; letter-spacing: 0;
 }
+
+/* Stay in touch as a full-bleed band, its field and arrow one line (user's
+   instruction, 28 Nov 2026, "typeset merge", on the centred green panel).
+   Set as the About page's band: the green from one window edge to the
+   other, no corners, every word white, two columns on the page's halves
+   under the page's margin. The title at the left and, at the right, the
+   sentence, both at the call-outs' size; under the sentence the address
+   is a line to write on, 24px words over a 1px white line, with the arrow
+   at the line's end, so the field and its button read as one row. The
+   markup is unchanged: the title spans the rows of the grid. One column
+   on a phone. The colour is a real background-color as well as the border
+   image, so a contrast check reads the words against it. */
+.news {
+  --focus: #fff;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s10);
+  align-items: start; justify-items: stretch;
+  margin: 0; padding: var(--s05) 0 var(--s12);
+  border-radius: 0; background-color: var(--green); border-image: linear-gradient(var(--green) 0 0) fill 0 / 0 / 0 100vw;
+  color: var(--on-green); text-align: left;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: -0.01em;
+}
+.news__title, .news__text { margin: 0; max-width: none; font: inherit; letter-spacing: inherit; text-wrap: pretty; }
+.news__title { grid-column: 1; grid-row: 1 / span 2; }
+.news__text, .news__form { grid-column: 2; }
+.news__form { gap: 0; width: auto; max-width: 420px; border-bottom: 1px solid currentColor; }
+.news__input {
+  min-height: 44px; padding: var(--s02) 0; border: 0; border-radius: 0;
+  font: inherit; font-size: 24px; line-height: 1.2; letter-spacing: 0; caret-color: currentColor;
+}
+.news__input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.news__btn { width: 44px; height: 44px; border: 0; border-radius: 0; }
+.news__btn:hover, .news__btn:focus-visible { background: #fff5c2; color: #000; }
+@media (max-width: 671px) {
+  .news { grid-template-columns: minmax(0, 1fr); row-gap: var(--s06); padding: var(--s05) 0 var(--s10); font-size: 24px; letter-spacing: 0; }
+  .news__title, .news__text, .news__form { grid-column: 1; grid-row: auto; }
+  .news__title, .news__text { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+  .news__form { max-width: none; margin-top: var(--s05); }
+  .news__input { font-size: 16px; }
+}
+@media (forced-colors: active) {
+  .news { border-image: none; border-block: 1px solid CanvasText; }
+}
