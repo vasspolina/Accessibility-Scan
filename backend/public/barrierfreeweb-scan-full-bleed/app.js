@@ -92,11 +92,13 @@ document.querySelectorAll("[data-toc]").forEach((nav) => {
   update();
 });
 
-// The chat: answers come from Claude through the page's `sample` capability.
-// Claude has no memory between calls, so every call sends the studio's facts
-// and the whole conversation so far. Where the capability is missing (a
-// signed-out viewer, a view that cannot ask Claude) the chat says so instead
-// of failing quietly.
+// The chat. Inside claude.ai answers come from Claude through the page's
+// `sample` capability; Claude has no memory between calls, so every call
+// sends the studio's facts and the whole conversation so far. Anywhere else
+// (the deployed site) the conversation goes to the studio's scanner server,
+// POST /api/studio-chat, which holds the same facts: first the page's own
+// origin, then data-api-base. Where neither can answer the chat says so
+// instead of failing quietly.
 document.querySelectorAll("[data-chat]").forEach((root) => {
   const form = root.querySelector("form");
   const input = root.querySelector("textarea");
@@ -143,6 +145,31 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   };
   const grow = () => { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; };
 
+  // The server's answer. A server that does not know the route (a static
+  // preview of these files) is passed over for the next one.
+  const askServer = async (messages) => {
+    const bases = [];
+    if (/^https?:$/.test(location.protocol)) bases.push(location.origin);
+    if (root.dataset.apiBase && !bases.includes(root.dataset.apiBase)) bases.push(root.dataset.apiBase);
+    for (const base of bases) {
+      let res;
+      try {
+        res = await fetch(base + "/api/studio-chat", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages }),
+          signal: AbortSignal.timeout(40000),
+        });
+      } catch { continue; }
+      if ([404, 405, 501].includes(res.status)) continue;
+      if (res.status === 429) throw { code: "rate_limited" };
+      if (res.status === 503) throw { code: "unavailable" };
+      if (!res.ok) throw { code: "failed" };
+      const data = await res.json();
+      if (!data || typeof data.text !== "string" || !data.text.trim()) throw { code: "failed" };
+      return data.text;
+    }
+    throw { code: "unavailable" };
+  };
+
   const ask = async (question) => {
     question = question.trim();
     if (!question || busy) return;
@@ -159,10 +186,13 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
     let answer = "";
     try {
       const sample = await samplePromise;
-      if (!sample) throw { code: "unavailable" };
-      const messages = history.map((m, i) => (i === 0 ? { role: m.role, content: FACTS + "\n\nQuestion: " + m.content } : m));
-      const res = await sample(messages, { cache: false, onText: ({ text }) => { answer = text; if (text) fill(body, text); } });
-      answer = res.text || answer;
+      if (sample) {
+        const messages = history.map((m, i) => (i === 0 ? { role: m.role, content: FACTS + "\n\nQuestion: " + m.content } : m));
+        const res = await sample(messages, { cache: false, onText: ({ text }) => { answer = text; if (text) fill(body, text); } });
+        answer = res.text || answer;
+      } else {
+        answer = await askServer(history);
+      }
       fill(body, answer);
       history.push({ role: "assistant", content: answer });
       status.textContent = "Assistant: " + clean(answer);
