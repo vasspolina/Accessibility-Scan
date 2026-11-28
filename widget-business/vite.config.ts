@@ -14,7 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // `vite build --mode chat-app` (and `vite --mode chat-app` for the harness) swaps
 // the stylesheet for styles/chat-app.css and writes widget-business-chat-app.js,
 // for backend/public/demo-chat-app.html (user's instruction, 26 Nov 2026: copy
-// the demo, strip all CSS, design it like the chat app app). The product bundle
+// the demo, strip all CSS, design it as a chat app). The product bundle
 // and global.css are untouched by it.
 const chatAppStyles = path.resolve(__dirname, "src/styles/chat-app.css");
 function chatAppTheme(): Plugin {
@@ -49,7 +49,7 @@ export default defineConfig(({ mode }) => ({
       formats: ["iife"],
       fileName: () => (mode === "chat-app" ? "widget-business-chat-app.js" : "widget-business.js"),
     },
-    // The chat-app build runs after the product build in the Docker image and
+    // The demo build runs after the product build in the Docker image and
     // must not wipe dist/widget-business.js on its way.
     emptyOutDir: mode !== "chat-app",
     rollupOptions: {
