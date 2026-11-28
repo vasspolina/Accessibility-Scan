@@ -2064,3 +2064,22 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
   .plates:not(.plates--hero) .plate:nth-child(n) p { white-space: normal; text-wrap: balance; }
   .plates:not(.plates--hero) .plate p em { display: block; }
 }
+
+/* The page titles in the serif (user's instruction, 28 Nov 2026, "make
+   in seriff", on "Building websites that work for everyone." on
+   Services): every page's big title, the home page's included, is Serrif
+   Light at the size, leading and centring it had; tracking 0, since the
+   serif is fitted for display. */
+main.wrap > .title, main.wrap > .title h1 {
+  font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; font-variation-settings: normal; letter-spacing: 0;
+}
+
+/* The Services title as a slider of slogans (user's instruction, 28 Nov
+   2026, "turn into slider, add slogans", on "Building websites that work
+   for everyone."): the title is the first slide and the four service
+   slogans that stood as cards under it ("Type that stays readable at
+   400% zoom." and the rest) the next four, as on About; the cards are
+   gone. The slides' words are Serrif Light like every page title. */
+main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
+  font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; font-variation-settings: normal; letter-spacing: 0;
+}
