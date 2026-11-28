@@ -109,7 +109,7 @@ main:focus { outline: none; }
   position: absolute; top: var(--s03); left: var(--s03); z-index: 10; transform: translateY(-200%);
   display: inline-flex; align-items: center; min-height: 34px; padding: var(--s02) var(--s04);
   border-radius: 6px; background: var(--solid); color: var(--solid-ink);
-  font-size: 18px; letter-spacing: 0.025em; text-decoration: none;
+  font-size: 16px; letter-spacing: 0.025em; text-decoration: none;
 }
 .skip:focus { transform: none; }
 
@@ -122,7 +122,7 @@ main.wrap { padding-top: var(--s10); }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s03);
   min-height: 34px; padding: var(--s02) var(--s04);
   border: 1px solid var(--bubble); border-radius: 6px; background: var(--bubble); color: var(--bubble-ink);
-  font-size: 18px; line-height: 1.2; letter-spacing: 0.025em; text-decoration: none; cursor: pointer;
+  font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; text-decoration: none; cursor: pointer;
 }
 .btn, .signup__btn, .chat__send:enabled, .nav a[aria-current], .toc a[aria-current] {
   border-color: var(--solid); background: var(--solid); color: var(--solid-ink);
@@ -154,7 +154,7 @@ main.wrap { padding-top: var(--s10); }
   font-family: "Jokker", sans-serif; font-weight: 900; font-variation-settings: "slnt" -16;
   letter-spacing: -0.01em;
 }
-.crumb { font-family: var(--mono); font-size: 18px; line-height: 1.2; letter-spacing: 0; }
+.crumb { font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; }
 .crumb ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .crumb li + li::before { content: "\2009/\2009"; }
 .crumb [aria-current] { color: var(--callout); }
@@ -174,7 +174,7 @@ main.wrap { padding-top: var(--s10); }
    callout on the paper, Ultralight at 56px, 1.15, no tracking, centred
    across the column's width; #2848c8 on white 7.4:1, #7d95ff on black.
    No panel. The phone takes 32px. */
-.title--lede { max-width: none; margin: 0 0 var(--s10); font-size: 56px; line-height: 1.15; }
+.title--lede { max-width: none; margin: 0 0 var(--s10); font-size: 48px; line-height: 1.15; }
 @media (max-width: 671px) {
   .title.title--lede { font-size: 32px; }
 }
@@ -193,7 +193,7 @@ main.wrap { padding-top: var(--s10); }
   padding: var(--s05) var(--s06); border-radius: 6px; background: var(--field); color: #000;
 }
 .signup__field:focus-within { outline: 2px solid var(--focus); outline-offset: -2px; }
-.signup__field label { font-size: 18px; line-height: 1.2; letter-spacing: 0.025em; }
+.signup__field label { font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; }
 .signup__input {
   width: 100%; min-width: 0; min-height: 32px; margin: 0; padding: var(--s01) 0; border: 0; border-radius: 0;
   background: transparent; color: #000; font-size: 24px; line-height: 1.2; letter-spacing: 0.015em;
@@ -220,11 +220,11 @@ form.signup .signup__field {
   border: 1px solid var(--edge); border-radius: 6px; background: transparent; color: inherit;
 }
 form.signup .signup__field label { flex: none; }
-form.signup .signup__input { flex: 1 1 auto; min-height: 0; color: inherit; font-size: 18px; letter-spacing: 0.025em; }
+form.signup .signup__input { flex: 1 1 auto; min-height: 0; color: inherit; font-size: 16px; letter-spacing: 0.025em; }
 form.signup > .signup__btn {
   grid-column: auto; justify-self: stretch; margin-top: 0; min-height: 56px; padding: 0 var(--s05);
   border: 1px solid var(--edge); border-radius: 6px; background: transparent; color: var(--ink);
-  font-size: 18px; letter-spacing: 0.025em;
+  font-size: 16px; letter-spacing: 0.025em;
 }
 form.signup > .signup__btn:hover { border-color: var(--hover); background: var(--hover); color: var(--hover-ink); }
 @media (max-width: 671px) {
@@ -238,7 +238,7 @@ form.signup > .signup__btn:hover { border-color: var(--hover); background: var(-
 /* The questions that follow, in the same panel. */
 .request { justify-items: center; text-align: center; }
 .request[hidden] { display: none; }
-.request__note, .request__status { font-family: var(--mono); font-size: 18px; line-height: 1.2; letter-spacing: 0; }
+.request__note, .request__status { font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; }
 .request__title { font-family: var(--mono); font-size: 32px; line-height: 1.15; letter-spacing: 0; color: #2848c8; max-width: 30ch; }
 .request__title:focus { outline: none; }
 .request__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s03); width: 100%; }
@@ -254,10 +254,10 @@ form.signup > .signup__btn:hover { border-color: var(--hover); background: var(-
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s05);
   padding: var(--s05) var(--s06); border-radius: 6px; background: #fff;
 }
-.request__brief dt { font-family: var(--mono); font-size: 18px; line-height: 1.2; letter-spacing: 0; padding-top: var(--s01); }
+.request__brief dt { font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; padding-top: var(--s01); }
 .request__brief dd { margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: 0.015em; }
 .request__send { display: grid; justify-items: center; gap: var(--s05); }
-.request__consent { display: inline-flex; align-items: flex-start; gap: var(--s04); max-width: 40ch; text-align: start; font-size: 18px; line-height: 1.2; letter-spacing: 0.025em; cursor: pointer; }
+.request__consent { display: inline-flex; align-items: flex-start; gap: var(--s04); max-width: 40ch; text-align: start; font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; cursor: pointer; }
 .request__consent input {
   appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border: 1px solid #000; border-radius: 6px; background: #fff; cursor: pointer;
 }
@@ -298,7 +298,7 @@ body { overflow-x: clip; }
 .plates__btn { width: 48px; padding: 0; font-size: 0; }
 .plates__btn::before { width: 18px; height: 18px; }
 .plates__btn[data-prev]::before { -webkit-mask-image: var(--arrow-left); mask-image: var(--arrow-left); }
-.plates__count { min-width: 4ch; font-family: var(--mono); font-size: 18px; line-height: 1.2; letter-spacing: 0; text-align: center; font-variant-numeric: lining-nums; }
+.plates__count { min-width: 4ch; font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; text-align: center; font-variant-numeric: lining-nums; }
 
 /* ---------- Sections: a page of text ---------- */
 .content { container: content / inline-size; min-width: 0; }
@@ -315,7 +315,7 @@ body { overflow-x: clip; }
    site?): 29px, the title with them; then 15% under that (the same day,
    "make this font 15% smaller", on the same passage): 25px. The phone
    keeps its 24px. */
-.text { font-size: 25px; }
+.text { font-size: 24px; }
 .text h2, .card h2 { margin-bottom: var(--s05); }
 .text h3 { margin: 1lh 0 var(--s03); letter-spacing: 0.02em; text-transform: uppercase; }
 /* A list in the column (user's instruction, 25 Nov 2026): the heading in
@@ -379,7 +379,7 @@ body { overflow-x: clip; }
 .acc__body .terms { row-gap: var(--s07); }
 .acc__body .terms dt {
   display: block; margin-bottom: var(--s05); padding: 0; border: 0; border-radius: 0;
-  font-family: inherit; font-size: 18px; line-height: 1.2; letter-spacing: 0.04em;
+  font-family: inherit; font-size: 16px; line-height: 1.2; letter-spacing: 0.04em;
   text-transform: uppercase; text-align: center;
 }
 .acc__body .terms dd { text-align: start; }
@@ -423,7 +423,7 @@ body { overflow-x: clip; }
 .slogan:nth-child(4n + 2) .slogan__link, .chat__prompt:nth-child(3n + 2) { background: var(--green); --on: var(--on-green); }
 .slogan:nth-child(4n + 3) .slogan__link, .chat__prompt:nth-child(3n + 3) { background: var(--red); --on: var(--on-red); }
 .slogan:nth-child(4n + 4) .slogan__link { background: var(--black); --on: var(--on-black); }
-.slogan__label { font-size: 18px; line-height: 1.2; }
+.slogan__label { font-size: 16px; line-height: 1.2; }
 .slogan__link p { font-size: 24px; line-height: 1.15; }
 :is(.slogan__link, .chat__prompt):is(:hover, :focus-visible):not(:disabled) { background: var(--tile); color: var(--tile-ink); }
 @media (max-width: 1055px) { .slogans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -447,7 +447,7 @@ body { overflow-x: clip; }
 @media (max-width: 671px) { .chat__prompts { grid-template-columns: minmax(0, 1fr); } .chat__prompt { min-height: 0; } }
 .chat__thread { display: grid; gap: 2lh; margin: 0 0 var(--s07); padding: 0; list-style: none; }
 .chat__thread[hidden] { display: none; }
-.chat__who { margin-bottom: var(--s02); font-size: 18px; line-height: 1.2; letter-spacing: 0.025em; }
+.chat__who { margin-bottom: var(--s02); font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; }
 .chat__turn:nth-child(odd) { display: flex; flex-direction: column; align-items: flex-end; }
 .chat__turn:nth-child(odd) .chat__text {
   max-width: min(36ch, 80%); padding: var(--s05) var(--s06); border-radius: 6px;
@@ -534,7 +534,7 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
 .foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s10); }
 .foot__label {
   margin: 0 0 var(--s04); padding-bottom: var(--s03); border-bottom: 1px solid var(--ink);
-  font-family: var(--mono); font-size: 18px; line-height: 1.2; letter-spacing: 0; text-transform: uppercase;
+  font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; text-transform: uppercase;
 }
 .foot__col { font-size: 24px; line-height: 1.15; letter-spacing: 0.015em; }
 .foot__col p + p { margin-top: 1lh; }
@@ -557,7 +557,7 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   .nav ul { justify-content: flex-start; }
   .crumb { grid-row: auto; }
   .title, .title h1, .request__title, .news__title, .plate p { font-size: 24px; }
-  .title__sub { font-size: 18px; letter-spacing: 0.025em; }
+  .title__sub { font-size: 16px; letter-spacing: 0.025em; }
   .title { margin-bottom: var(--s07); }
   .signup, .request { grid-template-columns: minmax(0, 1fr); padding: var(--s06) var(--s05); }
   .request__row, .request__brief > div { grid-template-columns: minmax(0, 1fr); }
@@ -570,7 +570,7 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   .news { padding: var(--s06) var(--s05); }
   .foot { grid-template-columns: minmax(0, 1fr); gap: var(--s07); }
   .bubble__msg, .chat__turn:nth-child(odd) .chat__text { max-width: 90%; }
-  .card, .bubble__msg, .chat__box textarea, .notice, .foot__col, .news__text, .acc__body, .chat__turn:nth-child(odd) .chat__text { font-size: 18px; letter-spacing: 0.025em; line-height: 1.2; }
+  .card, .bubble__msg, .chat__box textarea, .notice, .foot__col, .news__text, .acc__body, .chat__turn:nth-child(odd) .chat__text { font-size: 16px; letter-spacing: 0.025em; line-height: 1.2; }
   .notice { letter-spacing: 0; }
 }
 
@@ -620,7 +620,7 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
 }
 .card:has(> .offer) > h2 {
   margin: 0; padding-bottom: var(--s03); border-bottom: 1px solid currentColor;
-  font-family: var(--mono); font-size: 18px; line-height: 1.2; letter-spacing: 0;
+  font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0;
 }
 .card > .offer { gap: 0; counter-reset: offer-card; }
 .card > .offer > li { counter-increment: offer-card; border-bottom: 1px solid currentColor; }
@@ -630,11 +630,11 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   font-family: var(--mono); font-size: 24px; line-height: 1.15; letter-spacing: 0;
 }
 .card .offer__link::before { content: none; }
-.card .offer__link::after { content: counter(offer-card, decimal-leading-zero) / ""; font-size: 18px; }
+.card .offer__link::after { content: counter(offer-card, decimal-leading-zero) / ""; font-size: 16px; }
 .card .offer__link:hover { background: transparent; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 .card .offer__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 671px) {
-  .card .offer__link { font-size: 18px; line-height: 1.2; }
+  .card .offer__link { font-size: 16px; line-height: 1.2; }
 }
 @media (forced-colors: active) {
   .card:has(> .offer) { border: 1px solid CanvasText; }
@@ -650,13 +650,13 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
    "make lettra font be smaller 15%", on the exemption card): 24px became
    20px, the phone's 18px 15px; the button keeps its own size. */
 .card:not(:has(> .offer)) {
-  font-family: var(--mono); font-size: 20px; letter-spacing: 0; line-height: 1.15;
+  font-family: var(--mono); font-size: 24px; letter-spacing: 0; line-height: 1.15;
 }
-.card:not(:has(> .offer)) h2 { font-family: var(--mono); font-size: 20px; letter-spacing: 0; }
+.card:not(:has(> .offer)) h2 { font-family: var(--mono); font-size: 24px; letter-spacing: 0; }
 /* Buttons stay in the body face, as every pill in the scan. */
 .card:not(:has(> .offer)) .btn { font-family: "Jokker", "DejaVu Sans", sans-serif; letter-spacing: 0.025em; line-height: 1.2; text-wrap: nowrap; }
 @media (max-width: 671px) {
-  .card:not(:has(> .offer)) { font-size: 15px; letter-spacing: 0; line-height: 1.2; }
+  .card:not(:has(> .offer)) { font-size: 16px; letter-spacing: 0; line-height: 1.2; }
 }
 
 /* ---------- Full bleed (user's instruction, 26 Nov 2026, "lets make it
@@ -715,7 +715,7 @@ main.wrap > .title {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s06);
   max-width: none; min-height: 60svh; margin: 0 0 var(--s12); padding: var(--s10) 0 var(--s12);
   color: #000; font-family: var(--mono); font-weight: 400;
-  font-size: clamp(48px, 7vw, 160px); line-height: 0.95; letter-spacing: -0.015em;
+  font-size: var(--fs-96); line-height: 0.95; letter-spacing: -0.015em;
   text-align: center; text-wrap: balance;
 }
 main.wrap > .title h1 { color: inherit; font: inherit; letter-spacing: inherit; font-feature-settings: inherit; }
@@ -745,12 +745,12 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   content: counter(plate) "/4" / "";
   display: inline-flex; align-items: center; min-height: 34px; padding: var(--s02) var(--s04); border-radius: 6px;
   background: #000; color: #fff;
-  font-size: 18px; font-weight: 400; line-height: 1.2; letter-spacing: 0.025em; font-variant-numeric: tabular-nums;
+  font-size: 16px; font-weight: 400; line-height: 1.2; letter-spacing: 0.025em; font-variant-numeric: tabular-nums;
 }
 .plates .plate:nth-child(4n + 1)::before { background: #fff; color: #000; }
 .plates .plate p {
   max-width: 14ch; font-family: var(--mono); font-weight: 700; font-variation-settings: "slnt" -16;
-  font-size: clamp(44px, 6.5vw, 140px); line-height: 0.95; letter-spacing: -0.02em;
+  font-size: var(--fs-96); line-height: 0.95; letter-spacing: -0.02em;
 }
 .plates .plate:nth-child(4n + 2) {
   background-color: #fff; color: #000;
@@ -773,9 +773,9 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
    1.0 leading, -0.02em; 32px on a phone. */
 .cols:has(> .text > h2:first-child), .chat, .related { padding-top: var(--s03); border-top-width: 4px; }
 .text h2, .chat__label, .related__label {
-  font-family: var(--mono); font-weight: 500; font-size: 56px; line-height: 1; letter-spacing: -0.02em;
+  font-family: var(--mono); font-weight: 500; font-size: 48px; line-height: 1; letter-spacing: -0.02em;
 }
-.news__title { font-weight: 500; font-size: 56px; line-height: 1; letter-spacing: -0.02em; }
+.news__title { font-weight: 500; font-size: 48px; line-height: 1; letter-spacing: -0.02em; }
 @media (max-width: 671px) {
   .text h2, .chat__label, .related__label, .news__title { font-size: 32px; line-height: 1.05; }
 }
@@ -785,7 +785,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
    48px cap, Regular, 1.0, -0.01em); hover and focus the yellow. */
 .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
   --on: #000; min-height: 360px; padding: var(--s07); border-radius: 0; background: var(--cream); color: #000;
-  font-weight: 400; font-size: clamp(24px, 2.6vw, 48px); line-height: 1; letter-spacing: -0.01em; text-wrap: balance;
+  font-weight: 400; font-size: var(--fs-32); line-height: 1; letter-spacing: -0.01em; text-wrap: balance;
 }
 .chat__prompt:is(:hover, :focus-visible):not(:disabled) { background: var(--y); color: #000; }
 @media (max-width: 671px) { .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 200px; } }
@@ -874,7 +874,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   .acc__btn { font-size: 24px; line-height: 1.15; letter-spacing: 0.015em; min-height: 56px; padding: var(--s04) 0; }
   .acc .acc__panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 0 0 var(--s07); }
   .acc__panel .acc__body > .terms { grid-column: 1; grid-row: auto; margin-top: var(--s07); grid-template-columns: minmax(0, 35%) minmax(0, 1fr); column-gap: var(--s04); }
-  .acc__panel > .acc__lede, .acc__panel .acc__body > p, .acc__panel .acc__body > .terms { font-size: 18px; letter-spacing: 0; line-height: 1.3; }
+  .acc__panel > .acc__lede, .acc__panel .acc__body > p, .acc__panel .acc__body > .terms { font-size: 16px; letter-spacing: 0; line-height: 1.3; }
 }
 
 /* ---------- The header as one top bar (user's instructions, 27 Nov
@@ -899,7 +899,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
 }
 .top .brand, .top .nav a {
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; font-variation-settings: normal;
-  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.05; letter-spacing: -0.01em;
+  font-size: var(--fs-48); line-height: 1.05; letter-spacing: -0.01em;
 }
 .top .brand { color: #000; }
 .top .nav a {
@@ -908,7 +908,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
 }
 .top .nav a[aria-current] { background: none; color: #000; }
 .top .nav li:last-child { grid-column: 6; padding-bottom: 0.3em; }
-.top .nav li:last-child a { font-size: 18px; line-height: 1.2; letter-spacing: 0.025em; }
+.top .nav li:last-child a { font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; }
 .top .brand:hover, .top .nav a:hover, .top .toc a:hover {
   /* No underline (user's instruction, 28 Nov 2026, "do not underline"): a grey link turns black. */
   background: none; color: #000; text-decoration: none;
@@ -925,7 +925,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
 .top .toc ul { flex-direction: row; flex-wrap: wrap; column-gap: var(--s07); row-gap: var(--s02); }
 .top .toc a {
   display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none;
-  color: #5e5e5e; font-size: 18px; line-height: 1.2; letter-spacing: 0.025em; text-decoration: none;
+  color: #5e5e5e; font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; text-decoration: none;
 }
 .top .toc a[aria-current] { background: none; color: #000; }
 /* The rail's column beside the text is gone with the rail. */
@@ -937,7 +937,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   .top::before, .top::after { content: none; }
   .top .nav li:last-child { padding-bottom: 0; }
   .top .nav li:last-child a { font-size: inherit; }
-  .top .nav li:last-child a, .top .brand, .top .nav a { font-size: clamp(32px, 3.4vw, 56px); }
+  .top .nav li:last-child a, .top .brand, .top .nav a { font-size: var(--fs-48); }
   .top .brand { flex-basis: 100%; }
   .top .toc { flex-basis: 100%; margin-top: var(--s03); border-top: 1px solid #000; }
 }
@@ -964,7 +964,7 @@ main.wrap > .plates--hero {
 .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
   max-width: 20ch; margin: 0; color: inherit; text-align: start;
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; font-variation-settings: normal;
-  font-size: clamp(48px, 7vw, 160px); line-height: 0.95; letter-spacing: -0.015em; text-wrap: balance;
+  font-size: var(--fs-96); line-height: 0.95; letter-spacing: -0.015em; text-wrap: balance;
 }
 .plates--hero .plates__bar { justify-content: flex-start; margin-top: 0; }
 @media (max-width: 671px) {
@@ -1013,7 +1013,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
    (32px on a phone). */
 .related { padding-top: var(--s04); border-top: 1px solid #000; }
 .related .related__label {
-  font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -0.02em; font-feature-settings: normal;
+  font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; font-feature-settings: normal;
 }
 @media (max-width: 671px) { .related .related__label { font-size: 32px; line-height: 1.05; } }
 
@@ -1029,7 +1029,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
    only ("use italicks only on sayings and statements"). */
 .cols:has(> .text > h2:first-child) > .text > h2 {
   font-family: var(--mono); font-weight: 700; font-variation-settings: "slnt" 0;
-  font-size: 56px; line-height: 0.95; letter-spacing: -0.02em;
+  font-size: 48px; line-height: 0.95; letter-spacing: -0.02em;
 }
 .cols:has(> .text > h2:first-child) > .text > h2 + * { padding-top: 0; }
 .cols:has(> .text > h2:first-child) > .card { align-self: start; padding: var(--s06); }
@@ -1039,7 +1039,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 32px; line-height: 1.05; }
 }
 @media (max-width: 671px) {
-  .cols:has(> .text > h2:first-child) > .card p { font-size: 18px; }
+  .cols:has(> .text > h2:first-child) > .card p { font-size: 16px; }
 }
 
 /* The EAA statement as a type specimen, like the statement slides
@@ -1056,7 +1056,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   display: block; margin: 0 0 var(--s10); padding: var(--s06) 0 0; border-top: 0;
   background: none; color: var(--spec);
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  font-size: clamp(29px, 4.5vw, 83px); line-height: 1.06; letter-spacing: 0.01em; text-wrap: pretty;
+  font-size: var(--fs-48); line-height: 1.06; letter-spacing: 0.01em; text-wrap: pretty;
 }
 :root[data-theme="dark"] .cols.cols--eaa { --spec: #8fb08f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cols.cols--eaa { --spec: #8fb08f; } }
@@ -1078,7 +1078,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .cols.cols--eaa > .card > .action:nth-child(n) {
   display: block; margin: var(--s09) 0 0; padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
   text-align: right; color: var(--ink);
-  font-size: 18px; line-height: 1.2; letter-spacing: 0; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+  font-size: 16px; line-height: 1.2; letter-spacing: 0; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
 }
 .cols.cols--eaa .action .btn {
   display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink);
@@ -1107,7 +1107,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 }
 .card:not(:has(> .offer)) > * { margin: 0; }
 .card:not(:has(> .offer)) > :first-child { color: #fff; font: inherit; }
-.card:not(:has(> .offer)) > :last-child:not(:first-child) { margin-top: auto; padding-top: var(--s07); font-size: 18px; line-height: 1.3; }
+.card:not(:has(> .offer)) > :last-child:not(:first-child) { margin-top: auto; padding-top: var(--s07); font-size: 16px; line-height: 1.3; }
 .card:not(:has(> .offer)) > :first-child + :not(:last-child) { margin-top: 0; }
 .card:not(:has(> .offer)) p + p { margin-top: 0; }
 .card:not(:has(> .offer)) a:not(.btn) { color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
@@ -1119,9 +1119,9 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .card:not(:has(> .offer)) .btn { border-color: #fff; background: #fff; color: #5a2df0; }
 .notice { padding: var(--s05); color: #fff; text-align: left; }
 @media (max-width: 671px) {
-  .card:not(:has(> .offer)), .notice { font-size: 18px; }
+  .card:not(:has(> .offer)), .notice { font-size: 16px; }
   .card:not(:has(> .offer)) { min-height: 160px; }
-  .card:not(:has(> .offer)) > :last-child:not(:first-child) { font-size: 15px; }
+  .card:not(:has(> .offer)) > :last-child:not(:first-child) { font-size: 16px; }
 }
 @media (forced-colors: active) {
   .card:not(:has(> .offer)), .notice { border: 1px solid CanvasText; }
@@ -1137,14 +1137,14 @@ html:has(header .toc) { scroll-padding-top: 220px; }
    as large as the row's Jokker title. Garamond's x-height is about five
    sixths of Jokker's, so it is 38px against the title's 32px (28px
    against 24px on a phone), at 1.1, two balanced lines. */
-.acc__panel > .acc__lede { padding-top: var(--s03); max-width: 28ch; font-size: 38px; line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; }
+.acc__panel > .acc__lede { padding-top: var(--s03); max-width: 28ch; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; }
 .acc__panel .acc__body > p { max-width: 40ch; }
 .acc__panel .acc__body > .terms { grid-template-columns: minmax(0, 35%) minmax(0, 1fr); column-gap: 0; row-gap: 0; }
 .acc__panel .terms :is(dt, dd) { padding-block: var(--s04); border-top: 1px solid var(--edge); }
 .acc__panel .terms dt { padding-right: var(--s06); }
 .acc__panel .terms > div:last-child > :is(dt, dd) { border-bottom: 1px solid var(--edge); }
 @media (max-width: 671px) {
-  .acc__panel > .acc__lede { font-size: 28px; line-height: 1.15; letter-spacing: 0; padding-top: 0; }
+  .acc__panel > .acc__lede { font-size: 32px; line-height: 1.15; letter-spacing: 0; padding-top: 0; }
   .acc__panel .terms dt { padding-right: var(--s04); }
 }
 
@@ -1193,7 +1193,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .plates:not(.plates--hero) .plate:nth-child(n) p {
   grid-area: 2 / 1 / 3 / -1; max-width: none; margin: var(--s06) 0 0;
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  font-size: clamp(36px, 6vw, 120px); line-height: 1.04; letter-spacing: 0.01em;
+  font-size: var(--fs-96); line-height: 1.04; letter-spacing: 0.01em;
   text-align: left; text-wrap: balance; color: inherit;
 }
 /* The slanted phrase starts its own line ("weird nreak", on "The European
@@ -1203,7 +1203,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .plates:not(.plates--hero) .plate p em { display: block; font-style: normal; font-variation-settings: "wght" 100, "slnt" -16; }
 @media (max-width: 671px) {
   .plates:not(.plates--hero) .plate:nth-child(n) { padding: 0 var(--s05) var(--s08); }
-  .plates:not(.plates--hero) .plate:nth-child(n) p { margin-top: var(--s05); font-size: 30px; }
+  .plates:not(.plates--hero) .plate:nth-child(n) p { margin-top: var(--s05); font-size: 32px; }
 }
 
 /* The four service cards as specimens (user's instruction, 28 Nov
@@ -1234,7 +1234,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .slogan .slogan__link p {
   grid-area: 2 / 1 / 3 / -1; margin: var(--s06) 0 0; max-width: none;
   font-family: "EB Garamond", Georgia, serif; font-weight: 400; font-variation-settings: normal; font-feature-settings: normal;
-  font-size: clamp(24px, 2.2vw, 36px); line-height: 1.15; letter-spacing: 0; text-align: left; text-wrap: pretty;
+  font-size: var(--fs-32); line-height: 1.15; letter-spacing: 0; text-align: left; text-wrap: pretty;
 }
 .slogan .slogan__link:is(:hover, :focus-visible) { background: none; color: var(--ink); }
 .slogan .slogan__link:is(:hover, :focus-visible) .slogan__label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
@@ -1270,7 +1270,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .bubble__text {
   grid-area: 2 / 1 / 3 / -1; margin-top: var(--s06);
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  font-size: clamp(29px, 4.5vw, 83px); line-height: 1.06; letter-spacing: 0.01em; text-wrap: pretty;
+  font-size: var(--fs-48); line-height: 1.06; letter-spacing: 0.01em; text-wrap: pretty;
 }
 .bubble__text em { font-style: normal; font-variation-settings: "wght" 100, "slnt" -16; }
 .bubble .bubble__msg:is(:hover, :focus-visible) { background: none; color: var(--ink); }
@@ -1308,7 +1308,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   margin: 0; max-width: none; color: inherit;
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
   /* The logo's size ("runs too. big make it same size as logo size"; it was 4.5vw, 83px cap). */
-  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
 }
 .cols.cols--statement > .text > p + p { margin-top: 0.5lh; }
 .cols.cols--statement em { font-style: normal; font-variation-settings: "wght" 100, "slnt" -16; }
@@ -1335,9 +1335,9 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .slogan .slogan__link p, .acc__panel > .acc__lede, .acc__panel .acc__body > p {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300;
 }
-.slogan .slogan__link p { font-size: clamp(22px, 2vw, 32px); line-height: 1.15; }
-.acc__panel > .acc__lede { font-size: 34px; letter-spacing: -0.005em; }
-@media (max-width: 671px) { .acc__panel > .acc__lede { font-size: 26px; } }
+.slogan .slogan__link p { font-size: var(--fs-32); line-height: 1.15; }
+.acc__panel > .acc__lede { font-size: 32px; letter-spacing: -0.005em; }
+@media (max-width: 671px) { .acc__panel > .acc__lede { font-size: 24px; } }
 
 /* A titled section's terms as a ruled index (user's instruction, 28 Nov
    2026, "typeset", on Our approach: outlined pills over their sentences,
@@ -1389,7 +1389,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 
 .cols.cols--eaa > .card > .action:nth-child(n) {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
-  padding-top: var(--s04); text-align: left; font-size: 22px; line-height: 1.2;
+  padding-top: var(--s04); text-align: left; font-size: 24px; line-height: 1.2;
 }
 .cols.cols--eaa > .card > .action::before {
   content: "Accessibility audit" / ""; color: var(--ink); font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0;
@@ -1409,7 +1409,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .bubble .bubble__msg::before { grid-area: 1 / 1 / 2 / -1; }
 .bubble .bubble__msg::after, .bubble .bubble__msg > .sr-only {
   grid-row: 3; margin: var(--s09) 0 0; padding: var(--s04) 0 0; border-top: 1px solid var(--edge);
-  font-family: "Jokker", "DejaVu Sans", sans-serif; font-size: 22px; line-height: 1.2; letter-spacing: 0;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-size: 24px; line-height: 1.2; letter-spacing: 0;
 }
 .bubble .bubble__msg::after {
   content: "Scan your site" / ""; grid-column: 1; width: auto; height: auto; background: none; -webkit-mask: none; mask: none;
@@ -1422,9 +1422,9 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 }
 .bubble .bubble__msg:is(:hover, :focus-visible) > .sr-only { color: var(--ink); }
 @media (max-width: 671px) {
-  .cols.cols--eaa > .card > .action:nth-child(n) { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); font-size: 18px; }
+  .cols.cols--eaa > .card > .action:nth-child(n) { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); font-size: 16px; }
   .bubble .bubble__msg { grid-template-columns: minmax(0, 1fr); }
-  .bubble .bubble__msg::after, .bubble .bubble__msg > .sr-only { grid-column: 1; font-size: 18px; }
+  .bubble .bubble__msg::after, .bubble .bubble__msg > .sr-only { grid-column: 1; font-size: 16px; }
   .bubble .bubble__msg::after { margin-top: var(--s07); }
   .bubble .bubble__msg > .sr-only { grid-row: 4; margin-top: var(--s02); padding: 0; border-top: 0; }
 }
@@ -1438,7 +1438,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
    56px), the logo's and the menu's size, in the link rows' grey (#666,
    5.7:1 on white; dark #a8a8a8). The weight is unchanged. */
 .cols:has(> .text > h2:first-child) > .text > h2 {
-  font-size: clamp(32px, 3.4vw, 56px); line-height: 1; color: var(--link-grey);
+  font-size: var(--fs-48); line-height: 1; color: var(--link-grey);
 }
 
 /* The button on a violet note (user's instruction, 28 Nov 2026, "design
@@ -1464,7 +1464,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn:is(:hover, :focus-visible)::after { translate: 4px 0; }
 .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 671px) {
-  .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn { min-height: 48px; font-size: 18px; }
+  .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn { min-height: 48px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn::after { transition: none; }
@@ -1486,7 +1486,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .plates:not(.plates--hero) .plate:nth-child(n) { padding-bottom: var(--s09); }
 .plates:not(.plates--hero) .plate:nth-child(n) p { align-self: center; margin-top: var(--s09); text-align: left; }
 @media (min-width: 672px) {
-  .plates:not(.plates--hero) .plate:nth-child(n) p { font-size: clamp(22px, 3.3vw, 66px); white-space: nowrap; text-wrap: nowrap; }
+  .plates:not(.plates--hero) .plate:nth-child(n) p { font-size: var(--fs-48); white-space: nowrap; text-wrap: nowrap; }
   .plates:not(.plates--hero) .plate p em { display: inline; }
 }
 @media (max-width: 671px) {
@@ -1510,7 +1510,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .chat__label {
   margin-bottom: var(--s10); color: var(--spec);
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  font-size: clamp(29px, 4.5vw, 83px); line-height: 1.06; letter-spacing: 0.01em; text-wrap: pretty;
+  font-size: var(--fs-48); line-height: 1.06; letter-spacing: 0.01em; text-wrap: pretty;
 }
 .chat__label::before {
   content: "Accessibility scanner" / ""; display: block; margin: 0 0 var(--s06); color: var(--ink);
@@ -1533,11 +1533,11 @@ html:has(header .toc) { scroll-padding-top: 220px; }
    under it. */
 .acc__panel > .acc__lede {
   grid-column: 1 / -1; grid-row: 1; max-width: none; margin: 0 0 var(--s08); padding-top: var(--s03);
-  font-size: clamp(36px, 6vw, 112px); line-height: 1.02; letter-spacing: -0.015em; text-wrap: wrap;
+  font-size: var(--fs-96); line-height: 1.02; letter-spacing: -0.015em; text-wrap: wrap;
 }
 .acc__panel .acc__body > .terms { grid-row: 2 / -1; }
 @media (max-width: 671px) {
-  .acc__panel > .acc__lede { margin-bottom: var(--s06); padding-top: 0; font-size: 36px; line-height: 1.05; letter-spacing: -0.01em; }
+  .acc__panel > .acc__lede { margin-bottom: var(--s06); padding-top: 0; font-size: 32px; line-height: 1.05; letter-spacing: -0.01em; }
   .acc__panel .acc__body > .terms { grid-row: auto; }
 }
 /* Faults the accessibility scan found (28 Nov 2026, the scanner run on all
@@ -1613,7 +1613,7 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
   :root:not([data-theme="light"]) :is(.plates:not(.plates--hero) .plate:nth-child(4n + 1), .cols.cols--statement) { --spec: #ff6b45; }
 }
 @media (min-width: 672px) and (max-width: 767px) {
-  .plates:not(.plates--hero) .plate:nth-child(n) p { font-size: clamp(36px, 6vw, 120px); white-space: normal; text-wrap: balance; }
+  .plates:not(.plates--hero) .plate:nth-child(n) p { font-size: var(--fs-96); white-space: normal; text-wrap: balance; }
   .plates:not(.plates--hero) .plate p em { display: block; }
 }
 .card:not(:has(> .offer)), .notice { background: #5226e6; }
@@ -1638,7 +1638,7 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
    2026, "make this same size as logo font"; it was 6vw, 112px cap):
    clamp(32px, 3.4vw, 56px) at every width, 1.08; its face, its place
    across both columns and its filled lines are unchanged. */
-.acc__panel > .acc__lede { font-size: clamp(32px, 3.4vw, 56px); line-height: 1.08; letter-spacing: -0.01em; }
+.acc__panel > .acc__lede { font-size: var(--fs-48); line-height: 1.08; letter-spacing: -0.01em; }
 @media (max-width: 671px) {
   .acc__panel > .acc__lede { font-size: 32px; line-height: 1.08; }
 }
@@ -1694,7 +1694,7 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
   --spec: #486048;
   max-width: none; margin: 1lh 0 0; color: var(--spec);
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
 }
 :root[data-theme="dark"] .text > p.statement { --spec: #8fb08f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .text > p.statement { --spec: #8fb08f; } }
@@ -1719,7 +1719,7 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
    sentence over the chat are clamp(32px, 3.4vw, 56px) at 1.1, 24px on a
    phone, like the Services statement. Face, weight, colour and the
    slanted phrase are unchanged. */
-.cols.cols--eaa, .bubble__text, .chat__label { font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; }
+.cols.cols--eaa, .bubble__text, .chat__label { font-size: var(--fs-48); line-height: 1.1; }
 @media (max-width: 671px) {
   .cols.cols--eaa, .bubble__text, .chat__label { font-size: 24px; }
 }
@@ -1763,7 +1763,7 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
 @media (max-width: 671px) {
   .acc__panel > .acc__lede { padding-top: var(--s04); margin-bottom: var(--s06); }
   .acc__panel .acc__body > :first-child:nth-child(n) { padding-top: var(--s04); }
-  .acc__panel .acc__body > .terms { grid-template-columns: minmax(0, 1fr); row-gap: var(--s05); font-size: 18px; line-height: 1.3; }
+  .acc__panel .acc__body > .terms { grid-template-columns: minmax(0, 1fr); row-gap: var(--s05); font-size: 16px; line-height: 1.3; }
 }
 
 /* The opening title in Jokker's thinnest (user's instruction, 28 Nov
@@ -1795,7 +1795,7 @@ main.wrap > .title {
 .cols.cols--statement > .card > p:nth-child(n) {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
   margin: 0; max-width: none; color: var(--ink);
-  font-size: 22px; line-height: 1.2; letter-spacing: 0; font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0;
+  font-size: 24px; line-height: 1.2; letter-spacing: 0; font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0;
 }
 .cols.cols--statement > .card a:nth-child(n) {
   justify-self: start; padding: 0; border-radius: 0; background: none; color: var(--link-grey); text-decoration: none;
@@ -1809,7 +1809,7 @@ main.wrap > .title {
 .cols.cols--statement > .card a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 @media (max-width: 671px) {
   .cols.cols--statement > .card:nth-child(n) { margin-top: var(--s07); }
-  .cols.cols--statement > .card > p:nth-child(n) { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); font-size: 18px; }
+  .cols.cols--statement > .card > p:nth-child(n) { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); font-size: 16px; }
 }
 @media (forced-colors: active) {
   .cols.cols--statement > .card a::after { background: LinkText; forced-color-adjust: none; }
@@ -1958,7 +1958,7 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
 .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 1) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 2) p,
 .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 3) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 4) p {
   max-width: none; white-space: normal; text-wrap: pretty; text-align: left; text-indent: -0.4em;
-  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: 0.01em;
 }
 .plates.plates--quotes:not(.plates--hero) .plate p em { display: inline; }
 .plates.plates--quotes:not(.plates--hero) .plate:nth-child(n)::after { content: counter(plate) "/3" / ""; }
@@ -1983,7 +1983,7 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
 .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
   align-items: flex-start; justify-content: flex-start; text-align: left;
   min-height: 240px; padding: var(--s06);
-  font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -0.005em; text-wrap: pretty;
+  font-size: var(--fs-32); line-height: 1.1; letter-spacing: -0.005em; text-wrap: pretty;
 }
 @media (max-width: 671px) {
   .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 160px; font-size: 24px; }
@@ -1999,7 +1999,7 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
 .chat__prompt::after {
   content: "Ask this \2192" / ""; display: inline-flex; align-items: center;
   margin-top: auto; min-height: 44px; padding: 0 var(--s05); border-radius: 6px;
-  background: #000; color: #fff; font-size: 18px; line-height: 1; letter-spacing: 0.01em;
+  background: #000; color: #fff; font-size: 16px; line-height: 1; letter-spacing: 0.01em;
   visibility: hidden;
 }
 .chat__prompt:is(:hover, :focus-visible):not(:disabled)::after { visibility: visible; }
@@ -2017,4 +2017,50 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
    words; side by side the two share a top line and are unchanged. */
 @container content (max-width: 900px) {
   .cols:has(> .text > h2:first-child) > .text > h2 { margin-bottom: var(--s08); }
+}
+
+/* The section links typeset as a table of contents (user's instruction,
+   28 Nov 2026, "typeset", on the row of links under the header that ran
+   on and wrapped with one or two left on a second line): the links stand
+   in four equal columns, a gutter apart, read across, each link's words
+   left in its column and wrapping inside it; rows 8px apart, 12px over
+   and under them inside the rules. Two columns under 900px, one on a
+   phone. Size, grey and the current page's black are unchanged. */
+.top .toc { padding-block: var(--s04); }
+.top .toc ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s03); }
+.top .toc li { min-width: 0; }
+.top .toc a { display: block; text-wrap: pretty; }
+@media (max-width: 900px) { .top .toc ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 671px) { .top .toc ul { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); } }
+
+/* The About slides' words back on the page margin (user's question, 28
+   Nov 2026, "where did the marging go?", on "We're a design studio in
+   Berlin…" at the window's edge): the slides' track runs the window's
+   width, so each slide carries the page's side margin (32px, 16px on a
+   phone) and its words start where the header and the arrows do. */
+.plates--hero .plates__track .plate:nth-child(n) { padding-inline: var(--s07); }
+@media (max-width: 671px) {
+  .plates--hero .plates__track .plate:nth-child(n) { padding-inline: var(--s05); }
+}
+
+/* Five type sizes (user's instruction, 28 Nov 2026, "make sure this web
+   uses like 5 max typesizes"; a census of every visible text on the five
+   pages had found thirteen): 16, 24, 32, 48 and 96px and no others. Every
+   font-size in this file was moved to the nearest of the five (15 and 18 to
+   16, 20 to 26 to 24, 28 to 38 to 32, 56 to 48), and every fluid
+   size to a step that changes at a breakpoint instead of with the window:
+   --fs-96 is the page titles (48px under 1056px), --fs-48 the logo, the
+   menu, the big section titles and the statements (32px under 1400px,
+   where 48px no longer fits the logo row or a statement's one line),
+   --fs-32 the lesser display lines (24px on a phone). A new rule takes
+   one of the five, or one of these three. */
+:root { --fs-32: 32px; --fs-48: 48px; --fs-96: 96px; }
+@media (max-width: 1399px) { :root { --fs-48: 32px; } }
+@media (max-width: 1055px) { :root { --fs-96: 48px; } }
+@media (max-width: 671px) { :root { --fs-32: 24px; } }
+/* A statement slide keeps one line only where 32px fits its longest
+   sentence (55 characters, about 870px); under 1000px it wraps. */
+@media (max-width: 999px) {
+  .plates:not(.plates--hero) .plate:nth-child(n) p { white-space: normal; text-wrap: balance; }
+  .plates:not(.plates--hero) .plate p em { display: block; }
 }
