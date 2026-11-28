@@ -34,6 +34,11 @@ export function t(key: string): string {
 /** t() for a sentence with values in it: the sentence is translated whole,
  *  then each {name} is filled. Never stitch a sentence from translated
  *  fragments — word order differs, and only English survives it. */
+/** A section title that states its count as one sentence, singular or plural. */
+export function countTitle(count: number, one: string, many: string): string {
+  return count === 1 ? t(one) : tf(many, { count });
+}
+
 export function tf(key: string, values: Record<string, string | number>): string {
   return t(key).replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
@@ -154,6 +159,22 @@ export const CHROME_KEYS: string[] = [
   "WCAG 2.2",
   "Misleading design",
   "What people can't use",
+  "1 problem stops people using this page",
+  "{count} problems stop people using this page",
+  "1 problem stops people using this document",
+  "{count} problems stop people using this document",
+  "1 part of the design misleads people",
+  "{count} parts of the design mislead people",
+  "The scan has 1 note on the design",
+  "The scan has {count} notes on the design",
+  "The scan found 1 issue",
+  "The scan found {count} issues",
+  "Your designer and developer have 1 check to make",
+  "Your designer and developer have {count} checks to make",
+  "The pages differ in 1 way",
+  "The pages differ in {count} ways",
+  "1 problem is on every page",
+  "{count} problems are on every page",
   "For Your Designer and Developer",
   "The scan couldn't decide this one.",
   "Designer and developer",
