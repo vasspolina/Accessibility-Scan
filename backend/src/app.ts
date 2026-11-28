@@ -16,6 +16,7 @@ import { cookieChatRoutes } from "./routes/cookieChat.js";
 import { emailReportRoutes } from "./routes/emailReport.js";
 import { ticketRoutes } from "./routes/tickets.js";
 import { inquiryRoutes } from "./routes/inquiry.js";
+import { studioChatRoutes } from "./routes/studioChat.js";
 import { pilotRoutes } from "./routes/pilot.js";
 import { auditRoutes } from "./routes/audit.js";
 import { accountRoutes } from "./routes/account.js";
@@ -101,6 +102,7 @@ export async function buildApp() {
   await app.register(emailReportRoutes);
   await app.register(ticketRoutes);
   await app.register(inquiryRoutes);
+  await app.register(studioChatRoutes);
   await app.register(pilotRoutes);
   return app;
 }
