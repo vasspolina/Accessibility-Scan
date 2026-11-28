@@ -15114,3 +15114,10 @@
   letter-spacing: 0;
   line-height: 1.2;
 }
+
+/* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-chat-stale > .a11y-chat-stale-note) {
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+}
