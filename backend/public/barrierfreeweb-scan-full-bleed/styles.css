@@ -2376,3 +2376,24 @@ main.wrap > .title.title--lede { min-height: 0; padding-bottom: var(--s09); }
 @media (max-width: 671px) {
   main.wrap > .title.title--lede { min-height: 0; padding-bottom: var(--s07); }
 }
+
+/* The opening title's band is tall again, the title centred in it
+   (user's instruction, 28 Nov 2026, "make it back to tall one and center
+   text vertically"): 60svh (50svh on a phone), the same 48px over and
+   under the title (32px on a phone), the words set left on the band's
+   middle. This replaces the band as tall as the title of the same day. */
+main.wrap > .title.title--lede {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: 60svh; padding-block: var(--s09);
+}
+@media (max-width: 671px) {
+  main.wrap > .title.title--lede { min-height: 50svh; padding-block: var(--s07); }
+}
+
+/* The scan panel stands on the yellow (user's instruction, 28 Nov 2026,
+   "add yellow background behind window"): the band's yellow behind the
+   dark sheet in both themes, in place of the page's paper. */
+.scanpanel::backdrop { background: var(--y); }
+@media (forced-colors: active) {
+  .scanpanel::backdrop { background: Canvas; }
+}
