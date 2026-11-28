@@ -249,6 +249,13 @@ Comments in the backend and the components record what was measured and why a va
 - **Under 672px every size is one step smaller**: 22 to 16 (the body, the root's phone size), 29 to 22, 43 to 29; 16px stays 16px, the floor. Written as one phone block of overrides generated from each rule's own phone or base size. Measured on the report fixture at 375px: only 16, 22 and 29px, no sideways scroll; desktop unchanged (16, 22, 29, 43).
 - **The chat is set at chat-app sizes at every width**: the assistant's reply, your bubble and the typed line are 16px on a 1.5 line with no tracking (the exception to 1px on 16px text), the reply's first paragraph no longer a serif lede, headings in a reply 22px, the opening questions 16px on 1.4. This replaces the reply's 29px and 43px lede on a desktop and its 22/29px on a phone.
 
+## Phones compact (user's instruction, 28 Nov 2026, "buttons are still too big, and text too, also spacing ... app is behaving weird in browser")
+- **No zoom under 672px**: the 95% `zoom` is 1 on a phone and the chat and conversations panel take `100dvh` (not `100dvh / 0.95`); the zoom and that division made the chat page taller than the screen in mobile Safari, so the box sat over the last opening question.
+- **Text: 16px everywhere on a phone, 22px for section titles and their counts and the score's figure.** This replaces the phone sizes of the bullet below (22 and 29px).
+- **Buttons and fields 32px tall on a phone** (4px above and below), not 44px.
+- **Spacing tokens are smaller on a phone**: 05 12px, 06 16px, 07 and 08 24px, 09 and 10 32px, 11 40px, 12 48px, 13 64px, redefined on the root under 672px, so every gap written with a token tightens.
+- Checked at 375px on the opening and report fixtures: the chat page is the screen's height, 16 and 22px only, 32px buttons, no sideways scroll.
+
 ## The chat works as a chat app does (user's instruction, 28 Nov 2026)
 - **While a reply streams in, Send is Stop** (the icon set's `stop--filled--alt`; Escape in the box does the same): the stream is aborted, the words so far stay (an empty reply goes), "Reply stopped." is announced, and the question stays in the history so the next message joins it.
 - **Under a finished reply**: Copy (the reply's text, icon after the word), and on the last reply Try again, which answers it afresh from the same question (a stopped reply too). A failed reply shows only Try again, which sends the same question again without a second line of yours. `.a11y-chat-actions`, the ordinary buttons, 8px apart.
