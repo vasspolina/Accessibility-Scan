@@ -2280,3 +2280,22 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
 }
 .chat__label a:is(:hover, :focus-visible) { background: var(--ink); color: var(--paper); }
 @media (forced-colors: active) { .chat__label a { text-decoration: underline; } }
+
+/* Every side note is the pale yellow one (user's instruction, 28 Nov 2026,
+   "like middle picture 2", on the note "Why a scanner can't judge this for
+   you"; this replaces the outline of the same day): #fff5c2 with black
+   words (19.1:1) in both themes, no edge, its link on the violet #5226e6
+   with white words (7.6:1), ink on hover. A button in a note is the violet
+   with white words. Statements, the EAA card and the offers are left. */
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) {
+  --ink: #000; --focus: #000; border: 0; background: #fff5c2; color: #000;
+}
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) > :nth-child(n) { color: #000; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) a:not(.btn) { background: #5226e6; color: #fff; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) a:not(.btn):hover { background: #000; color: #fff; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) a:focus-visible { outline-color: #000; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) .btn { border-color: #5226e6; background: #5226e6; color: #fff; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) .btn:is(:hover, :focus-visible) { border-color: #000; background: #000; color: #fff; }
+@media (forced-colors: active) {
+  .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) { border: 1px solid CanvasText; }
+}
