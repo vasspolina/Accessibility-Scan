@@ -198,7 +198,7 @@ export const RULE_HINTS: Record<string, string> = {
   "component-submit-clarity":
     "Whoever writes the form. The button says what it does, such as ‘Send my booking’.",
   "readability-dense-prose":
-    "Whoever writes the page. Shorter sentences, shorter paragraphs, no code change.",
+    "Whoever writes the page. Use shorter sentences and paragraphs. No code change is needed.",
   "dark-consent-no-reject":
     "Whoever runs your cookie banner. Add a ‘Reject all’ button as plain as ‘Accept all’.",
   "dark-consent-asymmetry": CONSENT_BANNER_SETTINGS,
@@ -299,7 +299,7 @@ export const AI_HINT =
   "Our AI wrote this. Check the element first.";
 
 export const KEYBOARD_HINT =
-  "Put the mouse aside. Move through the page with Tab, Enter and Escape.";
+  "Without the mouse, move through the page with Tab, Enter and Escape.";
 
 // The two hints above, in the reader's language. The constants stay English
 // because each one is also its own key in t(), and a constant cannot follow
