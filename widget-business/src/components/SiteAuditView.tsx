@@ -134,9 +134,6 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
           <h2 className="a11y-section-title" id="a11y-audit-siteWide-heading" data-nav-label={t("Problems on every page")}>
             {countTitle(audit.siteWide.length, "1 problem is on every page", "{count} problems are on every page")}
           </h2>
-          <p className="a11y-section-desc">
-            {t("They are in the template, not the content. Start here.")}
-          </p>
           <ul className="a11y-audit-list">
             {audit.siteWide.map((issue) => {
               const plain = plainForRule(issue.ruleId);
