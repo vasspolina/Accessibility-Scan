@@ -59,7 +59,7 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
           what the section is, then why it matters, and it is translated,
           which the old lead never was. */}
       <p className="a11y-section-desc">
-        {t("Observations on the design. They are not rule failures.")}
+        {t("Problems with type, layout and wording that are not WCAG failures.")}
       </p>
 
       {/* Professional mode gets the notes as cards only — the black panel is
