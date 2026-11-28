@@ -144,6 +144,7 @@
   --callout-blue: #2848c8;
   --callout-red: #b81c1c;
   --form-field: #e6e6e6;
+  --tech-field: #f2f2f2;
   --form-field-ink: #000;
   --fd-card-light: #efeee9;
   --grid-inset: 24px;
@@ -10883,7 +10884,7 @@
 :where(.a11y-widget-biz .a11y-tech-field) {
   margin: var(--cds-spacing-03) 0 0;
   border: 0;
-  background: var(--form-field);
+  background: var(--tech-field);
   color: var(--form-field-ink);
   --ink: var(--form-field-ink);
   text-align: left;
