@@ -2212,7 +2212,9 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) a:not(.btn) { background: #5226e6; color: #fff; }
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) a:not(.btn):hover { background: #000; color: #fff; }
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) a:focus-visible { outline-color: #000; }
-.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) .btn { border-color: #5226e6; background: #5226e6; color: #fff; }
+/* The button in the pale yellow note is white with black words (user's
+   instruction, 28 Nov 2026, "white with black text"; 21:1). */
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) .btn { border-color: #fff; background: #fff; color: #000; }
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) .btn:is(:hover, :focus-visible) { border-color: #000; background: #000; color: #fff; }
 
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) {
