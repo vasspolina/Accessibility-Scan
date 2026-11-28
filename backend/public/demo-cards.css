@@ -1,4 +1,4 @@
-/* demo-cards.css: the reference-look demo's one stylesheet. demo-cards.js
+/* demo-cards.css: this demo's one stylesheet. demo-cards.js
    links it in the page head and inside the widget's shadow root, after
    removing the widget's own CSS. Nothing here adds content: it only sets how
    the widget's existing markup looks.
@@ -8,9 +8,7 @@
    cards with 20px corners and 21px inside, pill buttons 32px tall (outlined
    in ink, filled grey or solid black), a red #ff2f00 pill for the loudest
    mark, white fields with 20px corners, small print in #666. Display sizes
-   are large and tight. The site sets Neue Montreal, which is not in this
-   repository; PP Telegraf is the same reference's grotesque and the widget's
-   own face, so it stands in. */
+   are large and tight. The face is PP Telegraf, the widget's own. */
 
 @font-face {
   font-family: "PP Telegraf";
