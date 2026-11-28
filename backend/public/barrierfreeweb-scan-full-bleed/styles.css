@@ -1988,3 +1988,33 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
 @media (max-width: 671px) {
   .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 160px; font-size: 24px; }
 }
+
+/* The question cards' button on hover (user's instruction, 28 Nov 2026,
+   "add buttons at bottom on hover", on a hovered yellow card with only
+   its question): hover and keyboard focus show "Ask this" at the card's
+   foot, left, as the site's solid button (black, white words, 6px
+   corners, 44px tall, 18px words, the arrow after them). The card is the
+   button, so this is drawn, with alt text "" since the card's name is
+   its question. Its room is kept while hidden, so nothing moves. */
+.chat__prompt::after {
+  content: "Ask this \2192" / ""; display: inline-flex; align-items: center;
+  margin-top: auto; min-height: 44px; padding: 0 var(--s05); border-radius: 6px;
+  background: #000; color: #fff; font-size: 18px; line-height: 1; letter-spacing: 0.01em;
+  visibility: hidden;
+}
+.chat__prompt:is(:hover, :focus-visible):not(:disabled)::after { visibility: visible; }
+@media (forced-colors: active) {
+  .chat__prompt::after { border: 1px solid ButtonText; }
+}
+/* The question cards take the site's 6px corner ("and add round corners
+   as on other ellements"); they were square. */
+.chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { border-radius: 6px; }
+
+/* More space under a stacked section title (user's instruction, 28 Nov
+   2026, "add more space uner title", on "Who needs accessibility?" 16px
+   over its words): 40px from the title's baseline to the first line's
+   capitals under 900px of content, where the title stands over its
+   words; side by side the two share a top line and are unchanged. */
+@container content (max-width: 900px) {
+  .cols:has(> .text > h2:first-child) > .text > h2 { margin-bottom: var(--s08); }
+}
