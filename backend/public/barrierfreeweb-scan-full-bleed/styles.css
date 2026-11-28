@@ -1855,6 +1855,65 @@ main.wrap > .title {
    line or thicken one. */
 :is(a, button):hover, :is(a, button):hover * { text-decoration: none !important; }
 
+/* The scanner in a full-window panel (user's instruction, 28 Nov 2026,
+   "make scan chat load like this"): a link to the scanner opens it over
+   the page as a modal dialog. The page's paper covers what is behind; a
+   near-black sheet stands 24px inside the window (8px on a phone) with
+   12px corners, a bar across its top with the panel's name at the left
+   and Close at the right, a white button with the cross in a black
+   square, and the scanner's page fills the rest. app.js grows the sheet
+   from the pressed link's place (a clip-path, 0.9s) and takes it back on
+   Close; with reduced motion it only appears. White on the sheet's
+   #141414 is 18.4:1; the focus line is white, 2px outside the button. */
+html:has(.scanpanel[open]) { overflow: hidden; }
+.scanpanel {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: var(--s06); border: 0; background: none; color: #fff; overflow: hidden;
+}
+.scanpanel:not([open]) { display: none; }
+.scanpanel::backdrop { background: var(--paper); }
+.scanpanel__sheet {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%;
+  border-radius: 12px; background: #141414; color: #fff; overflow: hidden;
+}
+.scanpanel__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s05);
+  padding: var(--s05) var(--s05) var(--s05) var(--s06);
+}
+.scanpanel__title {
+  margin: 0; font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400;
+  font-variation-settings: "wght" 400, "slnt" 0; font-size: 16px; line-height: 1.2; letter-spacing: 0; color: #fff;
+}
+.scanpanel__close {
+  display: inline-flex; align-items: center; gap: var(--s05); min-height: 44px;
+  padding: var(--s03) var(--s03) var(--s03) var(--s05); border: 1px solid #fff; border-radius: 8px;
+  background: #fff; color: #000; cursor: pointer;
+  font: inherit; font-size: 16px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.scanpanel__x { position: relative; width: 28px; height: 28px; border-radius: 4px; background: #000; }
+.scanpanel__x::before, .scanpanel__x::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 16px; height: 2px; background: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.scanpanel__x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.scanpanel__close:hover { background: var(--y); border-color: var(--y); }
+.scanpanel__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.scanpanel__body { position: relative; min-height: 0; }
+.scanpanel__wait { position: absolute; top: var(--s06); left: var(--s06); margin: 0; font-size: 16px; line-height: 1.2; color: #fff; }
+.scanpanel__frame { position: relative; display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+@media (max-width: 671px) {
+  .scanpanel { padding: var(--s03); }
+  .scanpanel__bar { padding: var(--s03) var(--s03) var(--s03) var(--s05); }
+}
+@media (forced-colors: active) {
+  .scanpanel__sheet { border: 1px solid CanvasText; }
+  .scanpanel__close { border-color: ButtonText; }
+  .scanpanel__x { background: ButtonText; forced-color-adjust: none; }
+  .scanpanel__x::before, .scanpanel__x::after { background: ButtonFace; }
+}
+/* On Services the invite follows the last section's note card, so it takes the space the home page's has above it. */
+.toc-layout + .bubble { margin-top: var(--s10); }
+
 /* A titled section's title smaller (user's instruction, 28 Nov 2026,
    "use smaller font size here", on "The EAA deadline has passed." at the
    logo's size, 3.4vw up to 56px, breaking into two lines beside its
@@ -1863,4 +1922,69 @@ main.wrap > .title {
 .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 32px; line-height: 1.1; }
 @media (max-width: 671px) {
   .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 24px; }
+}
+
+/* No yellow band (user's instruction, 28 Nov 2026, "delet yellow
+   background", on the header and the page's title on #fcfb9e): the
+   header, the title, the home page's request form and the About slides
+   stand on white. White in dark mode too, for now: every word and line of
+   the band is set in black for the yellow, so the band stays a light
+   surface (black 21:1, the grey links #525252 8.0:1, the blue 9.6:1). */
+header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--hero {
+  background-color: #fff;
+  border-image: linear-gradient(#fff 0 0) fill 0 / 0 / 0 100vw;
+}
+
+/* A note's link has no line under it (user's instruction, 28 Nov 2026,
+   "there is still underline here", on "Perceivable" in a violet note):
+   the pale yellow highlight with black words marks the link at rest, so
+   the 1px line under it said the same thing twice. Not colour alone: the
+   highlight is a filled shape round the words. */
+.card:not(:has(> .offer)) a:not(.btn), .notice a { text-decoration: none; }
+
+/* The quotes as a slider (user's instruction, 28 Nov 2026, "typeset as
+   qwote, pull other qwotes here and make a slider", on "Good accessible
+   design…" on the Accessibility page): the page's two quotes, "Remember:
+   When you build a house…" and "Good accessible design…", move out of the
+   text into a slider after "Accessibility benefits everyone.", with the
+   Services page's door line as a third (it stays on Services too). Each
+   slide is set as the home page's statement slides (caption and count
+   over a hairline, Jokker at its thinnest, one colour a slide), but a
+   quote wraps: the logo's size, clamp(32px, 3.4vw, 56px), 1.1, lines
+   filled, the opening mark hung into the margin so the words keep the
+   left edge, the closing phrase slanted. */
+.plates--quotes { margin: var(--s10) 0; }
+.plates--quotes .plate:nth-child(n) p,
+.plates--quotes .plate:nth-child(4n + 1) p, .plates--quotes .plate:nth-child(4n + 2) p,
+.plates--quotes .plate:nth-child(4n + 3) p, .plates--quotes .plate:nth-child(4n + 4) p {
+  max-width: none; white-space: normal; text-wrap: pretty; text-align: left; text-indent: -0.4em;
+  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em;
+}
+.plates--quotes .plate p em { display: inline; }
+.plates--quotes .plate:nth-child(n)::after { content: counter(plate) "/3" / ""; }
+@media (max-width: 671px) {
+  .plates--quotes .plate:nth-child(n) p { font-size: 24px; text-indent: -0.35em; }
+}
+
+/* The yellow band back on the home page (user's instruction, 28 Nov 2026,
+   "add yellow back on fromt page"): the page with the request form keeps
+   the band; every other page keeps the white of "delet yellow background". */
+:root:has(main.wrap > form.signup) :is(header.wrap, main.wrap > .title, main.wrap > form.signup) {
+  background-color: var(--y);
+  border-image: linear-gradient(var(--y) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+/* The scanner's question cards typeset (user's instruction, 28 Nov 2026,
+   "typeset these", on three cream cards with their questions centred in
+   the middle, broken short): each question set left at the card's top in
+   Jokker Regular, clamp(24px, 2.2vw, 32px) at 1.1, lines filled; the
+   cards 240px tall (160px on a phone), the grid inset inside. Cream and
+   the yellow hover are unchanged. */
+.chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
+  align-items: flex-start; justify-content: flex-start; text-align: left;
+  min-height: 240px; padding: var(--s06);
+  font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -0.005em; text-wrap: pretty;
+}
+@media (max-width: 671px) {
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 160px; font-size: 24px; }
 }
