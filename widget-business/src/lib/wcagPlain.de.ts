@@ -38,7 +38,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Eine Screenreader-Angabe am falschen Element",
     found: (n) =>
       `${n} ${n === 1 ? "Element trägt Angaben, die es als Tag dieser Art nicht haben darf" : "Elemente tragen Angaben, die sie als Tags dieser Art nicht haben dürfen"}. Browser und Screenreader sind sich nicht einig, was ${n === 1 ? "es ist" : "sie sind"}.`,
-    impact: "Screenreader sagen Unsinn an oder überspringen das Element ganz.",
+    impact: "Screenreader können die falschen Wörter ansagen oder das Element überspringen.",
   },
   "aria-prohibited-attr": {
     plain: "Eine Beschriftung, die Screenreader ignorieren müssen",
@@ -80,7 +80,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Mehr als ein Hauptbereich",
     found: () =>
       `Mehr als ein Bereich ist als Hauptinhalt gekennzeichnet. „Zum Hauptinhalt springen“ muss sich für einen entscheiden und kann nicht wissen, welchen Sie meinten.`,
-    impact: "Man landet in der falschen Hälfte der Seite.",
+    impact: "Der Link zum Überspringen kann Menschen in den falschen Teil der Seite führen.",
   },
   "landmark-banner-is-top-level": {
     plain: "Kopfbereich steckt in einem anderen Bereich",
@@ -124,7 +124,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Bilder ohne Beschreibung",
     found: (n) =>
       `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} gar keinen Alt-Text. Nicht einmal einen leeren, der ${n === 1 ? "es" : "sie"} als Schmuck kennzeichnet.`,
-    impact: "Wer einen Screenreader nutzt, hört zu diesen Bildern nichts, und Suchmaschinen wissen nicht, was darauf zu sehen ist. Das kostet Sie beides: Zugänglichkeit und Auffindbarkeit.",
+    impact: "Wer einen Screenreader nutzt, hört zu diesen Bildern nichts, und Suchmaschinen wissen nicht, was darauf zu sehen ist.",
   },
   "svg-img-alt": {
     plain: "Symbole ohne Beschreibung",
@@ -161,7 +161,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Schaltflächen ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Schaltfläche hat" : "Schaltflächen haben"} gar keine Beschriftung: keine Wörter darin und keinen Namen im Code. Fast immer sind es Symbol-Schaltflächen: Das Zeichen zeigt, was sie tun, im Code steht es nicht.`,
-    impact: "Wer einen Screenreader nutzt, weiß vor dem Klick nicht, was passiert. Ein häufiger Grund, aufzugeben.",
+    impact: "Wer einen Screenreader nutzt, weiß vor dem Klick nicht, was die Schaltfläche tut.",
   },
   label: {
     research: "Fehlende Feldbeschriftungen stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. In der britischen Click-Away-Pound-Studie verließen die meisten Kundinnen und Kunden, die auf so eine Hürde stießen, den Shop ohne Beschwerde. Sie kauften woanders.",
@@ -174,7 +174,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Ein Auswahlfeld ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Auswahlfeld hat" : "Auswahlfelder haben"} im Code keine Beschriftung.`,
-    impact: "Niemand weiß, was da gewählt wird. Fehler und abgebrochene Formulare sind die Folge.",
+    impact: "Menschen wissen nicht, was sie wählen, und wählen deshalb falsch oder brechen das Formular ab.",
   },
   "document-title": {
     plain: "Die Seite hat keinen Titel",
@@ -220,25 +220,25 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "meta-viewport": {
     plain: "Zoomen ist gesperrt",
     found: () => `Die Seite sperrt das Zoomen. Wer sie auf dem Handy vergrößern muss, kann es nicht.`,
-    impact: "Wer größere Schrift braucht, bekommt sie nicht. Auf dem Handy geht man dann weg.",
+    impact: "Wer größere Schrift braucht, bekommt sie nicht.",
   },
   "meta-viewport-large": {
     plain: "Zoom auf eine feste Stufe begrenzt",
     found: () =>
       `Zoomen geht, aber die Seite deckelt es unter 500 %.`,
-    impact: "Milder, als das Zoomen ganz zu sperren, und es trifft dieselben Menschen. Wer sehr große Schrift braucht, kommt bis zum Deckel und keinen Schritt weiter.",
+    impact: "Das ist milder, als das Zoomen ganz zu sperren, und es trifft dieselben Menschen. Wer sehr große Schrift braucht, kommt bis zur Obergrenze und nicht weiter.",
   },
   "frame-title": {
     plain: "Ein eingebetteter Rahmen ohne Titel",
     found: (n) =>
       `${n} ${n === 1 ? "eingebetteter Rahmen hat keinen Titel und wird nur als „Frame“ angesagt." : "eingebettete Rahmen haben keinen Titel und werden nur als „Frame“ angesagt."}`,
-    impact: "Wer einen Screenreader nutzt, erfährt weder, was darin steckt, noch ob es die Zeit wert ist.",
+    impact: "Wer einen Screenreader nutzt, erfährt nicht, was darin steckt.",
   },
   "duplicate-id-active": {
     plain: "Zwei Bedienelemente teilen sich eine id",
     found: (n) =>
       `${n} ${n === 1 ? "id wird" : "ids werden"} bei Bedienelementen mehrfach verwendet. Beschriftungen und Verweise können deshalb auf das falsche Element zeigen.`,
-    impact: "Screenreader kommen durcheinander, und beim Klick reagiert das Falsche.",
+    impact: "Screenreader können die falsche Beschriftung vorlesen, und beim Klick kann das falsche Element reagieren.",
   },
   list: {
     plain: "Eine Liste, die im Code keine ist",
@@ -250,7 +250,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Listeneinträge ohne Liste",
     found: (n) =>
       `${n} ${n === 1 ? "Listeneintrag steht" : "Listeneinträge stehen"} außerhalb jeder Liste. Ein Screenreader sagt nie an, wie viele es sind oder wo die Gruppe beginnt.`,
-    impact: "Die Gruppierung geht verloren, und der Inhalt ergibt keinen Sinn mehr.",
+    impact: "Wer einen Screenreader nutzt, erfährt nicht, dass die Einträge zusammengehören.",
   },
   "aria-required-attr": {
     plain: "Ein Bedienelement ohne den nötigen Zustand",
@@ -262,13 +262,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Verstecktes fängt trotzdem den Tastaturfokus",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist" : "Elemente sind"} vor Screenreadern versteckt und trotzdem mit der Tastatur erreichbar.`,
-    impact: "Wer sich durchtabbt, landet auf etwas, das der Screenreader nicht vorliest. Die Seite wirkt kaputt.",
+    impact: "Wer sich durchtabbt, landet auf etwas, das der Screenreader nicht vorliest.",
   },
   "aria-dialog-name": {
     plain: "Ein Pop-up ohne Namen",
     found: (n) =>
       `${n} ${n === 1 ? "Pop-up trägt nichts, was es benennt. Es wird als „Dialog“ angesagt und sonst nichts." : "Pop-ups tragen nichts, was sie benennt. Sie werden als „Dialog“ angesagt und sonst nichts."}`,
-    impact: "Etwas hat den Bildschirm übernommen, und es gibt keine Möglichkeit zu hören, was.",
+    impact: "Ein Pop-up verdeckt die Seite, und wer einen Screenreader nutzt, kann nicht hören, was es ist.",
   },
   "nested-interactive": {
     plain: "Ein Bedienelement in einem anderen",
@@ -309,7 +309,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
 
   "keyboard-mouse-only": {
     found: (n) => (n === 1 ? "Ein Bedienelement reagiert auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht es nicht, oder Enter und Leertaste bewirken dort nichts." : "{n} Bedienelemente reagieren auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht sie nicht, oder Enter und Leertaste bewirken dort nichts.".replace("{n}", String(n))),
-    research: "Jahrzehnte an Usability-Forschung, vieles davon von der Nielsen Norman Group, kommen immer wieder zum selben Schluss. Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
+    research: "Usability-Forschung, vieles davon von der Nielsen Norman Group, zeigt: Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
     plain: "Ein Bedienelement, das die Tastatur nicht erreicht",
     impact: "Hier gibt es keinen Umweg. Wer keine Maus benutzen kann, kann nicht tun, was dieses Element tut. Ist es der Kaufen-Knopf oder ein Formularschritt, kommt man nicht weiter.",
   },
@@ -321,7 +321,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "Der Fließtext dieser Seite verlangt etwa Hochschulniveau. Gemessen wird an der Länge der Sätze und Wörter." : "{n} Textabschnitte verlangen etwa Hochschulniveau. Gemessen wird an der Länge der Sätze und Wörter.".replace("{n}", String(n))),
     plain: "Der Text verlangt Lesen auf Hochschulniveau",
-    impact: "Diese Änderung hilft mehr Menschen als jede andere in diesem Bericht. Sie hilft Menschen mit kognitiven Einschränkungen und allen, die in einer zweiten Sprache lesen. GOV.UK schreibt für ein Lesealter von etwa neun Jahren.",
+    impact: "Verständlich geschriebener Text hilft Menschen mit kognitiven Einschränkungen und allen, die in einer zweiten Sprache lesen. GOV.UK schreibt für ein Lesealter von etwa neun Jahren.",
   },
   "typo-leading-for-measure": {
     found: (n) => (n === 1 ? "Fließtext auf dieser Seite hat zu wenig Zeilenabstand für seine Zeilenlänge und Schriftgröße." : "{n} Textblöcke haben zu wenig Zeilenabstand für ihre Zeilenlänge und Schriftgröße.".replace("{n}", String(n))),
@@ -400,27 +400,27 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "component-required-cue": {
     found: (n) => (n === 1 ? "Mindestens ein Pflichtfeld ist nur im Code als Pflicht markiert. In seiner Beschriftung steht weder „Pflichtfeld“ noch ein Sternchen." : "{n} Pflichtfelder sind nur im Code als Pflicht markiert. In ihren Beschriftungen steht weder „Pflichtfeld“ noch ein Sternchen.".replace("{n}", String(n))),
     plain: "Pflichtfelder sind nicht sichtbar markiert",
-    impact: "Niemand erfährt, dass ein Feld Pflicht war, bis das Formular ablehnt. Anmeldungen scheitern.",
+    impact: "Menschen erfahren erst, dass ein Feld Pflicht war, wenn das Formular die Eingabe ablehnt.",
   },
   "component-submit-clarity": {
     found: (n) => (n === 1 ? "Ein Formular scheint keinen Knopf mit einem klaren Namen wie „Senden“ oder „Anmelden“ zu haben." : "{n} Formulare scheinen keinen Knopf mit einem klaren Namen wie „Senden“ oder „Anmelden“ zu haben.".replace("{n}", String(n))),
     plain: "Kein klar beschrifteter Absenden-Knopf",
-    impact: "Ein Knopf, auf dem nur „Los“ steht, der nur ein Symbol zeigt oder ganz fehlt: Leute wissen nicht, wie sie fertig werden. Also werden sie es nicht.",
+    impact: "Steht auf einem Knopf nur „Los“ oder zeigt er nur ein Symbol, sind Menschen unsicher, wie sie abschließen. Manche Formulare haben keinen Knopf.",
   },
   "component-table-no-headers": {
     found: (n) => (n === 1 ? "Mindestens eine Tabelle mit mehreren Zeilen und Spalten hat keine einzige Kopfzelle." : "{n} Tabellen mit mehreren Zeilen und Spalten haben keine einzige Kopfzelle.".replace("{n}", String(n))),
     plain: "Eine Tabelle ohne Kopfzellen",
-    impact: "Ein Screenreader liest jede Zelle als bloßen Wert, ohne Spalten- oder Zeilenname. Die Zahlen und Wörter verlieren für Zuhörende ihre Bedeutung.",
+    impact: "Ein Screenreader liest jede Zelle als bloßen Wert, ohne Spalten- oder Zeilenname. Zuhörende hören die Zahlen und Wörter, ohne zu wissen, worauf sie sich beziehen.",
   },
   "component-nav-labels": {
     found: (n) => (n === 1 ? "Die Seite hat mehrere Navigationsmenüs, und mindestens eines davon trägt keinen Namen." : "Die Seite hat mehrere Navigationsmenüs, und {n} davon tragen keinen Namen.".replace("{n}", String(n))),
     plain: "Navigationsmenüs ohne Namen",
-    impact: "Im Screenreader hört man „Navigation … Navigation …“, ohne das Hauptmenü von den Links in der Fußzeile unterscheiden zu können. Der Weg durch Ihre Website wird zum Raten.",
+    impact: "Im Screenreader hört man „Navigation … Navigation …“, ohne das Hauptmenü von den Links in der Fußzeile unterscheiden zu können.",
   },
   "component-skip-link": {
     found: (n) => (n === 1 ? "Unter den ersten Links der Seite ist kein Link „Zum Inhalt springen“." : "Unter den ersten Links der Seite ist kein Link „Zum Inhalt springen“.".replace("{n}", String(n))),
     plain: "Kein Link „Zum Inhalt springen“",
-    impact: "An der Tastatur tabbt man auf jeder Seite durch Ihr komplettes Menü. Dutzende zusätzliche Tastendrücke pro Besuch.",
+    impact: "An der Tastatur tabbt man auf jeder Seite durch Ihr komplettes Menü. Das können Dutzende zusätzliche Tastendrücke pro Besuch sein.",
   },
 
   "mobile-target-spacing": {
@@ -444,12 +444,12 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "In Handybreite ragt ein Element über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts." : "In Handybreite ragen {n} Elemente über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts.".replace("{n}", String(n))),
     plain: "Die Seite scrollt auf dem Handy seitwärts",
-    impact: "Die meisten Menschen sind am Handy unterwegs. Für jede Zeile seitwärts wischen zu müssen, treibt sie weg.",
+    impact: "Die meisten Menschen sind am Handy unterwegs. Viele gehen, wenn sie für jede Zeile seitwärts wischen müssen.",
   },
   "mobile-tap-target": {
     found: (n) => (n === 1 ? "In Handybreite ist ein Tippziel unter 24 px breit oder hoch, und ein anderes liegt direkt daneben. Ein knapp verfehlter Tipper landet leicht beim Nachbarn." : "In Handybreite sind {n} Tippziele unter 24 px breit oder hoch, und jedes hat ein anderes direkt daneben. Ein knapp verfehlter Tipper landet leicht beim Nachbarn.".replace("{n}", String(n))),
     plain: "Tippziele zu klein",
-    impact: "Tipper gehen daneben, und der Ärger wächst. Am schlimmsten bei größeren Fingern, Zittern oder unruhigen Händen. Das kostet Sie Umsatz.",
+    impact: "Menschen verfehlen das Bedienelement und müssen noch einmal tippen. Am schwersten ist es mit größeren Fingern oder zitternden Händen.",
   },
 
   "text-spacing-clipped": {
@@ -460,12 +460,12 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "text-zoom-clipped": {
     found: (n) => (n === 1 ? "Bei doppelter Schriftgröße wird auf dieser Seite Text abgeschnitten. Die Wörter laufen über den Rand ihres Kastens und verschwinden." : "{n} Elemente schneiden bei doppelter Schriftgröße Text ab. Die Wörter laufen über den Rand ihres Kastens und verschwinden.".replace("{n}", String(n))),
     plain: "Text wird bei größerer Schrift abgeschnitten",
-    impact: "Größere Schrift ist das häufigste Mittel bei schwachen Augen, viel häufiger als ein Screenreader. Ihre Kästen bleiben, wie sie sind, und die Wörter verschwinden.",
+    impact: "Größere Schrift ist das häufigste Mittel bei schwachen Augen, viel häufiger als ein Screenreader. Die Kästen behalten ihre Größe, und die Wörter werden abgeschnitten.",
   },
   "text-zoom-horizontal-scroll": {
     found: (n) => (n === 1 ? "Bei doppelter Schriftgröße wird die Seite breiter als das Fenster. Wer liest, muss seitwärts scrollen." : "An {n} Stellen ragt die Seite bei doppelter Schriftgröße über das Fenster hinaus. Wer liest, muss seitwärts scrollen.".replace("{n}", String(n))),
     plain: "Vergrößerter Text scrollt seitwärts",
-    impact: "Jede Zeile zwingt zum Wischen zur Seite. Das ist anstrengend, und die meisten geben auf.",
+    impact: "Wer liest, muss in jeder Zeile seitwärts scrollen, und das ist anstrengend.",
   },
 
   "dark-consent-no-reject": {
@@ -502,7 +502,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dialog-close-unlabeled": {
     found: (n) => (n === 1 ? "Bei mindestens einem Pop-up ist der Schließen-Knopf nur ein Kreuz, ohne Namen im Code. Ein Screenreader kann nicht ansagen, dass er schließt." : "Bei {n} Pop-ups ist der Schließen-Knopf nur ein Kreuz, ohne Namen im Code. Ein Screenreader kann nicht ansagen, dass er schließt.".replace("{n}", String(n))),
     plain: "Schließen-Knopf ohne Beschriftung",
-    impact: "Im Screenreader hört man nur „Schaltfläche“ und erfährt nicht, wie sich das Pop-up schließen lässt. Das hält Leute fest, und viele verlassen Ihre Website einfach.",
+    impact: "Im Screenreader hört man nur „Schaltfläche“ und erfährt nicht, wie sich das Pop-up schließen lässt. Vielleicht kann man es dann nicht schließen.",
   },
   "dialog-keyboard-trap": {
     found: (n) => (n === 1 ? "Ein Pop-up lässt sich mit der Tastatur nicht verlassen. Escape schließt es nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin." : "{n} Pop-ups lassen sich mit der Tastatur nicht verlassen. Escape schließt sie nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin.".replace("{n}", String(n))),
@@ -537,13 +537,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dialog-missing-name": {
     found: (n) => (n === 1 ? "Mindestens ein Pop-up hat im Code keinen Namen. Ein Screenreader hat deshalb keinen Titel, den er ansagen kann." : "{n} Pop-ups haben im Code keinen Namen. Ein Screenreader hat deshalb keinen Titel, den er ansagen kann.".replace("{n}", String(n))),
     plain: "Das Pop-up sagt nicht, wozu es da ist",
-    impact: "Beim Öffnen sagt ein Screenreader nur „Dialog“. Niemand weiß, was gefragt wird und warum.",
+    impact: "Beim Öffnen sagt ein Screenreader nur „Dialog“. Wer es hört, erfährt nicht, was gefragt wird und warum.",
   },
 
   "markup-validation": {
     found: (n) => (n === 1 ? "Ein Prüfprogramm meldet, dass der Quelltext dieser Seite kein gültiges HTML ist." : "Ein Prüfprogramm meldet {n} Stellen, an denen der Quelltext dieser Seite kein gültiges HTML ist.".replace("{n}", String(n))),
     plain: "Ungültiges HTML auf der Seite",
-    impact: "Browser raten stillschweigend, wie sie das reparieren, und jeder rät anders. Ihre Seite funktioniert vielleicht nicht so, wie Sie denken.",
+    impact: "Jeder Browser repariert das auf seine eigene Weise, deshalb funktioniert die Seite vielleicht nicht wie geplant.",
   },
 
   "motion-marquee": {
@@ -554,7 +554,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "motion-autoplay-media": {
     found: (n) => (n === 1 ? "Mindestens ein Video ist so eingestellt, dass es von selbst startet. Seine eingebaute Steuerleiste zum Anhalten ist ausgeschaltet." : "{n} Videos sind so eingestellt, dass sie von selbst starten. Ihre eingebaute Steuerleiste zum Anhalten ist ausgeschaltet.".replace("{n}", String(n))),
     plain: "Medien starten von selbst",
-    impact: "Niemand kann es stoppen. Das verwirrt, und es übertönt Screenreader.",
+    impact: "Niemand kann es stoppen. Das verwirrt, und es läuft gleichzeitig mit dem Screenreader.",
   },
   "motion-infinite-no-reduced-motion": {
     found: (n) => (n === 1 ? "Mindestens eine Animation läuft in Endlosschleife. Die Gestaltung der Seite hält sie auch bei der Einstellung für weniger Bewegung nicht an." : "{n} Animationen laufen in Endlosschleife. Die Gestaltung der Seite hält sie auch bei der Einstellung für weniger Bewegung nicht an.".replace("{n}", String(n))),
@@ -600,7 +600,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "typo-typeface-count": {
     found: (n) => (n === 1 ? "Die Gestaltung dieser Seite sieht für den Text mehr als vier verschiedene Schriftarten vor." : "Die Gestaltung dieser Seite sieht für den Text mehr als vier verschiedene Schriftarten vor.".replace("{n}", String(n))),
     plain: "Zu viele Schriftarten",
-    impact: "Mehr als zwei oder drei Schriftarten wirken unruhig und lassen die Seite weniger vertrauenswürdig erscheinen.",
+    impact: "Mehr als zwei oder drei Schriftarten lassen die Seite unruhig aussehen.",
   },
 
   "typo-underline-nonlink": {
@@ -621,7 +621,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "typo-thin-weight": {
     found: (n) => (n === 1 ? "Für Fließtext auf dieser Seite ist eine sehr dünne Schriftstärke eingestellt: 200 oder weniger. Normal ist 400." : "An {n} Stellen auf dieser Seite ist für Fließtext eine sehr dünne Schriftstärke eingestellt: 200 oder weniger. Normal ist 400.".replace("{n}", String(n))),
     plain: "Fließtext in sehr dünner Schrift",
-    impact: "Dünne Striche verblassen auf billigen Bildschirmen, in der Sonne und bei schwachen Augen, auch dann, wenn der Kontrast reicht.",
+    impact: "Dünne Striche verblassen auf billigen Bildschirmen und in der Sonne, auch wenn der Kontrast reicht. Menschen mit schwachen Augen übersehen sie als Erste.",
   },
   "nav-name-inconsistent": {
     plain: "Derselbe Link mit verschiedenen Namen",
@@ -635,7 +635,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   },
   "color-contrast-dark": {
     plain: "Text im dunklen Modus zu blass",
-    impact: "Wer das Gerät auf dunklen Modus stellt, oft gegen Blendung oder müde Augen, bekommt die blasse Fassung. Dass das helle Design besteht, sagt darüber nichts.",
+    impact: "Wer das Gerät auf dunklen Modus stellt, oft gegen Blendung oder müde Augen, bekommt die blasse Fassung. Ein bestandener Test im hellen Design gilt nicht für das dunkle.",
     found: () => "Im dunklen Design der Seite fällt Text unter den nötigen Kontrast, im hellen nicht. Die Prüfung des hellen Designs allein hätte das übersehen.",
   },
   "nav-order-inconsistent": {
@@ -771,8 +771,8 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "mobile-target-spacing": "Lassen Sie etwas Platz zwischen Knöpfen und Links, damit ein Daumen nicht zwei auf einmal trifft.",
   "consent-blocks-reader": [
     "Setzen Sie den Tastaturfokus in das Banner, sobald es erscheint.",
-    "Halten Sie ihn dort, bis eine Wahl getroffen ist. Erst das macht es richtig, die Seite dahinter zu verstecken.",
-    "Oder verstecken Sie die Seite gar nicht: Ein Banner, das nur unten sitzt, braucht davon nichts.",
+    "Halten Sie ihn dort, bis eine Wahl getroffen ist. Erst dann darf die Seite dahinter versteckt werden.",
+    "Oder verstecken Sie die Seite nicht: Ein Banner am unteren Rand braucht das nicht.",
   ],
   "mobile-sticky-coverage": [
     "Verkleinern Sie die Leisten, die auf dem Handy oben und unten festhängen.",

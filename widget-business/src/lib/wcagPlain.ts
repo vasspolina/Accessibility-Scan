@@ -149,7 +149,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Screen-reader setting on the wrong element",
     found: (n) =>
       `${n} ${n === 1 ? "element carries settings its" : "elements carry settings their"} kind of tag is not allowed to have. The browser and the screen reader disagree about what ${n === 1 ? "it is" : "they are"}.`,
-    impact: "Screen readers can announce nonsense, or skip the element entirely.",
+    impact: "Screen readers can announce the wrong words, or skip the element.",
   },
   "aria-prohibited-attr": {
     plain: "A label screen readers must ignore",
@@ -193,7 +193,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "More than one main content area",
     found: () =>
       `More than one area is marked as the main content. "Skip to main content" has to pick one, and can't know which you meant.`,
-    impact: "People land in the wrong half of the page.",
+    impact: "The skip link can take people to the wrong part of the page.",
   },
   "landmark-banner-is-top-level": {
     plain: "Header nested inside another area",
@@ -243,7 +243,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "image has" : "images have"} no alt text, not even an empty one to mark ${n === 1 ? "it" : "them"} decorative.`,
     impact:
-      "Screen reader users hear nothing for these images, and search engines can't tell what they show. It costs the site both accessibility and SEO.",
+      "Screen reader users hear nothing for these images, and search engines can't tell what they show.",
   },
   "svg-img-alt": {
     plain: "Icons have no description",
@@ -287,7 +287,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Buttons have no label",
     found: (n) =>
       `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code. Nearly always an icon button: the symbol shows what it does, and the code does not say it.`,
-    impact: "Screen reader users can't tell what it does before pressing it. A common reason people give up.",
+    impact: "Screen reader users can't tell what it does before pressing it.",
   },
   label: {
     research:
@@ -302,7 +302,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "A dropdown has no label",
     found: (n) =>
       `${n} ${n === 1 ? "dropdown has" : "dropdowns have"} no label in the code.`,
-    impact: "People can't tell what they're choosing. Errors and dropped forms follow.",
+    impact: "People can't tell what they are choosing, so they choose wrongly or leave the form.",
   },
   "document-title": {
     plain: "The page has no title",
@@ -349,26 +349,26 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "meta-viewport": {
     plain: "Zooming is blocked",
     found: () => `The page blocks zooming, so anyone who needs to enlarge it on a phone can't.`,
-    impact: "People who need bigger text can't get it. On a phone, they leave.",
+    impact: "People who need bigger text can't get it.",
   },
   "meta-viewport-large": {
     plain: "Zoom limited to a fixed level",
     found: () =>
       `Zooming works, but the page caps it below 500%.`,
     impact:
-      "Milder than blocking zoom outright, and it fails the same people. Anyone who needs very large text gets to the cap and no further.",
+      "It is milder than blocking zoom, and it fails the same people. Anyone who needs very large text gets to the cap and no further.",
   },
   "frame-title": {
     plain: "An embedded frame has no title",
     found: (n) =>
       `${n} embedded ${n === 1 ? "frame has" : "frames have"} no title, so ${n === 1 ? "it is" : "they are"} announced only as "frame".`,
-    impact: "Screen reader users can't tell what's in it, or whether it's worth their time.",
+    impact: "Screen reader users can't tell what is in it.",
   },
   "duplicate-id-active": {
     plain: "Two controls share one code id",
     found: (n) =>
       `${n} ${n === 1 ? "id is" : "ids are"} used more than once on controls, so labels and references can point at the wrong element.`,
-    impact: "Screen readers get confused and the wrong thing responds to a click.",
+    impact: "Screen readers can read the wrong label, and the wrong element can respond to a click.",
   },
   list: {
     plain: "A list not coded as one",
@@ -380,7 +380,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "List items outside any list",
     found: (n) =>
       `${n} list ${n === 1 ? "item sits" : "items sit"} outside any list. A screen reader never announces how many there are, or where the group starts.`,
-    impact: "Screen reader users lose the grouping, so the content stops making sense.",
+    impact: "Screen reader users are not told that the items belong together.",
   },
   "aria-required-attr": {
     plain: "A control missing a required state",
@@ -392,14 +392,14 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Hidden items still catch keyboard focus",
     found: (n) =>
       `${n} ${n === 1 ? "element is" : "elements are"} hidden from screen readers while still reachable by keyboard.`,
-    impact: "People tabbing through land on something their screen reader won't read. The page feels broken.",
+    impact: "People tabbing through land on something their screen reader won't read.",
   },
   "aria-dialog-name": {
     plain: "A pop-up with no name",
     found: (n) =>
       `${n} ${n === 1 ? "pop-up has" : "pop-ups have"} nothing naming ${n === 1 ? "it" : "them"}, so ${n === 1 ? "it is" : "they are"} announced as "dialog" and nothing else.`,
     impact:
-      "Something has taken over the screen and there is no way to hear what it is.",
+      "A pop-up covers the page, and screen reader users can't hear what it is.",
   },
   "nested-interactive": {
     plain: "A control nested inside another",
@@ -444,7 +444,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   // Keyboard Trap, 2.1.1 Keyboard) — from real Tab presses during the scan.
   "keyboard-mouse-only": {
     research:
-      "Decades of usability research, much of it from the Nielsen Norman Group, keeps reaching one conclusion. Keyboard access serves power users as much as people who can't hold a mouse.",
+      "The Nielsen Norman Group has studied this for decades. Keyboard access serves power users as much as people who can't hold a mouse.",
     // "Something on the page" was hedging about a thing we had measured. The
     // scan watched this element take a click handler and then watched Tab
     // never reach it, so it is a control — that is what a control is — and
@@ -461,7 +461,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "readability-dense-prose": {
     plain: "The writing needs university-level reading",
     impact:
-      "This change helps more visitors than any other in this report. It helps people with cognitive disabilities and anyone reading in a second language. GOV.UK writes for a reading age of about nine.",
+      "Plain writing helps people with cognitive disabilities and anyone reading in a second language. GOV.UK writes for a reading age of about nine.",
   },
   "typo-leading-for-measure": {
     plain: "Lines set too close together",
@@ -558,27 +558,27 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "component-required-cue": {
     plain: "Required fields not visibly marked",
     impact:
-      "Nobody knows a field was required until the form rejects them. Sign-ups fail.",
+      "People find out a field was required only when the form rejects them.",
   },
   "component-submit-clarity": {
     plain: "No clearly labelled submit button",
     impact:
-      "A button that says only \"Go\" or shows only an icon leaves people unsure how to finish. Some forms have no button. Either way, people don't finish.",
+      "A button that says only \"Go\" or shows only an icon leaves people unsure how to finish. Some forms have no button.",
   },
   "component-table-no-headers": {
     plain: "A table with no header cells",
     impact:
-      "A screen reader reads every cell as a bare value with no column or row name attached. The numbers and words in the table lose their meaning for a listener.",
+      "A screen reader reads every cell as a bare value with no column or row name attached. A listener hears the numbers and words without knowing what they refer to.",
   },
   "component-nav-labels": {
     plain: "Navigation menus with no names",
     impact:
-      "Screen reader users hear \"navigation… navigation…\" with no way to tell the main menu from the footer links. Getting around the site becomes guesswork.",
+      "Screen reader users hear \"navigation… navigation…\" with no way to tell the main menu from the footer links.",
   },
   "component-skip-link": {
     plain: "No \"skip to content\" link",
     impact:
-      "Keyboard users tab through the entire menu on every page. Dozens of extra presses each visit.",
+      "Keyboard users tab through the entire menu on every page. That can be dozens of extra presses on each visit.",
   },
 
   // Mobile-only issues from the phone-width render pass.
@@ -606,12 +606,12 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "mobile-horizontal-scroll": {
     plain: "The page scrolls sideways on phones",
     impact:
-      "Most visitors are on phones. Swiping sideways to read each line makes them leave.",
+      "Most visitors are on phones. Many leave when they have to swipe sideways to read each line.",
   },
   "mobile-tap-target": {
     plain: "Tap targets too small",
     impact:
-      "People miss the control and have to tap again. It is hardest with bigger fingers or shaky hands. It costs sales.",
+      "People miss the control and have to tap again. It is hardest with bigger fingers or shaky hands.",
   },
 
   // Text resizing — WCAG 1.4.4 / 1.4.12, measured by actually applying the
@@ -624,12 +624,12 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "text-zoom-clipped": {
     plain: "Text clipped at larger sizes",
     impact:
-      "A bigger font size is the commonest fix for weak eyesight, far more common than screen readers. The boxes stay put, so the words vanish.",
+      "A bigger font size is the commonest fix for weak eyesight, far more common than screen readers. The boxes keep their size, so the words are cut off.",
   },
   "text-zoom-horizontal-scroll": {
     plain: "Enlarged text scrolls sideways",
     impact:
-      "Every line forces the reader sideways. That's exhausting, and most people give up.",
+      "The reader has to scroll sideways on every line, which is tiring.",
   },
 
   // Dark patterns — manipulative marketing/UX. These don't affect the
@@ -669,7 +669,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dialog-close-unlabeled": {
     plain: "Close button with no label",
     impact:
-      "Screen reader users hear only \"button\" and can't tell how to close the pop-up. It traps them, and many leave.",
+      "Screen reader users hear only \"button\" and can't tell how to close the pop-up. They may not be able to close it.",
   },
   "dialog-keyboard-trap": {
     plain: "Keyboard users can't leave a pop-up",
@@ -704,14 +704,14 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dialog-missing-name": {
     plain: "Pop-up doesn't say what it's for",
     impact:
-      "When it opens, a screen reader says only \"dialog\". The visitor has no idea what it's asking or why.",
+      "When it opens, a screen reader says only \"dialog\". The visitor can't tell what it is asking or why.",
   },
 
   // Raw-HTML markup validation.
   "markup-validation": {
     plain: "Invalid HTML in the page",
     impact:
-      "Browsers quietly guess how to fix it, and each one guesses differently. The page may not work the way it was designed to.",
+      "Each browser repairs it in its own way, so the page may not work as designed.",
   },
 
   // Motion/animation checks (WCAG 2.2.2 Pause, Stop, Hide).
@@ -723,12 +723,12 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "motion-autoplay-media": {
     plain: "Media plays by itself",
     impact:
-      "Nobody can stop it. It's disorienting, and it drowns out screen readers.",
+      "Nobody can stop it. It is disorienting, and it plays over the screen reader.",
   },
   "motion-infinite-no-reduced-motion": {
     plain: "Animation ignores reduced-motion settings",
     impact:
-      "Perpetual movement pulls attention away from the content. For people with balance disorders it can bring on dizziness or nausea.",
+      "Constant movement draws attention away from the content. For people with balance disorders it can bring on dizziness or nausea.",
   },
 
   // Micro-typography checks, grounded in Jost Hochuli's "Detail in
@@ -767,7 +767,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "typo-typeface-count": {
     plain: "Too many typefaces",
-    impact: "More than two or three typefaces looks cluttered and makes the page feel less trustworthy.",
+    impact: "More than two or three typefaces makes the page look cluttered.",
   },
 
   // Readability / neurodiversity checks — grounded in GOV.UK's accessibility
@@ -790,7 +790,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "typo-thin-weight": {
     plain: "Body text in hairline weight",
     impact:
-      "Thin strokes fade on cheap screens and in sunlight, and weak eyesight loses them first, even when contrast passes.",
+      "Thin strokes fade on cheap screens and in sunlight, even when contrast passes. People with weak eyesight miss them first.",
   },
   "activation-stale-state": {
     plain: "A control announces its old state",
@@ -824,7 +824,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "color-contrast-dark": {
     plain: "Text too faint in dark mode",
-    impact: "People who set their device to dark mode, often against glare or tired eyes, get the faint version. The light theme passing says nothing about this one.",
+    impact: "People who set their device to dark mode, often against glare or tired eyes, get the faint version. A pass in the light theme does not cover the dark one.",
   },
   "nav-order-inconsistent": {
     plain: "The menu changes its order",
@@ -1039,7 +1039,8 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Put a little space between buttons and links, so a thumb can't hit two at once.",
   "consent-blocks-reader": [
     "Move keyboard focus into the banner when it opens, and keep it there until a choice is made.",
-    "That is what justifies hiding the page. Or stop hiding it: a bottom banner needs none of this.",
+    "Only then may the page behind it be hidden.",
+    "Or stop hiding the page: a banner at the bottom does not need it.",
   ],
   "mobile-sticky-coverage": [
     "Shrink the bars pinned to the top and bottom on phones.",
