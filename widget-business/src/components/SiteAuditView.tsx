@@ -49,7 +49,7 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
         <h2 className="a11y-section-title" id="a11y-audit-head-heading" data-nav-label={t("Site audit")}>{t("Site audit")}</h2>
         <p className="a11y-section-desc">
           {checkedSentence(audit.pagesScanned, audit.pagesFailed)}{" "}
-          {t("We pick the pages that matter most: contact, booking and shop before blog posts.")}
+          {t("Contact, booking and shop pages are checked before blog posts.")}
         </p>
 
         <div className="a11y-conf-tiles">

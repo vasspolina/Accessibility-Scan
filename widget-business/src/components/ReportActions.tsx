@@ -33,7 +33,7 @@ const RESULT_MESSAGE: Record<EmailReportResult, string> = {
   sent: "Sent. Check your inbox. It may take a minute.",
   not_configured: "Email isn't set up on this scanner yet. Save as PDF instead.",
   rejected: "That address was refused. Check it and try again.",
-  failed: "The report couldn't be sent just now. Please try again shortly.",
+  failed: "The report couldn't be sent. Please try again shortly.",
 };
 
 export function ReportActions({
