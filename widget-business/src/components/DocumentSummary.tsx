@@ -17,7 +17,7 @@ function verdict(report: AccessibilityReport): { line: string; tone: "bad" | "wa
   const rules = new Set(report.findings.map((f) => f.ruleId));
   if (rules.has("pdf-scanned-image")) {
     return {
-      line: t("This document is a picture of text. Screen readers get nothing from it."),
+      line: t("This document is a picture of text. Screen readers can't read it."),
       tone: "bad",
     };
   }
