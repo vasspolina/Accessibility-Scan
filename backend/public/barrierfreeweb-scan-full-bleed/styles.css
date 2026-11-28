@@ -2185,3 +2185,38 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 @media (forced-colors: active) {
   .band { border-image: none; border-block: 1px solid CanvasText; }
 }
+
+/* A statement between two sections (user's instruction, 28 Nov 2026,
+   "add one more qwote like this in betwen some content raws"): it stands
+   as far under the section before it as the next section stands under it. */
+.cols + .cols.cols--statement { margin-top: var(--s12); }
+@media (max-width: 671px) { .cols + .cols.cols--statement { margin-top: var(--s10); } }
+
+/* The side notes in three settings in turn (user's instruction, 28 Nov
+   2026, "make it sometimes inverted colors and sometimes just outline
+   with yellow highlight", on a violet note with its link on the pale
+   yellow). By the section's place among its siblings: one in three keeps
+   the violet with the yellow link; one is the pair turned round, the pale
+   yellow #fff5c2 with black words (19.1:1) and its link on the violet
+   with white words (7.6:1); one is an outline only, a 1px line in the
+   page's ink, the page's own words, the link on the pale yellow with
+   black words in both themes. A button in a note follows its setting.
+   Statements, the EAA card and the offers are not notes and are left. */
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) {
+  --ink: #000; --focus: #000; background: #fff5c2; color: #000;
+}
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) > :nth-child(n) { color: #000; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) a:not(.btn) { background: #5226e6; color: #fff; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) a:not(.btn):hover { background: #000; color: #fff; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) a:focus-visible { outline-color: #000; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) .btn { border-color: #5226e6; background: #5226e6; color: #fff; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n + 2) > .card:not(:has(> .offer)) .btn:is(:hover, :focus-visible) { border-color: #000; background: #000; color: #fff; }
+
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) {
+  --ink: inherit; --focus: inherit; border: 1px solid var(--ink); background: none; color: var(--ink);
+}
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) > :nth-child(n) { color: var(--ink); }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) a:not(.btn) { background: #fff5c2; color: #000; }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) a:focus-visible { outline-color: var(--focus); }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) .btn { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) .btn:is(:hover, :focus-visible) { border-color: #fff5c2; background: #fff5c2; color: #000; }
