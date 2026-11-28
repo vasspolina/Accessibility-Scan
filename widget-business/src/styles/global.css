@@ -13503,8 +13503,8 @@
 }
 :where(.a11y-widget-biz .a11y-chat-blockbody > .a11y-chat-stale) {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 0 var(--cds-spacing-05);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 var(--cds-grid-gutter);
   align-items: baseline;
   margin: 0;
   padding: var(--cds-spacing-04) 0;
