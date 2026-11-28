@@ -393,3 +393,95 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   btn.hidden = false;
   label();
 })();
+
+// The scanner in a full-window panel (user's instruction, 28 Nov 2026,
+// "make scan chat load like this"). A link to the scanner (demo.html)
+// opens it over the page instead of leaving it: a dark sheet grows from
+// the link's own place to the window, less a margin, and the scanner
+// loads inside it under a bar with Close. Close, Escape and the browser's
+// own dialog handling shut it; the sheet goes back to the link and focus
+// returns there. The scanner's page may only be framed by its own origin
+// (frame-ancestors 'self'), so the frame takes the copy beside this site
+// and the links are left alone where there is none. A modified click
+// (new tab, new window) and a page without script still follow the link.
+(() => {
+  const links = [...document.querySelectorAll('a[href$="/demo.html"]')];
+  if (!links.length || !window.HTMLDialogElement) return;
+  const src = new URL("../demo.html", location.href).href;
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(0.65, 0, 0.2, 1)";
+  const TIME = 900;
+
+  const bind = () => {
+    const dialog = document.createElement("dialog");
+    dialog.className = "scanpanel";
+    dialog.setAttribute("aria-labelledby", "scanpanel-title");
+    dialog.innerHTML = `<div class="scanpanel__sheet">
+  <div class="scanpanel__bar">
+    <h2 class="scanpanel__title" id="scanpanel-title">Accessibility scan</h2>
+    <button type="button" class="scanpanel__close">Close<span class="scanpanel__x" aria-hidden="true"></span></button>
+  </div>
+  <div class="scanpanel__body">
+    <p class="scanpanel__wait">Loading the scanner…</p>
+    <iframe class="scanpanel__frame" title="Accessibility scan" allow="clipboard-write; microphone"></iframe>
+  </div>
+</div>`;
+    document.body.append(dialog);
+    const sheet = dialog.querySelector(".scanpanel__sheet");
+    const frame = dialog.querySelector("iframe");
+    const inner = [dialog.querySelector(".scanpanel__bar"), dialog.querySelector(".scanpanel__body")];
+    let from = null;
+    let moving = false;
+
+    // The link's box as an inset of the sheet's box, for clip-path.
+    const start = () => {
+      const s = sheet.getBoundingClientRect();
+      const r = from && from.getBoundingClientRect();
+      if (!r || !r.width || r.bottom < 0 || r.top > innerHeight) return "inset(45% 45% 45% 45% round 12px)";
+      const px = (n) => Math.max(0, Math.round(n)) + "px";
+      return `inset(${px(r.top - s.top)} ${px(s.right - r.right)} ${px(s.bottom - r.bottom)} ${px(r.left - s.left)} round 12px)`;
+    };
+    const run = (opening) => {
+      if (reduce() || !sheet.animate) return Promise.resolve();
+      const clip = [start(), "inset(0px 0px 0px 0px round 12px)"];
+      const fade = [0, 1];
+      const opts = { duration: TIME, easing: EASE, fill: "both" };
+      const dir = opening ? "normal" : "reverse";
+      const all = [
+        sheet.animate({ clipPath: clip }, { ...opts, direction: dir }),
+        dialog.animate({ opacity: fade }, { ...opts, direction: dir, pseudoElement: "::backdrop" }),
+        ...inner.map((el) => el.animate({ opacity: [0, 0, 1], offset: [0, 0.55, 1] }, { ...opts, easing: "linear", direction: dir })),
+      ];
+      return Promise.all(all.map((a) => a.finished)).then(() => { if (opening) all.forEach((a) => a.cancel()); return all; }, () => all);
+    };
+
+    const open = (link) => {
+      if (dialog.open || moving) return;
+      from = link;
+      if (!frame.getAttribute("src")) frame.src = src;
+      dialog.showModal();
+      moving = true;
+      run(true).then(() => { moving = false; });
+    };
+    const close = () => {
+      if (!dialog.open || moving) return;
+      moving = true;
+      run(false).then((all) => {
+        dialog.close();
+        if (from) from.focus({ preventScroll: true });
+        if (all) all.forEach((a) => a.cancel());
+        moving = false;
+      });
+    };
+
+    dialog.querySelector(".scanpanel__close").addEventListener("click", close);
+    dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+    links.forEach((link) => link.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(link);
+    }));
+  };
+
+  fetch(src, { method: "HEAD" }).then((r) => { if (r.ok) bind(); }).catch(() => {});
+})();
