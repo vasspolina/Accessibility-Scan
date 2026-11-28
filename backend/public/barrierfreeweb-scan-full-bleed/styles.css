@@ -2299,3 +2299,20 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
 @media (forced-colors: active) {
   .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) { border: 1px solid CanvasText; }
 }
+
+/* The EAA statement's audit row on a yellow band, no line (user's
+   instruction, 28 Nov 2026, "add yellow bacground to this band and delete
+   the line"): the notes' pale yellow #fff5c2 edge to edge behind the row
+   in both themes, its hairline gone, 16px above and below the words; the
+   label black, the link #555 (6.9:1 on the yellow), black on hover and
+   focus. The colour is a real background-color as well as the border
+   image, so a contrast check reads the words against the yellow. */
+.cols.cols--eaa > .card > .action:nth-child(n) {
+  --ink: #000; --link-grey: #555; --focus: #000;
+  padding-block: var(--s05); border: 0; background-color: #fff5c2; color: #000;
+  border-image: conic-gradient(#fff5c2 0 0) fill 0 / 0 / 0 100vw;
+}
+.cols.cols--eaa .action .btn:focus-visible { outline-color: #000; }
+@media (forced-colors: active) {
+  .cols.cols--eaa > .card > .action:nth-child(n) { border-image: none; border-block: 1px solid CanvasText; }
+}
