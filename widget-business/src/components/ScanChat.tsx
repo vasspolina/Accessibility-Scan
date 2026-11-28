@@ -110,6 +110,11 @@ type Turn =
       marks?: Mark[];
       searching?: string | null;
       sources?: ChatSource[];
+      /** A reply that failed: the error line, with Try again under it while
+       *  it is the last turn. */
+      failed?: boolean;
+      /** A reply cut off by Stop: what had arrived, with Try again under it. */
+      stopped?: boolean;
       /** Pictures the reader attached to this message; never stored in the
        *  archive (settleTurn). */
       images?: ChatImage[];
@@ -684,6 +689,13 @@ export function ScanChat({
   const focusBlock = useRef<number | null>(null);
   // The conversation in the API's shape. Append-only — see chatClient.
   const history = useRef<ChatMessage[]>([]);
+  /** Stop, as in Claude's chat: aborts the reply streaming in. */
+  const stopRef = useRef<AbortController | null>(null);
+  /** The last question sent, for Try again under a reply that failed. */
+  const lastAsk = useRef<{ text: string; images: ChatImage[]; source?: ChatSource } | null>(null);
+  /** Whether the reader is at the foot of the page: a streaming reply is
+   *  followed down only then, so scrolling up to read stays put. */
+  const atBottom = useRef(true);
   // Once the server says it has no assistant, stop asking it every turn.
   const assistantDown = useRef(false);
   // Which result the assistant has already been given, so a scan started
@@ -759,6 +771,22 @@ export function ScanChat({
     if (target.el && target.el.isConnected) target.el.focus({ preventScroll: true });
     else focusInput();
   }
+
+  // A reply streaming in is followed down, as in Claude's chat, while the
+  // reader is at the foot of the page; scrolled up to read, it stays put.
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      atBottom.current = window.innerHeight + window.scrollY >= doc.scrollHeight - 120;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const followDown = () =>
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" as ScrollBehavior });
+  useEffect(() => {
+    if (atBottom.current && turns.some((x) => x.who === "checker" && x.streaming)) followDown();
+  }, [turns]);
 
   // Keeps the thread on screen in the panel. A new conversation gets its
   // row the moment its first question is asked, streaming or not, so the
@@ -1007,6 +1035,8 @@ export function ScanChat({
     add({ id: turnId, who: "checker", text: "", streaming: true });
     setAnnouncement(t("Thinking…"));
 
+    const controller = new AbortController();
+    stopRef.current = controller;
     const result = await sendChatTurn(apiBase, messages, {
       onDelta: (delta) => {
         const now = Date.now();
@@ -1030,6 +1060,8 @@ export function ScanChat({
         // shown, not announced, so the reader is not read two lines.
         if (query === null) setAnnouncement(t("Searching the web…"));
       },
+    }, controller.signal).finally(() => {
+      if (stopRef.current === controller) stopRef.current = null;
     });
 
     // An empty reply (end_turn with no content, most often right after a
@@ -1219,6 +1251,7 @@ export function ScanChat({
   // would fill in (lib/chatSuggest).
   const lastTurn = turns[turns.length - 1];
   const lastReplyId = lastTurn && lastTurn.who === "checker" ? lastTurn.id : null;
+  const replying = turns.some((x) => x.who === "checker" && x.streaming);
   const confirmAddress =
     lastTurn && lastTurn.who === "checker" && !lastTurn.streaming && lastTurn.text ? addressToConfirm(lastTurn.text) : null;
   const allPrompts = OPENING_PROMPTS.flatMap((g) => g.prompts.map((q) => t(q)));
@@ -1307,11 +1340,15 @@ export function ScanChat({
 
   /** One message from the reader, typed or picked from the opening prompts:
    *  both go the same way, so a prompt is exactly what typing it would be. */
-  async function ask(text: string, source?: ChatSource, images: ChatImage[] = []) {
+  async function ask(text: string, source?: ChatSource, images: ChatImage[] = [], again = false) {
     if ((!text && !images.length) || busy || loading) return;
     // A new question moves the conversation on; there is nowhere to go back to.
     setBackTo(null);
-    add({ id: nextId++, who: "you", text, ...(images.length ? { images } : {}) });
+    // Try again sends the same question: its line is already in the thread.
+    if (!again) add({ id: nextId++, who: "you", text, ...(images.length ? { images } : {}) });
+    lastAsk.current = { text, images, source };
+    atBottom.current = true;
+    followDown();
     focusInput();
 
     if (text.startsWith("/") && !images.length) {
@@ -1363,13 +1400,19 @@ export function ScanChat({
         });
       }
       const before = history.current;
+      // Pictures before the words, the order the model reads best.
+      const sent = appendUser(before, [...blocks, ...images.map(imageBlock), ...(text ? [{ type: "text", text }] : [])]);
       try {
-        // Pictures before the words, the order the model reads best.
-        await assistantTurn(
-          appendUser(before, [...blocks, ...images.map(imageBlock), ...(text ? [{ type: "text", text }] : [])]),
-          source
-        );
+        await assistantTurn(sent, source);
       } catch (err) {
+        // Stopped by the reader: the words so far stay, as in Claude's chat.
+        // The question stays in the history, so the next message joins it
+        // and the assistant still knows what was asked.
+        if (isAbort(err)) {
+          if (history.current === before) history.current = sent;
+          settleStopped();
+          return;
+        }
         // "No assistant" only when nothing of this turn reached one. After a
         // turn was committed — the reply after a scan — a failure is a
         // dropped connection: the history already ends in the scan's
@@ -1392,7 +1435,7 @@ export function ScanChat({
         const message = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
         setAll(
           turnsRef.current.map((x) =>
-            x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false } : x
+            x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false, failed: true } : x
           )
         );
         setAnnouncement(message);
@@ -1401,6 +1444,73 @@ export function ScanChat({
       setBusy(false);
       returnFocus();
     }
+  }
+
+  function isAbort(err: unknown) {
+    return err instanceof DOMException && err.name === "AbortError";
+  }
+
+  /** The reply cut off by Stop: what had arrived stays; an empty one goes. */
+  function settleStopped() {
+    setAll(
+      turnsRef.current.flatMap((x) =>
+        x.who === "checker" && x.streaming
+          ? x.text.trim()
+            ? [{ ...x, streaming: false, searching: undefined, marks: undefined, stopped: true }]
+            : []
+          : [x]
+      )
+    );
+    setAnnouncement(t("Reply stopped."));
+  }
+
+  function stopReply() {
+    stopRef.current?.abort();
+  }
+
+  /** Try again under a failed reply: the failed line goes, and the same
+   *  question is sent again. */
+  function retryFailed() {
+    const last = lastAsk.current;
+    if (!last || busy || loading) return;
+    setAll(turnsRef.current.filter((x) => !(x.who === "checker" && x.failed)));
+    void ask(last.text, last.source, last.images, true);
+  }
+
+  /** Try again under the last answer: it is answered afresh from the same
+   *  question, as Claude's chat does. Only a plain last answer: the history
+   *  must end on it and it must be the thread's last turn. */
+  function redoLastAnswer() {
+    if (busy || loading || assistantDown.current) return false;
+    const lastTurn = turnsRef.current[turnsRef.current.length - 1];
+    // A stopped reply never reached the history, which ends on its question.
+    const before =
+      lastTurn && lastTurn.who === "checker" && lastTurn.stopped ? history.current : beforeLastAnswer(history.current);
+    if (!before) return false;
+    if (!lastTurn || lastTurn.who !== "checker" || lastTurn.streaming || !lastTurn.text.trim()) return false;
+    setAll(turnsRef.current.slice(0, -1));
+    setBusy(true);
+    void (async () => {
+      try {
+        await assistantTurn(before);
+      } catch (err) {
+        // The question stays in the history, so the next message carries it.
+        history.current = before;
+        if (isAbort(err)) {
+          settleStopped();
+          return;
+        }
+        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
+        setAll(
+          turnsRef.current.map((x) => (x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false } : x))
+        );
+        setAnnouncement(message);
+      } finally {
+        setBusy(false);
+        returnFocus();
+      }
+    })();
+    return true;
   }
 
   /** A switch of language re-answers the latest reply in the new one (user's
@@ -1428,6 +1538,10 @@ export function ScanChat({
       } catch (err) {
         // The question stays in the history, so the next message carries it.
         history.current = before;
+        if (isAbort(err)) {
+          settleStopped();
+          return;
+        }
         const message = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
         setAll(
           turnsRef.current.map((x) => (x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false } : x))
@@ -2216,6 +2330,40 @@ export function ScanChat({
                           ))}
                         </p>
                       )}
+                      {/* Under a finished reply, as in Claude's chat: Copy, and
+                          Try again on the last one; a failed reply offers
+                          Try again only. */}
+                      {!turn.streaming && turn.text && (turn.failed ? turn.id === lastReplyId && lastAsk.current : true) && (
+                        <p className="a11y-chat-actions">
+                          {turn.failed ? (
+                            <Button variant="ghost" disabled={busy || loading} onClick={retryFailed}>
+                              {t("Try again")}
+                            </Button>
+                          ) : (
+                            <>
+                              <Button
+                                variant="ghost"
+                                onClick={async () => {
+                                  try {
+                                    await navigator.clipboard.writeText(turn.text.replace(SENTINELS, ""));
+                                    setCopiedId(turn.id);
+                                    setAnnouncement(t("Copied to clipboard"));
+                                  } catch {
+                                    /* clipboard refused: nothing copied, nothing claimed */
+                                  }
+                                }}
+                              >
+                                {copiedId === turn.id ? t("Copied") : t("Copy")} <Icon name="copy" />
+                              </Button>
+                              {turn.id === lastReplyId && (turn.stopped || beforeLastAnswer(history.current)) && (
+                                <Button variant="ghost" disabled={busy || loading} onClick={() => void redoLastAnswer()}>
+                                  {t("Try again")}
+                                </Button>
+                              )}
+                            </>
+                          )}
+                        </p>
+                      )}
                     </>
                   ) : (
                     <>
@@ -2289,6 +2437,11 @@ export function ScanChat({
                     el.style.height = el.scrollHeight + "px";
                     el.setSelectionRange(el.value.length, el.value.length);
                   });
+                  return;
+                }
+                if (e.key === "Escape" && replying) {
+                  e.preventDefault();
+                  stopReply();
                   return;
                 }
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -2374,12 +2527,21 @@ export function ScanChat({
                   <span className="a11y-chat-tabhint-text">{smarten(suggestion, getLang())}</span>
                 </p>
               )}
-              <Button type="submit" variant="primary" disabled={busy || loading || (!draft.trim() && !attached.length)}>
-                {/* On a phone the word is clipped and the arrow drawn: the
-                    button keeps "Send" as its name. */}
-                <span className="a11y-chat-send-word">{t("Send")}</span>
-                <Icon name="arrow--up" size={22} className="a11y-chat-send-icon" />
-              </Button>
+              {/* While a reply streams in, Send is Stop, as in Claude's chat
+                  (Escape in the box does the same). */}
+              {replying ? (
+                <Button type="button" variant="primary" onClick={stopReply}>
+                  <span className="a11y-chat-send-word">{t("Stop")}</span>
+                  <Icon name="stop--filled--alt" size={22} className="a11y-chat-send-icon" />
+                </Button>
+              ) : (
+                <Button type="submit" variant="primary" disabled={busy || loading || (!draft.trim() && !attached.length)}>
+                  {/* On a phone the word is clipped and the arrow drawn: the
+                      button keeps "Send" as its name. */}
+                  <span className="a11y-chat-send-word">{t("Send")}</span>
+                  <Icon name="arrow--up" size={22} className="a11y-chat-send-icon" />
+                </Button>
+              )}
             </div>
           </div>
           {/* The report's sections, under the box in the sticky dock, so
