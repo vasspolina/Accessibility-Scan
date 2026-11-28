@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import type { AccessibilityFinding } from "../api/scanClient";
 import { FindingGroup, FindingDetails } from "./FindingGroup";
 import { groupFindings } from "./FindingsList";
@@ -51,8 +51,7 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
         id="a11y-notes-heading"
         data-nav-label={t("Notes on the design")}
       >
-        {t("Notes on the design")}{" "}
-        <span className="a11y-section-count a11y-count-dot">{groups.length}</span>
+        {countTitle(groups.length, "The scan has 1 note on the design", "The scan has {count} notes on the design")}
       </h2>
       {/* The lead used to be three clipped thoughts with no throughline —
           "remarks rather than faults", "judgement rather than measurement" —
