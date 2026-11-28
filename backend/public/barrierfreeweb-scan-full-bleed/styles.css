@@ -2220,3 +2220,12 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) a:focus-visible { outline-color: var(--focus); }
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) .btn { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(3n) > .card:not(:has(> .offer)) .btn:is(:hover, :focus-visible) { border-color: #fff5c2; background: #fff5c2; color: #000; }
+
+/* The home page's opening title in Jokker's thinnest again (user's
+   instruction, 28 Nov 2026, "this can go in joker thin", on "We're a
+   design studio in Berlin…" in the serif): wght 100, tracking 0, its
+   size, leading and place unchanged. The other pages' titles stay in the
+   serif. */
+main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0; letter-spacing: 0;
+}
