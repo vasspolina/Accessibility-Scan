@@ -755,7 +755,7 @@ export function App({
               title="Misleading design"
               heading={countTitle(findingsByCategory.darkPattern.length, "1 part of the design misleads people", "{count} parts of the design mislead people")}
               description={t(
-                "Where your site nudges people instead of letting them choose."
+                "Design that makes one choice easier than the others, such as a cookie banner with no way to refuse."
               )}
               variant="redflag"
               findings={findingsByCategory.darkPattern}
