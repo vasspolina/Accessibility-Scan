@@ -2104,3 +2104,10 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
    as written, with the letter spacing capitals needed taken off. */
 *, *::before, *::after { text-transform: none !important; }
 .text h3, .foot__label, .scanpanel__close { letter-spacing: 0; }
+
+/* More room under an opened offer's title (user's instruction, 28 Nov
+   2026, "add more under brand development", "like 50 px"): the two
+   hairlines stand 48px under the row, where they stood 8px; 24px on a
+   phone. */
+.acc .acc__panel { padding-top: var(--s09); }
+@media (max-width: 671px) { .acc .acc__panel { padding-top: var(--s06); } }
