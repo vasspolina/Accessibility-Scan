@@ -2151,6 +2151,9 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 .band + .request { margin-bottom: var(--s12); }
 .band__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; }
 .band__row + .band__row { margin-top: var(--s12); padding-top: var(--s05); border-top: 1px solid #b9a8ff; }
+/* The form's title and its sentence are the text size, 24px, not the
+   call-outs' (user's instruction, 28 Nov 2026, "make this font smaller"). */
+.band__row + .band__row { font-size: 24px; line-height: 1.2; letter-spacing: 0; }
 .band :is(h2, h3, p) { margin: 0; max-width: none; color: inherit; font: inherit; letter-spacing: inherit; text-wrap: pretty; }
 .band p a {
   color: #fff; background: none; border-radius: 0; padding: 0;
@@ -2178,7 +2181,7 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 @media (max-width: 671px) {
   .band { margin: var(--s10) 0; padding-bottom: var(--s10); font-size: 24px; letter-spacing: 0; }
   .band__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s06); }
-  .band__row + .band__row { margin-top: var(--s10); }
+  .band__row + .band__row { margin-top: var(--s10); font-size: 18px; }
   .band__form { margin-top: var(--s07); max-width: none; }
   .band__input, .band__btn { font-size: 16px; }
 }
