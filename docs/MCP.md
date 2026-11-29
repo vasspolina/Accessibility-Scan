@@ -43,7 +43,7 @@ review available. Without it scans still run.
 
 | Tool | What it does |
 | --- | --- |
-| `scan_page` | Scans one page. Returns the score, how many WCAG 2.1 A/AA criteria fail, and each finding with its element, markup, rule, criterion, EN 301 549 clause and fix. |
+| `scan_page` | Scans one page. Returns the score, how many WCAG 2.1 A/AA criteria fail, and each finding with its element, markup, rule, criterion, EN 301 549 clause and fix. It also names the manual checks written for the page, with the first one's steps; `manualChecks: true` adds every check in full. |
 | `scan_site` | Scans several pages, from a sitemap or a list (5 by default, 25 at most), one at a time. Returns each page's findings and the rules that fail on every page. |
 
 A scan takes 15 to 60 seconds for each page.
