@@ -32,7 +32,7 @@ function row(r) {
     case "li":
       return `<li class="row">${esc(r.t)}</li>`;
     case "kv":
-      return `<div class="row kv"><span class="term">${esc(r.term)}</span><span class="sep" aria-hidden="true">${esc(r.sep)}</span><span class="def">${r.html ?? esc(r.def)}</span></div>`;
+      return `<div class="row kv"><span class="term">${r.termHtml ?? esc(r.term)}</span><span class="sep" aria-hidden="true">${esc(r.sep)}</span><span class="def">${r.html ?? esc(r.def)}</span></div>`;
     case "more":
       return `<li class="row more"><span>${esc(r.t)}</span><a class="tag" href="${r.href}" aria-label="Learn more: ${esc(r.t)}">Learn more</a></li>`;
     case "cta":
@@ -282,8 +282,9 @@ pages.push({
       p("With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive."),
     ], { h1: true }),
     sheet("Our team", [
-      kv("Liza Gavrova", " — ", "Co-Founder & Managing Director"),
-      kv("Polina Vasilieva", " — ", "Co-Founder & Designer"),
+      { ...kv("Ernest A. Bryant III", " — ", "Runs accessibility testing and audits on client projects."), termHtml: `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>` },
+      { ...kv("Irina Morozova", " — ", "Shapes content strategy and plain, accessible copy."), termHtml: `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>` },
+      { ...kv("Polina Vasilieva", " — ", "Co-Founder & Designer: leads design and accessible interfaces."), termHtml: `<a href="https://www.linkedin.com/in/polina-vasilyeva-265aa031/">Polina Vasilieva</a>` },
     ]),
     sheet("Background", [
       p("Our practice sits between language, design, and technology."),
