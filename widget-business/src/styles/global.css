@@ -2346,7 +2346,6 @@
 
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-box > textarea)::placeholder {
-  color: #6f6f6f;
   opacity: 1;
 }
 :where(.a11y-widget-biz .a11y-chat-alt) {
@@ -2571,13 +2570,8 @@
     gap: 0;
   }
 }
-:where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box > textarea)::placeholder {
-  color: #a8a8a8;
-}
-@media (prefers-color-scheme: dark) {
-  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-chat-box > textarea)::placeholder {
-    color: #a8a8a8;
-  }
+:where(.a11y-widget-biz .a11y-chat-box textarea)::placeholder {
+  color: #6f6f6f;
 }
 
 /* ── Designer and developer list, design notes, continued ── */
@@ -4492,43 +4486,6 @@
   line-height: 1.1;
 }
 
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-fd .a11y-pro-block) {
-  margin: 0 0 var(--cds-spacing-07);
-  padding: var(--cds-spacing-05) 0;
-  border-block: 1px solid var(--ink);
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-weight: 400;
-  font-size: inherit;
-  line-height: 1.1;
-  letter-spacing: inherit;
-}
-:where(.a11y-widget-biz .a11y-fd .a11y-pro-line) {
-  margin: 0;
-  padding-inline-start: 288px;
-  text-indent: -9em;
-  overflow-wrap: anywhere;
-}
-@container a11y-fd (max-width: 640px) {
-  :where(.a11y-widget-biz .a11y-fd .a11y-pro-line) {
-    padding-inline-start: 0;
-    text-indent: 0;
-  }
-}
-:where(.a11y-widget-biz .a11y-hist-cols) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cds-spacing-09);
-}
-:where(.a11y-widget-biz .a11y-stmt-step-head) {
-  display: flex;
-  align-items: center;
-  gap: var(--cds-spacing-05);
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send-word) {
-  grid-area: 1 / 1;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat .a11y-chat-box-start) {
@@ -4785,6 +4742,43 @@
 :where(.a11y-widget-biz .a11y-next-count) {
   max-width: 100%;
   overflow-wrap: break-word;
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-fd .a11y-pro-block) {
+  margin: 0 0 var(--cds-spacing-07);
+  padding: var(--cds-spacing-05) 0;
+  border-block: 1px solid var(--ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  font-size: inherit;
+  line-height: 1.1;
+  letter-spacing: inherit;
+}
+:where(.a11y-widget-biz .a11y-fd .a11y-pro-line) {
+  margin: 0;
+  padding-inline-start: 288px;
+  text-indent: -9em;
+  overflow-wrap: anywhere;
+}
+@container a11y-fd (max-width: 640px) {
+  :where(.a11y-widget-biz .a11y-fd .a11y-pro-line) {
+    padding-inline-start: 0;
+    text-indent: 0;
+  }
+}
+:where(.a11y-widget-biz .a11y-hist-cols) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-spacing-09);
+}
+:where(.a11y-widget-biz .a11y-stmt-step-head) {
+  display: flex;
+  align-items: center;
+  gap: var(--cds-spacing-05);
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send-word) {
+  grid-area: 1 / 1;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -8590,13 +8584,6 @@
   color: var(--hover-ink);
   border-color: var(--ink);
 }
-@media (min-width: 641px) {
-  :where(.a11y-widget-biz .a11y-chat-box textarea) {
-    font-size: 16px;
-    letter-spacing: 0.9px;
-    line-height: 1.1;
-  }
-}
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-barrier .a11y-prompt-go) {
     display: flex;
@@ -11956,17 +11943,6 @@
   inset-inline-start: 0;
 }
 
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-form) {
-  background: var(--bubble);
-  color: #000;
-  --ink: #000;
-  --paper: var(--bubble);
-  --plate-text: #000;
-  --row-ink: #000;
-  --focus: #198038;
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz :is(.a11y-input, .a11y-select2, .a11y-ra-field, .a11y-stmt-field)) {
   display: flex;
@@ -12000,28 +11976,27 @@
   line-height: 1.2;
   text-transform: none;
 }
-
-/* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz .a11y-chat-box) {
-  margin: 0;
-  padding: var(--cds-spacing-04) var(--cds-spacing-05);
-  border: 1px solid #000;
-  background: #fff;
-  color: #000;
-  box-shadow: none;
-  outline: 0;
-  --ink: #000;
-  --paper: #fff;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-chat-box) {
-    border-color: CanvasText;
-    background: Field;
-    color: FieldText;
-  }
+:where(.a11y-widget-biz :is(.a11y-select2 > select, .a11y-stmt-field > select)) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M24 24 16 32 8 24z'/%3E%3Cpath d='M8 8 16 0 24 8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-form) {
+  background: var(--bubble);
+  color: #000;
+  --ink: #000;
+  --paper: var(--bubble);
+  --plate-text: #000;
+  --row-ink: #000;
+  --focus: #198038;
+}
 :where(.a11y-widget-biz .a11y-stmt-form *) {
   border-color: currentColor;
 }
@@ -12050,28 +12025,20 @@
   --paper: inherit;
 }
 
-/* ── Buttons, fields and shared controls, continued ── */
-:where(.a11y-widget-biz :is(.a11y-select2 > select, .a11y-stmt-field > select)) {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-right: 40px;
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M24 24 16 32 8 24z'/%3E%3Cpath d='M8 8 16 0 24 8z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 12px 12px;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-chat-box) {
+  margin: 0;
+  outline: 0;
+  --ink: #000;
+  --paper: #fff;
+}
 :where(.a11y-widget-biz .a11y-chat-box > textarea) {
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
-  color: #000;
   outline: 0;
   box-shadow: none;
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-weight: 400;
 }
 
@@ -12413,7 +12380,6 @@
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-box:focus-within) {
   outline: 2px solid var(--focus);
-  box-shadow: none;
 }
 :where(.a11y-widget-biz .a11y-chat-box > .a11y-chat-label) {
   margin: 0 0 var(--cds-spacing-02);
@@ -12812,94 +12778,6 @@
 :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"])) {
   position: relative;
 }
-
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > *:not(.a11y-w22)) {
-  grid-column: 2;
-  justify-self: end;
-  min-width: 0;
-  margin: 0;
-}
-:where(.a11y-widget-biz .a11y-settings .a11y-settings-switch:not(.a11y-w22)) {
-  gap: 2px;
-  max-width: 100%;
-  margin: 0;
-  padding: 2px;
-  border: 0;
-  border-radius: 8px;
-  background: #e6e6e6;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-settings .a11y-settings-switch:not(.a11y-w22)) {
-    border: 1px solid CanvasText;
-    background: Canvas;
-  }
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > *:not(.a11y-w22)) {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: stretch;
-    text-align: left;
-  }
-}
-
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz section.a11y-sr .a11y-sr-row > .a11y-sr-flag) {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: center;
-  margin: 0 0 0 var(--cds-spacing-05);
-  color: var(--word-red);
-  font-size: 22px;
-  letter-spacing: 0;
-}
-:where(.a11y-widget-biz section.a11y-sr .a11y-sr-log-heads > span:nth-child(2)) {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz :is(.a11y-tech-field, .a11y-alt-card, .a11y-alt-suggestion)) {
-  border-radius: 8px;
-}
-:where(.a11y-widget-biz .a11y-fd-learn > a.a11y-learn-prompt:not(:hover)) {
-  border-color: #8e8e93;
-}
-:where(.a11y-widget-biz .a11y-section > .a11y-findings-table) {
-  border-top: 1px solid var(--row-rule);
-}
-
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-@media (max-width: 1000px) {
-  :where(.a11y-widget-biz .a11y-legal-cards) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ── Buttons, fields and shared controls, continued ── */
-:where(.a11y-widget-biz .a11y-code-fix) {
-  display: block;
-  margin: var(--cds-spacing-05) 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink);
-  --ink: inherit;
-  --paper: inherit;
-}
-
-/* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz .a11y-chat-box) {
-  border-radius: 8px;
-}
-
-/* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-select2 > select) {
   flex: 1 1 auto;
   min-width: 0;
@@ -12967,13 +12845,6 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz form.a11y-url-form.a11y-tester :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select)) {
-    border-color: CanvasText;
-    background-color: Field;
-    color: FieldText;
-  }
-}
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-select2 > select:not(.a11y-w22)) {
   grid-column: 2;
   grid-row: 1;
@@ -12981,6 +12852,76 @@
   width: auto;
   min-width: 220px;
   max-width: 100%;
+}
+
+/* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > *:not(.a11y-w22)) {
+  grid-column: 2;
+  justify-self: end;
+  min-width: 0;
+  margin: 0;
+}
+:where(.a11y-widget-biz .a11y-settings .a11y-settings-switch:not(.a11y-w22)) {
+  gap: 2px;
+  max-width: 100%;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: #e6e6e6;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-settings .a11y-settings-switch:not(.a11y-w22)) {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > *:not(.a11y-w22)) {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    text-align: left;
+  }
+}
+
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz section.a11y-sr .a11y-sr-row > .a11y-sr-flag) {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  margin: 0 0 0 var(--cds-spacing-05);
+  color: var(--word-red);
+  font-size: 22px;
+  letter-spacing: 0;
+}
+:where(.a11y-widget-biz section.a11y-sr .a11y-sr-log-heads > span:nth-child(2)) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+/* ── Buttons, fields and shared controls, continued ── */
+:where(.a11y-widget-biz .a11y-code-fix) {
+  display: block;
+  margin: var(--cds-spacing-05) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  --ink: inherit;
+  --paper: inherit;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz form.a11y-url-form.a11y-tester :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select)) {
+    border-color: CanvasText;
+    background-color: Field;
+    color: FieldText;
+  }
 }
 
 /* ── Scan form and settings, continued ── */
@@ -13053,6 +12994,33 @@
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ── Findings and the opened finding, continued ── */
+:where(.a11y-widget-biz :is(.a11y-tech-field, .a11y-alt-card, .a11y-alt-suggestion)) {
+  border-radius: 8px;
+}
+:where(.a11y-widget-biz .a11y-fd-learn > a.a11y-learn-prompt:not(:hover)) {
+  border-color: #8e8e93;
+}
+:where(.a11y-widget-biz .a11y-section > .a11y-findings-table) {
+  border-top: 1px solid var(--row-rule);
+}
+:where(.a11y-widget-biz .a11y-principle-group .a11y-principle-title) {
+  margin: 0 0 var(--cds-spacing-03);
+  padding: 0 0 var(--cds-spacing-04);
+  border: 0;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+@media (max-width: 1000px) {
+  :where(.a11y-widget-biz .a11y-legal-cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Buttons, fields and shared controls, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-select2 > :is(.a11y-select2-label, select):not(.a11y-w22)) {
     grid-column: 1;
@@ -13085,15 +13053,6 @@
   :where(.a11y-widget-biz .a11y-settings .a11y-settings-switch) {
     justify-content: flex-start;
   }
-}
-
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz .a11y-principle-group .a11y-principle-title) {
-  margin: 0 0 var(--cds-spacing-03);
-  padding: 0 0 var(--cds-spacing-04);
-  border: 0;
-  color: var(--ink);
-  font-weight: 400;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -14954,13 +14913,20 @@
 :where(.a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you) .a11y-chat-text) {
   max-width: none;
 }
-:where(.a11y-widget-biz .a11y-chat-box > .a11y-chat-box-row button:not(:hover)) {
-  border-color: #8e8e93;
-}
 :where(.a11y-widget-biz .a11y-chat-stepfold > summary) {
   gap: var(--cds-spacing-03);
   width: fit-content;
   color: var(--prompt-line);
+}
+:where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box) {
+  --ink: #fff;
+  --paper: #000;
+}
+@media (prefers-color-scheme: dark) {
+  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-chat-box) {
+    --ink: #fff;
+    --paper: #000;
+  }
 }
 
 /* ── Score summary, continued ── */
@@ -15036,17 +15002,6 @@
   }
 }
 
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-:where(.a11y-widget-biz :is(.a11y-legal-caret[data-open] > .a11y-legal-row, .a11y-undecided-cell[data-open] > .a11y-undecided-q, .a11y-w22-row[data-open] > .a11y-w22-toggle)) {
-  border-bottom-color: transparent;
-}
-:where(.a11y-widget-biz :is(.a11y-legal-carets > .a11y-legal-caret[data-open], .a11y-w22-list > .a11y-w22-row[data-open])) {
-  border-bottom: 1px solid var(--row-rule);
-}
-:where(.a11y-widget-biz .a11y-w22-list) {
-  border-bottom: 0;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-composer :is(.a11y-chat-box .a11y-btn, .a11y-chat-chip)) {
   padding: var(--cds-spacing-03) var(--cds-spacing-05);
@@ -15069,6 +15024,25 @@
 :where(.a11y-widget-biz .a11y-chat-you .a11y-chat-text) {
   background: var(--bubble);
   color: var(--bubble-ink);
+}
+:where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box > .a11y-chat-label) {
+  color: #a8a8a8;
+}
+@media (prefers-color-scheme: dark) {
+  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-chat-box > .a11y-chat-label) {
+    color: #a8a8a8;
+  }
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz :is(.a11y-legal-caret[data-open] > .a11y-legal-row, .a11y-undecided-cell[data-open] > .a11y-undecided-q, .a11y-w22-row[data-open] > .a11y-w22-toggle)) {
+  border-bottom-color: transparent;
+}
+:where(.a11y-widget-biz :is(.a11y-legal-carets > .a11y-legal-caret[data-open], .a11y-w22-list > .a11y-w22-row[data-open])) {
+  border-bottom: 1px solid var(--row-rule);
+}
+:where(.a11y-widget-biz .a11y-w22-list) {
+  border-bottom: 0;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -15101,36 +15075,6 @@
   :where(.a11y-widget-biz section.a11y-sr .a11y-sr-filter) {
     min-height: 32px;
     padding-block: var(--cds-spacing-02);
-  }
-}
-
-/* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box) {
-  border-color: #8e8e93;
-  background: #000;
-  color: #fff;
-  --ink: #fff;
-  --paper: #000;
-}
-:where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box > textarea) {
-  color: #fff;
-}
-:where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box > .a11y-chat-label) {
-  color: #a8a8a8;
-}
-@media (prefers-color-scheme: dark) {
-  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-chat-box) {
-    border-color: #8e8e93;
-    background: #000;
-    color: #fff;
-    --ink: #fff;
-    --paper: #000;
-  }
-  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-chat-box > textarea) {
-    color: #fff;
-  }
-  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-chat-box > .a11y-chat-label) {
-    color: #a8a8a8;
   }
 }
 
@@ -15300,6 +15244,19 @@
   line-height: 1.2;
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-head) {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-field) {
+  flex: 0 0 100%;
+  margin-bottom: var(--cds-spacing-03);
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 :where(
   .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open] > td.a11y-dt-toggle-cell + td,
@@ -15338,24 +15295,6 @@
 }
 :where(.a11y-widget-biz .a11y-chat-blockbody section.a11y-sr .a11y-sr-log ~ .a11y-show-all[aria-expanded="true"]) {
   bottom: var(--sr-collapse-foot, var(--cds-spacing-05));
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-head) {
-  margin: 0;
-  color: var(--ink);
-  font-size: 22px;
-  letter-spacing: 0;
-  line-height: 1.25;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-hist :is(.a11y-hist-year, .a11y-hist-date, .a11y-hist-times, .a11y-hist-note, .a11y-hist-fact-label)) {
-    font-size: 16px;
-  }
-}
-:where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-field) {
-  flex: 0 0 100%;
-  margin-bottom: var(--cds-spacing-03);
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -15421,6 +15360,13 @@
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-undecided-answer > :is(.a11y-fd-meta, .a11y-undecided-ask)) {
+    font-size: 16px;
+  }
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-hist :is(.a11y-hist-year, .a11y-hist-date, .a11y-hist-times, .a11y-hist-note, .a11y-hist-fact-label)) {
     font-size: 16px;
   }
 }
@@ -15742,22 +15688,12 @@
   line-height: 1.25;
   letter-spacing: 0;
 }
-:where(
-  .a11y-widget-biz .a11y-chat-dock .a11y-chat-composer .a11y-chat-box textarea,
-  .a11y-widget-biz .a11y-chat-box > textarea
-) {
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: 0;
-}
 @media (max-width: 671px) {
   :where(
     .a11y-widget-biz .a11y-chat-turn .a11y-chat-text,
     .a11y-widget-biz .a11y-chat-turn .a11y-chat-text :is(p, ul, ol, li, dd, blockquote, figcaption),
     .a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-tool) .a11y-chat-text :is(p, ul, ol, li),
-    .a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-tool) .a11y-chat-text > p:first-child:not(:only-child),
-    .a11y-widget-biz .a11y-chat-dock .a11y-chat-composer .a11y-chat-box textarea,
-    .a11y-widget-biz .a11y-chat-box > textarea
+    .a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-tool) .a11y-chat-text > p:first-child:not(:only-child)
   ) {
     font-size: 16px;
   }
@@ -15831,6 +15767,13 @@
   }
 }
 
+/* ── Shell, sections and navigation, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)) {
+    font-size: 22px;
+  }
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head)) {
@@ -15840,13 +15783,6 @@
 @media (min-width: 672px) {
   :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td) {
     font-size: 26px;
-  }
-}
-
-/* ── Shell, sections and navigation, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)) {
-    font-size: 22px;
   }
 }
 
@@ -15887,5 +15823,64 @@
   :where(.a11y-widget-biz .a11y-chat-turn .a11y-chat-text :is(h1, h2, h3, h4)) {
     font-size: 43px;
     line-height: 1.1;
+  }
+}
+:where(.a11y-widget-biz .a11y-chat-box) {
+  padding: var(--cds-spacing-05) var(--cds-spacing-06) var(--cds-spacing-04);
+  border: 1px solid #d3d3bf;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  color: #000;
+}
+:where(.a11y-widget-biz .a11y-chat-box textarea) {
+  font-family: "Serrif", Georgia, "Times New Roman", serif;
+  font-feature-settings: normal;
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: #000;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-chat-box textarea) {
+    font-size: 16px;
+  }
+}
+
+/* ── Buttons, fields and shared controls, continued ── */
+:where(.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row :is(.a11y-btn, button)) {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 var(--cds-spacing-04);
+  border: 0;
+  border-radius: 999px;
+  background: #dcdcdc;
+  color: #000;
+}
+:where(.a11y-widget-biz .a11y-chat-box .a11y-voice > .a11y-btn) {
+  background: #2f6fd0;
+  color: #fff;
+}
+:where(.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row :is(.a11y-btn, button):hover:not(:disabled)) {
+  background: var(--hover);
+  color: var(--hover-ink);
+}
+:where(.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row :is(.a11y-btn, button):disabled) {
+  border: 0;
+  background: #dcdcdc;
+  color: #4f4f4f;
+}
+
+/* ── Chat, conversations and Report a barrier, continued ── */
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-chat-box) {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ── Buttons, fields and shared controls, continued ── */
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row :is(.a11y-btn, button)) {
+    border: 1px solid CanvasText;
   }
 }
