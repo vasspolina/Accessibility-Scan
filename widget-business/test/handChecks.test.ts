@@ -121,8 +121,6 @@ describe("the labels round the checks", () => {
     "There are {count} checks to do by hand on this page",
     "There is 1 kind of check to do by hand on this site",
     "There are {count} kinds of check to do by hand on this site",
-    "Written from what the scan saw on this page. Not findings, and not part of the score.",
-    "Written from what the scan saw on each page. Not findings, and not part of the score.",
     "Checks to do by hand",
     "Why a person checks this",
     "What you need",
