@@ -410,8 +410,8 @@ page({
     sec(
       "Our team",
       cols([
-        ["Accessibility testing and audits on client projects", `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>`],
-        ["Content strategy and plain, accessible copy", `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>`],
+        ["Content strategy and plain, accessible copy", `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>`],
+        ["Accessibility testing and audits on client projects", `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>`],
         ["Co-Founder & Designer: design and accessible interfaces", `<a href="https://www.linkedin.com/in/polina-vasilyeva-265aa031/">Polina Vasilieva</a>`],
       ]),
     ),
@@ -419,7 +419,7 @@ page({
       "Background",
       p(
         "Our practice sits between language, design, and technology.",
-        "Educated in linguistics at Humboldt-Universität zu Berlin and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence – and that every project, no matter the scale, deserves both.",
+        "Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence – and that every project, no matter the scale, deserves both.",
       ),
     ),
     sec(
