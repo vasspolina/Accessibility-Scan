@@ -311,7 +311,8 @@
     return {
       url: url,
       scannedAt: new Date().toISOString(),
-      score: 62,
+      // &score=N picks the score, to see the poster in each band.
+      score: Number(new URLSearchParams(location.search).get("score")) || 62,
       summary: { critical: 2, serious: 4, moderate: 2, minor: 1, total: 9 },
       categorySummary: { accessibility: 7, designClarity: 3, darkPattern: 1 },
       findings: findings,
