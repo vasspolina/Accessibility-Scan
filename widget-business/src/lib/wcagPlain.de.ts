@@ -117,7 +117,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Text zu blass zum Lesen",
     found: (n) =>
       `${n} ${n === 1 ? "Textstelle auf dieser Seite liegt" : "Textstellen auf dieser Seite liegen"} farblich zu nah am Hintergrund dahinter.`,
-    impact: "Schwer zu lesen bei hellem Licht, auf einem billigen Bildschirm oder mit nicht perfekten Augen.",
+    impact: "Dieser Text ist schwer zu lesen bei hellem Licht, auf einem billigen Bildschirm oder mit nicht perfekten Augen.",
   },
   "image-alt": {
     research: "Bilder ohne Beschreibung gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Sie sind auch am leichtesten zu beheben.",
