@@ -3023,9 +3023,14 @@
   display: block;
   margin: 0 0 var(--cds-spacing-05);
   color: var(--ink);
+  /* Set as the "Expected early 2027" line under the title, not the
+     title's serif (user's instruction, 29 Nov 2026). */
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: 16px;
+  font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.2;
+  font-feature-settings: "ss01", "ss04", "ss05", "tnum", "zero";
   font-variation-settings: "wght" 400;
 }
 
@@ -11865,11 +11870,14 @@
 }
 
 /* ── History, statement, report actions, professional, continued ── */
+/* No grey ground: white inside a light grey border, as Settings (user's
+   instruction, 29 Nov 2026, "design this form similar to settings form"). */
 :where(.a11y-widget-biz .a11y-stmt-form) {
-  background: var(--bubble);
+  border: 1px solid #d0d0d0;
+  background: #fff;
   color: #000;
   --ink: #000;
-  --paper: var(--bubble);
+  --paper: #fff;
   --plate-text: #000;
   --row-ink: #000;
   --focus: #198038;
@@ -12424,32 +12432,23 @@
 :where(.a11y-widget-biz .a11y-settings:not(.a11y-w22)) {
   display: block;
   margin: 0;
-  padding: var(--grid-inset, 24px);
+  /* No grey ground: the rows sit in a light grey border (user's
+     instruction, 29 Nov 2026, "delet this grey frame and add grey light
+     border around"). */
+  padding: 0;
   border: 0;
-  border-radius: 8px;
-  background: var(--bubble);
+  border-radius: 0;
+  background: none;
   color: #000;
   --ink: #000;
   --paper: #fff;
   --focus: #198038;
   --row-rule: #d0d0d0;
 }
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-settings:not(.a11y-w22)) {
-    border-radius: 8px;
-  }
-}
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-heading:not(.a11y-w22)) {
-  margin: 0 0 var(--cds-spacing-04);
   padding: 0;
   border: 0;
-  color: #000;
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: 16px;
-  letter-spacing: 0.06em;
-  font-weight: 400;
-  line-height: 1.2;
-  text-transform: uppercase;
+  text-transform: none;
 }
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row:not(.a11y-w22)) {
   display: grid;
@@ -12458,6 +12457,7 @@
   margin: 0;
   padding: var(--cds-spacing-04) var(--cds-spacing-05);
   border: 0;
+  border-inline: 1px solid var(--row-rule);
   border-top: 1px solid var(--row-rule);
   border-radius: 0;
   background: #fff;
@@ -12469,11 +12469,11 @@
   letter-spacing: 0;
 }
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-heading + .a11y-settings-row:not(.a11y-w22)) {
-  border-top: 0;
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
 }
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row:last-child:not(.a11y-w22)) {
+  border-bottom: 1px solid var(--row-rule);
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
 }
@@ -13033,7 +13033,7 @@
   padding: 0;
 }
 :where(.a11y-widget-biz .a11y-report h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head)) {
-  color: var(--prompt-line);
+  color: var(--statement);
 }
 :where(.a11y-widget-biz .a11y-report h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head):hover) {
   color: var(--row-hover);
@@ -13230,7 +13230,7 @@
   letter-spacing: 0;
 }
 :where(.a11y-widget-biz .a11y-chat-blockbody h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head)) {
-  color: var(--prompt-line);
+  color: var(--statement);
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -14562,12 +14562,24 @@
   .a11y-widget-biz .a11y-report h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only):not(.a11y-accordion-title):not(.a11y-w22-title),
   .a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)
 ) {
-  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  /* The "Ready for WCAG 2.2?" title for every section title, in place of
+     the serif (user's instruction, 29 Nov 2026, "change this font style
+     to this"). */
+  color: var(--statement);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: 43px;
   letter-spacing: -0.01em;
   line-height: 1.1;
-  font-feature-settings: normal;
-  font-variation-settings: normal;
+  font-feature-settings: "ss01", "ss04", "ss05";
+  font-variation-settings: "wght" 100;
+}
+@media (forced-colors: active) {
+  :where(
+    .a11y-widget-biz .a11y-report h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only),
+    .a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)
+  ) {
+    color: CanvasText;
+  }
 }
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sim > h2.a11y-section-title) {
   padding: var(--cds-spacing-03) 0 0;
@@ -14827,12 +14839,12 @@
   .a11y-widget-biz .a11y-report h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head),
   .a11y-widget-biz .a11y-chat-blockbody h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head)
 ) {
-  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: 43px;
   letter-spacing: -0.01em;
   line-height: 1.1;
-  font-feature-settings: normal;
-  font-variation-settings: normal;
+  font-feature-settings: "ss01", "ss04", "ss05";
+  font-variation-settings: "wght" 100;
 }
 :where(
   .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open]:is(:hover, :has(+ .a11y-dt-expand-row:hover)),

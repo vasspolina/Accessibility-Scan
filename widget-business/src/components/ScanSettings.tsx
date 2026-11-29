@@ -100,12 +100,14 @@ export function ScanSettings({
 
   return (
     <section className="a11y-settings" aria-labelledby="a11y-settings-heading">
-      <h3
-        className="a11y-settings-heading"
+      {/* Set as a section title (user's instruction, 29 Nov 2026, "make
+          title in this style"), named Settings. */}
+      <h2
+        className="a11y-section-title a11y-settings-heading"
         id="a11y-settings-heading"
       >
-        {t("This scan")}
-      </h3>
+        {t("Settings")}
+      </h2>
 
       {/* Free and instant, so it is a switch. */}
       <div className="a11y-settings-row">
