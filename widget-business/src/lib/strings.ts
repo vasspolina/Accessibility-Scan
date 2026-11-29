@@ -758,6 +758,8 @@ export const CHROME_KEYS: string[] = [
   "Meets most requirements, not all of them",
   "Doesn't yet meet the standard",
   "Problems disclosed",
+  "1 problem disclosed",
+  "{count} problems disclosed",
   "None the scan can detect",
   "Take the statement",
   "The statement",
