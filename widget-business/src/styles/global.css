@@ -443,18 +443,6 @@
 :where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title)::after {
   border-radius: 0;
 }
-:where(.a11y-widget-biz .a11y-sum-poster-hair) {
-  fill: none;
-  stroke: #8fa08b;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-}
-:where(.a11y-widget-biz .a11y-sum-poster-plus) {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5px;
-  vector-effect: non-scaling-stroke;
-}
 :where(.a11y-widget-biz .a11y-sum-poster-solid) {
   fill: var(--word-green);
   stroke: none;
@@ -467,11 +455,6 @@
 :where(.a11y-widget-biz .a11y-sum-poster-piece) {
   transform-box: view-box;
   transform-origin: 50px 50px;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz :is(.a11y-sum-poster-hair, .a11y-sum-poster-plus)) {
-    stroke: CanvasText;
-  }
 }
 
 
@@ -14835,7 +14818,6 @@
   margin: var(--cds-spacing-06) 0 0;
   text-align: start;
   color: var(--ink);
-  font-feature-settings: normal;
   margin-top: var(--cds-spacing-07);
 }
 :where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-cap) {
@@ -16460,14 +16442,6 @@
   font-variation-settings: "wght" 400;
 }
 
-/* ── Score summary, continued ── */
-:where(
-  .a11y-widget-biz .a11y-spec-label,
-  .a11y-widget-biz .a11y-spec-gloss
-) {
-  font-variation-settings: "wght" 400;
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(
   .a11y-widget-biz .a11y-conf-id,
@@ -16484,6 +16458,14 @@
   .a11y-widget-biz .a11y-chat-who,
   .a11y-widget-biz .a11y-chat-sources,
   .a11y-widget-biz .a11y-chats
+) {
+  font-variation-settings: "wght" 400;
+}
+
+/* ── Score summary, continued ── */
+:where(
+  .a11y-widget-biz .a11y-spec-label,
+  .a11y-widget-biz .a11y-spec-gloss
 ) {
   font-variation-settings: "wght" 400;
 }
@@ -17409,9 +17391,10 @@
 }
 :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
   max-width: 440px;
-  font-family: "Jokker", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  font-variation-settings: "wght" 400;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.1;
@@ -17427,6 +17410,12 @@
   font-variation-settings: "wght" 400;
   font-weight: 400;
   letter-spacing: 0;
+}
+:where(.a11y-widget-biz :is(.a11y-sum-poster-head, .a11y-sum-poster-scale)) {
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  font-weight: 400;
 }
 
 /* ── Designer and developer list, design notes, continued ── */
