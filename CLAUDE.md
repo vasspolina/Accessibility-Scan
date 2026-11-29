@@ -138,6 +138,8 @@ Comments in the backend and the components record what was measured and why a va
 - **The statement form's rows stay inside its frame on a phone** ("fix the frame"): the fields and facts pull out by `--grid-inset` (16px there), not 24px, so their rules end on the panel's edge.
 - **"5 problems disclosed" is one line** ("say 5 problems disclosed in one line"): the fact's value reads "{count} problems disclosed" (singular "1 problem disclosed", in all four languages), its label kept for screen readers only; with none it still reads Problems disclosed over None the scan can detect.
 - **The conformance report's buttons are set left on a phone** ("allign to left"); centred above 672px as before.
+- **The conformance report's line is a step smaller on a phone** ("make this smaller on mobile"): `--fs-22` (18px there) at 1.25, not `--fs-26`; Serrif as before.
+- **The conformance report's "VPAT 2.5, draft" pill has its own line, 8px under the title** ("add spage in between"), at every width.
 
 - **On a phone the report's sections are a drawer at the top of the screen** ("make filters on mobile go on top of screen in draver"): under 672px the pills under the chat box are not drawn; the top bar has a Sections toggle after Conversations and Language (`.a11y-chats-sections` in `ScanChat.tsx`, `aria-expanded`), and its body holds the same pills, each showing its section and shutting the drawer. Wider, the pills stay under the box and the drawer is not drawn.
 - **No indent on a phone, a light one for drawers** ("do not do indents on mobile, only light for drawers"): under 672px the conformance report's and the screen reader simulation's titles start at the page's edge (the empty 24px caret column is gone); the check results list keeps 8px.
