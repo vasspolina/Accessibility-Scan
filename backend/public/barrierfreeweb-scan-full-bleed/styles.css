@@ -2345,8 +2345,8 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: n
    line", on "The European Accessibility Act has applied…" with its arrow
    at the far end): one line at 24px, the label in ink and the link's
    words right after it in the link grey, the arrow at the row's far end
-   at the EAA line's 28px, no hairline over the row. The whole rest of
-   the row is the link. On a phone the link's words run under the label.
+   at the EAA line's 28px, no hairline over the row. The link is as wide
+   as its words, the arrow 0.3em after them.
    This replaces the two columns and the 32px of the same day for this
    row; the other statements' label rows are unchanged. */
 .cols.cols--eaa > .card > .action:nth-child(n) {
@@ -2354,7 +2354,7 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: n
   padding-top: var(--s05); border-top: 0; font-size: 24px; line-height: 1.15;
 }
 .cols.cols--eaa .action .btn {
-  flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s05);
+  flex: 0 1 auto; display: inline-flex; align-items: center; gap: 0.3em;
   padding-left: 0; font-size: inherit; line-height: inherit;
 }
 .cols.cols--eaa .action .btn::after { flex: none; width: 28px; height: 28px; margin: 0; background: #8d8d8d; }
@@ -2542,17 +2542,14 @@ main.wrap > .title.title--lede {
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a::after { width: 20px; height: 20px; }
 }
 
-/* The EAA statement's audit row as the Services label rows (user's
-   instruction, 29 Nov 2026, "restyle this as well, do not acsessobility
-   audit twice", on Accessibility audit / Request an accessibility audit
-   with its grey arrow at the far end): the label is real text in the
-   markup (it was CSS content), the link's words are Request one, in the
-   page's blue --callout, underlined to the words, and the blue arrow at
-   the row's far end; ink on hover and focus. The row reads "Accessibility
-   audit, Request one" to a screen reader, the link's purpose given by its
-   own sentence. No hairline over it, as before. */
+/* The EAA statement's audit row (user's instructions, 29 Nov 2026,
+   "restyle this as well, do not acsessobility audit twice", then
+   "request accessibility" with the arrow close to the words): one link,
+   Request accessibility audit, no separate label, in the page's blue
+   --callout, underlined to the words, the blue arrow 0.3em after them;
+   ink on hover and focus. The link names its purpose on its own. No
+   hairline over it, as before. */
 .cols.cols--eaa > .card > .action:nth-child(n)::before { content: none; }
-.cols.cols--eaa > .card > .action > .action__label { color: var(--ink); font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0; }
 .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n) { color: var(--callout); text-decoration: none; }
 .cols.cols--eaa > .card > .action > .btn > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n)::after { background: currentColor; }
