@@ -777,6 +777,8 @@ export const STRINGS_ES: Record<string, string> = {
   "Meets most requirements, not all of them": "Cumple la mayoría de los requisitos, no todos",
   "Doesn't yet meet the standard": "Todavía no cumple la norma",
   "Problems disclosed": "Problemas declarados",
+  "1 problem disclosed": "1 problema declarado",
+  "{count} problems disclosed": "{count} problemas declarados",
   "None the scan can detect": "Ninguno que el análisis pueda detectar",
   "Take the statement": "Obtenga la declaración",
   "The statement": "La declaración",
