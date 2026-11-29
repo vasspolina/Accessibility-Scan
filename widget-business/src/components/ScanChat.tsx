@@ -1011,7 +1011,8 @@ export function ScanChat({
   milestonesRef.current = milestones;
 
   /** The blocks a finished scan opens with: the score dial first, then the
-   *  findings; or the audit. */
+   *  findings, then the checks to do by hand when the scan wrote any; or the
+   *  audit. */
   function showResult(outcome: ScanOutcome) {
     // Silent: the reply or the outcome line before it is what gets read
     // out, and announcing the block would replace it in the same render.
@@ -1023,6 +1024,11 @@ export function ScanChat({
       // skipped that (a no-op when it is there).
       showSection("score", { ...quiet, resultKey: key });
       showSection("findings", { ...quiet, resultKey: key });
+      // The checks a person makes by hand, written for this page (user's
+      // instruction, 29 Nov 2026: "where is the tailored manual checks
+      // feature on scanner i do not see it"). Behind the Sections menu
+      // alone nobody found them; they are the other half of the result.
+      if (outcome.report.manualChecks?.length) showSection("handchecks", { ...quiet, resultKey: key });
     }
     if (outcome.kind === "audit") showSection("audit", { ...quiet, resultKey: resultKeyOf(outcome.audit) });
   }

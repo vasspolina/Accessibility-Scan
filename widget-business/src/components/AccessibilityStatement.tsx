@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { SectionHeader } from "./SectionHeader";
 import { t, tf } from "../lib/strings";
 import { getLang, type Lang } from "../lib/i18n";
@@ -284,6 +284,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
      sits on the step's line above it, so the text can be taken without
      opening it. */
   const [draftOpen, setDraftOpen] = useState(false);
+  const draftToggleRef = useRef<HTMLButtonElement>(null);
 
   const failing = report.conformance?.failed ?? 0;
   // Below roughly a fifth of criteria failing reads as "partially conformant";
@@ -424,6 +425,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         <h3 className="a11y-stmt-step-head">
           <button
             type="button"
+            ref={draftToggleRef}
             className="a11y-stmt-toggle"
             aria-expanded={draftOpen}
             aria-controls="a11y-stmt-draft"
@@ -457,6 +459,22 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
           >
             {renderReply(statement)}
           </div>
+          {/* A collapse button that sticks to the foot of the window while
+              the long draft is open (user's instruction, 29 Nov 2026, "add
+              collapse button on scroll", "sticky collapse button"). It shuts
+              the draft and gives focus back to Take the statement, since the
+              button itself goes with the draft. */}
+          <button
+            type="button"
+            className="a11y-stmt-collapse"
+            aria-controls="a11y-stmt-draft"
+            onClick={() => {
+              setDraftOpen(false);
+              draftToggleRef.current?.focus();
+            }}
+          >
+            {t("Close")}
+          </button>
         </div>
         {/* The button's own text changing is not reliably announced;
             this mounted status region is. */}
