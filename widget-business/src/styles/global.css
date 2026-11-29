@@ -17244,7 +17244,7 @@
 
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
-  font-variation-settings: "wght" 100;
+  font-variation-settings: "wght" 300;
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -17254,7 +17254,7 @@
 
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col :is(div, p, strong, span, li, ul):not(:is(button, a, code, pre) *, button, code, pre)) {
-  font-variation-settings: "wght" 100;
+  font-variation-settings: "wght" 300;
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
