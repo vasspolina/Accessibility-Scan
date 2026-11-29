@@ -265,7 +265,6 @@ export const STRINGS_ES: Record<string, string> = {
   "The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.": "La puntuación no incluye las notas de diseño, los patrones engañosos, las comprobaciones AAA y de WCAG 2.2 ni los hallazgos de la IA.",
   "A scan finds roughly a third to half of accessibility issues. A person needs to check for other barriers and verify AI findings. The score alone can't establish legal compliance.": "Un análisis encuentra entre un tercio y la mitad de los problemas de accesibilidad. Una persona tiene que buscar las demás barreras y verificar los hallazgos de la IA. La puntuación por sí sola no demuestra que se cumpla la ley.",
   "How the score works": "Cómo funciona la puntuación",
-  "Start here": "Empiece aquí",
   "Fixing “{title}” resolves {settles} of the {outOf} most serious findings.": "Corregir «{title}» resuelve {settles} de los {outOf} hallazgos más graves.",
   "90 or more": "90 o más",
   "70 to 89": "70 a 89",
@@ -1050,8 +1049,6 @@ export const STRINGS_ES: Record<string, string> = {
   "they get there, but much more slowly": "llegan, pero mucho más despacio",
   "it is irritating, but it does not stop them": "molesta, pero no les detiene",
   "Enter a website address, or ask a question": "Introduzca la dirección de un sitio web o haga una pregunta",
-  "Fix this first.": "Corrija esto primero.",
-  "Fix these first.": "Corrija esto primero.",
   "Found by an automated check.": "Encontrado por una comprobación automática.",
   "From the AI review. Not confirmed.": "De la revisión con IA. Sin confirmar.",
 };

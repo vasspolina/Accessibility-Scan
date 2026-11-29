@@ -8,7 +8,6 @@ import { groupFindings } from "./FindingsList";
 import { plainForRule } from "../lib/wcagPlain";
 import { Card } from "./Card";
 import { openFinding } from "../lib/openFinding";
-import { METHOD_LINE } from "../lib/testMethod";
 import { useReportView } from "./ReportViewContext";
 
 /* The stat tiles ARE the Card component's anatomy — layer-01 fill, subtle
@@ -163,44 +162,6 @@ export function buildPlainSummary({
   return lines.join("\n");
 }
 
-/* The report's lead: the first repair, said as what was found, then "Fix
- * this first" (reviewer's note, 22 Nov 2026: "lead the report with a
- * finding such as Two fields are missing labels. Fix these first.").
- *
- * The group is the first in the schedule's own order (groupFindings: most
- * severe, then most widespread), so the lead and the list below never
- * disagree about what comes first. A group here is ONE fault with N
- * instances, keyed on the rule, so fixing it settles all N: the claim is
- * true by construction.
- *
- * Measured findings only. An AI card is the model's view and needs a person
- * to confirm it; it does not get to open the report. A report whose only
- * findings are the model's opens on the score, as before.
- *
- * It replaced the key's "Start here" column (which named the most
- * widespread serious fault), so the report says where to start once.
- */
-export function computeFirstFix(
-  findings: AccessibilityFinding[]
-): { id: string; what: string; count: number } | null {
-  // A banner that hides the page from screen readers has its own stop-press
-  // ("Start here: a screen reader can't get past your cookie banner"), which
-  // outranks every other fault. Two places saying where to start would name
-  // two different things.
-  if (findings.some((f) => f.ruleId === "consent-blocks-reader")) return null;
-  const group = groupFindings(findings).find((g) => g[0].source !== "ai-review");
-  if (!group) return null;
-  const rep = group[0];
-  const count = group.length;
-  const plain = plainForRule(rep.ruleId);
-  // The rule's own count sentence where it has one ("2 form fields are not
-  // joined to a label in the code."), its first sentence only.
-  const found = plain?.found?.(count).match(/^.*?[.!?](?=\s|$)/)?.[0];
-  const title = (plain?.plain ?? rep.title ?? rep.description).trim().replace(/[.!?]$/, "");
-  const what = found ?? (count > 1 ? `${title} (${count}\u00d7).` : `${title}.`);
-  return { id: rep.id, what, count };
-}
-
 /* Best-practice rules with no numbered criterion arrive as the literal
    "WCAG (see rule help)": not a criterion, so treated as none. */
 function criterionOf(rep: AccessibilityFinding): string | null {
@@ -312,8 +273,6 @@ export function ScoreGauge({
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
-  const first = computeFirstFix(findings);
-  const firstId = inChat ? "a11y-first-fix-heading-chat" : "a11y-first-fix-heading";
   const countsId = inChat ? "a11y-sum-counts-heading-chat" : "a11y-sum-counts-heading";
   const warningId = inChat ? "a11y-sum-warning-heading-chat" : "a11y-sum-warning-heading";
   const issuesId = inChat ? "a11y-sum-issues-heading-chat" : "a11y-sum-issues-heading";
@@ -350,27 +309,9 @@ export function ScoreGauge({
   }
   return (
     <div className="a11y-score">
-      {/* The first repair leads, before the number (reviewer's note, 22 Nov
-          2026: "Once I have a report, the first thing I see is my score").
-          The sentence goes to the finding in the schedule; the line under
-          it says how the claim was established. */}
-      {first && (
-        <section className="a11y-first-fix" aria-labelledby={firstId}>
-          <h2 className="a11y-first-fix-label" id={firstId}>{t("Start here")}</h2>
-          <p className="a11y-first-fix-lead">
-            <a
-              href={`#a11y-finding-${first.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                openFinding(e.currentTarget, first.id);
-              }}
-            >
-              {first.what} {first.count > 1 ? t("Fix these first.") : t("Fix this first.")}
-            </a>
-          </p>
-          <p className="a11y-first-fix-how">{t(METHOD_LINE.automated)}</p>
-        </section>
-      )}
+      {/* No "Start here" lead over the score (user's instruction, 29 Nov
+          2026, "this is a slop", "this too", then "Delete it"). Do not
+          bring it back without the user asking. */}
       {/* Professional mode gets an explicit results header in this slot
           (App.tsx); business mode had none, which left heading navigation
           with no way to jump straight to the score at all. */}
