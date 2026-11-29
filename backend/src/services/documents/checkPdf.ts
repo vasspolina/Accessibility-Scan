@@ -298,8 +298,8 @@ async function readPdf(
         "critical",
         "1.1.1",
         "A",
-        "There is no readable text in this document. The pages appear to be images, most likely a scan. Screen readers and search have nothing to work with at all.",
-        "Run optical character recognition over it, or better, publish the original document it was scanned from. A scan with OCR is readable; a scan without it is a picture of words.",
+        "There is no readable text in this document. The pages appear to be images, most likely a scan. Screen readers and search have nothing to work with.",
+        "Run optical character recognition over it, or better, publish the original document it was scanned from.",
         "https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF7"
       )
     );

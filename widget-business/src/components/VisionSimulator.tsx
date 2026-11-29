@@ -116,12 +116,6 @@ export function VisionSimulator({
   return (
     <section className="a11y-section a11y-sim" aria-labelledby="a11y-sim-heading">
       <h2 className="a11y-section-title" id="a11y-sim-heading" data-nav-label={t("Vision conditions")}>{t("How your page looks with different vision conditions")}</h2>
-      <p className="a11y-section-desc">
-        {t(
-          "Switch views to see which text, images, and controls become harder to see."
-        )}
-      </p>
-
       <div className="a11y-sim-controls" role="group" aria-label={t("Vision condition")}>
         {CONDITIONS.map((c) => (
           <button
@@ -135,6 +129,14 @@ export function VisionSimulator({
           </button>
         ))}
       </div>
+
+      {/* Under the buttons, in the serif (user's instruction, 29 Nov 2026,
+          "change to serrriff and put underneath this buttons"). */}
+      <p className="a11y-section-desc a11y-sim-desc">
+        {t(
+          "Switch views to see what becomes harder to see."
+        )}
+      </p>
 
       {/* aria-pressed changing on the button pressed is the only feedback a
           screen reader gets by default — the note that actually explains the

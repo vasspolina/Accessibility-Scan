@@ -233,7 +233,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         // on — brief their developer, or check it was done. The specifics
         // follow, addressed to whoever writes the code, so the technical
         // half is clearly not homework for the reader.
-        "Rebuild it as a real button, or as a link if it takes you somewhere. That alone fixes it, with no extra code. The keyboard reaches buttons and links by default, which is the whole reason to use them.\n\nIf it genuinely has to stay as it is, your developer needs two changes. Add `tabindex=\"0\"` and `role=\"button\"`, so the keyboard can reach it and a screen reader announces it as a button. Then add a keydown handler firing on Enter and Space.\n\nThat last one is the part most often missed: a click handler alone never runs for a keyboard user.",
+        "Rebuild it as a real button, or as a link if it takes you somewhere. The keyboard reaches buttons and links with no extra code.\n\nIf it has to stay as it is, your developer needs two changes. Add `tabindex=\"0\"` and `role=\"button\"`, so the keyboard can reach it and a screen reader announces it as a button. Then add a keydown handler firing on Enter and Space.\n\nA click handler alone never runs for a keyboard user.",
         c.snippet
       )
     );
@@ -278,7 +278,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         "A",
         "https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html",
         first.selector,
-        `${anomalies.positiveTabindex.length === 1 ? "A control uses" : `${anomalies.positiveTabindex.length} controls use`} a positive tabindex (${first.tabindex}), which yanks ${anomalies.positiveTabindex.length === 1 ? "it" : "them"} out of the page's natural tab order${anomalies.domInversions.length > 0 ? ` – the walk measured ${anomalies.domInversions.length} place${anomalies.domInversions.length === 1 ? "" : "s"} where focus jumps backwards through the page` : ""}. Everything without a number then comes after everything with one, in an order no one chose.`,
+        `${anomalies.positiveTabindex.length === 1 ? "A control uses" : `${anomalies.positiveTabindex.length} controls use`} a positive tabindex (${first.tabindex}), which takes ${anomalies.positiveTabindex.length === 1 ? "it" : "them"} out of the page's normal tab order${anomalies.domInversions.length > 0 ? ` – the walk measured ${anomalies.domInversions.length} place${anomalies.domInversions.length === 1 ? "" : "s"} where focus jumps backwards through the page` : ""}. Everything without a number then comes after everything with one.`,
         "Remove the positive tabindex values and let the DOM order carry the tab order. If the visual order is the problem, reorder the markup. A tabindex number is a patch that breaks somewhere else."
       )
     );
@@ -437,7 +437,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         // and saying it twice in consecutive paragraphs was the exact fault
         // this report gets criticised for elsewhere.
         `At ${faint.length} of the ${comparable.length} keyboard stops, the focus ring measures roughly ${ratio.toFixed(1)}:1 against what sits behind it. Three to one is the minimum for an indicator to count as visible.`,
-        "Two changes: a stronger colour and more weight. Pick a focus colour at least three times as light or dark as whatever sits behind it, which in practice means a firm dark tone or your brand colour, not a pale grey.\n\nDraw it at 2px or more, and add `outline-offset: 2px` so the ring sits just off the control rather than merging into its own border.\n\nA 1px line in a light grey is easy to mistake for a rendering glitch. That is why it survives testing and still fails in use."
+        "Two changes: a stronger colour and more weight. Pick a focus colour at least three times as light or dark as whatever sits behind it, which in practice means a firm dark tone or your brand colour, not a pale grey.\n\nDraw it at 2px or more, and add `outline-offset: 2px` so the ring sits just off the control rather than merging into its own border."
       )
     );
   }
