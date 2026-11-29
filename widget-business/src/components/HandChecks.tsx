@@ -138,13 +138,6 @@ export function HandChecks({
             ? countTitle(checks.length, "There is 1 kind of check to do by hand on this site", "There are {count} kinds of check to do by hand on this site")
             : countTitle(checks.length, "There is 1 check to do by hand on this page", "There are {count} checks to do by hand on this page")}
         </h2>
-        {/* A fact the title lacks: where the list comes from and that it
-            does not touch the number. */}
-        <p className="a11y-section-desc">
-          {site
-            ? t("Written from what the scan saw on each page. Not findings, and not part of the score.")
-            : t("Written from what the scan saw on this page. Not findings, and not part of the score.")}
-        </p>
       </div>
       <div className="a11y-undecided-ledger">
         <ol className="a11y-undecided-table" aria-label={t("Checks to do by hand")}>
