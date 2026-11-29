@@ -117,7 +117,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
       </div>
 
       <p className="a11y-section-desc">
-        {t("Public bodies and large customers ask for one before they buy.")}
+        {t("Public sector buyers and some large companies ask for this report before they sign a contract.")}
       </p>
       {/* The way in that reads as one (user's instruction, 17 Nov 2026). The
           title above was the only toggle, and nothing about it said it would
