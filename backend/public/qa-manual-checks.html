@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual checks fixture: a page with a form and images</title>
+<!--
+  QA fixture for the manual checks (services/manualChecks/buildManualChecks.ts).
+
+  The page has, each once: a skip link, a menu button, a set of tabs, a
+  carousel, a control that opens a dialog (and the closed dialog), a folded
+  section, a framework dropdown, a contact form with three visible fields and one hidden one, an
+  image with a description, an image inside a link, and an image marked as
+  decoration.
+
+  It has no <video>, no <audio> and no embedded player, on purpose: the test
+  reads this page to prove that no captions, audio description or transcript
+  check is written for a page without media.
+-->
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; background: #fff; max-width: 60em; }
+  a, button, input, textarea, summary { font: inherit; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { position: static; }
+  label { display: block; margin-top: 12px; }
+  input, textarea { display: block; width: 100%; max-width: 30em; padding: 8px; border: 1px solid #555; }
+  button { padding: 8px 16px; border: 1px solid #111; background: #fff; }
+  [role="tabpanel"], .carousel, dialog { border: 1px solid #555; padding: 12px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a id="home" href="#top"><img id="logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="40" height="40" alt="Kettle and Co home"></a>
+  <nav aria-label="Main">
+    <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu-list">Menu</button>
+    <ul id="menu-list" hidden>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <h1>Kettles made to last</h1>
+  <img id="hero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="320" height="180" alt="A red enamel kettle on a gas hob">
+  <img id="divider" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="320" height="4" alt="">
+
+  <h2 id="shop">The range</h2>
+  <div role="tablist" aria-label="Kettle sizes">
+    <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">One litre</button>
+    <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">Two litres</button>
+  </div>
+  <div role="tabpanel" id="panel-1" aria-labelledby="tab-1"><p>Boils in three minutes.</p></div>
+  <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden><p>Boils in five minutes.</p></div>
+
+  <section class="carousel" aria-roledescription="carousel" aria-label="Customer photos">
+    <button type="button">Previous photo</button>
+    <button type="button">Next photo</button>
+    <p>Photo 1 of 3: a kettle on a camping stove.</p>
+  </section>
+
+  <details>
+    <summary>How long is delivery</summary>
+    <p>Three working days.</p>
+  </details>
+
+  <!-- A framework dropdown: a menu by its attribute, though it also reports
+       an expanded state. It must not be listed as a folded section. -->
+  <button id="sort" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort by</button>
+
+  <button id="open-news" type="button" aria-haspopup="dialog">Get the newsletter</button>
+  <dialog id="news" aria-labelledby="news-title">
+    <h2 id="news-title">Newsletter</h2>
+    <button type="button">Close</button>
+  </dialog>
+
+  <h2 id="contact">Write to us</h2>
+  <form id="contact-form" action="/contact" method="post">
+    <input type="hidden" name="token" value="x">
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+    <p><button type="submit">Send message</button></p>
+  </form>
+</main>
+<script>
+  document.getElementById("menu-button").addEventListener("click", function () {
+    var open = this.getAttribute("aria-expanded") === "true";
+    this.setAttribute("aria-expanded", String(!open));
+    document.getElementById("menu-list").hidden = open;
+  });
+  document.getElementById("open-news").addEventListener("click", function () {
+    document.getElementById("news").showModal();
+  });
+</script>
+</body>
+</html>

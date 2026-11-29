@@ -35,6 +35,7 @@ import { legacyFingerprint } from "./services/merge/fingerprint.js";
 import { discoverFromSitemap, makeTextFetcher, readSitemap } from "./services/crawl/sitemap.js";
 import { SEVERITY_ORDER, fingerprintOf, pageKeyer, toCsv, toJUnit, toMarkdown, toSarif } from "./cliFormats.js";
 import { ticketsFor, ticketsMarkdown } from "./services/tickets/tickets.js";
+import { manualChecksMarkdown } from "./services/manualChecks/manualChecksMarkdown.js";
 import { fileInGithub, REPO_PATTERN } from "./services/tickets/fileTickets.js";
 import { describeOverlay } from "./services/overlay/analyzeOverlay.js";
 import type { AccessibilityFinding, AccessibilityReport, Severity } from "./types/report.js";
@@ -77,6 +78,8 @@ interface Options {
   tickets?: string;
   /** File the tickets as issues in this GitHub repository (owner/name). */
   githubIssues?: string;
+  /** The checks a person makes by hand, with their steps, as Markdown. */
+  manualChecks?: string;
   baseline?: string;
   /** Save the report to a hosted instance's history. */
   server?: string;
@@ -143,6 +146,7 @@ export function parseArgs(argv: string[]): Options | { error: string } {
       case "--csv": opts.csv = next(); break;
       case "--markdown": opts.markdown = next(); break;
       case "--tickets": opts.tickets = next(); break;
+      case "--manual-checks": opts.manualChecks = next(); break;
       case "--github-issues": {
         const v = next();
         if (v && !REPO_PATTERN.test(v)) return { error: "--github-issues takes owner/name" };
@@ -221,6 +225,9 @@ const HELP = `a11y-scan — accessibility scan for a pipeline
   --github-issues <owner/name>
                         file those tickets as GitHub issues, once each
                         (token from GITHUB_TOKEN)
+  --manual-checks <file>
+                        write the checks a person makes by hand, with steps,
+                        written from what the scan saw on each page
 
   --server <url>        save the report to a hosted instance's history
   --api-key <key>       ...with this key (or A11Y_SERVER / A11Y_API_KEY)
@@ -288,6 +295,10 @@ function summarise(report: AccessibilityReport, quiet: boolean): void {
       console.log(`    [${f.severity}] ${f.ruleId ?? f.wcagCriterion ?? ""} ${f.selector ?? ""}`);
     }
     if (acc.length > 10) console.log(`    …and ${acc.length - 10} more`);
+    // The other half of an audit, counted so it is not forgotten. The steps
+    // are in the JSON report under `manualChecks` and in --manual-checks.
+    const manual = report.manualChecks?.length ?? 0;
+    if (manual) console.log(`  ${manual} manual check${manual === 1 ? "" : "s"} written for this page (--manual-checks <file> writes the steps)`);
     console.log("");
   }
 }
@@ -656,6 +667,10 @@ async function main(): Promise<number> {
   if (opts.tickets) {
     writeFileSync(opts.tickets, ticketsMarkdown(ticketsFor(reports)));
     if (!opts.quiet) console.log(`  tickets written to ${opts.tickets}`);
+  }
+  if (opts.manualChecks) {
+    writeFileSync(opts.manualChecks, manualChecksMarkdown(reports));
+    if (!opts.quiet) console.log(`  manual checks written to ${opts.manualChecks}`);
   }
   if (opts.githubIssues) {
     // Filing is a report, never a gate: a refused token says so and the
