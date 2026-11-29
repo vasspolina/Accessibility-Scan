@@ -354,6 +354,8 @@ export const STRINGS_DE: Record<string, string> = {
   "Copy the draft": "Entwurf kopieren",
   "Make a conformance report": "Konformitätsbericht erstellen",
   "Download the report": "Bericht herunterladen",
+  "Read more": "Mehr lesen",
+  "Close": "Schließen",
   "Draft copied to the clipboard.": "Entwurf in die Zwischenablage kopiert.",
   "Draft accessibility conformance report": "Entwurf des Konformitätsberichts zur Barrierefreiheit",
   "Expected {date}": "Voraussichtlich {date}",
