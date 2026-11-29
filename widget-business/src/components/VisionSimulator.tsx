@@ -134,7 +134,7 @@ export function VisionSimulator({
           "change to serrriff and put underneath this buttons"). */}
       <p className="a11y-section-desc a11y-sim-desc">
         {t(
-          "Switch views to see which text, images, and controls become harder to see."
+          "Switch views to see what becomes harder to see."
         )}
       </p>
 
