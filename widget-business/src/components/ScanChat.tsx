@@ -49,6 +49,7 @@ import {
   type ChatResult,
 } from "../lib/chatResults";
 import { Icon } from "./Icon";
+import { ScoreHandChecks } from "./ScoreGauge";
 import {
   IMAGE_TYPES,
   MAX_IMAGE_CHARS_TOTAL,
@@ -2316,17 +2317,16 @@ export function ScanChat({
                 <li key={turn.id} id={`a11y-chat-block-${turn.id}`} className={`a11y-chat-turn a11y-chat-block${contClass}`}>
                   <div className="a11y-chat-blockbody">
                     {turn.section === "findings" && renderSection("protable")}
-                    {body}
-                    {/* The checks written for this page, as their own button
-                        under the score (user's instruction, 29 Nov 2026). */}
-                    {turn.section === "score" && availableSections.includes("handchecks") && (
-                      <button
-                        type="button"
-                        className="a11y-btn a11y-chat-handchecks"
-                        onClick={() => showSection("handchecks", { takeFocus: true })}
-                      >
-                        {t("Checks by hand")}
-                      </button>
+                    {/* The checks written for this page: under the score, the
+                        second column beside How the score works explains them
+                        over a button that opens them (user's instructions,
+                        29 Nov 2026). */}
+                    {turn.section === "score" && availableSections.includes("handchecks") ? (
+                      <ScoreHandChecks.Provider value={() => showSection("handchecks", { takeFocus: true })}>
+                        {body}
+                      </ScoreHandChecks.Provider>
+                    ) : (
+                      body
                     )}
                   </div>
                 </li>
