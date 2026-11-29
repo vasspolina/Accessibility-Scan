@@ -1,6 +1,25 @@
 /* French chrome strings. The key is the English string itself; a key missing
    here falls back to that English text rather than to a blank. */
 export const STRINGS_FR: Record<string, string> = {
+  // Checks by hand (HandChecks)
+  "Checks by hand": "Vérifications à la main",
+  "There is 1 check to do by hand on this page": "Cette page demande 1 vérification à la main",
+  "There are {count} checks to do by hand on this page": "Cette page demande {count} vérifications à la main",
+  "There is 1 kind of check to do by hand on this site": "Ce site demande 1 type de vérification à la main",
+  "There are {count} kinds of check to do by hand on this site": "Ce site demande {count} types de vérification à la main",
+  "Written from what the scan saw on this page. Not findings, and not part of the score.": "Rédigées à partir de ce que l’analyse a vu sur cette page. Ce ne sont pas des constats et elles ne comptent pas dans le score.",
+  "Written from what the scan saw on each page. Not findings, and not part of the score.": "Rédigées à partir de ce que l’analyse a vu sur chaque page. Ce ne sont pas des constats et elles ne comptent pas dans le score.",
+  "Checks to do by hand": "Vérifications à faire à la main",
+  "Why a person checks this": "Pourquoi une personne le vérifie",
+  "What you need": "Ce qu’il vous faut",
+  "Where on the page": "Où sur la page",
+  "Steps": "Étapes",
+  "Passes when": "Réussi quand",
+  "Fails when": "Échoué quand",
+  "Check": "Vérification",
+  "new in WCAG 2.2": "nouveau dans WCAG 2.2",
+  "and {count} more on the page": "et {count} de plus sur la page",
+  "Written for {url}. Do the same on each page in the list.": "Rédigées pour {url}. Faites de même sur chaque page de la liste.",
   // Manual checks
   "Marked": "Marqué",
   "Open": "Ouvert",
