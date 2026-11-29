@@ -214,13 +214,60 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The dial's arc. r=42 in a 100-unit viewBox, so the circumference is
-   2·π·42 = 263.89 — a "15.8 248.1" dash for a score of 6 is
-   that same arithmetic, and computing it keeps every score honest. */
+/* The score as four quarters of a circle (user's instructions, 29 Nov
+   2026, "make a score out of this", on two opposite black quarters,
+   then "make it just black and white an fiil the negative spage only").
+   Ink fills only what is missing; the score is the paper. Each quarter
+   is 25 points, the score taking top right, bottom left, top left,
+   bottom right in turn, so a score of 50 leaves the picture's two black
+   quarters at top left and bottom right. A quarter in progress clears
+   from the centre: the paper quarter's radius is R·√share, so the black
+   area is the missing share exactly. */
+const QUARTER_R = 50;
+const QUARTERS = [{ turn: 90 }, { turn: 270 }, { turn: 0 }, { turn: 180 }];
+/* The top-left quarter of radius r about (50, 50): up to twelve
+   o'clock, then the arc anticlockwise to nine. Rotating it by 90, 180
+   and 270 degrees gives the other three. */
+const quarterPath = (r: number) =>
+  `M50 50V${(50 - r).toFixed(2)}A${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${(50 - r).toFixed(2)} 50Z`;
+
+/* Three drawings of the same score, one picked on each page load (user's
+   instruction, 29 Nov 2026, "make score like this", on a thick black
+   quarter ring, "or like this or like old one and change them on load").
+   Picked once when the module loads, so it holds through re-renders and
+   changes on the next load. All three show ink where points are missing:
+   - "quarters": the filled quarters above.
+   - "rings": the same four quarters as a thick ring, outer radius 50,
+     inner 30 (the ring 40% of the radius, as in the picture). A quarter
+     in progress keeps its paper share from twelve o'clock round to nine
+     (before its turn), the rest ink.
+   - "c": the earlier C, one thick round-ended stroke, the arc the score
+     centred on the left so the opening on the right is what is missing. */
+type DialStyle = "quarters" | "rings" | "c";
+/* Held on the quarters for now (user's instruction, 29 Nov 2026, "keep
+   original score for now"); to pick one on each load again:
+   DIAL_STYLES[Math.floor(Math.random() * DIAL_STYLES.length)]. */
+const DIAL_STYLES: DialStyle[] = ["quarters", "rings", "c"];
+const DIAL_STYLE: DialStyle = DIAL_STYLES[0];
+const RING_OUT = 50;
+const RING_IN = 30;
+/* A point on a circle about (50, 50) at a turn of `deg` from twelve
+   o'clock, anticlockwise (so 90 is nine o'clock). */
+const ringPoint = (r: number, deg: number) => {
+  const a = ((deg + 90) * Math.PI) / 180;
+  return `${(50 + r * Math.cos(a)).toFixed(2)} ${(50 - r * Math.sin(a)).toFixed(2)}`;
+};
+/* The top-left quarter of the ring from `from` to `to` degrees past
+   twelve o'clock, anticlockwise; the turn of its group places the rest. */
+const ringPath = (from: number, to: number) =>
+  `M${ringPoint(RING_OUT, from)}A${RING_OUT} ${RING_OUT} 0 0 0 ${ringPoint(RING_OUT, to)}` +
+  `L${ringPoint(RING_IN, to)}A${RING_IN} ${RING_IN} 0 0 1 ${ringPoint(RING_IN, from)}Z`;
+/* The C: r=42 in the 100-unit box, circumference 2·π·42; a stroke of 12,
+   about an eighth of the letter's width. An SVG circle's stroke starts at
+   three o'clock and runs clockwise, so turning it by 180·(1 − s) degrees
+   centres an arc of s·C on nine o'clock. */
 const DIAL_R = 42;
 const DIAL_C = 2 * Math.PI * DIAL_R;
-/* The C's stroke: about an eighth of the letter's
-   width, so 12 in this 100-unit box, round ended. */
 const DIAL_W = 12;
 
 export function ScoreGauge({
@@ -380,18 +427,35 @@ export function ScoreGauge({
                     })
               }
             >
-              {/* The dial as a C (user's instruction, 25 Nov 2026):
-                  one thick stroke with round ends and no
-                  track. The arc is the score, centred on the left, so the
-                  opening on the right is what is missing. An SVG circle's
-                  stroke starts at three o'clock and runs clockwise, so
-                  turning it by 180·(1 − s) degrees centres an arc of s·C
-                  on nine o'clock. */}
-              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                <circle cx="50" cy="50" r={DIAL_R} fill="none"
-                  strokeWidth={DIAL_W} strokeLinecap="round"
-                  strokeDasharray={`${dialShare * DIAL_C} ${DIAL_C}`}
-                  transform={`rotate(${180 * (1 - dialShare)} 50 50)`} />
+              {/* One of three drawings (DIAL_STYLE above), ink where
+                  points are missing; the number stands beside it. */}
+              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-style={DIAL_STYLE}>
+                {DIAL_STYLE === "c" ? (
+                  <circle className="a11y-sum-c" cx="50" cy="50" r={DIAL_R} fill="none"
+                    strokeWidth={DIAL_W} strokeLinecap="round"
+                    strokeDasharray={`${dialShare * DIAL_C} ${DIAL_C}`}
+                    transform={`rotate(${180 * (1 - dialShare)} 50 50)`} />
+                ) : QUARTERS.map((q, i) => {
+                  const share = Math.max(0, Math.min(1, dialShare * 4 - i));
+                  return (
+                    <g key={q.turn} className="a11y-sum-quarter" data-q={i + 1}
+                      transform={`rotate(${q.turn} 50 50)`}>
+                      {DIAL_STYLE === "rings" ? (
+                        <>
+                          <path className="a11y-sum-quarter-track" d={ringPath(0, 90)} />
+                          {share > 0 && <path className="a11y-sum-quarter-fill" d={ringPath(0, 90 * share)} />}
+                        </>
+                      ) : (
+                        <>
+                          <path className="a11y-sum-quarter-track" d={quarterPath(QUARTER_R)} />
+                          {share > 0 && (
+                            <path className="a11y-sum-quarter-fill" d={quarterPath(QUARTER_R * Math.sqrt(share))} />
+                          )}
+                        </>
+                      )}
+                    </g>
+                  );
+                })}
               </svg>
               <span className="a11y-sum-dial-face" aria-hidden="true">
                 <span className="a11y-sum-dial-num">{score}</span>
