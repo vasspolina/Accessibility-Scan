@@ -5507,15 +5507,6 @@
 :where(.a11y-widget-biz .a11y-acr .a11y-section-head > .a11y-section-desc) {
   margin-top: 0;
   margin-bottom: var(--cds-spacing-06);
-  font-size: inherit;
-  line-height: 1.1;
-  letter-spacing: inherit;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-acr .a11y-section-head > .a11y-section-desc) {
-    font-size: inherit;
-    letter-spacing: inherit;
-  }
 }
 :where(.a11y-widget-biz .a11y-acr .a11y-section-desc:has(+ .a11y-acr-make)) {
   margin-bottom: var(--cds-spacing-06);
@@ -13307,40 +13298,6 @@
   background-color: var(--row-hover-ground);
 }
 
-/* ── Shell, sections and navigation, continued ── */
-:where(.a11y-widget-biz .a11y-chat-blockbody .a11y-section-desc) {
-  margin: 0 0 var(--cds-spacing-06);
-  padding: 0;
-  text-align: left;
-}
-:where(.a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)) {
-  margin: 0 0 var(--cds-spacing-06);
-  border: 0;
-  font-weight: 400;
-  text-transform: none;
-  text-align: left;
-}
-:where(.a11y-widget-biz .a11y-sr .a11y-accordion-row > h2.a11y-section-title) {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-:where(.a11y-widget-biz .a11y-score:has(> .a11y-sum-specimen) > h2.a11y-section-title) {
-  text-align: start;
-}
-
-/* ── Tokens and base, continued ── */
-:where(.a11y-widget-biz .a11y-print-row) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--cds-spacing-03) var(--cds-spacing-05);
-  margin: 0 0 var(--cds-spacing-07);
-  padding: 0;
-}
-:where(.a11y-widget-biz .a11y-print-row > *) {
-  margin: 0;
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-chats .a11y-lang-toggle) {
   display: flex;
@@ -13387,6 +13344,40 @@
 }
 :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover) {
   background-color: var(--row-hover-ground);
+}
+
+/* ── Shell, sections and navigation, continued ── */
+:where(.a11y-widget-biz .a11y-chat-blockbody .a11y-section-desc) {
+  margin: 0 0 var(--cds-spacing-06);
+  padding: 0;
+  text-align: left;
+}
+:where(.a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)) {
+  margin: 0 0 var(--cds-spacing-06);
+  border: 0;
+  font-weight: 400;
+  text-transform: none;
+  text-align: left;
+}
+:where(.a11y-widget-biz .a11y-sr .a11y-accordion-row > h2.a11y-section-title) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+:where(.a11y-widget-biz .a11y-score:has(> .a11y-sum-specimen) > h2.a11y-section-title) {
+  text-align: start;
+}
+
+/* ── Tokens and base, continued ── */
+:where(.a11y-widget-biz .a11y-print-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cds-spacing-03) var(--cds-spacing-05);
+  margin: 0 0 var(--cds-spacing-07);
+  padding: 0;
+}
+:where(.a11y-widget-biz .a11y-print-row > *) {
+  margin: 0;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -16442,22 +16433,25 @@
   font-variation-settings: "wght" 400;
 }
 
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-:where(
-  .a11y-widget-biz .a11y-conf-id,
-  .a11y-widget-biz .a11y-legal-mark,
-  .a11y-widget-biz .a11y-legal-row-meaning,
-  .a11y-widget-biz .a11y-conf-plain
-) {
-  font-variation-settings: "wght" 400;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(
   .a11y-widget-biz .a11y-chat-tabhint,
   .a11y-widget-biz .a11y-chat-who,
   .a11y-widget-biz .a11y-chat-sources,
   .a11y-widget-biz .a11y-chats
+) {
+  font-variation-settings: "wght" 400;
+}
+:where(.a11y-widget-biz .a11y-chat-blockbody > .a11y-chat-handchecks) {
+  margin-top: var(--cds-spacing-07);
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(
+  .a11y-widget-biz .a11y-conf-id,
+  .a11y-widget-biz .a11y-legal-mark,
+  .a11y-widget-biz .a11y-legal-row-meaning,
+  .a11y-widget-biz .a11y-conf-plain
 ) {
   font-variation-settings: "wght" 400;
 }
@@ -17228,6 +17222,11 @@
   font-variation-settings: "wght" 300;
 }
 
+/* ── Findings and the opened finding, continued ── */
+:where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
+  font-variation-settings: "wght" 300;
+}
+
 /* ── Shell, sections and navigation, continued ── */
 :where(
   .a11y-widget-biz .a11y-report h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only):not(.a11y-accordion-title):not(.a11y-w22-title),
@@ -17235,11 +17234,6 @@
   .a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sim > h2.a11y-section-title
 ) {
   font-variation-settings: "wght" 100;
-}
-
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
-  font-variation-settings: "wght" 300;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -17405,6 +17399,14 @@
   .a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)
 ) {
   font-size: calc(var(--fs-43) * 0.9);
+}
+:where(.a11y-widget-biz .a11y-acr .a11y-section-desc) {
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-size: var(--fs-26);
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
 }
 
 /* ── Score summary, continued ── */
