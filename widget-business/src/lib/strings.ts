@@ -785,7 +785,6 @@ export const CHROME_KEYS: string[] = [
   "Whoever made the PDF. They fix the original file and upload it again.",
   "Our AI wrote this. Check the element first.",
   "Without the mouse, move through the page with Tab, Enter and Escape.",
-  "Start here",
   "Fixing “{title}” resolves {settles} of the {outOf} most serious findings.",
   "90 or more",
   "70 to 89",
@@ -1101,8 +1100,6 @@ export const CHROME_KEYS: string[] = [
   "they get there, but much more slowly",
   "it is irritating, but it does not stop them",
   "Enter a website address, or ask a question",
-  "Fix this first.",
-  "Fix these first.",
   "Found by an automated check.",
   "From the AI review. Not confirmed.",
 ];

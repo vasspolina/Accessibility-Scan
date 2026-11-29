@@ -774,7 +774,10 @@
         // always shown, and the harness clicked it (a file picker) instead,
         // so every report state failed as not built again. Add an image and
         // Back carry an icon; the sign-in button is words only.
-        var toForm = sr.querySelector(".a11y-chat .a11y-chat-box-start > button:not(:has(svg))");
+        // Since 29 Nov 2026 the sign-in button carries an icon too, the one
+        // drawn only on a phone; it is the only direct-child button with it
+        // (Voice control's is inside .a11y-voice).
+        var toForm = sr.querySelector(".a11y-chat .a11y-chat-box-start > button:has(> .a11y-chat-box-icon-phone)");
         if (toForm) { toForm.click(); return null; }
         var chatInput = sr.querySelector("#a11y-chat-input");
         if (chatInput && !chatInput.value) {
