@@ -8,6 +8,7 @@ import { SeverityTag } from "./SeverityTag";
 import { Tag } from "./Tag";
 import { DataTable } from "./DataTable";
 import { failureText } from "../lib/failureText";
+import { HandChecks } from "./HandChecks";
 
 const severityLabel = {
   critical: "Fix first",
@@ -235,6 +236,10 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
         </ul>
         )}
       </section>
+
+      {/* After the pages: each kind of check to do by hand, once, with the
+          pages it applies to. */}
+      {audit.manualChecks && audit.manualChecks.length > 0 && <HandChecks checks={audit.manualChecks} site />}
     </div>
   );
 }

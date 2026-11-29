@@ -1,5 +1,24 @@
 /* Deutsche Fassung der Rahmen-Texte. Schlüssel ist der englische String. */
 export const STRINGS_DE: Record<string, string> = {
+  // Checks by hand (HandChecks)
+  "Checks by hand": "Prüfungen von Hand",
+  "There is 1 check to do by hand on this page": "Auf dieser Seite ist 1 Punkt von Hand zu prüfen",
+  "There are {count} checks to do by hand on this page": "Auf dieser Seite sind {count} Punkte von Hand zu prüfen",
+  "There is 1 kind of check to do by hand on this site": "Auf dieser Website ist 1 Art von Prüfung von Hand nötig",
+  "There are {count} kinds of check to do by hand on this site": "Auf dieser Website sind {count} Arten von Prüfung von Hand nötig",
+  "Written from what the scan saw on this page. Not findings, and not part of the score.": "Geschrieben nach dem, was der Scan auf dieser Seite gesehen hat. Keine Befunde und kein Teil der Punktzahl.",
+  "Written from what the scan saw on each page. Not findings, and not part of the score.": "Geschrieben nach dem, was der Scan auf jeder Seite gesehen hat. Keine Befunde und kein Teil der Punktzahl.",
+  "Checks to do by hand": "Von Hand zu prüfende Punkte",
+  "Why a person checks this": "Warum ein Mensch das prüft",
+  "What you need": "Was Sie brauchen",
+  "Where on the page": "Wo auf der Seite",
+  "Steps": "Schritte",
+  "Passes when": "Bestanden, wenn",
+  "Fails when": "Nicht bestanden, wenn",
+  "Check": "Prüfung",
+  "new in WCAG 2.2": "neu in WCAG 2.2",
+  "and {count} more on the page": "und {count} weitere auf der Seite",
+  "Written for {url}. Do the same on each page in the list.": "Geschrieben für {url}. Gehen Sie auf jeder Seite der Liste gleich vor.",
   // Manuelle Prüfungen
   "Marked": "Markiert",
   "Open": "Offen",

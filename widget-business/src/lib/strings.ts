@@ -56,6 +56,25 @@ export function checkNames(checks: string[]): string {
  * IS the key.
  */
 export const CHROME_KEYS: string[] = [
+  // Checks by hand (HandChecks): the labels round the checks the server writes
+  "Checks by hand",
+  "There is 1 check to do by hand on this page",
+  "There are {count} checks to do by hand on this page",
+  "There is 1 kind of check to do by hand on this site",
+  "There are {count} kinds of check to do by hand on this site",
+  "Written from what the scan saw on this page. Not findings, and not part of the score.",
+  "Written from what the scan saw on each page. Not findings, and not part of the score.",
+  "Checks to do by hand",
+  "Why a person checks this",
+  "What you need",
+  "Where on the page",
+  "Steps",
+  "Passes when",
+  "Fails when",
+  "Check",
+  "new in WCAG 2.2",
+  "and {count} more on the page",
+  "Written for {url}. Do the same on each page in the list.",
   // The conversations panel (ScanChat, lib/chatArchive.ts)
   "Conversations",
   "New chat",

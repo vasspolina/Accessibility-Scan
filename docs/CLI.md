@@ -95,6 +95,7 @@ scanner as a clean site.
 | `--markdown <file>` | write a summary for a job summary or a pull request comment |
 | `--tickets <file>` | write one ticket's text per fault, to paste into any tracker (see Findings as tickets) |
 | `--github-issues <owner/name>` | file those tickets as GitHub issues, once each; the token comes from `GITHUB_TOKEN` |
+| `--manual-checks <file>` | write the checks a person makes by hand, with steps, written from what the scan saw on each page (see Manual checks) |
 | `--server <url>` | save the report into a hosted instance's history |
 | `--api-key <key>` | with this key; or set `A11Y_SERVER` and `A11Y_API_KEY` in the environment |
 | `--ai` | include the AI review (needs `ANTHROPIC_API_KEY`) |
@@ -388,6 +389,32 @@ A linked document's faults are the document's. They are not among the
 page's findings, they do not move the score, and no threshold
 (`--min-score`, `--fail-on`, the baseline) sees them. To hold a PDF to a
 threshold, scan its address: `a11y-scan https://example.com/form.pdf`.
+
+## Manual checks
+
+A scan settles what a rule can measure. The report also carries
+`manualChecks`: the tests a person makes by hand, written from what the scan
+saw on that page. A page with a form gets the label, wrong-answer and
+keyboard checks about that form and its fields; a page with video gets the
+captions check about those videos; a dialog, a menu, tabs or a carousel each
+get that component's keyboard test; images that have a description get the
+review of those descriptions. A page with no video gets no captions check.
+Four checks are written for every page: the Tab walk, the focus outline,
+400% zoom, and a screen reader pass.
+
+Each check has the WCAG criteria it serves, what the scan saw (`found`),
+why a rule cannot settle it (`why`), what the tester needs (`needs`), the
+page's own elements (`targets`, the first eight, and `targetCount`),
+numbered `steps`, and what a `pass` and a `fail` look like.
+
+`--manual-checks manual.md` writes them as a document, one section for each
+page. `--markdown` names them in a table, and the terminal prints how many
+were written. They are not findings: nothing in them is counted in the
+score, a threshold or the baseline.
+
+A check that is missing means the scan did not see that kind of element as
+the page loaded. A player built when a visitor presses play, and anything
+behind a login, are not seen.
 
 ## Checks that did not finish
 
