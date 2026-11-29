@@ -196,11 +196,15 @@ function posterPieces(score: number): PosterPieceSpec[] {
   /* Twenty sticks, five points each, clockwise from twelve o'clock; only
      the scored ones are drawn, so the missing share is an open gap in the
      circle (user's instruction, 29 Nov 2026, "add more sticks here and
-     show incomplete circle"): 96 is nineteen sticks and one gap. */
+     show incomplete circle"): 96 is nineteen sticks and one gap. Each
+     stick runs from radius 10 to 31 ("make dials longer center circle
+     smaller", 29 Nov 2026; they were 12 to 24, 4 wide). At radius 10 the
+     sticks stand 3.14 apart, so 3.2 wide leaves their inner ends just
+     touching, never merged into a disc. */
   const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 5);
   return Array.from({ length: sticks }, (_, i) => ({
     tag: "rect",
-    props: { x: 48, y: 26, width: 4, height: 12, transform: `rotate(${18 * i} 50 50)` },
+    props: { x: 48.4, y: 19, width: 3.2, height: 21, transform: `rotate(${18 * i} 50 50)` },
   }));
 }
 
