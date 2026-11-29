@@ -8314,7 +8314,7 @@
 }
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-note) {
   margin: var(--cds-spacing-05) 0 0;
-  color: #000;
+  color: var(--ink);
   font-size: var(--fs-16);
   letter-spacing: 0.01em;
   line-height: 1.1;
