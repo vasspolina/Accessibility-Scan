@@ -421,7 +421,67 @@ export const detectedOverlaySchema = z.object({
 });
 export type DetectedOverlay = z.infer<typeof detectedOverlaySchema>;
 
+/**
+ * A check a person makes by hand, written for the page that was scanned.
+ *
+ * Built from what the scan saw (services/manualChecks/buildManualChecks.ts):
+ * a page with a form is told how to test that form, and a page with no video
+ * is not told about captions. Each one names the page's own elements, gives
+ * numbered steps, and says what a pass and a fail look like.
+ *
+ * Not findings and not `undecidedChecks`. A finding is a fault the scan can
+ * state, and an undecided row is something the engine ran and could not
+ * settle. These are the tests no engine runs: whether a description says
+ * what its image shows, whether focus comes back when a dialog closes.
+ * Nothing here is counted, scored or put in the conformance table.
+ */
+export const manualCheckTargetSchema = z.object({
+  selector: z.string(),
+  // What a person would call it: a field's label, an image's description, a
+  // video's title, a button's words.
+  label: z.string().optional(),
+  // A fact that helps find or judge it: an image's file name, a form's
+  // fields, whether a video has a captions track.
+  detail: z.string().optional(),
+});
+export type ManualCheckTarget = z.infer<typeof manualCheckTargetSchema>;
+
+export const manualCheckSchema = z.object({
+  // The kind of check, stable across scans and pages: "form-errors",
+  // "media-captions". A site audit groups pages by it.
+  id: z.string(),
+  title: z.string(),
+  criteria: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      level: z.enum(["A", "AA"]),
+      // True for a criterion WCAG 2.2 added. The report's legal standard is
+      // WCAG 2.1 (see wcag22ReadinessSchema), so the reader is told which
+      // of a check's criteria is not yet part of it.
+      newIn22: z.boolean().optional(),
+    })
+  ),
+  // What the scan saw on this page that the check is about, with counts.
+  found: z.string(),
+  // Why a person has to make it: what the scan measured and where it stops.
+  why: z.string(),
+  // What the tester needs to hand: a keyboard, a screen reader, sound.
+  needs: z.string(),
+  // The page's own elements the check applies to, the first few of them.
+  targets: z.array(manualCheckTargetSchema),
+  // How many there are in all. Zero for a check of the page as a whole.
+  targetCount: z.number(),
+  steps: z.array(z.string()),
+  pass: z.string(),
+  fail: z.string(),
+});
+export type ManualCheck = z.infer<typeof manualCheckSchema>;
+
 export const accessibilityReportSchema = z.object({
+  // Checks for a person, written from what this scan saw. Optional so
+  // reports stored before the field existed still parse; absent for a PDF.
+  manualChecks: z.array(manualCheckSchema).optional(),
   // The documents this page links to. Optional so reports stored before the
   // field existed still parse; absent also when the page links to none.
   documents: documentInventorySchema.optional(),
