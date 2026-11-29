@@ -4,7 +4,7 @@ Accessibility Scan checks a page, or a whole site, in a real browser at desktop 
 
 **Try it:** https://a11y-checker-v2-production.up.railway.app/demo.html
 
-**In Claude Code:** `/plugin marketplace add vasspolina/Accessibility-Scan`, then `/plugin install a11y-scan@accessibility-scan`. Claude scans any page you name, `localhost` included, fixes what it finds and scans again ([docs/SKILL.md](docs/SKILL.md)).
+**In Claude Code:** `/plugin marketplace add vasspolina/Accessibility-Scan`, then `/plugin install a11y-scan@accessibility-scan`. Claude scans any page you name, `localhost` included, fixes what it finds and scans again, or runs a whole audit and takes you through the checks to make by hand ([docs/SKILL.md](docs/SKILL.md)).
 
 ## What a scan runs
 
@@ -30,6 +30,14 @@ Every scan renders the page in headless Chromium and layers:
   framing rules are enforced in code rather than requested in prose, and
   where a deterministic rule proved the same fault the measured finding wins
   — one fault, one card.
+
+- **Manual checks written for the page.** The tests no rule runs, for a
+  person to make by hand, built from what the scan saw: a page with a form
+  is told how to test that form by name, field by field; a page with video
+  how to check those videos' captions; a page with neither is told neither.
+  Each has the page's own elements, numbered steps, the WCAG criterion, and
+  what a pass and a fail look like. They are never findings and never
+  scored.
 
 Common findings also carry a hand-curated "what the research shows" line —
 WebAIM Million, WHO, Click-Away Pound and their peers, written without a

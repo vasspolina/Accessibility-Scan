@@ -47,6 +47,7 @@ import { evaluateDarkPatterns } from "./darkPatterns/analyzeDarkPatterns.js";
 import { evaluateTextResize } from "./textResize/analyzeTextResize.js";
 import { validateMarkup } from "./markup/validateMarkup.js";
 import { evaluateOverlay } from "./overlay/analyzeOverlay.js";
+import { buildManualChecks } from "./manualChecks/buildManualChecks.js";
 import { summarizeSeverity, scoreFindings, summarizeCategories } from "./merge/scoring.js";
 import { buildConformance } from "./conformance/buildConformance.js";
 import { normalizeReportLang } from "./conformance/criteriaText.js";
@@ -670,6 +671,21 @@ export async function scanUrlToReport(
   // it. The documents go on the report beside the findings, never among them.
   const documents = await linkedDocumentsPromise;
 
+  // The checks a person makes by hand, written from what this scan saw.
+  // Built here, after the score, for the same reason as the documents: it
+  // reads the findings (so an image the report already states a fault for
+  // is not also asked about) and nothing it returns can move a number.
+  const manualChecks = buildManualChecks({
+    url: renderResult.finalUrl,
+    dom: renderResult.domSignals,
+    keyboard: renderResult.keyboardNav,
+    formErrors: renderResult.formErrors,
+    embedCaptions,
+    dialogsProbed: renderResult.dialogKeyboard.length,
+    disclosuresPressed: renderResult.activation?.results.length,
+    statedSelectors: new Set(findings.filter((f) => f.category === "accessibility").map((f) => f.selector)),
+  });
+
   return {
     url: safeUrl.toString(),
     scannedAt: new Date().toISOString(),
@@ -677,6 +693,7 @@ export async function scanUrlToReport(
     summary,
     categorySummary,
     findings: findings.map((f) => ({ ...f, fingerprint: fingerprintFinding(f) })),
+    ...(manualChecks.length > 0 ? { manualChecks } : {}),
     ...(documents.total > 0 ? { documents } : {}),
     screenReaderScript: renderResult.screenReaderScript,
     conformance,

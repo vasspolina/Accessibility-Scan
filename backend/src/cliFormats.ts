@@ -322,6 +322,26 @@ export function toMarkdown(reports: AccessibilityReport[], failed: Array<{ url: 
     }
   }
 
+  // The checks a person makes by hand, by name. The summary is the page
+  // that says where to look, so it lists them and leaves the steps to the
+  // JSON report and --manual-checks. Fifteen rows at most, like the
+  // findings' twenty.
+  const manual = reports.flatMap((report) => (report.manualChecks ?? []).map((check) => ({ report, check })));
+  if (manual.length) {
+    const shown = manual.slice(0, 15);
+    lines.push("### Checks for a person", "");
+    lines.push("Written from what the scan saw on each page. Not findings, and not in the score.", "");
+    lines.push("| Check | WCAG | Places | Page |");
+    lines.push("| --- | --- | ---: | --- |");
+    for (const { report, check } of shown) {
+      lines.push(
+        `| ${mdCell(check.title)} | ${check.criteria.map((c) => `${c.id} ${c.level}`).join(", ")} | ${check.targetCount || ""} | ${mdCell(keyOf(report.url))} |`
+      );
+    }
+    lines.push("");
+    if (manual.length > shown.length) lines.push(`${manual.length - shown.length} more in the full report.`, "");
+  }
+
   // The limit of the method, on the artefact a reviewer reads. Without it a
   // table of zeros is taken for a conformance claim.
   lines.push(
