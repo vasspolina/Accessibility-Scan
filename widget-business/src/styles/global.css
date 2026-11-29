@@ -15918,3 +15918,95 @@
     grid-column: 1;
   }
 }
+
+/* ── Legal standard, set as an opened finding ──
+   User's instruction, 29 Nov 2026 ("legal like finding"): the standard and
+   its sentence are the finding's left column (the sentence in the serif at
+   26px), "Nothing found" and the questions its right column, each part a
+   black label over grey words at 22px, under one light rule per column. No
+   capitals, no black rules. */
+:where(.a11y-widget-biz .a11y-legal-cards) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-auto-flow: row dense;
+  gap: 0 var(--cds-grid-gutter);
+  align-items: start;
+}
+:where(.a11y-widget-biz .a11y-legal-cards > :is(.a11y-legal-std, .a11y-legal-band, .a11y-legal-panel)) {
+  padding: var(--cds-spacing-05) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+:where(.a11y-widget-biz .a11y-legal-cards > .a11y-legal-std) {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  border-top: 1px solid var(--row-rule);
+}
+:where(.a11y-widget-biz .a11y-legal-cards > :is(.a11y-legal-band, .a11y-legal-panel)) {
+  grid-column: 2;
+}
+:where(.a11y-widget-biz .a11y-legal-cards > .a11y-legal-band) {
+  border-top: 1px solid var(--row-rule);
+}
+:where(.a11y-widget-biz .a11y-legal-cards > .a11y-legal-panel) {
+  padding-top: var(--cds-spacing-07);
+}
+:where(.a11y-widget-biz .a11y-legal-cards > * > :is(.a11y-legal-standard, .a11y-legal-eyebrow)) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+:where(.a11y-widget-biz .a11y-legal-cards :is(.a11y-legal-lead, .a11y-legal-questions, .a11y-legal-questions *)) {
+  color: var(--prompt-line);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+:where(.a11y-widget-biz .a11y-legal-cards .a11y-legal-questions strong) {
+  font-weight: 400;
+}
+:where(.a11y-widget-biz .a11y-legal-cards > .a11y-legal-std > .a11y-legal-intro) {
+  margin: var(--cds-spacing-04) 0 0;
+  color: var(--ink);
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-size: 26px;
+  letter-spacing: 0;
+  line-height: 1.15;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+}
+:where(.a11y-widget-biz .a11y-legal-cards > * > .a11y-legal-card) {
+  margin-top: var(--cds-spacing-03);
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-legal-cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.a11y-widget-biz .a11y-legal-cards > :is(.a11y-legal-std, .a11y-legal-band, .a11y-legal-panel)) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  :where(.a11y-widget-biz .a11y-legal-cards > .a11y-legal-band) {
+    margin-top: var(--cds-spacing-07);
+  }
+  :where(.a11y-widget-biz .a11y-legal-cards :is(.a11y-legal-standard, .a11y-legal-eyebrow, .a11y-legal-lead, .a11y-legal-questions, .a11y-legal-questions *)) {
+    font-size: 16px;
+    letter-spacing: 0.01em;
+  }
+  :where(.a11y-widget-biz .a11y-legal-cards > .a11y-legal-std > .a11y-legal-intro) {
+    font-size: 22px;
+  }
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-legal-cards :is(.a11y-legal-lead, .a11y-legal-questions, .a11y-legal-questions *)) {
+    color: CanvasText;
+  }
+}
