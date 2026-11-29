@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { t, tf } from "../lib/strings";
 import type { AccessibilityReport } from "../api/scanClient";
 import { buildAcrDraft } from "../lib/buildAcrDraft";
@@ -26,6 +26,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
   const panelId = useId();
   const moreId = useId();
   const firstField = useRef<HTMLInputElement>(null);
+  const moreButton = useRef<HTMLButtonElement>(null);
 
   const draft = useMemo(() => {
     if (!report.conformance) return "";
@@ -212,22 +213,32 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
             </div>
           </dl>
 
-          {/* The form's two actions, inside its panel (user's instruction,
-              29 Nov 2026, "only do a form with copy button for report and
-              add read more close button to it"). The second opens what is
-              folded under the form and reads Close while it is open. */}
+          {/* The form's actions, one centred row (user's instruction, 29 Nov
+              2026): Read more, which reads Close on the widget's yellow while
+              the draft is open, then Download the report and Copy the draft.
+              Download is here only, not again under the draft. */}
           <div className="a11y-acr-actions">
-            <button type="button" className="a11y-sr-play a11y-acr-copy" onClick={copy}>
-              {copied ? t("Copied") : t("Copy the draft")}
-            </button>
             <button
+              ref={moreButton}
               type="button"
               className="a11y-sr-play a11y-acr-more"
               aria-expanded={more}
               aria-controls={moreId}
-              onClick={() => setMore((v) => !v)}
+              onClick={() => {
+                const closing = more;
+                setMore(!more);
+                // The same button stays on screen; focus is put back on it
+                // once the draft is shut, so it is never left in the fold.
+                if (closing) moreButton.current?.focus();
+              }}
             >
               {more ? t("Close") : t("Read more")}
+            </button>
+            <button type="button" className="a11y-sr-play a11y-acr-download" onClick={download}>
+              {t("Download the report")}
+            </button>
+            <button type="button" className="a11y-sr-play a11y-acr-copy" onClick={copy}>
+              {copied ? t("Copied") : t("Copy the draft")}
             </button>
             {/* The button's own text changing is not reliably announced;
                 this mounted status region is. */}
@@ -253,22 +264,116 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
               </p>
             </div>
 
-            <div className="a11y-stmt-actions">
-              <button type="button" className="a11y-sr-play a11y-acr-download" onClick={download}>
-                {t("Download the report")}
-              </button>
-            </div>
-
-            <pre
-              className="a11y-stmt-text"
+            {/* The draft set as a document: its Markdown headings, bold,
+                lists and tables drawn as such. Copy and Download still give
+                the Markdown itself. */}
+            <div
+              className="a11y-stmt-text a11y-acr-text"
               tabIndex={0}
               role="region"
               aria-label={t("Draft accessibility conformance report")}
             >
-              {draft}
-            </pre>
+              {renderDraft(draft)}
+            </div>
           </div>
       </div>
     </section>
   );
+}
+
+/** **bold** runs inside a line, as elements, never as HTML. */
+function inline(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+    /^\*\*[^*]+\*\*$/.test(part) ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+  );
+}
+
+function cells(row: string): string[] {
+  return row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+}
+
+const SPECIAL = /^(#{1,3}\s|\s*\||\s*- )/;
+
+/** The draft's Markdown as a document: # to ### as headings (one level
+ *  under the section's own title), - lines as a list, | lines as a table,
+ *  the other lines as paragraphs. Only the forms
+ *  buildAcrDraft writes. */
+export function renderDraft(md: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const lines = md.split("\n");
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const heading = line.match(/^(#{1,3})\s+(.*)$/);
+    if (!line.trim()) {
+      i++;
+    } else if (heading) {
+      const Tag = (["h3", "h4", "h5"] as const)[heading[1].length - 1];
+      out.push(
+        <Tag key={i} className="a11y-acr-h">
+          {inline(heading[2])}
+        </Tag>
+      );
+      i++;
+    } else if (line.trimStart().startsWith("|")) {
+      const start = i;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trimStart().startsWith("|")) {
+        if (!/^\s*\|?\s*:?-{3,}/.test(lines[i])) rows.push(cells(lines[i]));
+        i++;
+      }
+      const [head = [], ...body] = rows;
+      out.push(
+        <table key={start} className="a11y-acr-table">
+          <thead>
+            <tr>
+              {head.map((c, j) => (
+                <th key={j} scope="col">
+                  {inline(c)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {body.map((r, k) => (
+              <tr key={k}>
+                {r.map((c, j) => (
+                  <td key={j}>{inline(c)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
+    } else if (/^\s*- /.test(line)) {
+      const start = i;
+      const items: string[] = [];
+      while (i < lines.length && /^\s*- /.test(lines[i])) items.push(lines[i++].replace(/^\s*- /, ""));
+      out.push(
+        <ul key={start} className="a11y-acr-list">
+          {items.map((it, j) => (
+            <li key={j}>{inline(it)}</li>
+          ))}
+        </ul>
+      );
+    } else {
+      const start = i;
+      const para: string[] = [];
+      while (i < lines.length && lines[i].trim() && !SPECIAL.test(lines[i])) para.push(lines[i++]);
+      out.push(
+        <p key={start}>
+          {/* The draft wraps its prose by hand; those lines run on. A line
+              that opens on a bold label ("**Report Date:** …") starts its
+              own line. */}
+          {para.map((l, j) => (
+            <span key={j}>
+              {j > 0 && (l.startsWith("**") ? <br /> : " ")}
+              {inline(l)}
+            </span>
+          ))}
+        </p>
+      );
+    }
+  }
+  return out;
 }
