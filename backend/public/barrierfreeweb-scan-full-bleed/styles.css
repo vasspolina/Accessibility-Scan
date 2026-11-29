@@ -2491,3 +2491,53 @@ main.wrap > .title.title--lede {
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) { border: 0; border-top: 1px solid CanvasText; }
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a, .btn)::after { background: LinkText; forced-color-adjust: none; }
 }
+
+/* Services in the page's blue, its link rows underlined with the arrow at
+   the far end (user's request, 29 Nov 2026, "design this like this and add
+   underline and arrow and make blue", on a row "Accessibility audit /
+   Request an accessibility audit" with its arrow at the right edge, and a
+   thin statement with a slanted sentence mid-paragraph). Every statement
+   on Services, the opening one, the titled sections' lead paragraphs and
+   the topic statements, is set in --callout (#2848c8, 7.4:1 on white; dark
+   #7d95ff, 7.6:1), slashed zero kept. Each label row is one line under its
+   hairline with room over and under it: the label in ink at weight 500,
+   then the link's words in the blue, underlined, and the blue arrow at the
+   row's far end; the whole rest of the row is the link, ink on hover and
+   focus. On a phone the link runs under the label. */
+:root .content.content--ledger > .cols:nth-child(n):nth-child(n):nth-child(n) { --spec: var(--callout); }
+.content.content--ledger > .cols.cols--statement > .card:nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)):has(> p:only-child > a) {
+  padding-block: var(--s07);
+}
+.content.content--ledger > .cols.cols--statement > .card > p:nth-child(n):nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a):nth-child(n) {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; row-gap: var(--s02);
+  font-size: 24px; line-height: 1.2;
+}
+.content.content--ledger > .cols.cols--statement > .card a:nth-child(n):nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a:not(.btn), .btn):nth-child(n) {
+  color: var(--callout); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+}
+.content.content--ledger > .cols.cols--statement > .card > p > a:nth-child(n):nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a:nth-child(n):nth-child(n) {
+  flex: 1 1 auto; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s05); font-size: inherit;
+  text-decoration: none;
+}
+.content.content--ledger > .cols.cols--statement > .card > p > a > .row-link,
+.content.content--ledger .card > p:only-child > a > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.content.content--ledger > .cols.cols--statement > .card > p > a::after,
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a::after {
+  flex: none; align-self: center; width: 28px; height: 28px; margin: 0;
+}
+.content.content--ledger > .cols.cols--statement > .card a:nth-child(n):nth-child(n):is(:hover, :focus-visible),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a:not(.btn), .btn):nth-child(n):is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+@media (max-width: 671px) {
+  .content.content--ledger > .cols.cols--statement > .card:nth-child(n),
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)):has(> p:only-child > a) { padding-block: var(--s05); }
+  .content.content--ledger > .cols.cols--statement > .card > p:nth-child(n):nth-child(n),
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a):nth-child(n) { font-size: 18px; }
+  .content.content--ledger > .cols.cols--statement > .card > p > a::after,
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a::after { width: 20px; height: 20px; }
+}
