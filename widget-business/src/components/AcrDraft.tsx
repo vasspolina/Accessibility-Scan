@@ -148,11 +148,9 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
               under a rule, so what you type and where it lands read as one
               thing. No submit: the facts and the draft follow the fields as
               they are typed. */}
+          {/* No "Tell us about the product": the panel is the Settings
+              rows, as the statement's (user's instruction, 29 Nov 2026). */}
           <div className="a11y-stmt-form">
-          <div className="a11y-stmt-step">
-            <h3 className="a11y-stmt-step-head">{t("Tell us about the product")}</h3>
-          </div>
-
           <div className="a11y-stmt-fields">
             <label className="a11y-stmt-field">
               {t("Product name")}
