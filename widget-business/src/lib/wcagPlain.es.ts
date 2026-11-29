@@ -173,7 +173,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Los botones sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio, año tras año. Suelen ser controles de solo icono, evidentes para quien los diseñó.",
+      "Los botones sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio. Suelen ser controles de solo icono, evidentes para quien los diseñó.",
     plain: "Los botones no tienen etiqueta",
     found: (n) =>
       `${n} ${n === 1 ? "botón no tiene" : "botones no tienen"} etiqueta de ningún tipo: ni palabras dentro ni nombre en el código. Casi siempre se trata de botones de icono: el símbolo muestra lo que hacen, pero el código no lo dice.`,
