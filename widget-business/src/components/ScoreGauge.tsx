@@ -192,21 +192,35 @@ const BAND_WORD = (score: number) =>
    label says the score, the band and the issue count. In the 100-unit box
    of the whole panel, centre (50, 50). */
 type PosterPieceSpec = { tag: "rect"; props: Record<string, string | number> };
-function posterPieces(score: number): PosterPieceSpec[] {
-  /* Ten sticks, ten points each, anticlockwise from twelve o'clock ("flip
-     it", 29 Nov 2026; they ran clockwise); only the
-     scored ones are drawn, so the missing share is an open gap in the
-     circle (user's instruction, 29 Nov 2026, "add more sticks here and
-     show incomplete circle"; then "make sticks longer and twice less add
-     space in berween": twenty sticks of five points became ten of ten).
-     Each stick runs from radius 11 to 36, 6.4 wide ("dashes 2x thicker",
-     29 Nov 2026; they were 3.2 wide from radius 8 to 34); at radius 11
-     they stand 6.9 apart, so even their inner ends keep a gap. 62 is six
-     sticks. */
+/* Which sunburst a report draws ("show this score sometimes", 29 Nov
+   2026, on the thick anticlockwise one): read from the scan's seed, so a
+   report keeps its drawing between renders and roughly half of the scans
+   get each. "bold" is the thick one, "fine" the thin clockwise one. */
+export type PosterStyle = "bold" | "fine";
+export function posterStyle(seed: string): PosterStyle {
+  let hash = 7;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 33 + seed.charCodeAt(i)) | 0;
+  return (hash & 1) === 1 ? "bold" : "fine";
+}
+
+function posterPieces(score: number, style: PosterStyle = "bold"): PosterPieceSpec[] {
+  /* Ten sticks, ten points each, from twelve o'clock; only the scored
+     ones are drawn, so the missing share is an open gap in the circle
+     (user's instruction, 29 Nov 2026, "add more sticks here and show
+     incomplete circle"; then "make sticks longer and twice less add space
+     in berween": twenty sticks of five points became ten of ten). 62 is
+     six sticks.
+     bold: anticlockwise ("flip it"), 6.4 wide from radius 11 to 36
+     ("dashes 2x thicker"); at radius 11 they stand 6.9 apart, so their
+     inner ends keep a gap.
+     fine: clockwise, 3.2 wide from radius 8 to 34; 5 apart at radius 8. */
   const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 10);
+  const bold = style === "bold";
   return Array.from({ length: sticks }, (_, i) => ({
     tag: "rect",
-    props: { x: 46.8, y: 14, width: 6.4, height: 25, transform: `rotate(${-36 * i} 50 50)` },
+    props: bold
+      ? { x: 46.8, y: 14, width: 6.4, height: 25, transform: `rotate(${-36 * i} 50 50)` }
+      : { x: 48.4, y: 16, width: 3.2, height: 26, transform: `rotate(${36 * i} 50 50)` },
   }));
 }
 
@@ -248,7 +262,8 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const pieces = posterPieces(score);
+  const style = posterStyle(seed);
+  const pieces = posterPieces(score, style);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -350,7 +365,7 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              <g className="a11y-sum-poster-mark">
+              <g className="a11y-sum-poster-mark" data-style={style}>
                 {pieces.map((p, i) => {
                   const Tag = p.tag;
                   return (
