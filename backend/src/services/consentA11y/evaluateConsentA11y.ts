@@ -81,7 +81,7 @@ export function evaluateConsentA11y(signals: DarkPatternSignals): AccessibilityF
         `and can't find the banner to clear it.`,
       suggestedFix:
         'Move focus into the banner when it opens and keep it there until a choice is made, then the hiding is a correct modal. ' +
-        'Or stop hiding the page: a non-modal banner needs no aria-hidden at all.',
+        'Or stop hiding the page: a non-modal banner needs no aria-hidden.',
       ruleId: "consent-blocks-reader",
       helpUrl: DIALOG_PATTERN_URL,
     });
