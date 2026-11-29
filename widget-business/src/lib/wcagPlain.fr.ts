@@ -127,7 +127,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "passage de texte sur cette page est trop proche" : "passages de texte sur cette page sont trop proches"} en couleur du fond qui se trouve derrière ${n === 1 ? "lui" : "eux"}.`,
     impact:
-      "Difficile à lire en plein soleil, sur un écran bon marché, dans une pièce sombre ou avec une vue imparfaite.",
+      "Ce texte est difficile à lire en plein soleil, sur un écran bon marché, dans une pièce sombre ou avec une vue imparfaite.",
   },
   "image-alt": {
     research:
@@ -177,7 +177,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Les boutons sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil. Ce sont en général des contrôles réduits à une icône, évidente pour qui les a dessinés.",
     plain: "Les boutons n’ont pas de libellé",
     found: (n) =>
-      `${n} ${n === 1 ? "bouton n’a" : "boutons n’ont"} aucun libellé : pas de mots à l’intérieur et pas de nom dans le code. Presque toujours un bouton-icône, dont le symbole montre ce qu’il fait sans que le code le dise.`,
+      `${n} ${n === 1 ? "bouton n’a" : "boutons n’ont"} aucun libellé : pas de mots à l’intérieur et pas de nom dans le code. C’est presque toujours un bouton-icône, dont le symbole montre ce qu’il fait sans que le code le dise.`,
     impact: "Les utilisateurs de lecteurs d’écran ne savent pas ce qu’il fait avant d’appuyer dessus.",
   },
   label: {
