@@ -990,8 +990,7 @@ export function ScanChat({
         // Silent, like every block the widget adds on its own account.
         // A banner that hides the page from screen readers comes first,
         // before the score: the report leads with what to fix (reviewer's
-        // note, 22 Nov 2026), and the score block's own lead steps aside
-        // for it (computeFirstFix).
+        // note, 22 Nov 2026).
         if (outcome.report.findings.some((f) => f.ruleId === "consent-blocks-reader")) {
           add({ id: nextId++, who: "block", section: "stop", resultKey: key });
         }
@@ -2502,7 +2501,10 @@ export function ScanChat({
                     the chat or its model. */}
                 {(addressIn(draft) || (report && report.meta.documentKind !== "pdf")) && (
                   <Button variant="ghost" onClick={onSignInForm}>
-                    {t("Scan a page behind a login")}
+                    {/* Its icon on a phone, as the buttons beside it: the
+                        words ran past the box at 375px in French. */}
+                    <Icon name="login" className="a11y-chat-box-icon-phone" />
+                    <span className="a11y-chat-box-word">{t("Scan a page behind a login")}</span>
                   </Button>
                 )}
               </span>
