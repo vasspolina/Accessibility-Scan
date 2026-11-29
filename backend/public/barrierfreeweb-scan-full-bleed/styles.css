@@ -2577,61 +2577,73 @@ main.wrap > .title.title--lede {
   .band__duty { font-size: 18px; }
 }
 
-/* Background as one block (29 Nov 2026): the title at the left, and in
-   the right column its first sentence as a lede in the band's violet
-   (#5226e6, 7.6:1 on white; dark #b9a8ff) at the logo's size (30px on a
-   phone, where the serif paragraph's 24px reads larger), Jokker wght 100,
-   then the paragraph 24px under it. The two follow-on links close the section
-   as label rows across the full width, on the section's own two columns:
-   the label in ink at the left under the title, the link's words in the
-   violet, underlined, from the right column, the arrow at the row's far
-   end; a hairline over each row and one under the last. The yellow note
-   is gone. One column under 900px of content. */
-.cols--background { --bg-accent: #5226e6; }
-:root[data-theme="dark"] .cols--background { --bg-accent: #b9a8ff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cols--background { --bg-accent: #b9a8ff; } }
-.cols.cols--background:has(> .text > h2:first-child) > .text > .bg__lede {
-  margin: 0 0 var(--s06); color: var(--bg-accent);
+/* Background set as a Services ledger section (user's request, 29 Nov
+   2026, "change this text and design this like this", on Services' But
+   can't I just use AI? and Testing statements): a grey hairline across
+   the width, the title as the 16px Jokker caption, the statement in Jokker
+   wght 100 at --fs-48 in the page's blue --callout (7.4:1 on white; dark
+   #7d95ff), its closing sentence slanted (the em in about.html; the
+   sentences were reordered, the words kept), the rest of the words in the
+   serif from the middle of the page. The two follow-on links are Services
+   label rows: one line under its hairline with 48px over and under it,
+   the label in ink at weight 500, the link's words in the blue right after
+   it, underlined to the words, the blue arrow at the row's far end; the
+   rest of the row is the link, ink on hover and focus. On a phone one
+   column, the statement 24px, rows 18px with the link under the label. */
+.content > .cols.cols--background:has(> .text > h2:first-child) {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: 0; align-items: start;
+  padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
+}
+.content > .cols.cols--background:has(> .text > h2:first-child) > .text { display: contents; }
+.content > .cols.cols--background:has(> .text > h2:first-child) > .text > :nth-child(n) {
+  grid-column: 2; grid-row: auto; margin: 0; padding-top: 0; max-width: none;
+}
+.content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2:nth-child(n) {
+  grid-column: 1 / -1; color: var(--ink); text-box: normal;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-size: 16px; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+  line-height: 1.2; letter-spacing: 0;
+}
+.content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) {
+  grid-column: 1 / -1; margin: var(--s06) 0 var(--s09); color: var(--callout); text-box: normal;
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em; text-wrap: balance;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
 }
-.cols.cols--background:has(> .text > h2:first-child) > .text > .bg__lede + p { margin-top: 0; padding-top: 0; }
-.cols.cols--background:has(> .text > h2:first-child) > .bg__links {
-  grid-column: 1 / -1; display: grid; margin: var(--s10) 0 0; padding: 0; list-style: none;
-  border-bottom: 1px solid var(--edge);
+.content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p em {
+  font-style: normal; font-variation-settings: "wght" 100, "slnt" -16;
 }
-.cols.cols--background > .bg__links > li {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
-  padding: 0; border-top: 1px solid var(--edge);
+.content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links {
+  grid-column: 1 / -1; margin: var(--s10) 0 0; padding: 0; list-style: none;
+}
+.content > .cols.cols--background > .bg__links > li {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; row-gap: var(--s02);
+  padding: var(--s09) 0; border-top: 1px solid var(--edge);
   font-size: 24px; line-height: 1.2; letter-spacing: 0;
 }
-.cols.cols--background > .bg__links > li::before { content: none; }
-.cols.cols--background > .bg__links .bg__label {
-  padding-block: var(--s07); color: var(--ink);
-  font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0;
+.content > .cols.cols--background > .bg__links > li::before { content: none; }
+.content > .cols.cols--background > .bg__links .bg__label {
+  color: var(--ink); font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0;
 }
-.cols.cols--background > .bg__links a {
-  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s05);
-  padding: var(--s07) 0; border: 0; border-radius: 0; background: none;
-  color: var(--bg-accent); text-decoration: none;
+.content > .cols.cols--background > .bg__links a {
+  flex: 1 1 auto; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s05);
+  padding: 0; border: 0; border-radius: 0; background: none;
+  color: var(--callout); text-decoration: none;
 }
-.cols.cols--background > .bg__links a > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.cols.cols--background > .bg__links a::after {
+.content > .cols.cols--background > .bg__links a > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.content > .cols.cols--background > .bg__links a::after {
   content: ""; flex: none; align-self: center; width: 28px; height: 28px; background: currentColor;
   -webkit-mask: var(--arrow-right) center / contain no-repeat; mask: var(--arrow-right) center / contain no-repeat;
 }
-.cols.cols--background > .bg__links a:is(:hover, :focus-visible) { background: none; color: var(--ink); }
-.cols.cols--background > .bg__links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-@container content (max-width: 900px) {
-  .cols.cols--background:has(> .text > h2:first-child) > .bg__links { grid-column: 1; margin-top: var(--s09); }
-}
+.content > .cols.cols--background > .bg__links a:is(:hover, :focus-visible) { background: none; color: var(--ink); }
+.content > .cols.cols--background > .bg__links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 @media (max-width: 671px) {
-  .cols.cols--background:has(> .text > h2:first-child) > .text > .bg__lede { font-size: 30px; }
-  .cols.cols--background > .bg__links > li { grid-template-columns: minmax(0, 1fr); font-size: 18px; }
-  .cols.cols--background > .bg__links .bg__label { padding: var(--s05) 0 0; }
-  .cols.cols--background > .bg__links a { padding: var(--s02) 0 var(--s05); }
-  .cols.cols--background > .bg__links a::after { width: 20px; height: 20px; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) { grid-template-columns: minmax(0, 1fr); }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .text > :nth-child(n) { grid-column: 1; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 24px; margin-bottom: var(--s05); }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links { margin-top: var(--s08); }
+  .content > .cols.cols--background > .bg__links > li { padding: var(--s07) 0; font-size: 18px; }
+  .content > .cols.cols--background > .bg__links a { flex-basis: 100%; }
+  .content > .cols.cols--background > .bg__links a::after { width: 20px; height: 20px; }
 }
 @media (forced-colors: active) {
-  .cols.cols--background > .bg__links a::after { background: LinkText; forced-color-adjust: none; }
+  .content > .cols.cols--background > .bg__links a::after { background: LinkText; forced-color-adjust: none; }
 }
