@@ -51,7 +51,10 @@ export interface DomSignals {
   pageTitle: string;
   headingTree: Array<{ level: number; text: string; selector: string }>;
   landmarks: Array<{ role: string; label: string | null; selector: string }>;
-  images: Array<{ selector: string; alt: string | null; src: string }>;
+  // inLink: the image is the content of a link, so its description has to
+  // say where the link goes. Optional so a hand-built DomSignals in a test
+  // need not carry it.
+  images: Array<{ selector: string; alt: string | null; src: string; inLink?: boolean }>;
   /* Data tables, for 1.3.1: a grid of cells with no header cell anywhere
      is one the screen reader cannot navigate by column or row. Layout
      tables (role presentation/none) are not data and are not listed. */
@@ -222,6 +225,20 @@ export interface DomSignals {
     // On screen when the page settled. A dialog that is not cannot be
     // photographed, and mostly cannot be judged either.
     visible: boolean;
+  }>;
+  /* Components a keyboard user has to operate and a scan cannot operate for
+     them: tab sets, menus, carousels, disclosures, comboboxes, sliders, and
+     the controls that open a dialog. Presence only, read from roles, ARIA
+     states and the class names the common libraries use. Nothing here is a
+     finding: it is what the manual checks (services/manualChecks) are
+     written about, so a page with a carousel is told to test its carousel
+     and a page without one is not. Optional so a hand-built DomSignals in a
+     test need not carry it. */
+  widgets?: Array<{
+    selector: string;
+    kind: "tabs" | "menu" | "carousel" | "disclosure" | "combobox" | "slider" | "dialog-trigger";
+    // The component's own name where it has one, else its first words.
+    label: string;
   }>;
 }
 
@@ -518,6 +535,7 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
       selector: cssPath(img),
       alt: img.hasAttribute("alt") ? img.getAttribute("alt") : null,
       src: img.getAttribute("src") ?? "",
+      inLink: img.closest("a[href], button") !== null,
     }));
 
   // Every link's accessible text, kept separately from interactiveElements.
@@ -1098,6 +1116,67 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
       };
     });
 
+  // Components a person has to operate by keyboard (see DomSignals.widgets).
+  // Six of a kind at most: a page with thirty accordions has one pattern to
+  // test, and the count of the rest adds nothing a tester can act on.
+  const WIDGETS_PER_KIND = 6;
+  const widgets: NonNullable<DomSignals["widgets"]> = [];
+  const widgetSeen = new Set<Element>();
+  const rendered = (el: Element) => el.getClientRects().length > 0;
+  const widgetLabel = (el: Element) =>
+    (
+      el.getAttribute("aria-label") ??
+      (el.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => (id ? (document.getElementById(id)?.textContent ?? "") : ""))
+        .join(" ")
+        .trim()
+    ) ||
+    (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 60) ||
+    (el.getAttribute("title") ?? "");
+  const addWidgets = (kind: NonNullable<DomSignals["widgets"]>[number]["kind"], selector: string, outermostOnly = false) => {
+    let matches: Element[] = [];
+    try {
+      // Never the page itself: a class on <body> that happens to contain
+      // the word is a theme's flag, not a component.
+      matches = Array.from(document.querySelectorAll(selector)).filter(
+        (el) => el !== document.body && el !== document.documentElement
+      );
+    } catch {
+      return;
+    }
+    let taken = 0;
+    for (const el of matches) {
+      if (taken >= WIDGETS_PER_KIND) break;
+      if (widgetSeen.has(el) || !rendered(el)) continue;
+      // A carousel library marks the wrapper and every layer inside it; the
+      // wrapper is the component.
+      if (outermostOnly && matches.some((other) => other !== el && other.contains(el))) continue;
+      widgetSeen.add(el);
+      widgets.push({ selector: cssPath(el), kind, label: widgetLabel(el).slice(0, 60) });
+      taken += 1;
+    }
+  };
+  addWidgets("tabs", '[role="tablist"]');
+  // What opens a dialog: the ARIA way, the native ways, and the attribute
+  // the common CSS frameworks read.
+  addWidgets(
+    "dialog-trigger",
+    '[aria-haspopup="dialog"], [popovertarget], [commandfor], [data-bs-toggle="modal"], [data-toggle="modal"], [data-micromodal-trigger], [data-a11y-dialog-show]'
+  );
+  addWidgets("menu", '[role="menubar"], [aria-haspopup="menu"], [aria-haspopup="true"], [data-bs-toggle="dropdown"], [data-toggle="dropdown"]');
+  // A button in the header or the navigation that reports an expanded state
+  // is the menu button of a collapsed menu.
+  addWidgets("menu", "nav button[aria-expanded], header button[aria-expanded], [role='navigation'] button[aria-expanded]");
+  addWidgets("combobox", '[role="combobox"], input[list], [aria-autocomplete]');
+  addWidgets("slider", '[role="slider"]');
+  addWidgets(
+    "carousel",
+    '[aria-roledescription="carousel" i], [class~="carousel"], [class~="swiper"], [class~="slick-slider"], [class~="splide"], [class~="glide"], [class~="flickity-enabled"], [class~="owl-carousel"], [class~="keen-slider"], [class~="embla"], [class*="carousel" i], [class*="slideshow" i]',
+    true
+  );
+  addWidgets("disclosure", "button[aria-expanded], [role='button'][aria-expanded], details > summary");
+
   const allPageLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href]"));
   const pageLinksNotRead = Math.max(0, allPageLinks.length - 300);
   const pageLinks = allPageLinks
@@ -1134,6 +1213,7 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     pageLinks,
     pageLinksNotRead,
     dialogs,
+    widgets,
   };
 }
 
