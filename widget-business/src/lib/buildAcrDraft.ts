@@ -168,7 +168,7 @@ filled in here. The evaluator takes responsibility for the result.
 **Report Date:** ${date}
 **Product Description:** Web content at ${siteUrl}
 **Contact Information:** ${email}
-**Notes:** Draft generated from an automated accessibility scan of a single page (${siteUrl}). ${conformance.needsReview} of the ${conformance.total} criteria in this report cannot be assessed by software at all.
+**Notes:** Draft generated from an automated accessibility scan of a single page (${siteUrl}). ${conformance.needsReview} of the ${conformance.total} criteria in this report cannot be assessed by software.
 **Evaluation Methods Used:** Automated testing with axe-core and additional rule based checks, in headless Chromium at 1280x900 and at 390px width. None of manual testing, testing with assistive technology, or testing with people with disabilities was carried out.
 
 ## Applicable Standards/Guidelines

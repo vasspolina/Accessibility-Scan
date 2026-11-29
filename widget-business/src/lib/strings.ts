@@ -705,7 +705,7 @@ export const CHROME_KEYS: string[] = [
   "This statement is based on an automated check carried out on {date}.",
   "**Method used:** self-assessment, carried out by the site owner with an automated accessibility checker. It was not a third-party evaluation.",
   "The check covers the {total} Level A and AA success criteria in WCAG 2.1.",
-  "{count} of those criteria cannot be assessed by software at all. They depend on human judgement. For example: whether video captions are accurate, or whether a form that times out can be extended. Where the check reports no issue, that means no issue was detected. It does not mean a person has verified the criterion as met.",
+  "{count} of those criteria cannot be assessed by software. They depend on human judgement. For example: whether video captions are accurate, or whether a form that times out can be extended. Where the check reports no issue, that means no issue was detected. It does not mean a person has verified the criterion as met.",
   "Accessibility statement for {url}",
   "This statement applies to {url}.",
   "How accessible this website is",

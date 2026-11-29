@@ -157,7 +157,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer per Sprache steuert, sagt die Wörter, die zu sehen sind. „Klick auf Nachricht senden“ bewirkt nichts, wenn die Schaltfläche im Code anders heißt. Wer einen Screenreader nutzt und die Seite sieht, hört etwas anderes, als dasteht.",
   },
   "button-name": {
-    research: "Schaltflächen ohne Beschriftung stehen Jahr für Jahr weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Meist sind es reine Symbol-Schaltflächen, die für das Designteam selbsterklärend waren.",
+    research: "Schaltflächen ohne Beschriftung stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Meist sind es reine Symbol-Schaltflächen, die für das Designteam selbsterklärend waren.",
     plain: "Schaltflächen ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Schaltfläche hat" : "Schaltflächen haben"} gar keine Beschriftung: keine Wörter darin und keinen Namen im Code. Fast immer sind es Symbol-Schaltflächen: Das Zeichen zeigt, was sie tun, im Code steht es nicht.`,

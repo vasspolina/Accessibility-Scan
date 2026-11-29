@@ -174,7 +174,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Les boutons sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil, année après année. Ce sont en général des contrôles réduits à une icône, évidente pour qui les a dessinés.",
+      "Les boutons sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil. Ce sont en général des contrôles réduits à une icône, évidente pour qui les a dessinés.",
     plain: "Les boutons n’ont pas de libellé",
     found: (n) =>
       `${n} ${n === 1 ? "bouton n’a" : "boutons n’ont"} aucun libellé : pas de mots à l’intérieur et pas de nom dans le code. Presque toujours un bouton-icône, dont le symbole montre ce qu’il fait sans que le code le dise.`,
