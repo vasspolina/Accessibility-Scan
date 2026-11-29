@@ -175,70 +175,42 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The score as a poster panel (user's instructions, 29 Nov 2026, "design
-   score like this", then "make score more like this", on frames of an
-   animated poster: a near-black square in a thin yellow frame, a hairline
-   crosshair with a small plus at the crossing, one flat white mark round
-   it that changes form between frames, and heavy grotesque type in the
-   corners that moves with each frame). Taken as a look, nothing copied.
-   The crosshair and the plus are gone ("delet all lines behind the
-   score", 29 Nov 2026), and the type is Serrif ("dont use this type").
-
-   The mark is a few large flat white pieces, all drawn, spanning about
-   half the panel. Its form follows the band, as the frames change state,
-   and so do the type's corners:
-   - under 70, "bars": four bars set as a pinwheel round the crossing,
-     not meeting at it; the type top left, the scale bottom right.
-   - 70 to 89, "ring": a thick ring cut by a horizontal gap through the
-     centre, its lower half split again by a vertical gap; centred.
-   - 90 or more, "burst": eight blocks, upright on the axes and turned on
-     the diagonals; the type top right, the scale bottom left.
-   No piece is left out or outlined for missing points: with three or four
-   pieces that reads as broken, not as a measure. The number carries the
-   score, in the corner and in the scale "(48—100)". The drawing is
-   aria-hidden: the panel's role="img" label says the score, the band and
-   the issue count. In the 100-unit box of the whole panel, centre (50, 50). */
-type PosterBand = "poor" | "middling" | "good";
-const posterBand = (score: number): PosterBand =>
-  score >= 90 ? "good" : score >= 70 ? "middling" : "poor";
-/* The ring: outer radius 24, inner 16, gaps 8 wide. A circle of radius r
-   crosses a line 4 from the centre at 50 ± √(r² − 16). */
-const RING_O = 24;
-const RING_I = 16;
-const O = Math.sqrt(RING_O * RING_O - 16);
-const I = Math.sqrt(RING_I * RING_I - 16);
-const n = (v: number) => v.toFixed(2);
-const RING_PIECES = [
-  /* the top half, above the horizontal gap */
-  `M${n(50 - O)} 46A${RING_O} ${RING_O} 0 0 1 ${n(50 + O)} 46L${n(50 + I)} 46A${RING_I} ${RING_I} 0 0 0 ${n(50 - I)} 46Z`,
-  /* the lower right quarter */
-  `M${n(50 + I)} 54L${n(50 + O)} 54A${RING_O} ${RING_O} 0 0 1 54 ${n(50 + O)}L54 ${n(50 + I)}A${RING_I} ${RING_I} 0 0 0 ${n(50 + I)} 54Z`,
-  /* the lower left quarter */
-  `M${n(50 - I)} 54L${n(50 - O)} 54A${RING_O} ${RING_O} 0 0 0 46 ${n(50 + O)}L46 ${n(50 + I)}A${RING_I} ${RING_I} 0 0 1 ${n(50 - I)} 54Z`,
-];
-
-/* The pieces for a band, each an SVG element's tag and props. Burst: a
-   block 8 wide from radius 12 to 24, turned an eighth at a time. Bars: a
-   bar 9 wide from radius 4 to 28, set 1 off the vertical, a quarter turn
-   apart, the first at −38°. */
-type PosterPieceSpec = { tag: "rect" | "path"; props: Record<string, string | number> };
-function posterPieces(band: PosterBand, score: number): PosterPieceSpec[] {
-  if (band === "good") {
-    /* Twenty sticks, five points each, clockwise from twelve o'clock; only
-       the scored ones are drawn, so the missing share is an open gap in
-       the circle (user's instruction, 29 Nov 2026, "add more sticks here
-       and show incomplete circle"): 96 is nineteen sticks and one gap. */
-    const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 5);
-    return Array.from({ length: sticks }, (_, i) => ({
-      tag: "rect",
-      props: { x: 48, y: 26, width: 4, height: 12, transform: `rotate(${18 * i} 50 50)` },
-    }));
+/* The score as a dial after the Saab night panel (user's instruction, 29 Nov
+   2026, "lets create a score with referense to sab", on a plain dial with a
+   needle at twelve and the figure top left, and the 1990s Saab speedometer
+   whose scale is lit only as far as the needle). Taken as an idea, nothing
+   copied: ticks, a needle and a black hub, ink on paper, no circle and no
+   frame ("remove circle just leave dashes"); the scale
+   runs 0 to 100 over 270 degrees, from the lower left clockwise to the
+   lower right, and only the part up to the score is drawn, ticks and
+   figures, so the missing points are the dark part of the dial. In the
+   100-unit box, centre (CX, CY), radius R. */
+const CX = 53;
+const CY = 56;
+const R = 36;
+const SWEEP = 270;
+const angleOf = (v: number) => -SWEEP / 2 + (SWEEP * v) / 100;
+const at = (v: number, r: number): [number, number] => {
+  const a = (angleOf(v) * Math.PI) / 180;
+  return [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+};
+type DialTick = { v: number; major: boolean; x1: number; y1: number; x2: number; y2: number };
+type DialFigure = { v: number; x: number; y: number };
+function dialParts(score: number): { ticks: DialTick[]; figures: DialFigure[] } {
+  const s = Math.max(0, Math.min(100, score));
+  const ticks: DialTick[] = [];
+  const figures: DialFigure[] = [];
+  for (let v = 0; v <= s; v += 5) {
+    const major = v % 10 === 0;
+    const [x1, y1] = at(v, R - 2);
+    const [x2, y2] = at(v, major ? R - 7 : R - 5);
+    ticks.push({ v, major, x1, y1, x2, y2 });
+    if (v % 20 === 0) {
+      const [x, y] = at(v, R - 13);
+      figures.push({ v, x, y });
+    }
   }
-  if (band === "middling") return RING_PIECES.map((d) => ({ tag: "path", props: { d } }));
-  return Array.from({ length: 4 }, (_, i) => ({
-    tag: "rect",
-    props: { x: 51, y: 22, width: 9, height: 24, transform: `rotate(${-38 + 90 * i} 50 50)` },
-  }));
+  return { ticks, figures };
 }
 
 export function ScoreGauge({
@@ -279,8 +251,14 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const band = posterBand(score);
-  const pieces = posterPieces(band, score);
+  /* The dial reads the opposite of the score (user's instruction, 29 Nov
+     2026, "make the speed opposit of score"): the needle stands at the
+     missing points, 100 minus the score, so a good score is a slow dial
+     and a poor one runs fast. The figure top left is still the score. */
+  const speed = 100 - Math.max(0, Math.min(100, score));
+  const dial = dialParts(speed);
+  /* Each tick lights as the needle passes it on the way in. */
+  const sweepFor = (v: number) => `${Math.round((v / Math.max(speed, 1)) * 1200)}ms`;
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -365,7 +343,7 @@ export function ScoreGauge({
               what the label says. */}
           <div
             className="a11y-sum-poster"
-            data-band={band}
+            data-band="dial"
             role="img"
             aria-label={
               tookSeconds != null
@@ -383,23 +361,43 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              <g className="a11y-sum-poster-mark">
-                {pieces.map((p, i) => {
-                  const Tag = p.tag;
-                  return (
-                    <g key={i} className="a11y-sum-poster-piece" style={{ "--i": i } as CSSProperties}>
-                      <Tag className="a11y-sum-poster-solid" {...p.props} />
-                    </g>
-                  );
-                })}
-              </g>
+              {dial.ticks.map((k) => (
+                <line
+                  key={k.v}
+                  className={k.major ? "a11y-sum-saab-tick a11y-sum-saab-tick-major" : "a11y-sum-saab-tick"}
+                  x1={k.x1.toFixed(2)}
+                  y1={k.y1.toFixed(2)}
+                  x2={k.x2.toFixed(2)}
+                  y2={k.y2.toFixed(2)}
+                  style={{ "--d": sweepFor(k.v) } as CSSProperties}
+                />
+              ))}
+              {dial.figures.map((f) => (
+                <text
+                  key={f.v}
+                  className="a11y-sum-saab-figure"
+                  x={f.x.toFixed(2)}
+                  y={f.y.toFixed(2)}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  style={{ "--d": sweepFor(f.v) } as CSSProperties}
+                >
+                  {f.v}
+                </text>
+              ))}
+              <line
+                className="a11y-sum-saab-needle"
+                x1={CX}
+                y1={CY + 5}
+                x2={CX}
+                y2={CY - R + 6}
+                style={{ "--a": `${angleOf(speed)}deg`, transformOrigin: `${CX}px ${CY}px` } as CSSProperties}
+              />
+              <circle className="a11y-sum-saab-hub" cx={CX} cy={CY} r={2.4} />
             </svg>
             <span className="a11y-sum-poster-head" aria-hidden="true">
               <span className="a11y-sum-poster-title">{t("Your score")}</span>
               <span className="a11y-sum-poster-num">{score}</span>
-            </span>
-            <span className="a11y-sum-poster-scale" aria-hidden="true">
-              ({score}{"\u2014"}100)
             </span>
           </div>
 
