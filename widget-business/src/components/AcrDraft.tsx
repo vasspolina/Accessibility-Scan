@@ -138,19 +138,16 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
       {/* Hidden rather than unrendered, so aria-controls always points at a
           real element. */}
       <div id={panelId} hidden={!open}>
-          {/* Five separate warnings, and the last one is the one that
-              matters — it was previously the final clause of a six-line
-              paragraph, which is where a reader in a hurry stops. */}
+          {/* Three plain sentences (user's word, 29 Nov 2026, "looks like a
+              slop"): what the scan filled in, what is left and the one rule
+              for it, and why. The four answers the template allows are
+              already in the draft's rows, so they are not listed here. */}
           <div className="a11y-conf-caveat">
             <p>
-              <strong>{t("This draft fills in the failures. The rest of the form is left for you.")}</strong>
+              {t("The scan fills in the rows where it found failures.")}{" "}
+              {t("Fill in the rest yourself, and write “Supports” only for a row a person has checked.")}{" "}
+              {t("In a procurement, you answer for every “Supports” in the report.")}
             </p>
-            <ul className="a11y-plain-points">
-              <li>{t("The template allows four answers: Supports, Partially Supports, Does Not Support, Not Applicable.")}</li>
-              <li>{t("A scan can find failures but cannot establish conformance.")}</li>
-              <li>{t("If every row says “Supports”, the document claims conformance that nobody checked.")}</li>
-              <li>{t("In a procurement report, that claim has legal consequences.")}</li>
-            </ul>
           </div>
 
           {/* One panel, as the accessibility statement's form (user's
