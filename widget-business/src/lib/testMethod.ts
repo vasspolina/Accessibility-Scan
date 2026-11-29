@@ -67,7 +67,7 @@ export const FIX_KINDS: Record<FixOwner, FixKind> = {
     // not their decision to make. The decision comes first and belongs to
     // whoever owns how the page looks.
     get hint() {
-      return t("Your designer picks the size, colour or spacing. Your developer applies it.");
+      return t("Your designer picks the new style. Your developer applies it.");
     },
   },
   document: {
