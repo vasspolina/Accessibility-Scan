@@ -362,10 +362,11 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
           under them, so what you type and where it lands read as one thing.
           The step numbers went with it. No submit: the facts and the
           statement below follow the fields as they are typed. */}
+      {/* No "Tell us who this is for" over the fields: the panel is set as
+          the Settings rows, fields and facts alike (user's instruction,
+          29 Nov 2026, "delete Tell us who this is for and design more like
+          this"). */}
       <div className="a11y-stmt-form">
-      <div className="a11y-stmt-step">
-        <h3 className="a11y-stmt-step-head">{t("Tell us who this is for")}</h3>
-      </div>
 
       <div className="a11y-stmt-fields">
         <label className="a11y-stmt-field">
