@@ -33,7 +33,9 @@
         top: 0;
         background: #0f62fe;
         color: #fff;
-        padding: 8px 16px;
+        min-height: 44px;
+        box-sizing: border-box;
+        padding: 12px 16px;
         z-index: 10;
       }
       .skip-link:focus {
@@ -52,8 +54,6 @@
          on other people's sites. A test page for an accessibility tool should
          not fail the tool. -->
     <main id="main">
-      <h1>Host page content (unrelated to the widget)</h1>
-      <p>This paragraph exists to prove host-page styles don't leak into the widget below.</p>
 
       <!-- The CTA attributes exist so the dev harness exercises the embedder-configured
            call-to-action; the public demo page deliberately carries none. -->
