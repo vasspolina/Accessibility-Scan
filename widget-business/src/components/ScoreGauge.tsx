@@ -220,11 +220,16 @@ const RING_PIECES = [
    bar 9 wide from radius 4 to 28, set 1 off the vertical, a quarter turn
    apart, the first at −38°. */
 type PosterPieceSpec = { tag: "rect" | "path"; props: Record<string, string | number> };
-function posterPieces(band: PosterBand): PosterPieceSpec[] {
+function posterPieces(band: PosterBand, score: number): PosterPieceSpec[] {
   if (band === "good") {
-    return Array.from({ length: 8 }, (_, i) => ({
+    /* Twenty sticks, five points each, clockwise from twelve o'clock; only
+       the scored ones are drawn, so the missing share is an open gap in
+       the circle (user's instruction, 29 Nov 2026, "add more sticks here
+       and show incomplete circle"): 96 is nineteen sticks and one gap. */
+    const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 5);
+    return Array.from({ length: sticks }, (_, i) => ({
       tag: "rect",
-      props: { x: 46, y: 26, width: 8, height: 12, transform: `rotate(${45 * i} 50 50)` },
+      props: { x: 48, y: 26, width: 4, height: 12, transform: `rotate(${18 * i} 50 50)` },
     }));
   }
   if (band === "middling") return RING_PIECES.map((d) => ({ tag: "path", props: { d } }));
@@ -273,7 +278,7 @@ export function ScoreGauge({
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
   const band = posterBand(score);
-  const pieces = posterPieces(band);
+  const pieces = posterPieces(band, score);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
