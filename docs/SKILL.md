@@ -30,6 +30,7 @@ the npm package once published), the skill uses that and installs nothing.
 | `plugins/a11y-scan/.claude-plugin/plugin.json` | the plugin |
 | `plugins/a11y-scan/skills/a11y-scan/SKILL.md` | what Claude reads: when to scan, how, the fix loop, and what a scan can and cannot prove |
 | `plugins/a11y-scan/skills/a11y-scan/scripts/scan.sh` | installs the scanner on first use, then runs the command with the arguments given |
+| `plugins/a11y-scan/skills/accessibility-audit/SKILL.md` | the audit skill: scope, scan, what a scan can and cannot decide, the manual checks written for the page, and how to report |
 
 The script runs the same command as `docs/CLI.md`, with the same options and
 exit codes (0 thresholds met, 1 a threshold missed, 2 the scan could not be
@@ -37,10 +38,22 @@ completed). `scan.sh --setup` installs without scanning, `scan.sh --update`
 pulls the latest `main`. `A11Y_SCAN_BIN` points it at another build,
 `A11Y_SCAN_REF` at another branch or tag.
 
+## Two skills
+
+`a11y-scan` runs the scanner and fixes what it finds. `accessibility-audit`
+is for a whole audit against WCAG 2.2 A/AA ("audit our checkout", "what do
+we still have to test by hand?"): it runs the same scan with
+`--manual-checks`, reads what the scan proved and what it could not decide,
+takes a person through the checks the scan wrote for that page, and writes
+the report without calling a page conformant. It uses the first skill's
+script, so install both.
+
 ## Without the plugin system
 
-Copy `plugins/a11y-scan/skills/a11y-scan/` into `~/.claude/skills/` (for
-yourself) or `.claude/skills/` in a project (for everyone who works on it).
+Copy `plugins/a11y-scan/skills/a11y-scan/` and
+`plugins/a11y-scan/skills/accessibility-audit/` into `~/.claude/skills/`
+(for yourself) or `.claude/skills/` in a project (for everyone who works on
+it).
 
 ## Skill or MCP server
 

@@ -16,6 +16,7 @@ import { ReportSection } from "./components/ReportSection";
 import { DesignNotesPanel } from "./components/DesignNotesPanel";
 import { PrincipleGroup } from "./components/PrincipleGroup";
 import { UndecidedChecks } from "./components/UndecidedChecks";
+import { HandChecks } from "./components/HandChecks";
 import { ReportViewProvider, type ReportView } from "./components/ReportViewContext";
 import { ProfessionalTable } from "./components/ProfessionalTable";
 import { ProSummary, type ProView } from "./components/ProSummary";
@@ -836,6 +837,14 @@ export function App({
           </div>
         ) : null;
 
+      case "handchecks":
+        /* The checks a person makes by hand, written by the server from
+           what the scan saw on this page. On screen in both readings: a
+           tester is who the professional reading is for. */
+        return report.manualChecks && report.manualChecks.length > 0 ? (
+          <HandChecks checks={report.manualChecks} pageUrl={report.url} />
+        ) : null;
+
       case "notes":
         return !isDocument ? (
           <div className={professional && !isDocument ? "a11y-print-cards" : undefined}>
@@ -890,6 +899,7 @@ export function App({
     if (report.conformance) out.push("checklist");
     if (report.wcag22) out.push("wcag22");
     if (report.undecidedChecks?.length) out.push("team");
+    if (report.manualChecks?.length) out.push("handchecks");
     if (!isDocument && findingsByCategory.designClarity.length) out.push("notes");
     // A walk that came back empty renders nothing; it is not offered.
     if (report.screenReaderScript?.lines.length) out.push("screenreader");

@@ -5,6 +5,7 @@ import { compareNavigation, type ConsistencyIssue } from "./consistency.js";
 import type { AccessibilityFinding } from "../../types/report.js";
 import { normalizeReportLang } from "../conformance/criteriaText.js";
 import type { FailureReason } from "../scanFailure.js";
+import { unionManualChecks, type SiteManualCheck } from "../manualChecks/siteManualChecks.js";
 
 // Rolls several page reports into one site-level audit.
 //
@@ -86,6 +87,11 @@ export interface SiteAudit {
   // counts documents and opens none of them: see AUDIT_BUDGET_MS in
   // routes/audit.ts for the measurement behind that.
   documents?: SiteDocuments;
+  // The checks a person makes by hand, one row per kind of check, each
+  // listing the scanned pages it applies to with that page's own elements
+  // (services/manualChecks/siteManualChecks.ts). Absent when no page had
+  // any. Like the documents and the overlays: never counted or scored.
+  manualChecks?: SiteManualCheck[];
 }
 
 export interface SiteDocuments {
@@ -288,6 +294,7 @@ export function aggregateAudit(
           );
 
   const documents = unionDocuments(scanned);
+  const manualChecks = unionManualChecks(scanned.map((o) => ({ url: o.url, manualChecks: o.report!.manualChecks })));
 
   const worstPage = [...pages]
     .filter((p) => !p.error)
@@ -379,5 +386,6 @@ export function aggregateAudit(
     }),
     ...(documents ? { documents } : {}),
     overlays: summariseSiteOverlays(scanned),
+    ...(manualChecks ? { manualChecks } : {}),
   };
 }
