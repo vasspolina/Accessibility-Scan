@@ -181,6 +181,8 @@ const BAND_WORD = (score: number) =>
    crosshair with a small plus at the crossing, one flat white mark round
    it that changes form between frames, and heavy grotesque type in the
    corners that moves with each frame). Taken as a look, nothing copied.
+   The crosshair and the plus are gone ("delet all lines behind the
+   score", 29 Nov 2026), and the type is Serrif ("dont use this type").
 
    The mark is a few large flat white pieces, all drawn, spanning about
    half the panel. Its form follows the band, as the frames change state,
@@ -379,7 +381,6 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              <path className="a11y-sum-poster-hair" d="M50 0V100M0 50H100" />
               <g className="a11y-sum-poster-mark">
                 {pieces.map((p, i) => {
                   const Tag = p.tag;
@@ -390,7 +391,6 @@ export function ScoreGauge({
                   );
                 })}
               </g>
-              <path className="a11y-sum-poster-plus" d="M47 50H53M50 47V53" />
             </svg>
             <span className="a11y-sum-poster-head" aria-hidden="true">
               <span className="a11y-sum-poster-title">{t("Your score")}</span>
