@@ -8904,33 +8904,6 @@
   }
 }
 
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-url-form .a11y-login .a11y-stmt-fields) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--cds-spacing-05);
-  width: 100%;
-  margin: 0;
-}
-:where(.a11y-widget-biz .a11y-url-form .a11y-login .a11y-stmt-field) {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  text-align: start;
-}
-:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-stmt-fields > .a11y-stmt-field) {
-  text-align: start;
-}
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > .a11y-stmt-fields) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-  }
-  :where(.a11y-widget-biz .a11y-acr .a11y-stmt-form > .a11y-stmt-fields) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz .a11y-url-form .a11y-login:not([hidden])) {
   box-sizing: border-box;
@@ -8954,6 +8927,24 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-url-form .a11y-login .a11y-stmt-fields) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cds-spacing-05);
+  width: 100%;
+  margin: 0;
+}
+:where(.a11y-widget-biz .a11y-url-form .a11y-login .a11y-stmt-field) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+}
+:where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-stmt-fields > .a11y-stmt-field) {
+  text-align: start;
 }
 
 /* ── Score summary, continued ── */
@@ -14214,6 +14205,14 @@
   translate: 0 0.129em;
 }
 
+/* ── Scan form and settings, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row) {
+    grid-template-columns: calc(100% * 5 / 12 - var(--cds-spacing-05)) minmax(0, 1fr);
+    column-gap: var(--cds-grid-gutter);
+  }
+}
+
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-sum-specimen > :is(.a11y-sum-actions, .a11y-sum-plains)) {
   grid-column: 1 / -1;
@@ -14241,6 +14240,17 @@
 }
 :where(.a11y-widget-biz .a11y-undecided-q[aria-expanded="true"] > :is(.a11y-undecided-what, .a11y-undecided-kind)) {
   grid-row: 2;
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > :is(.a11y-stmt-fields, .a11y-spec-grid)) {
+    grid-template-columns: calc((100% + 2 * var(--grid-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--grid-inset)) minmax(0, 1fr);
+    column-gap: var(--cds-grid-gutter);
+  }
+  :where(.a11y-widget-biz .a11y-acr .a11y-stmt-form > .a11y-stmt-fields) {
+    grid-template-columns: calc((100% + 2 * var(--grid-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--grid-inset)) minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -15234,13 +15244,6 @@
   }
 }
 
-/* ── Scan form and settings, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > :is(.a11y-settings-label, .a11y-select2-label):not(.a11y-w22)) {
-    letter-spacing: 0.01em;
-  }
-}
-
 /* ── Findings and the opened finding, continued ── */
 @media (max-width: 671px) {
   :where(
@@ -15256,7 +15259,10 @@
 
 /* ── Scan form and settings, continued ── */
 @media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row:not(.a11y-w22)) {
+  :where(
+    .a11y-widget-biz .a11y-settings > .a11y-settings-row > :is(.a11y-settings-label, .a11y-select2-label):not(.a11y-w22),
+    .a11y-widget-biz .a11y-settings > .a11y-settings-row:not(.a11y-w22)
+  ) {
     letter-spacing: 0.01em;
   }
 }
@@ -15546,19 +15552,19 @@
   margin-top: var(--cds-spacing-03);
 }
 
-/* ── Scan form and settings, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz form.a11y-url-form > .a11y-tester-name) {
-    letter-spacing: 0;
-  }
-}
-
 /* ── Score summary, continued ── */
 @media (max-width: 671px) {
   :where(
     .a11y-widget-biz .a11y-sum-dial-num,
     .a11y-widget-biz .a11y-sum-specimen .a11y-sum-dial-num
   ) {
+    letter-spacing: 0;
+  }
+}
+
+/* ── Scan form and settings, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz form.a11y-url-form > .a11y-tester-name) {
     letter-spacing: 0;
   }
 }
@@ -15824,30 +15830,6 @@
   }
 }
 
-/* ── Buttons, fields and shared controls, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz :is(.a11y-sr, .a11y-acr) .a11y-accordion-title .a11y-accordion-head > *) {
-    grid-column: 1;
-  }
-}
-
-/* ── Findings and the opened finding, continued ── */
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz .a11y-fd) {
-    grid-template-columns: calc((100% + 2 * var(--fd-o) - var(--cds-grid-gutter)) * 5 / 12 - var(--fd-o)) minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-@container a11y-ftable (max-width: 900px) {
-  :where(.a11y-widget-biz .a11y-fd) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-fd .a11y-tech-field) {
-    grid-template-columns: calc((100% + 2 * var(--fd-o)) * 5 / 12 - var(--fd-o) - var(--cds-spacing-05)) minmax(0, 1fr) auto;
-  }
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-legal-tiles.a11y-legal-carets) {
   --legal-inset: var(--cds-spacing-05);
@@ -15856,17 +15838,6 @@
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-legal-tiles.a11y-legal-carets) {
     --legal-inset: var(--cds-spacing-03);
-  }
-}
-:where(.a11y-widget-biz .a11y-legal-cards) {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-auto-flow: row dense;
-  gap: 0 var(--cds-grid-gutter);
-  align-items: start;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-legal-cards) {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 :where(.a11y-widget-biz .a11y-legal-cards > :is(.a11y-legal-std, .a11y-legal-band, .a11y-legal-panel)) {
@@ -15937,9 +15908,62 @@
     color: CanvasText;
   }
 }
+
+/* ── Buttons, fields and shared controls, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz :is(.a11y-sr, .a11y-acr) .a11y-accordion-title .a11y-accordion-head > *) {
+    grid-column: 1;
+  }
+}
+
+/* ── Findings and the opened finding, continued ── */
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz .a11y-fd) {
+    grid-template-columns: calc((100% + 2 * var(--fd-o) - var(--cds-grid-gutter)) * 5 / 12 - var(--fd-o)) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@container a11y-ftable (max-width: 900px) {
+  :where(.a11y-widget-biz .a11y-fd) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-fd .a11y-tech-field) {
+    grid-template-columns: calc((100% + 2 * var(--fd-o)) * 5 / 12 - var(--fd-o) - var(--cds-spacing-05)) minmax(0, 1fr) auto;
+  }
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz .a11y-legal-cards) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-auto-flow: row dense;
+  gap: 0 var(--cds-grid-gutter);
+  align-items: start;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-legal-cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (min-width: 672px) {
   :where(.a11y-widget-biz .a11y-legal-carets) {
     grid-template-columns: 0 0 calc((100% + 2 * var(--legal-inset) - var(--cds-grid-gutter)) * 5 / 12 + var(--cds-grid-gutter) - var(--legal-inset)) minmax(0, 1fr) 0 48px;
+  }
+}
+
+/* ── Buttons, fields and shared controls, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-select2 > :not(.a11y-select2-label)) {
+    justify-self: start;
+    margin-inline-start: 0;
+    text-align: left;
+  }
+}
+
+/* ── Scan form and settings, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > :not(.a11y-settings-label)) {
+    justify-self: start;
   }
 }
 
