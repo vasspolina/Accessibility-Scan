@@ -9714,7 +9714,7 @@
   }
   :where(.a11y-widget-biz .a11y-legal-carets > .a11y-legal-caret > .a11y-legal-group) {
     display: grid;
-    grid-column: 3 / 6;
+    grid-column: 3 / -1;
     grid-template-columns: subgrid;
     width: auto;
     margin-inline-start: 0;
