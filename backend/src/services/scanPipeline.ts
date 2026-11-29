@@ -206,7 +206,7 @@ const UNPICTURABLE_NOTES: Record<
   string
 > = {
   hidden:
-    "No picture: this element was hidden when we scanned, for example inside a closed menu, a folded section or a popup. Open that part of the page to see it. The technical details for this finding identify the exact element.",
+    "No picture: this element was hidden when we scanned, for example inside a closed menu. Open that part of the page to see it. The technical details for this finding identify the exact element.",
   offscreen:
     "No picture: this sits off the edge of the screen until the keyboard reaches it or a slider brings it into view. Skip links are built this way on purpose.",
   "no-usable-image":

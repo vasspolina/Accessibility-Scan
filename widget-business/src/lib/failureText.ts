@@ -48,7 +48,7 @@ export function failureText(message: string, reason?: FailureReason): string {
 // frame, because the frame's own sentence says where to look instead.
 const PICTURE_NOTES: Record<NonNullable<AccessibilityFinding["pictureReason"]>, string> = {
   hidden:
-    "No picture: this element was hidden when we scanned, for example inside a closed menu, a folded section or a popup. Open that part of the page to see it.",
+    "No picture: this element was hidden when we scanned, for example inside a closed menu. Open that part of the page to see it.",
   offscreen:
     "No picture: this sits off the edge of the screen until the keyboard reaches it or a slider brings it into view. Skip links are built this way on purpose.",
   "no-usable-image":
