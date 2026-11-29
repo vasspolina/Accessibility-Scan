@@ -2699,3 +2699,261 @@ main.wrap > .title.title--lede {
 @media (max-width: 671px) {
   .content > .cols.cols--background > .bg__links > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); }
 }
+
+/* Phones: small type from 14px (user's instruction, 29 Nov 2026, "optimise page for mobile with small fonts starting at 14", all five pages). Every rule that sets a size, copied in its own order and specificity, under 671px: 16px to 14 (small print), 18 and 24px to 16 (text), serif text 18, thin statements and the 32px menu, wordmark and titles 20, 48px titles 28. Generated once; a later rule that sets a size takes one of these. */
+@media (max-width: 671px) {
+  body { font-size: 16px; }
+  .skip { font-size: 14px; }
+  .nav a, .toc a, .plates__btn, .theme, .btn, .signup__btn, .chat__send, .request__link { font-size: 14px; }
+  .brand { font-size: 16px; }
+  .crumb { font-size: 14px; }
+  .title, .title h1 { font-size: 20px; }
+  .title__sub { font-size: 16px; }
+  .title--lede { font-size: 28px; }
+  .title.title--lede { font-size: 20px; }
+  .signup__field label { font-size: 14px; }
+  .signup__input { font-size: 16px; }
+  form.signup .signup__input { font-size: 14px; }
+  form.signup > .signup__btn { font-size: 14px; }
+  .signup > .signup__btn { font-size: 16px; }
+  .request__note, .request__status { font-size: 14px; }
+  .request__title { font-size: 20px; }
+  .request__brief dt { font-size: 14px; }
+  .request__brief dd { font-size: 16px; }
+  .request__consent { font-size: 14px; }
+  .plate p { font-size: 20px; }
+  .plates__count { font-size: 14px; }
+  .text { font-size: 16px; }
+  .card { font-size: 16px; }
+  .card h2 { font-size: 16px; }
+  .acc__body .terms dt { font-size: 14px; }
+  .slogan__label { font-size: 14px; }
+  .slogan__link p { font-size: 16px; }
+  .bubble__msg { font-size: 16px; }
+  .chat__prompt { font-size: 16px; }
+  .chat__who { font-size: 14px; }
+  .chat__turn:nth-child(odd) .chat__text { font-size: 16px; }
+  .chat__thinking { font-size: 16px; }
+  .chat__box textarea { font-size: 16px; }
+  .acc__btn { font-size: 20px; }
+  .acc__lede { font-size: 20px; }
+  .acc__body { font-size: 16px; }
+  .notice { font-size: 16px; }
+  .news__title { font-size: 20px; }
+  .news__text { font-size: 16px; }
+  .news__input { font-size: 16px; }
+  .foot__label { font-size: 14px; }
+  .foot__col { font-size: 16px; }
+  body { font-size: 16px; }
+  .text { font-size: 16px; }
+  .title, .title h1, .request__title, .news__title, .plate p { font-size: 16px; }
+  .title__sub { font-size: 14px; }
+  .acc__btn { font-size: 16px; }
+  .acc__lede { font-size: 16px; }
+  .card, .bubble__msg, .chat__box textarea, .notice, .foot__col, .news__text, .acc__body, .chat__turn:nth-child(odd) .chat__text { font-size: 14px; }
+  .card:has(> .offer) > h2 { font-size: 14px; }
+  .card .offer__link { font-size: 16px; }
+  .card .offer__link::after { font-size: 14px; }
+  .card .offer__link { font-size: 14px; }
+  .card:not(:has(> .offer)) { font-size: 16px; }
+  .card:not(:has(> .offer)) h2 { font-size: 16px; }
+  .card:not(:has(> .offer)) { font-size: 14px; }
+  main.wrap > .title { font-size: 28px; }
+  main.wrap > .title .title__sub { font-size: 16px; }
+  .plates .plate::before { font-size: 14px; }
+  .plates .plate p { font-size: 28px; }
+  .text h2, .chat__label, .related__label { font-size: 28px; }
+  .news__title { font-size: 28px; }
+  .text h2, .chat__label, .related__label, .news__title { font-size: 20px; }
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { font-size: 16px; }
+  .acc__btn { font-size: 20px; }
+  .acc__panel > .acc__lede, .acc__panel .acc__body > p { font-size: 18px; }
+  .acc__panel .acc__body > .terms { font-size: 16px; }
+  .acc__btn { font-size: 16px; }
+  .acc__panel > .acc__lede, .acc__panel .acc__body > p, .acc__panel .acc__body > .terms { font-size: 14px; }
+  .top .brand, .top .nav a { font-size: 20px; }
+  .top .nav li:last-child a { font-size: 14px; }
+  .top .toc a { font-size: 14px; }
+  .top .nav li:last-child a, .top .brand, .top .nav a { font-size: 20px; }
+  .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) { font-size: 28px; }
+  .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 20px; }
+  .cols:has(> .text > h2:first-child) > .text > :not(h2) { font-size: 18px; }
+  .related .related__label { font-size: 28px; }
+  .related .related__label { font-size: 20px; }
+  .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 20px; }
+  .cols:has(> .text > h2:first-child) > .card p { font-size: 16px; }
+  .cols:has(> .text > h2:first-child) > .card p { font-size: 14px; }
+  .cols.cols--eaa { font-size: 20px; }
+  .content > .eaa-title { font-size: 14px; }
+  .cols.cols--eaa > .card > .action:nth-child(n) { font-size: 14px; }
+  .cols.cols--eaa { font-size: 16px; }
+  .card:not(:has(> .offer)), .notice { font-size: 16px; }
+  .card:not(:has(> .offer)) > :last-child:not(:first-child) { font-size: 14px; }
+  .card:not(:has(> .offer)), .notice { font-size: 14px; }
+  .card:not(:has(> .offer)) > :last-child:not(:first-child) { font-size: 14px; }
+  .acc__panel > .acc__lede { font-size: 20px; }
+  .acc__panel > .acc__lede { font-size: 20px; }
+  .plates:not(.plates--hero) .plate:nth-child(n)::before,
+.plates:not(.plates--hero) .plate:nth-child(n)::after { font-size: 14px; }
+  .plates:not(.plates--hero) .plate:nth-child(n) p { font-size: 28px; }
+  .plates:not(.plates--hero) .plate:nth-child(n) p { font-size: 20px; }
+  .slogan .slogan__link::after { font-size: 14px; }
+  .slogan .slogan__label { font-size: 14px; }
+  .slogan .slogan__link p { font-size: 18px; }
+  .bubble .bubble__msg { font-size: 14px; }
+  .bubble__text { font-size: 20px; }
+  .bubble__text { font-size: 16px; }
+  .cols.cols--statement::before { font-size: 14px; }
+  .cols.cols--statement > .text > p { font-size: 20px; }
+  .cols.cols--statement > .text > p { font-size: 20px; }
+  .slogan .slogan__link p { font-size: 16px; }
+  .acc__panel > .acc__lede { font-size: 20px; }
+  .acc__panel > .acc__lede { font-size: 16px; }
+  .cols.cols--eaa > .card > .action:nth-child(n) { font-size: 16px; }
+  .bubble .bubble__msg::after, .bubble .bubble__msg > .sr-only { font-size: 16px; }
+  .cols.cols--eaa > .card > .action:nth-child(n) { font-size: 14px; }
+  .bubble .bubble__msg::after, .bubble .bubble__msg > .sr-only { font-size: 14px; }
+  .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 20px; }
+  .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn { font-size: 16px; }
+  .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn { font-size: 14px; }
+  .chat__label { font-size: 20px; }
+  .chat__label::before { font-size: 14px; }
+  .chat__label { font-size: 16px; }
+  .acc__panel > .acc__lede { font-size: 28px; }
+  .acc__panel > .acc__lede { font-size: 20px; }
+  .acc__panel > .acc__lede { font-size: 20px; }
+  .acc__panel > .acc__lede { font-size: 20px; }
+  .text > p.statement { font-size: 20px; }
+  .text > p.statement { font-size: 16px; }
+  .cols.cols--eaa, .bubble__text, .chat__label { font-size: 20px; }
+  .cols.cols--eaa, .bubble__text, .chat__label { font-size: 20px; }
+  .acc__panel .acc__body > .terms { font-size: 16px; }
+  .acc__panel .acc__body > .terms { font-size: 14px; }
+  .cols.cols--statement > .card > p:nth-child(n) { font-size: 16px; }
+  .cols.cols--statement > .card > p:nth-child(n) { font-size: 14px; }
+  .scanpanel__title { font-size: 14px; }
+  .scanpanel__close { font-size: 14px; }
+  .scanpanel__wait { font-size: 14px; }
+  .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 20px; }
+  .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 20px; }
+  .plates.plates--quotes:not(.plates--hero) .plate:nth-child(n) p,
+.plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 1) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 2) p,
+.plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 3) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 4) p { font-size: 20px; }
+  .plates.plates--quotes:not(.plates--hero) .plate:nth-child(n) p { font-size: 20px; }
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { font-size: 16px; }
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { font-size: 16px; }
+  .chat__prompt::after { font-size: 14px; }
+  .band { font-size: 20px; }
+  .band__row + .band__row { font-size: 16px; }
+  .band__field label { font-size: 14px; }
+  .band__input { font-size: 16px; }
+  .band__btn { font-size: 16px; }
+  .band { font-size: 16px; }
+  .band__row + .band__row { font-size: 16px; }
+  .band__input, .band__btn { font-size: 14px; }
+  .news { font-size: 20px; }
+  .news__input { font-size: 16px; }
+  .news { font-size: 16px; }
+  .news__input { font-size: 14px; }
+  main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { font-size: 20px; }
+  main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { font-size: 28px; }
+  .cols.cols--eaa > .card > .action:nth-child(n), .cols.cols--statement > .card > p:nth-child(n) { font-size: 16px; }
+  .cols.cols--eaa > .card > .action:nth-child(n) { font-size: 16px; }
+  .cols.cols--eaa > .card > .action:nth-child(n) { font-size: 14px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2:first-child { font-size: 14px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 20px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > :nth-child(n) { font-size: 16px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > h2:nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a) { font-size: 16px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) .btn { font-size: 16px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 20px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > :nth-child(n) { font-size: 16px; }
+  .content.content--ledger > .cols.cols--statement > .card > p:nth-child(n):nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a):nth-child(n) { font-size: 16px; }
+  .content.content--ledger > .cols.cols--statement > .card > p:nth-child(n):nth-child(n),
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a):nth-child(n) { font-size: 16px; }
+  .band__duty { font-size: 16px; }
+  .band__duty { font-size: 16px; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2:nth-child(n) { font-size: 14px; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 20px; }
+  .content > .cols.cols--background > .bg__links > li { font-size: 16px; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 20px; }
+  .content > .cols.cols--background > .bg__links > li { font-size: 16px; }
+  .cols.cols--eaa > .text, .cols.cols--eaa > .card > p:not(.action) { font-size: 20px; }
+}
+
+/* The yellow under the request form is 30% taller (user's instruction,
+   29 Nov 2026, "make this yellow space 30% taller"): 64px to 84px, at
+   every width. */
+main.wrap > form.signup { padding-bottom: 84px; }
+
+/* A proper dark mode (user's instruction, 29 Nov 2026, "do proper dark
+   mode", all five pages). Before it the header, the page titles, the
+   About and Services sliders and the home page's request form stayed white
+   (yellow on the home page) with black words in dark mode, and the chat's
+   question cards, the EAA line, the fourth statement slide, the slider
+   arrows and the pale yellow side notes stayed light. In dark they now
+   take the dark paper with white words: the bands the page's black, their
+   links grey #a8a8a8 and the current one white, their blue #7d95ff; the
+   home page's band a deep olive #23220c in place of the yellow; the cards
+   and the fourth slide the dark tile #1c1c1e; the side notes a dark
+   yellow-brown #2b2810 with white words, their links still white on the
+   violet. A question card's hover keeps the yellow with black words. The
+   light theme is unchanged. Written for the toggle and again for the
+   system setting. */
+
+:root[data-theme="dark"] header.wrap, :root[data-theme="dark"] main.wrap > .title, :root[data-theme="dark"] main.wrap > form.signup, :root[data-theme="dark"] main.wrap > .plates--hero {
+  --ink: #fff; --callout: #7d95ff; --focus: #6fdc8c; --edge: #8e8e93; --bubble: #1c1c1e; --bubble-ink: #fff;
+  --solid: #fff; --solid-ink: #000; --link-grey: #a8a8a8;
+  color: #fff; background-color: var(--paper);
+  border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw;
+}
+:root[data-theme="dark"]:has(main.wrap > form.signup) :is(header.wrap, main.wrap > .title, main.wrap > form.signup) {
+  background-color: #23220c;
+  border-image: linear-gradient(#23220c 0 0) fill 0 / 0 / 0 100vw;
+}
+:root[data-theme="dark"] .top .nav a, :root[data-theme="dark"] .top .toc a { color: #a8a8a8; }
+:root[data-theme="dark"] .top .nav a[aria-current], :root[data-theme="dark"] .top .toc a[aria-current], :root[data-theme="dark"] .top .nav a:hover, :root[data-theme="dark"] .top .toc a:hover { color: #fff; }
+:root[data-theme="dark"] .act-statement { background-color: var(--paper); color: #fff; border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw; }
+:root[data-theme="dark"] p.act-statement .act-statement__text span + span { color: #a8a8a8; }
+:root[data-theme="dark"] p.act-statement a:hover .act-statement__text span + span { color: #fff; }
+:root[data-theme="dark"] .chat__prompt, :root[data-theme="dark"] .chat__prompt:nth-child(3n + 2), :root[data-theme="dark"] .chat__prompt:nth-child(3n + 3) { --on: #fff; background: var(--tile); color: #fff; }
+:root[data-theme="dark"] .chat__prompt:is(:hover, :focus-visible):not(:disabled) { background: var(--y); color: #000; }
+:root[data-theme="dark"] .plates .plate:nth-child(4n + 4) { background: var(--tile); color: #fff; }
+:root[data-theme="dark"] .plates__btn { background-color: var(--paper); color: var(--ink); }
+:root[data-theme="dark"] .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) { --ink: #fff; --focus: #6fdc8c; background: #2b2810; color: #fff; }
+:root[data-theme="dark"] .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) > :nth-child(n) { color: #fff; }
+@media (prefers-color-scheme: dark) {
+
+:root:not([data-theme="light"]) header.wrap, :root:not([data-theme="light"]) main.wrap > .title, :root:not([data-theme="light"]) main.wrap > form.signup, :root:not([data-theme="light"]) main.wrap > .plates--hero {
+  --ink: #fff; --callout: #7d95ff; --focus: #6fdc8c; --edge: #8e8e93; --bubble: #1c1c1e; --bubble-ink: #fff;
+  --solid: #fff; --solid-ink: #000; --link-grey: #a8a8a8;
+  color: #fff; background-color: var(--paper);
+  border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw;
+}
+:root:not([data-theme="light"]):has(main.wrap > form.signup) :is(header.wrap, main.wrap > .title, main.wrap > form.signup) {
+  background-color: #23220c;
+  border-image: linear-gradient(#23220c 0 0) fill 0 / 0 / 0 100vw;
+}
+:root:not([data-theme="light"]) .top .nav a, :root:not([data-theme="light"]) .top .toc a { color: #a8a8a8; }
+:root:not([data-theme="light"]) .top .nav a[aria-current], :root:not([data-theme="light"]) .top .toc a[aria-current], :root:not([data-theme="light"]) .top .nav a:hover, :root:not([data-theme="light"]) .top .toc a:hover { color: #fff; }
+:root:not([data-theme="light"]) .act-statement { background-color: var(--paper); color: #fff; border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw; }
+:root:not([data-theme="light"]) p.act-statement .act-statement__text span + span { color: #a8a8a8; }
+:root:not([data-theme="light"]) p.act-statement a:hover .act-statement__text span + span { color: #fff; }
+:root:not([data-theme="light"]) .chat__prompt, :root:not([data-theme="light"]) .chat__prompt:nth-child(3n + 2), :root:not([data-theme="light"]) .chat__prompt:nth-child(3n + 3) { --on: #fff; background: var(--tile); color: #fff; }
+:root:not([data-theme="light"]) .chat__prompt:is(:hover, :focus-visible):not(:disabled) { background: var(--y); color: #000; }
+:root:not([data-theme="light"]) .plates .plate:nth-child(4n + 4) { background: var(--tile); color: #fff; }
+:root:not([data-theme="light"]) .plates__btn { background-color: var(--paper); color: var(--ink); }
+:root:not([data-theme="light"]) .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) { --ink: #fff; --focus: #6fdc8c; background: #2b2810; color: #fff; }
+:root:not([data-theme="light"]) .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) > :nth-child(n) { color: #fff; }
+}
+
+/* Dark mode, continued: the wordmark, the sliders' words and the EAA line's link were set in black on their own rules. */
+:root[data-theme="dark"] .top .brand { color: #fff; }
+:root[data-theme="dark"] .plates--hero .plates__track .plate:nth-child(n) { color: #fff; }
+:root[data-theme="dark"] .act-statement a { color: #fff; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .top .brand { color: #fff; }
+:root:not([data-theme="light"]) .plates--hero .plates__track .plate:nth-child(n) { color: #fff; }
+:root:not([data-theme="light"]) .act-statement a { color: #fff; }
+}
