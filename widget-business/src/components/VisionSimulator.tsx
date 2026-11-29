@@ -118,7 +118,7 @@ export function VisionSimulator({
       <h2 className="a11y-section-title" id="a11y-sim-heading" data-nav-label={t("Vision conditions")}>{t("How your page looks with different vision conditions")}</h2>
       <p className="a11y-section-desc">
         {t(
-          "Switch views to see which text, images, and controls become harder to see."
+          "Switch views to see what becomes harder to see."
         )}
       </p>
 
