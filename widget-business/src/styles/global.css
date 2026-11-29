@@ -17217,7 +17217,7 @@
   aspect-ratio: 1;
   container-type: inline-size;
   overflow: hidden;
-  border: 6px solid #fff95a;
+  border: 6px solid #cdfdc4;
   background: #485c45;
   color: #fff;
   font-family: "Jokker", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -17238,8 +17238,8 @@
   width: min-content;
   font-size: 5.5cqi;
   line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
@@ -17275,8 +17275,8 @@
   color: var(--ink);
   font-variation-settings: "wght" 400;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 :where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title) {
   font-variation-settings: "wght" 400;
