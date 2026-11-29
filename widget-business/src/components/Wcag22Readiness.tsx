@@ -46,7 +46,15 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
           shuts the sentence and the six items, and the when and the fail
           count stay under it shut, as the picture of the shut section
           showed. Shut at first. */}
-      <h2 className="a11y-section-title a11y-w22-title" id="a11y-w22-heading" data-nav-label={t("WCAG 2.2")}>
+      {/* The eyebrow over the title says when, not the standard's name
+          again (user's instruction, 29 Nov 2026, "put Expected early 2027
+          instead of wcag 2.2 in eyebrow"); the side list keeps "WCAG 2.2". */}
+      <h2
+        className="a11y-section-title a11y-w22-title"
+        id="a11y-w22-heading"
+        data-nav-label={t("WCAG 2.2")}
+        data-eyebrow={tf("Expected {date}", { date: expectedFrom })}
+      >
         <button
           type="button"
           className="a11y-w22-head"
