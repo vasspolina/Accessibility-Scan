@@ -3,6 +3,9 @@
 export const STRINGS_FR: Record<string, string> = {
   // Checks by hand (HandChecks)
   "Checks by hand": "Vérifications à la main",
+  "Tests a person makes by hand, written for this page.": "Des tests qu’une personne fait à la main, écrits pour cette page.",
+  "Each one names the elements to test, gives the steps, and says what a pass and a fail look like.": "Chacun nomme les éléments à tester, donne les étapes et dit à quoi ressemblent une réussite et un échec.",
+  "See the checks": "Voir les vérifications",
   "There is 1 check to do by hand on this page": "Cette page demande 1 vérification à la main",
   "There are {count} checks to do by hand on this page": "Cette page demande {count} vérifications à la main",
   "There is 1 kind of check to do by hand on this site": "Ce site demande 1 type de vérification à la main",
