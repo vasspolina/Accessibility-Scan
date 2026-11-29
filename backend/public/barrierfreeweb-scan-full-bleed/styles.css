@@ -2646,3 +2646,56 @@ main.wrap > .title.title--lede {
 @media (forced-colors: active) {
   .content > .cols.cols--background > .bg__links a::after { background: LinkText; forced-color-adjust: none; }
 }
+
+/* The chat box's focus line is the box's own edge (user's instruction,
+   29 Nov 2026, "fix this", on the green line drawn round the text area
+   inside the box, its placeholder touching it): the text area draws no
+   line of its own, the box's grey edge turns the focus green, 2px, with
+   the text standing in the box's padding. The text area keeps a
+   transparent outline so forced colours still draw a focus line. */
+.chat__box textarea:focus-visible { outline: 2px solid transparent; outline-offset: 2px; border-radius: 0; }
+.chat__box:has(textarea:focus-visible) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+@media (forced-colors: active) {
+  .chat__box textarea:focus-visible { outline-color: Highlight; }
+}
+
+/* 48px between the EAA line and the statements' hairline under it (user's
+   instruction, 29 Nov 2026, "add 50 px space under accessibility … and
+   line below"; 48px is the scale's step). */
+.act-statement + .plates { margin-top: var(--s09); }
+
+/* Our approach set as Background (user's instruction, 29 Nov 2026, "make
+   this like this", on its grey title beside Background's blue statement):
+   about.html gives the section .cols--background and its first sentence a
+   paragraph of its own; the serif paragraphs after it stand one line
+   apart, and the section keeps 64px before the team band. */
+.content > .cols.cols--background:has(> .text > h2:first-child) > .text > p + p + p:nth-child(n) { margin-top: 1lh; }
+.content > .cols.cols--background:has(> .text > h2:first-child):not(:has(.bg__links)) { padding-bottom: var(--s10); }
+
+/* Background's link rows read as the Services label rows (user's
+   instruction, 29 Nov 2026, "and this like this", on "Who else this
+   helps: Who needs accessibility?"): the label closes on a colon (in
+   about.html) and the link's words are Jokker Regular, wght 400, not the
+   page's thin weight. */
+.content > .cols.cols--background > .bg__links a { font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0; }
+
+/* Background's link rows set as the Accessibility page's note row (user's
+   instruction, 29 Nov 2026, "or like this", on "Most studios add
+   accessibility at the end. / We start with it. →"): this replaces the
+   colon, the blue underlined words and the arrow at the far end of the
+   same day. Two columns on the page's halves under the hairline: the
+   label in ink at weight 500 at the left, the link from the middle in the
+   link grey, Jokker Regular, no underline, the arrow 0.3em after its
+   words; ink on hover and focus. One column on a phone. */
+.content > .cols.cols--background > .bg__links > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
+}
+.content > .cols.cols--background > .bg__links a {
+  justify-self: start; display: inline-flex; justify-content: flex-start; gap: 0.3em;
+  color: var(--link-grey);
+}
+.content > .cols.cols--background > .bg__links a > .row-link { text-decoration: none; }
+.content > .cols.cols--background > .bg__links a::after { width: 0.8em; height: 0.8em; }
+@media (max-width: 671px) {
+  .content > .cols.cols--background > .bg__links > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); }
+}
