@@ -455,6 +455,53 @@
 }
 
 
+/* ═══ Score summary ═════════════════════════════════════════════════════════ */
+
+:where(
+  .a11y-widget-biz .a11y-dial-band,
+  .a11y-widget-biz .a11y-dial-label,
+  .a11y-widget-biz .a11y-dial-number,
+  .a11y-widget-biz .a11y-dial-of,
+  .a11y-widget-biz .a11y-dial-sub,
+  .a11y-widget-biz .a11y-issue-row-meta,
+  .a11y-widget-biz .a11y-issue-row-title
+) {
+  margin-inline-end: var(--cds-spacing-03);
+}
+:where(.a11y-widget-biz .a11y-sum-grid) {
+  container: a11y-sum / inline-size;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-title)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible) {
+  outline: none;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible)::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -6px;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title)::after {
+  border-radius: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-poster-solid) {
+  fill: var(--word-green);
+  stroke: none;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-sum-poster-solid) {
+    fill: CanvasText;
+  }
+}
+:where(.a11y-widget-biz .a11y-sum-poster-piece) {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+
+
 /* ═══ Scan form and settings ════════════════════════════════════════════════ */
 
 :where(
@@ -597,53 +644,6 @@
 }
 :where(.a11y-widget-biz .a11y-stmt .a11y-stmt-form .a11y-stmt-card > .a11y-stmt-code) {
   --ink: #000;
-}
-
-
-/* ═══ Score summary ═════════════════════════════════════════════════════════ */
-
-:where(
-  .a11y-widget-biz .a11y-dial-band,
-  .a11y-widget-biz .a11y-dial-label,
-  .a11y-widget-biz .a11y-dial-number,
-  .a11y-widget-biz .a11y-dial-of,
-  .a11y-widget-biz .a11y-dial-sub,
-  .a11y-widget-biz .a11y-issue-row-meta,
-  .a11y-widget-biz .a11y-issue-row-title
-) {
-  margin-inline-end: var(--cds-spacing-03);
-}
-:where(.a11y-widget-biz .a11y-sum-grid) {
-  container: a11y-sum / inline-size;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-title)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible) {
-  outline: none;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible)::after {
-  outline: 2px solid var(--focus);
-  outline-offset: -6px;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title)::after {
-  border-radius: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-poster-solid) {
-  fill: var(--word-green);
-  stroke: none;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-sum-poster-solid) {
-    fill: CanvasText;
-  }
-}
-:where(.a11y-widget-biz .a11y-sum-poster-piece) {
-  transform-box: view-box;
-  transform-origin: 50px 50px;
 }
 
 
@@ -3768,17 +3768,6 @@
   }
 }
 
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz .a11y-settings-row > .a11y-settings-state) {
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
-  line-height: 1.1;
-}
-:where(.a11y-widget-biz .a11y-tester > .a11y-url-submit > .a11y-url-submit-note) {
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
-}
-
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-sum-spec-shot) {
   display: block;
@@ -3857,6 +3846,15 @@
 }
 
 /* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz .a11y-settings-row > .a11y-settings-state) {
+  font-size: var(--fs-16);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+:where(.a11y-widget-biz .a11y-tester > .a11y-url-submit > .a11y-url-submit-note) {
+  font-size: var(--fs-16);
+  letter-spacing: 0.01em;
+}
 :where(.a11y-widget-biz .a11y-blocked .a11y-blocked-action) {
   margin: var(--cds-spacing-07) 0 0;
 }
@@ -10586,17 +10584,15 @@
   color: var(--row-ink);
 }
 
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar .a11y-sr-status:not(:empty)) {
-  margin-top: var(--cds-spacing-03);
-}
-
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-spec-grid *) {
   color: #fff;
 }
 
 /* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-bar .a11y-sr-status:not(:empty)) {
+  margin-top: var(--cds-spacing-03);
+}
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-row:is(button):enabled:hover) {
   background: var(--hover);
   color: var(--hover-ink);
@@ -12094,11 +12090,6 @@
   margin: 0;
 }
 
-/* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz .a11y-dn-caret[data-open] .a11y-dn-caret-head > .a11y-dn-bar) {
-  border-bottom-color: transparent;
-}
-
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-label) {
   font-size: var(--fs-16);
@@ -12109,6 +12100,11 @@
   font-size: var(--fs-22);
   letter-spacing: 0;
   line-height: 1.2;
+}
+
+/* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz .a11y-dn-caret[data-open] .a11y-dn-caret-head > .a11y-dn-bar) {
+  border-bottom-color: transparent;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -16032,26 +16028,6 @@
   margin: 0;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-poster-head) {
-  inset: 5cqi auto auto 6cqi;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2.5cqi;
-  text-align: start;
-}
-:where(.a11y-widget-biz .a11y-sum-poster[data-band="middling"] .a11y-sum-poster-head) {
-  inset-inline: 0;
-  align-items: center;
-  text-align: center;
-}
-:where(.a11y-widget-biz .a11y-sum-poster[data-band="good"] .a11y-sum-poster-head) {
-  inset-inline: auto 6cqi;
-  align-items: flex-end;
-  text-align: end;
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz :is(.a11y-form-rows, form.a11y-manual-form) > * > :not(:is(.a11y-form-label, .a11y-input-label, .a11y-select2-label, .a11y-textarea-label))) {
   min-width: 0;
@@ -16106,6 +16082,24 @@
   :where(.a11y-widget-biz .a11y-chats .a11y-lang-menu .a11y-lang-toggle .a11y-lang-current) {
     margin-inline-start: 0.25em;
   }
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-poster-head) {
+  inset: 5cqi 6cqi auto auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2.5cqi;
+  text-align: end;
+}
+:where(.a11y-widget-biz .a11y-stmt-form > .a11y-spec-grid) {
+  display: block;
+  align-self: stretch;
+  width: auto;
+  max-width: none;
+  margin: 0 calc(-1 * var(--stmt-pad, 24px));
+  padding: 0;
 }
 
 /* ── Scan form and settings, continued ── */
@@ -16297,15 +16291,12 @@
   }
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-form > .a11y-spec-grid) {
-  display: block;
-  align-self: stretch;
-  width: auto;
-  max-width: none;
-  margin: 0 calc(-1 * var(--stmt-pad, 24px));
-  padding: 0;
+/* ── Shell, sections and navigation, continued ── */
+:where(.a11y-widget-biz .a11y-stmt > .a11y-section-head h2.a11y-section-title) {
+  margin-bottom: var(--cds-spacing-03);
 }
+
+/* ── Score summary, continued ── */
 :where(.a11y-widget-biz :is(small, .a11y-issue-row-meta, .a11y-conf-cap, .a11y-input-help, .a11y-input-label)) {
   font-variation-settings: "wght" 400;
 }
@@ -16349,9 +16340,6 @@
 }
 
 /* ── Shell, sections and navigation, continued ── */
-:where(.a11y-widget-biz .a11y-stmt > .a11y-section-head h2.a11y-section-title) {
-  margin-bottom: var(--cds-spacing-03);
-}
 :where(
   .a11y-widget-biz .a11y-shell-nav-count,
   .a11y-widget-biz .a11y-shell-nav-group-label,
@@ -16458,6 +16446,14 @@
   }
 }
 
+/* ── Score summary, continued ── */
+:where(
+  .a11y-widget-biz .a11y-spec-label,
+  .a11y-widget-biz .a11y-spec-gloss
+) {
+  font-variation-settings: "wght" 400;
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(
   .a11y-widget-biz .a11y-chat-tabhint,
@@ -16469,14 +16465,6 @@
 }
 :where(.a11y-widget-biz .a11y-chat-blockbody > .a11y-chat-handchecks) {
   margin-top: var(--cds-spacing-07);
-}
-
-/* ── Score summary, continued ── */
-:where(
-  .a11y-widget-biz .a11y-spec-label,
-  .a11y-widget-biz .a11y-spec-gloss
-) {
-  font-variation-settings: "wght" 400;
 }
 
 /* ── Scan form and settings, continued ── */
@@ -17397,13 +17385,6 @@
   font-size: 5.5cqi;
   line-height: 1;
   letter-spacing: -0.02em;
-}
-:where(.a11y-widget-biz .a11y-sum-poster[data-band="poor"] .a11y-sum-poster-scale) {
-  inset: auto 6cqi 5cqi auto;
-}
-:where(.a11y-widget-biz .a11y-sum-poster[data-band="middling"] .a11y-sum-poster-scale) {
-  inset-inline: 0;
-  text-align: center;
 }
 :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
   max-width: 440px;
