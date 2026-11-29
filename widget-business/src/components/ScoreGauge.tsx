@@ -204,12 +204,29 @@ const quarterPath = (r: number) =>
      (before its turn), the rest ink.
    - "c": the earlier C, one thick round-ended stroke, the arc the score
      centred on the left so the opening on the right is what is missing. */
-type DialStyle = "quarters" | "rings" | "c";
-/* Held on the quarters for now (user's instruction, 29 Nov 2026, "keep
-   original score for now"); to pick one on each load again:
-   DIAL_STYLES[Math.floor(Math.random() * DIAL_STYLES.length)]. */
-const DIAL_STYLES: DialStyle[] = ["quarters", "rings", "c"];
+/* Two more (user's instruction, 29 Nov 2026, "make score look like this
+   but maybe more flapps?" on a six-petal flower, and "add this option and
+   design background like this" on eight bars round a ring on pale
+   blue-grey). Both sit on that blue-grey square; the score's share is
+   white, the missing share ink, so every shape stays drawn:
+   - "petals": ten teardrop petals from the centre, ten points each,
+     clockwise from twelve; a petal in progress clears from the centre
+     (its white copy scaled by √share), as the quarters do.
+   - "bars": eight bars round a ring, 12.5 points each, clockwise from
+     twelve; a bar in progress is white from its inner end outward. */
+type DialStyle = "petals" | "bars" | "quarters" | "rings" | "c";
+/* The petals now (user's instruction, 29 Nov 2026); to pick one on each
+   load again: DIAL_STYLES[Math.floor(Math.random() * DIAL_STYLES.length)]. */
+const DIAL_STYLES: DialStyle[] = ["petals", "bars", "quarters", "rings", "c"];
 const DIAL_STYLE: DialStyle = DIAL_STYLES[0];
+const PETALS = 10;
+/* One petal pointing up: from the centre out to a round end of radius 8
+   centred 32 above it, the sides drawn in towards the centre. */
+const PETAL_PATH = "M50 50C47 42 42 30 42 18A8 8 0 1 1 58 18C58 30 53 42 50 50Z";
+const BARS = 8;
+const BAR_W = 15;
+const BAR_OUT = 48;
+const BAR_IN = 24;
 const RING_OUT = 50;
 const RING_IN = 30;
 /* A point on a circle about (50, 50) at a turn of `deg` from twelve
@@ -371,7 +388,37 @@ export function ScoreGauge({
               {/* One of three drawings (DIAL_STYLE above), ink where
                   points are missing; the number stands beside it. */}
               <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-style={DIAL_STYLE}>
-                {DIAL_STYLE === "c" ? (
+                {DIAL_STYLE === "petals" ? (
+                  Array.from({ length: PETALS }, (_, i) => {
+                    const share = Math.max(0, Math.min(1, dialShare * PETALS - i));
+                    return (
+                      <g key={i} transform={`rotate(${(360 / PETALS) * i} 50 50)`}>
+                        <path className="a11y-sum-ink" d={PETAL_PATH} />
+                        {share > 0 && (
+                          <path
+                            className="a11y-sum-paper"
+                            d={PETAL_PATH}
+                            transform={`translate(50 50) scale(${Math.sqrt(share).toFixed(3)}) translate(-50 -50)`}
+                          />
+                        )}
+                      </g>
+                    );
+                  })
+                ) : DIAL_STYLE === "bars" ? (
+                  Array.from({ length: BARS }, (_, i) => {
+                    const share = Math.max(0, Math.min(1, dialShare * BARS - i));
+                    const len = BAR_OUT - BAR_IN;
+                    return (
+                      <g key={i} transform={`rotate(${(360 / BARS) * i} 50 50)`}>
+                        <rect className="a11y-sum-ink" x={50 - BAR_W / 2} y={50 - BAR_OUT} width={BAR_W} height={len} />
+                        {share > 0 && (
+                          <rect className="a11y-sum-paper" x={50 - BAR_W / 2} y={50 - BAR_IN - len * share}
+                            width={BAR_W} height={len * share} />
+                        )}
+                      </g>
+                    );
+                  })
+                ) : DIAL_STYLE === "c" ? (
                   <circle className="a11y-sum-c" cx="50" cy="50" r={DIAL_R} fill="none"
                     strokeWidth={DIAL_W} strokeLinecap="round"
                     strokeDasharray={`${dialShare * DIAL_C} ${DIAL_C}`}
