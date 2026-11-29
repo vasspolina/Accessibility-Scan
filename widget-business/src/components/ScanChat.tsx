@@ -1024,11 +1024,9 @@ export function ScanChat({
       // skipped that (a no-op when it is there).
       showSection("score", { ...quiet, resultKey: key });
       showSection("findings", { ...quiet, resultKey: key });
-      // The checks a person makes by hand, written for this page (user's
-      // instruction, 29 Nov 2026: "where is the tailored manual checks
-      // feature on scanner i do not see it"). Behind the Sections menu
-      // alone nobody found them; they are the other half of the result.
-      if (outcome.report.manualChecks?.length) showSection("handchecks", { ...quiet, resultKey: key });
+      // The checks a person makes by hand are not opened here: they are a
+      // button of their own under the score (user's instruction, 29 Nov
+      // 2026, "make them separate button under score").
     }
     if (outcome.kind === "audit") showSection("audit", { ...quiet, resultKey: resultKeyOf(outcome.audit) });
   }
@@ -2319,6 +2317,17 @@ export function ScanChat({
                   <div className="a11y-chat-blockbody">
                     {turn.section === "findings" && renderSection("protable")}
                     {body}
+                    {/* The checks written for this page, as their own button
+                        under the score (user's instruction, 29 Nov 2026). */}
+                    {turn.section === "score" && availableSections.includes("handchecks") && (
+                      <button
+                        type="button"
+                        className="a11y-btn a11y-chat-handchecks"
+                        onClick={() => showSection("handchecks", { takeFocus: true })}
+                      >
+                        {t("Checks by hand")}
+                      </button>
+                    )}
                   </div>
                 </li>
               );
