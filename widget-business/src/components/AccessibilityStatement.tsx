@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { SectionHeader } from "./SectionHeader";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import { getLang, type Lang } from "../lib/i18n";
 import type { AccessibilityReport, ConformanceSummary, RecordedVerdict } from "../api/scanClient";
 import { renderReply } from "./ScanChat";
@@ -249,6 +249,7 @@ function SpecCard({
   value,
   gloss,
   lead = false,
+  labelHidden = false,
 }: {
   field: string;
   value: string;
@@ -256,10 +257,13 @@ function SpecCard({
   /* The first card carries the accent.
      Black on the fill, like every other filled thing here — 5.7:1. */
   lead?: boolean;
+  /* The value says the field itself ("5 problems disclosed"), so the
+     label is kept for screen readers only. */
+  labelHidden?: boolean;
 }) {
   return (
     <div className={`a11y-spec-card${lead ? " a11y-spec-card-lead" : ""}`}>
-      <dt className="a11y-spec-label">{field}</dt>
+      <dt className={`a11y-spec-label${labelHidden ? " a11y-sr-only" : ""}`}>{field}</dt>
       <dd className="a11y-spec-value">
         {value}
         {gloss && <span className="a11y-spec-gloss">{gloss}</span>}
@@ -411,7 +415,12 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         />
         <SpecCard
           field={t("Problems disclosed")}
-          value={knownIssues.length === 0 ? t("None the scan can detect") : String(knownIssues.length)}
+          value={
+            knownIssues.length === 0
+              ? t("None the scan can detect")
+              : countTitle(knownIssues.length, "1 problem disclosed", "{count} problems disclosed")
+          }
+          labelHidden={knownIssues.length > 0}
         />
       </dl>
 
