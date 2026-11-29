@@ -25,14 +25,15 @@ export function bubblePlace(id: string): CSSProperties {
 }
 
 
-/* The three the design names. Real ones, not invented: each is a WCAG 2.1
-   criterion whose result axe reports as "incomplete" — it cannot judge
-   whether a caption is correct, only whether one exists. The rest are named
-   in the checklist below rather than listed twice. */
+/* Two questions a person has to answer. Each is a WCAG 2.1 criterion the
+   conformance table always marks Needs a person: 1.2.2 (are the captions
+   accurate?) and 1.2.5 (is what is shown described out loud?). Software can
+   tell that captions exist, not that they are right, so "do your videos have
+   captions?" was left out. The "{count} more" line below subtracts this
+   list's length, which holds because both rows are always needs-review. */
 const HUMAN_QUESTIONS = [
-  "Do audio and video have a text version?",
-  "Do your videos have captions?",
-  "Do videos say out loud what's shown on screen?",
+  "Are the captions accurate?",
+  "Does the video describe out loud what's shown on screen?",
 ];
 
 /* Counts come from the conformance summary, never recounted here. */
@@ -248,11 +249,11 @@ export function ConformanceView({
             of prose. */}
         <div className="a11y-legal-band" aria-labelledby="a11y-legal-band-heading">
           <h3 className="a11y-legal-eyebrow" id="a11y-legal-band-heading">
-            {t("What “Nothing found” means")}
+            {t("“We checked, found nothing” still needs checking")}
           </h3>
           <div className="a11y-legal-card">
             <p className="a11y-legal-lead">
-              {t("Every A and AA item has to pass.")}
+              {t("The scan saw no failure, but software can't confirm a pass. To meet the standard, every A and AA item has to pass.")}
             </p>
           </div>
         </div>
@@ -262,7 +263,7 @@ export function ConformanceView({
               all repetition", "do not over explain"): "It can't confirm that
               anything meets the standard" said the band above again, and the
               count of items needing a person is the Needs a person tile. */}
-          <h3 className="a11y-legal-eyebrow" id="a11y-legal-tells-heading">{t("Questions no software can answer")}</h3>
+          <h3 className="a11y-legal-eyebrow" id="a11y-legal-tells-heading">{t("Questions a person has to answer")}</h3>
           <div className="a11y-legal-card">
             <div className="a11y-legal-questions">
               {HUMAN_QUESTIONS.map((q) => (
