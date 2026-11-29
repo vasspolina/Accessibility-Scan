@@ -13326,6 +13326,40 @@
   background-color: var(--row-hover-ground);
 }
 
+/* ── Shell, sections and navigation, continued ── */
+:where(.a11y-widget-biz .a11y-chat-blockbody .a11y-section-desc) {
+  margin: 0 0 var(--cds-spacing-06);
+  padding: 0;
+  text-align: left;
+}
+:where(.a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)) {
+  margin: 0 0 var(--cds-spacing-06);
+  border: 0;
+  font-weight: 400;
+  text-transform: none;
+  text-align: left;
+}
+:where(.a11y-widget-biz .a11y-sr .a11y-accordion-row > h2.a11y-section-title) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+:where(.a11y-widget-biz .a11y-score:has(> .a11y-sum-specimen) > h2.a11y-section-title) {
+  text-align: start;
+}
+
+/* ── Tokens and base, continued ── */
+:where(.a11y-widget-biz .a11y-print-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cds-spacing-03) var(--cds-spacing-05);
+  margin: 0 0 var(--cds-spacing-07);
+  padding: 0;
+}
+:where(.a11y-widget-biz .a11y-print-row > *) {
+  margin: 0;
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-chats .a11y-lang-toggle) {
   display: flex;
@@ -13372,40 +13406,6 @@
 }
 :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover) {
   background-color: var(--row-hover-ground);
-}
-
-/* ── Shell, sections and navigation, continued ── */
-:where(.a11y-widget-biz .a11y-chat-blockbody .a11y-section-desc) {
-  margin: 0 0 var(--cds-spacing-06);
-  padding: 0;
-  text-align: left;
-}
-:where(.a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)) {
-  margin: 0 0 var(--cds-spacing-06);
-  border: 0;
-  font-weight: 400;
-  text-transform: none;
-  text-align: left;
-}
-:where(.a11y-widget-biz .a11y-sr .a11y-accordion-row > h2.a11y-section-title) {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-:where(.a11y-widget-biz .a11y-score:has(> .a11y-sum-specimen) > h2.a11y-section-title) {
-  text-align: start;
-}
-
-/* ── Tokens and base, continued ── */
-:where(.a11y-widget-biz .a11y-print-row) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--cds-spacing-03) var(--cds-spacing-05);
-  margin: 0 0 var(--cds-spacing-07);
-  padding: 0;
-}
-:where(.a11y-widget-biz .a11y-print-row > *) {
-  margin: 0;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -15791,6 +15791,24 @@
   }
 }
 
+/* ── Chat, conversations and Report a barrier, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-sections-body) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cds-spacing-02);
+    padding: var(--cds-spacing-03) 0;
+  }
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-sections-body[hidden]) {
+    display: none;
+  }
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-sections-body > .a11y-chat-chip) {
+    min-height: 32px;
+    padding: 0 var(--cds-spacing-04);
+    border-radius: 999px;
+  }
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-form-rows > :is(.a11y-form-row, .a11y-input, .a11y-select2)) {
   display: grid;
@@ -15856,45 +15874,6 @@
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-
-/* ── Chat, conversations and Report a barrier, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-chats .a11y-chats-sections-body) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--cds-spacing-02);
-    padding: var(--cds-spacing-03) 0;
-  }
-  :where(.a11y-widget-biz .a11y-chats .a11y-chats-sections-body[hidden]) {
-    display: none;
-  }
-  :where(.a11y-widget-biz .a11y-chats .a11y-chats-sections-body > .a11y-chat-chip) {
-    min-height: 32px;
-    padding: 0 var(--cds-spacing-04);
-    border-radius: 999px;
-  }
-}
-
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz form.a11y-url-form.a11y-tester) {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: #000;
-  --ink: #000;
-  --paper: #fff;
-}
-
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
-  font-weight: 400;
-}
-:where(.a11y-widget-biz .a11y-section > .a11y-findings-table) {
-  border-top: 0;
-}
-
-/* ── Buttons, fields and shared controls, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz :is(.a11y-sr, .a11y-acr) .a11y-accordion-title .a11y-accordion-head > *) {
     grid-column: 1;
@@ -15912,6 +15891,29 @@
   letter-spacing: 0;
   line-height: 1.2;
   text-transform: none;
+}
+
+/* ── Findings and the opened finding, continued ── */
+:where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
+  font-weight: 400;
+}
+:where(.a11y-widget-biz .a11y-section > .a11y-findings-table) {
+  border-top: 0;
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz .a11y-fd) {
+    grid-template-columns: calc((100% + 2 * var(--fd-o) - var(--cds-grid-gutter)) * 5 / 12 - var(--fd-o)) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@container a11y-ftable (max-width: 900px) {
+  :where(.a11y-widget-biz .a11y-fd) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-fd .a11y-tech-field) {
+    grid-template-columns: calc((100% + 2 * var(--fd-o)) * 5 / 12 - var(--fd-o) - var(--cds-spacing-05)) minmax(0, 1fr) auto;
+  }
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -15932,20 +15934,19 @@
   }
 }
 
-/* ── Findings and the opened finding, continued ── */
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz .a11y-fd) {
-    grid-template-columns: calc((100% + 2 * var(--fd-o) - var(--cds-grid-gutter)) * 5 / 12 - var(--fd-o)) minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-@container a11y-ftable (max-width: 900px) {
-  :where(.a11y-widget-biz .a11y-fd) {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz form.a11y-url-form.a11y-tester) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #000;
+  --ink: #000;
+  --paper: #fff;
 }
 @media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-fd .a11y-tech-field) {
-    grid-template-columns: calc((100% + 2 * var(--fd-o)) * 5 / 12 - var(--fd-o) - var(--cds-spacing-05)) minmax(0, 1fr) auto;
+  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > :not(.a11y-settings-label)) {
+    justify-self: start;
   }
 }
 
@@ -15958,13 +15959,6 @@
 }
 :where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field) {
   gap: var(--cds-spacing-03);
-}
-
-/* ── Scan form and settings, continued ── */
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > :not(.a11y-settings-label)) {
-    justify-self: start;
-  }
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -16392,8 +16386,8 @@
   }
 }
 :where(
-  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover > td:first-child,
-  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open]:has(+ .a11y-dt-expand-row:hover) > td:first-child
+  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover > :is(td.a11y-dt-toggle-cell + td, td:first-child:not(.a11y-dt-toggle-cell)),
+  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open]:has(+ .a11y-dt-expand-row:hover) > :is(td.a11y-dt-toggle-cell + td, td:first-child:not(.a11y-dt-toggle-cell))
 ) {
   box-shadow: calc(var(--drawer-inset) * -1) 0 0 var(--row-hover-ground);
 }
@@ -16405,7 +16399,9 @@
 }
 :where(
   .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open]:hover + .a11y-dt-expand-row > td,
-  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open] + .a11y-dt-expand-row:hover > td
+  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open] + .a11y-dt-expand-row:hover > td,
+  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover > td.a11y-dt-toggle-cell + td:last-child,
+  .a11y-widget-biz .a11y-datatable-schedule > tbody > tr[data-open]:has(+ .a11y-dt-expand-row:hover) > td.a11y-dt-toggle-cell + td:last-child
 ) {
   box-shadow: calc(var(--drawer-inset) * -1) 0 0 var(--row-hover-ground), var(--drawer-inset) 0 0 var(--row-hover-ground);
 }
