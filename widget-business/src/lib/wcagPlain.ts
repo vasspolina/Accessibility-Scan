@@ -283,7 +283,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages, year after year. Usually they are icon-only controls that were obvious to whoever designed them.",
+      "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages. Usually they are icon-only controls that were obvious to whoever designed them.",
     plain: "Buttons have no label",
     found: (n) =>
       `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code. Nearly always an icon button: the symbol shows what it does, and the code does not say it.`,
@@ -444,7 +444,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   // Keyboard Trap, 2.1.1 Keyboard) — from real Tab presses during the scan.
   "keyboard-mouse-only": {
     research:
-      "The Nielsen Norman Group has studied this for decades. Keyboard access serves power users as much as people who can't hold a mouse.",
+      "Nielsen Norman Group research finds keyboard access serves power users as much as people who can't hold a mouse.",
     // "Something on the page" was hedging about a thing we had measured. The
     // scan watched this element take a click handler and then watched Tab
     // never reach it, so it is a control — that is what a control is — and
@@ -1135,7 +1135,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "aria-allowed-attr": "Remove the settings that do not belong on this kind of element, or change it to one they fit.",
   "aria-required-children": [
     "Put the promised items inside: a list needs list items, a menu needs menu items.",
-    "If the content is not really a list or a menu, take that marking off the container.",
+    "If the content is not a list or a menu, take that marking off the container.",
   ],
   "landmark-unique": "Name each area for what it holds, such as \"Main menu\" or \"Footer links\".",
   "landmark-no-duplicate-banner": [
