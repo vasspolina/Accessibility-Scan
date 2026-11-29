@@ -193,17 +193,20 @@ const BAND_WORD = (score: number) =>
    of the whole panel, centre (50, 50). */
 type PosterPieceSpec = { tag: "rect"; props: Record<string, string | number> };
 function posterPieces(score: number): PosterPieceSpec[] {
-  /* Ten sticks, ten points each, clockwise from twelve o'clock; only the
+  /* Ten sticks, ten points each, anticlockwise from twelve o'clock ("flip
+     it", 29 Nov 2026; they ran clockwise); only the
      scored ones are drawn, so the missing share is an open gap in the
      circle (user's instruction, 29 Nov 2026, "add more sticks here and
      show incomplete circle"; then "make sticks longer and twice less add
      space in berween": twenty sticks of five points became ten of ten).
-     Each stick runs from radius 8 to 34, 3.2 wide; at radius 8 they stand
-     5 apart, so even their inner ends keep a gap. 62 is six sticks. */
+     Each stick runs from radius 11 to 36, 6.4 wide ("dashes 2x thicker",
+     29 Nov 2026; they were 3.2 wide from radius 8 to 34); at radius 11
+     they stand 6.9 apart, so even their inner ends keep a gap. 62 is six
+     sticks. */
   const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 10);
   return Array.from({ length: sticks }, (_, i) => ({
     tag: "rect",
-    props: { x: 48.4, y: 16, width: 3.2, height: 26, transform: `rotate(${36 * i} 50 50)` },
+    props: { x: 46.8, y: 14, width: 6.4, height: 25, transform: `rotate(${-36 * i} 50 50)` },
   }));
 }
 
