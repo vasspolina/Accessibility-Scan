@@ -6,8 +6,6 @@ export const STRINGS_DE: Record<string, string> = {
   "There are {count} checks to do by hand on this page": "Auf dieser Seite sind {count} Punkte von Hand zu prüfen",
   "There is 1 kind of check to do by hand on this site": "Auf dieser Website ist 1 Art von Prüfung von Hand nötig",
   "There are {count} kinds of check to do by hand on this site": "Auf dieser Website sind {count} Arten von Prüfung von Hand nötig",
-  "Written from what the scan saw on this page. Not findings, and not part of the score.": "Geschrieben nach dem, was der Scan auf dieser Seite gesehen hat. Keine Befunde und kein Teil der Punktzahl.",
-  "Written from what the scan saw on each page. Not findings, and not part of the score.": "Geschrieben nach dem, was der Scan auf jeder Seite gesehen hat. Keine Befunde und kein Teil der Punktzahl.",
   "Checks to do by hand": "Von Hand zu prüfende Punkte",
   "Why a person checks this": "Warum ein Mensch das prüft",
   "What you need": "Was Sie brauchen",
