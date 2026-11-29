@@ -15953,9 +15953,7 @@
 
 /* ── Email me this report form ──
    User's instruction, 29 Nov 2026 ("design this form"): a filled grey field with no border and 12px corners, a small grey
-   label over it, a blue focus ring; Send a filled blue pill, Download in PDF
-   a grey pill. Sans words in the buttons, not the serif. Every pair 4.5:1 or
-   better: placeholder #6e6e73 on #f2f2f7 4.6:1, white on #0071e3 4.6:1. */
+   label over it, a blue focus ring. Placeholder #6e6e73 on #f2f2f7 4.6:1. */
 :where(.a11y-widget-biz .a11y-report-actions) {
   --ap-fill: #f2f2f7;
   --ap-text: #1d1d1f;
@@ -16016,52 +16014,17 @@
 :where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input:disabled) {
   opacity: 0.6;
 }
-:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf)) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--cds-spacing-03);
-  min-height: 48px;
-  padding: 0 var(--cds-spacing-06);
-  border: 0;
-  border-radius: 980px;
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: 20px;
-  letter-spacing: 0;
-  line-height: 1.2;
-  transition: background-color 0.15s ease;
-}
-:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf) :is(span, strong):not(.a11y-sr-only)) {
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send) {
-  background: var(--ap-blue);
-  color: #fff;
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send:enabled:hover) {
-  --ink: #fff;
-  background: var(--ap-blue-hover);
-  color: #fff;
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send:disabled) {
-  background: var(--ap-grey);
-  color: var(--ap-label);
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-pdf) {
-  background: var(--ap-grey);
-  color: var(--ap-text);
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-pdf:enabled:hover) {
-  background: var(--ap-grey-hover);
-  color: var(--ap-text);
-}
-:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf):focus-visible) {
-  outline: 3px solid var(--ap-blue);
-  outline-offset: 2px;
+/* The two buttons are the report's own outlined button again, the one the
+   Copy and "Learn more about this issue" buttons use (user, 29 Nov 2026:
+   "do not do fills for buttons just grey outline, bring previous button
+   back"): no fill, a 1px grey edge, the serif words. */
+:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf):not(:hover)) {
+  border: 1px solid #8e8e93;
+  background: none;
+  color: inherit;
 }
 @media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-field > input.a11y-ra-email-input, .a11y-ra-send, .a11y-ra-pdf)) {
+  :where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input) {
     border: 1px solid CanvasText;
   }
   :where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input:focus-visible) {
