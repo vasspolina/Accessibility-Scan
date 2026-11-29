@@ -1915,7 +1915,6 @@ from {
   width: fit-content;
   max-width: 100%;
   line-height: 0;
-  border: 2px solid var(--ink);
   box-sizing: border-box;
 }
 :where(.a11y-widget-biz .a11y-shot-shows) {
