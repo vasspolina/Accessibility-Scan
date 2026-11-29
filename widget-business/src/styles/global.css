@@ -346,59 +346,6 @@
 }
 
 
-/* ═══ Designer and developer list, design notes ═════════════════════════════ */
-
-:where(.a11y-widget-biz .a11y-dn-detail[role="tabpanel"]:focus-visible) {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-}
-:where(.a11y-widget-biz .a11y-undecided-ledger) {
-  container: a11y-ledger / inline-size;
-}
-:where(.a11y-widget-biz .a11y-undecided-q > .a11y-undecided-what) {
-  grid-column: 2;
-  grid-row: 2;
-  min-width: 0;
-}
-:where(.a11y-widget-biz .a11y-undecided-q > .a11y-undecided-kind) {
-  grid-column: 3;
-  grid-row: 2;
-  max-width: 260px;
-  text-align: right;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-dn-caret-head > .a11y-dn-bar)::before {
-    forced-color-adjust: none;
-  }
-}
-:where(.a11y-widget-biz .a11y-dn-caret-head > .a11y-dn-bar)::before {
-  flex: none;
-  align-self: flex-start;
-}
-:where(.a11y-widget-biz .a11y-undecided-q:hover > .a11y-undecided-what) {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
-}
-:where(.a11y-widget-biz .a11y-dn-carets > .a11y-dn-caret) {
-  --ink: inherit;
-  --paper: inherit;
-}
-:where(.a11y-widget-biz .a11y-dn-panel .a11y-dn-bar > .a11y-dn-bar-title) {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-:where(.a11y-widget-biz .a11y-dn-panel .a11y-dn-caret-head > .a11y-dn-bar:focus-visible) {
-  outline: 2px solid var(--focus);
-}
-:where(.a11y-widget-biz .a11y-dn-caret-head > .a11y-dn-bar:enabled:hover > .a11y-dn-bar-title) {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
-}
-:where(.a11y-widget-biz .a11y-dn-caret[data-open] > .a11y-dn-detail) {
-  cursor: pointer;
-}
-
-
 /* ═══ Score summary ═════════════════════════════════════════════════════════ */
 
 :where(
@@ -451,6 +398,77 @@
   :where(.a11y-widget-biz .a11y-sum-dial circle.a11y-sum-c) {
     stroke: CanvasText;
   }
+}
+:where(.a11y-widget-biz .a11y-sum-dial svg .a11y-sum-ink) {
+  fill: #161616;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-sum-dial svg .a11y-sum-ink) {
+    fill: CanvasText;
+  }
+}
+:where(.a11y-widget-biz .a11y-sum-dial svg .a11y-sum-paper) {
+  fill: #fff;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-sum-dial svg .a11y-sum-paper) {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 0.5;
+  }
+}
+
+
+/* ═══ Designer and developer list, design notes ═════════════════════════════ */
+
+:where(.a11y-widget-biz .a11y-dn-detail[role="tabpanel"]:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+:where(.a11y-widget-biz .a11y-undecided-ledger) {
+  container: a11y-ledger / inline-size;
+}
+:where(.a11y-widget-biz .a11y-undecided-q > .a11y-undecided-what) {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+:where(.a11y-widget-biz .a11y-undecided-q > .a11y-undecided-kind) {
+  grid-column: 3;
+  grid-row: 2;
+  max-width: 260px;
+  text-align: right;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-dn-caret-head > .a11y-dn-bar)::before {
+    forced-color-adjust: none;
+  }
+}
+:where(.a11y-widget-biz .a11y-dn-caret-head > .a11y-dn-bar)::before {
+  flex: none;
+  align-self: flex-start;
+}
+:where(.a11y-widget-biz .a11y-undecided-q:hover > .a11y-undecided-what) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+:where(.a11y-widget-biz .a11y-dn-carets > .a11y-dn-caret) {
+  --ink: inherit;
+  --paper: inherit;
+}
+:where(.a11y-widget-biz .a11y-dn-panel .a11y-dn-bar > .a11y-dn-bar-title) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+:where(.a11y-widget-biz .a11y-dn-panel .a11y-dn-caret-head > .a11y-dn-bar:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+:where(.a11y-widget-biz .a11y-dn-caret-head > .a11y-dn-bar:enabled:hover > .a11y-dn-bar-title) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+:where(.a11y-widget-biz .a11y-dn-caret[data-open] > .a11y-dn-detail) {
+  cursor: pointer;
 }
 
 
@@ -11928,18 +11946,6 @@
   text-transform: uppercase;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-label) {
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-}
-:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
-  font-size: var(--fs-22);
-  letter-spacing: 0;
-  line-height: 1.2;
-}
-
 /* ── Screen reader simulation and vision, continued ── */
 :where(.a11y-widget-biz section.a11y-sr .a11y-sr-log-heads > span) {
   display: none;
@@ -11950,6 +11956,18 @@
   background: none;
   border: 0;
   list-style: none;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-label) {
+  font-size: var(--fs-16);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
+  font-size: var(--fs-22);
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
 /* ── Scan form and settings, continued ── */
@@ -16331,6 +16349,25 @@
   font-variation-settings: "wght" 400;
 }
 
+/* ── Score summary, continued ── */
+:where(
+  .a11y-widget-biz .a11y-spec-label,
+  .a11y-widget-biz .a11y-spec-gloss
+) {
+  font-variation-settings: "wght" 400;
+}
+:where(.a11y-widget-biz .a11y-sum-dial svg:is([data-style="petals"], [data-style="bars"])) {
+  box-sizing: border-box;
+  padding: 10%;
+  background: #d2d8e0;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-sum-dial svg:is([data-style="petals"], [data-style="bars"])) {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+}
+
 /* ── History, statement, report actions, professional, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > :is(input, select, textarea)) {
@@ -16369,14 +16406,6 @@
   .a11y-widget-biz .a11y-ai-toggle,
   .a11y-widget-biz .a11y-occurrence-count,
   .a11y-widget-biz .a11y-shot-bubble
-) {
-  font-variation-settings: "wght" 400;
-}
-
-/* ── Score summary, continued ── */
-:where(
-  .a11y-widget-biz .a11y-spec-label,
-  .a11y-widget-biz .a11y-spec-gloss
 ) {
   font-variation-settings: "wght" 400;
 }
