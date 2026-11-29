@@ -713,6 +713,8 @@ export function ScanChat({
   /** On a phone the panel is folded behind a toggle; on a wider screen it
    *  is always open and the toggle is not drawn. */
   const [panelOpen, setPanelOpen] = useState(false);
+  // The phone's Sections drawer at the top of the screen.
+  const [sectionsOpen, setSectionsOpen] = useState(false);
   /** The thread just opened from the panel: saving it again unchanged
    *  would move it to the top as if it had been added to. */
   const opened = useRef<Turn[] | null>(null);
@@ -2030,6 +2032,47 @@ export function ScanChat({
         <div className="a11y-chats-foot">
           <LanguageMenu value={language} onChange={onLanguageChange} />
         </div>
+        {/* On a phone the report's sections are a drawer at the top of the
+            screen, not rows of pills under the box (user's instruction,
+            29 Nov 2026, "make filters on mobile go on top of screen in
+            draver"): nine pills under the box took half a phone's window.
+            Drawn only under 672px, where the group under the box is not;
+            a pill shows its section and shuts the drawer. */}
+        {offered.length > 0 && (
+          <div className="a11y-chats-sections" data-open={sectionsOpen ? "" : undefined}>
+            <button
+              type="button"
+              className="a11y-chats-toggle a11y-chats-sections-toggle"
+              aria-expanded={sectionsOpen}
+              aria-controls="a11y-chats-sections-body"
+              onClick={() => setSectionsOpen((open) => !open)}
+            >
+              {t("Sections")}
+              <Icon name="chevron--down" size={20} />
+            </button>
+            <div
+              className="a11y-chats-sections-body"
+              id="a11y-chats-sections-body"
+              role="group"
+              aria-label={t("Show from the report")}
+              hidden={!sectionsOpen}
+            >
+              {offered.map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  className="a11y-chat-chip"
+                  onClick={() => {
+                    setSectionsOpen(false);
+                    showSection(s.key, { takeFocus: true });
+                  }}
+                >
+                  {s.label()}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="a11y-chats-body" id="a11y-chats-body">
         {/* No icons (user's instruction, 23 Nov 2026, "delete icons"):
             the words alone, in a button sized to
