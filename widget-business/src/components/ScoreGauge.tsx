@@ -1,7 +1,7 @@
 import { ScoreDial } from "./ScoreDial";
 import { t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { SeverityTag } from "./SeverityTag";
 import type { AccessibilityFinding } from "../api/scanClient";
 import { groupFindings } from "./FindingsList";
@@ -175,78 +175,87 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The score as four quarters of a circle (user's instructions, 29 Nov
-   2026, "make a score out of this", on two opposite black quarters,
-   then "make it just black and white an fiil the negative spage only").
-   Ink fills only what is missing; the score is the paper. Each quarter
-   is 25 points, the score taking top right, bottom left, top left,
-   bottom right in turn, so a score of 50 leaves the picture's two black
-   quarters at top left and bottom right. A quarter in progress clears
-   from the centre: the paper quarter's radius is R·√share, so the black
-   area is the missing share exactly. */
-const QUARTER_R = 50;
-const QUARTERS = [{ turn: 90 }, { turn: 270 }, { turn: 0 }, { turn: 180 }];
-/* The top-left quarter of radius r about (50, 50): up to twelve
-   o'clock, then the arc anticlockwise to nine. Rotating it by 90, 180
-   and 270 degrees gives the other three. */
-const quarterPath = (r: number) =>
-  `M50 50V${(50 - r).toFixed(2)}A${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${(50 - r).toFixed(2)} 50Z`;
+/* The score as a poster panel (user's instruction, 29 Nov 2026, "design
+   score like this", on three frames of an animated poster: a near-black
+   square in a thin yellow frame, a hairline crosshair with a small plus
+   at the crossing, one flat white mark made of radial pieces that
+   changes form between frames, and heavy grotesque type in the corners
+   that moves with each frame). Taken as a look, nothing copied.
 
-/* Three drawings of the same score, one picked on each page load (user's
-   instruction, 29 Nov 2026, "make score like this", on a thick black
-   quarter ring, "or like this or like old one and change them on load").
-   Picked once when the module loads, so it holds through re-renders and
-   changes on the next load. All three show ink where points are missing:
-   - "quarters": the filled quarters above.
-   - "rings": the same four quarters as a thick ring, outer radius 50,
-     inner 30 (the ring 40% of the radius, as in the picture). A quarter
-     in progress keeps its paper share from twelve o'clock round to nine
-     (before its turn), the rest ink.
-   - "c": the earlier C, one thick round-ended stroke, the arc the score
-     centred on the left so the opening on the right is what is missing. */
-/* Two more (user's instruction, 29 Nov 2026, "make score look like this
-   but maybe more flapps?" on a six-petal flower, and "add this option and
-   design background like this" on eight bars round a ring on pale
-   blue-grey). Both sit on that blue-grey square; the score's share is
-   white, the missing share ink, so every shape stays drawn:
-   - "petals": ten teardrop petals from the centre, ten points each,
-     clockwise from twelve; a petal in progress clears from the centre
-     (its white copy scaled by √share), as the quarters do.
-   - "bars": eight bars round a ring, 12.5 points each, clockwise from
-     twelve; a bar in progress is white from its inner end outward. */
-type DialStyle = "petals" | "bars" | "quarters" | "rings" | "c";
-/* The petals now (user's instruction, 29 Nov 2026); to pick one on each
-   load again: DIAL_STYLES[Math.floor(Math.random() * DIAL_STYLES.length)]. */
-const DIAL_STYLES: DialStyle[] = ["petals", "bars", "quarters", "rings", "c"];
-const DIAL_STYLE: DialStyle = DIAL_STYLES[0];
-const PETALS = 10;
-/* One petal pointing up: from the centre out to a round end of radius 8
-   centred 32 above it, the sides drawn in towards the centre. */
-const PETAL_PATH = "M50 50C47 42 42 30 42 18A8 8 0 1 1 58 18C58 30 53 42 50 50Z";
-const BARS = 8;
-const BAR_W = 15;
-const BAR_OUT = 48;
-const BAR_IN = 24;
-const RING_OUT = 50;
-const RING_IN = 30;
-/* A point on a circle about (50, 50) at a turn of `deg` from twelve
-   o'clock, anticlockwise (so 90 is nine o'clock). */
-const ringPoint = (r: number, deg: number) => {
-  const a = ((deg + 90) * Math.PI) / 180;
-  return `${(50 + r * Math.cos(a)).toFixed(2)} ${(50 - r * Math.sin(a)).toFixed(2)}`;
+   The mark is pieces round the crossing that fill clockwise as points
+   are scored; what is missing stays drawn as an outline. Its form
+   follows the band, as the poster's frames change state, and so does
+   where the type stands:
+   - under 70, "bars": four long bars set as a pinwheel round the
+     crossing, 25 points each, a bar in progress solid from its inner end
+     out (48 is one bar solid and the next 92% solid); the number top
+     left, the scale bottom right. Four, not ten: ten offset bars read as
+     a loading spinner.
+   - 70 to 89, "ring": a thick ring cut into ten arcs, ten points each, as
+     many solid as the score's whole tens; everything centred.
+   - 90 or more, "burst": ten upright blocks in a sunburst, counted the
+     same way; the number top right, the scale bottom left.
+   The whole drawing is aria-hidden: the panel's role="img" label says the
+   score, the band and the issue count, and the number is also the large
+   type in the corner, so nothing rests on the shape. In the 100-unit box
+   of the whole panel, centre (50, 50). */
+type PosterBand = "poor" | "middling" | "good";
+const posterBand = (score: number): PosterBand =>
+  score >= 90 ? "good" : score >= 70 ? "middling" : "poor";
+/* A point at radius r, `deg` degrees clockwise from twelve o'clock. */
+const polar = (r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return `${(50 + r * Math.sin(a)).toFixed(2)} ${(50 - r * Math.cos(a)).toFixed(2)}`;
 };
-/* The top-left quarter of the ring from `from` to `to` degrees past
-   twelve o'clock, anticlockwise; the turn of its group places the rest. */
-const ringPath = (from: number, to: number) =>
-  `M${ringPoint(RING_OUT, from)}A${RING_OUT} ${RING_OUT} 0 0 0 ${ringPoint(RING_OUT, to)}` +
-  `L${ringPoint(RING_IN, to)}A${RING_IN} ${RING_IN} 0 0 1 ${ringPoint(RING_IN, from)}Z`;
-/* The C: r=42 in the 100-unit box, circumference 2·π·42; a stroke of 12,
-   about an eighth of the letter's width. An SVG circle's stroke starts at
-   three o'clock and runs clockwise, so turning it by 180·(1 − s) degrees
-   centres an arc of s·C on nine o'clock. */
-const DIAL_R = 42;
-const DIAL_C = 2 * Math.PI * DIAL_R;
-const DIAL_W = 12;
+/* One arc of the ring, the piece at twelve o'clock: 36 degrees less a
+   7-degree cut, between radii 14 and 23. */
+const RING_IN = 14;
+const RING_OUT = 23;
+const RING_CUT = 7;
+const RING_ARC =
+  `M${polar(RING_OUT, RING_CUT / 2)}A${RING_OUT} ${RING_OUT} 0 0 1 ${polar(RING_OUT, 36 - RING_CUT / 2)}` +
+  `L${polar(RING_IN, 36 - RING_CUT / 2)}A${RING_IN} ${RING_IN} 0 0 0 ${polar(RING_IN, RING_CUT / 2)}Z`;
+/* A pinwheel bar pointing up, 7 wide and 26 long, set 1 to the right of
+   the vertical so the four do not meet at the crossing; its inner end is
+   5 from the centre. The first stands at −38°, the rest a quarter turn on. */
+const BAR = { x: 51, w: 7, inner: 45, outer: 19 };
+const BAR_TURN0 = -38;
+
+/* The pieces for a score, each with the share of it that is solid. */
+function posterPieces(band: PosterBand, score: number) {
+  const s = Math.max(0, Math.min(100, score));
+  if (band === "poor") {
+    return Array.from({ length: 4 }, (_, i) => ({
+      turn: BAR_TURN0 + 90 * i,
+      share: Math.max(0, Math.min(1, s / 25 - i)),
+    }));
+  }
+  const tens = Math.floor(s / 10);
+  return Array.from({ length: 10 }, (_, i) => ({ turn: 36 * i, share: i < tens ? 1 : 0 }));
+}
+
+/* One piece: its outline, then the solid share over it. */
+function PosterPiece({ band, share }: { band: PosterBand; share: number }) {
+  if (band === "middling") {
+    return <path className={share >= 1 ? "a11y-sum-poster-solid" : "a11y-sum-poster-open"} d={RING_ARC} />;
+  }
+  if (band === "good") {
+    return (
+      <rect className={share >= 1 ? "a11y-sum-poster-solid" : "a11y-sum-poster-open"}
+        x={47} y={27} width={6} height={12} />
+    );
+  }
+  const len = BAR.inner - BAR.outer;
+  return (
+    <>
+      <rect className="a11y-sum-poster-open" x={BAR.x} y={BAR.outer} width={BAR.w} height={len} />
+      {share > 0 && (
+        <rect className="a11y-sum-poster-solid" x={BAR.x} y={BAR.inner - len * share}
+          width={BAR.w} height={len * share} />
+      )}
+    </>
+  );
+}
 
 export function ScoreGauge({
   score,
@@ -286,7 +295,8 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const dialShare = Math.max(0, Math.min(100, score)) / 100;
+  const band = posterBand(score);
+  const pieces = posterPieces(band, score);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -364,91 +374,48 @@ export function ScoreGauge({
         <section className="a11y-sum-run" aria-labelledby="a11y-sum-run-heading">
           <h3 className="a11y-sr-only" id="a11y-sum-run-heading">{t("Scan summary")}</h3>
 
-          <div className="a11y-sum-dial-card">
-            {/* One label carries the whole thing, and every part of the
-                drawing is hidden: the arc and the numeral repeat it. */}
-            <div
-              className="a11y-sum-dial"
-              role="img"
-              aria-label={
-                tookSeconds != null
-                  ? tf("Score {score} out of 100, {band}. Issues found: {count}, in {seconds} seconds.", {
-                      score,
-                      band: t(BAND_WORD(score)),
-                      count: total,
-                      seconds: tookSeconds,
-                    })
-                  : tf("Score {score} out of 100, {band}. Issues found: {count}.", {
-                      score,
-                      band: t(BAND_WORD(score)),
-                      count: total,
-                    })
-              }
-            >
-              {/* One of three drawings (DIAL_STYLE above), ink where
-                  points are missing; the number stands beside it. */}
-              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-style={DIAL_STYLE}>
-                {DIAL_STYLE === "petals" ? (
-                  Array.from({ length: PETALS }, (_, i) => {
-                    const share = Math.max(0, Math.min(1, dialShare * PETALS - i));
-                    return (
-                      <g key={i} transform={`rotate(${(360 / PETALS) * i} 50 50)`}>
-                        <path className="a11y-sum-ink" d={PETAL_PATH} />
-                        {share > 0 && (
-                          <path
-                            className="a11y-sum-paper"
-                            d={PETAL_PATH}
-                            transform={`translate(50 50) scale(${Math.sqrt(share).toFixed(3)}) translate(-50 -50)`}
-                          />
-                        )}
-                      </g>
-                    );
+          {/* The poster panel. One label carries the whole thing, and every
+              part inside it is hidden: the mark and the corner type repeat
+              what the label says. */}
+          <div
+            className="a11y-sum-poster"
+            data-band={band}
+            role="img"
+            aria-label={
+              tookSeconds != null
+                ? tf("Score {score} out of 100, {band}. Issues found: {count}, in {seconds} seconds.", {
+                    score,
+                    band: t(BAND_WORD(score)),
+                    count: findings.length,
+                    seconds: tookSeconds,
                   })
-                ) : DIAL_STYLE === "bars" ? (
-                  Array.from({ length: BARS }, (_, i) => {
-                    const share = Math.max(0, Math.min(1, dialShare * BARS - i));
-                    const len = BAR_OUT - BAR_IN;
-                    return (
-                      <g key={i} transform={`rotate(${(360 / BARS) * i} 50 50)`}>
-                        <rect className="a11y-sum-ink" x={50 - BAR_W / 2} y={50 - BAR_OUT} width={BAR_W} height={len} />
-                        {share > 0 && (
-                          <rect className="a11y-sum-paper" x={50 - BAR_W / 2} y={50 - BAR_IN - len * share}
-                            width={BAR_W} height={len * share} />
-                        )}
-                      </g>
-                    );
+                : tf("Score {score} out of 100, {band}. Issues found: {count}.", {
+                    score,
+                    band: t(BAND_WORD(score)),
+                    count: findings.length,
                   })
-                ) : DIAL_STYLE === "c" ? (
-                  <circle className="a11y-sum-c" cx="50" cy="50" r={DIAL_R} fill="none"
-                    strokeWidth={DIAL_W} strokeLinecap="round"
-                    strokeDasharray={`${dialShare * DIAL_C} ${DIAL_C}`}
-                    transform={`rotate(${180 * (1 - dialShare)} 50 50)`} />
-                ) : QUARTERS.map((q, i) => {
-                  const share = Math.max(0, Math.min(1, dialShare * 4 - i));
-                  return (
-                    <g key={q.turn} className="a11y-sum-quarter" data-q={i + 1}
-                      transform={`rotate(${q.turn} 50 50)`}>
-                      {DIAL_STYLE === "rings" ? (
-                        <>
-                          <path className="a11y-sum-quarter-track" d={ringPath(0, 90)} />
-                          {share > 0 && <path className="a11y-sum-quarter-fill" d={ringPath(0, 90 * share)} />}
-                        </>
-                      ) : (
-                        <>
-                          <path className="a11y-sum-quarter-track" d={quarterPath(QUARTER_R)} />
-                          {share > 0 && (
-                            <path className="a11y-sum-quarter-fill" d={quarterPath(QUARTER_R * Math.sqrt(share))} />
-                          )}
-                        </>
-                      )}
+            }
+          >
+            <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <path className="a11y-sum-poster-hair" d="M50 0V100M0 50H100" />
+              <g className="a11y-sum-poster-mark">
+                {pieces.map((p, i) => (
+                  <g key={i} className="a11y-sum-poster-piece" style={{ "--i": i } as CSSProperties}>
+                    <g transform={`rotate(${p.turn} 50 50)`}>
+                      <PosterPiece band={band} share={p.share} />
                     </g>
-                  );
-                })}
-              </svg>
-              <span className="a11y-sum-dial-face" aria-hidden="true">
-                <span className="a11y-sum-dial-num">{score}</span>
-              </span>
-            </div>
+                  </g>
+                ))}
+              </g>
+              <path className="a11y-sum-poster-plus" d="M47 50H53M50 47V53" />
+            </svg>
+            <span className="a11y-sum-poster-num" aria-hidden="true">{score}</span>
+            <span className="a11y-sum-poster-count" aria-hidden="true">
+              {findings.length === 1 ? t("1 issue") : tf("{count} issues", { count: findings.length })}
+            </span>
+            <span className="a11y-sum-poster-scale" aria-hidden="true">
+              ({score}{"—"}100)
+            </span>
           </div>
 
           {/* What the range means, the line under the number. */}
