@@ -162,8 +162,8 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
               its name is the label. The mark shows its state on the pill. */}
           {onlyIssues && <Icon name="checkmark" />}
           {issueCount === 1
-            ? t("Only the one that says nothing useful")
-            : tf("Only the {count} that say nothing useful", { count: issueCount })}
+            ? t("Show only the unclear line")
+            : tf("Show only the {count} unclear lines", { count: issueCount })}
         </label>
       )}
       {/* A row-by-row transcript is exactly the kind of block WCAG 2.4.1
@@ -239,8 +239,8 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
             {issueCount > 0 && (
               <StatusChip>
                 {issueCount === 1
-                  ? tf("1 of {total} says nothing useful", { total: lines.length })
-                  : tf("{count} of {total} say nothing useful", { count: issueCount, total: lines.length })}
+                  ? tf("1 of {total} lines is unclear", { total: lines.length })
+                  : tf("{count} of {total} lines are unclear", { count: issueCount, total: lines.length })}
               </StatusChip>
             )}
             <Icon name="chevron--down" className="a11y-accordion-chevron" />
