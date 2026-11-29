@@ -190,7 +190,30 @@ export function DataTable({
               </tr>
               {r.expand && isOpen ? (
                 <tr className="a11y-dt-expand-row" {...role("row")}>
-                  <td {...role("cell")} colSpan={headers.length + (expandable ? 1 : 0)}>{r.expand}</td>
+                  {/* A tap anywhere on the open drawer shuts it (user's
+                      instruction, 29 Nov 2026, "make this close on tap
+                      anywhere"). Not on a control, a picture or code inside
+                      it, and not at the end of a drag that selected words.
+                      A pointer convenience only: the row's own button is
+                      still the control, for keyboards and screen readers. */}
+                  <td
+                    {...role("cell")}
+                    colSpan={headers.length + (expandable ? 1 : 0)}
+                    onClick={(e) => {
+                      const target = e.target as Element;
+                      if (target.closest("a, button, input, select, textarea, label, summary, details[open] > :not(summary), pre, code, img, svg, [role='button'], [tabindex]")) return;
+                      const root = e.currentTarget.getRootNode() as Document | ShadowRoot;
+                      const picked = ("getSelection" in root ? root.getSelection() : window.getSelection()) ?? window.getSelection();
+                      if (picked && !picked.isCollapsed) return;
+                      setOpen((prev) => {
+                        const next = new Set(prev);
+                        next.delete(r.id);
+                        return next;
+                      });
+                    }}
+                  >
+                    {r.expand}
+                  </td>
                 </tr>
               ) : null}
             </Fragment>
