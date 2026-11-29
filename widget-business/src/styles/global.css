@@ -17420,19 +17420,19 @@
 }
 :where(.a11y-widget-biz .a11y-stmt-collapse) {
   position: sticky;
-  bottom: calc(var(--sr-collapse-foot, 0px) + var(--cds-spacing-05));
+  bottom: calc(var(--sr-collapse-foot, 0px) + 40px);
   z-index: 1;
   display: block;
   width: fit-content;
   min-height: 0;
-  margin: var(--cds-spacing-06) 0 0 0;
-  padding: var(--cds-spacing-05) var(--cds-spacing-06);
+  margin: 40px auto;
+  padding: calc(var(--cds-spacing-05) * 1.15) calc(var(--cds-spacing-06) * 1.15);
   border: 1px solid #ffff57;
   border-radius: var(--cds-spacing-05);
   background: #ffff57;
   color: #000;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  font-size: var(--fs-16);
+  font-size: calc(var(--fs-16) * 1.15);
   font-variation-settings: normal;
   font-feature-settings: normal;
   font-weight: 400;
