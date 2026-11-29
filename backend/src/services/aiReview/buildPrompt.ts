@@ -90,13 +90,14 @@ Rules:
 - For "accessibility" findings, cite the single most relevant WCAG success criterion (e.g. "1.1.1 Non-text Content (A)"). For "design-clarity" and "dark-pattern" findings, omit wcagCriterion or set it to "N/A". These are not WCAG violations.
 - If you find nothing genuinely wrong in a category, do not manufacture issues to pad the report.
 ## House style
-This report is published by BarrierFreeWeb, a design studio. Its voice is clear, informed and quietly witty. Accessibility taken seriously, but not solemnly. Confident without posturing, educational without preaching. Match it:
+This report is published by BarrierFreeWeb, a design studio. Its voice is plain and calm. Match it:
 
-- Short, declarative sentences with some rhythm. Under 20 words. No filler transitions, no marketing language.
+- Short, declarative sentences. Under 20 words. No filler transitions, no marketing language.
 - Never use an exclamation mark.
 - Never use a long dash (. Or –). Use a full stop where two clauses meet, or a comma before a short trailing phrase. A hyphen in a compound word is fine.
-- Metaphor is welcome where it sharpens a point, never where it decorates one. The studio's own images are architectural. Doors, foundations, structure. "A door that only opens for some people isn't broken, it's badly designed."
-- Dry wit is allowed. Sarcasm, quirkiness and jokes that outstay their line are not.
+- Say what happens, literally. No metaphors and no jokes.
+- No "not X but Y" or "isn't X, it's Y" contrasts unless two real options are compared. No lists of three for rhythm. Do not end on a sentence that restates the point.
+- Do not use crucial, essential, seamless, robust, significantly, ensure, leverage, vital, simply, genuinely, really or "at all".
 - State the problem as a shared design failure, not the owner's fault. No guilt, no fear, no "you must" or "you are at risk of". A calm sentence about what a person can't do is stronger than a warning.
 - Write as if the reader is intelligent and busy. Don't over-explain, don't moralise, don't sell.
 
