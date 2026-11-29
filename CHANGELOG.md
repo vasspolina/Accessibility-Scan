@@ -30,6 +30,34 @@ The `backend`, `widget`, and `widget-business` packages are versioned together.
 
 ### Added
 
+- **Manual checks written for the scanned page.** A report carries
+  `manualChecks`: the tests a person makes by hand, built from what the
+  scan saw on that page (`services/manualChecks/buildManualChecks.ts`, a
+  pure function over the render's signals). Forms give label, wrong-answer
+  and keyboard checks naming the form and its fields; video and audio give
+  captions, audio description and transcript checks naming each player and
+  what its provider said; a dialog, menu, tab set, carousel, suggestion
+  field, slider or folded section gives that component's keyboard test;
+  images with a description give the review of those descriptions, and
+  images marked as decoration their own check. A page without one of these
+  gets no check about it. The Tab walk, the focus outline, 400% zoom and a
+  screen reader pass are written for every page from what was measured
+  there. Each check has its WCAG criteria, the page's elements, numbered
+  steps, and what a pass and a fail look like. Never findings: not in the
+  score, the counts or the conformance table. A site audit lists each kind
+  of check once with the pages it applies to. The widget shows them as
+  Checks by hand (page and site, both readings, with a CSV export), the
+  assistant reads them, the command writes them with `--manual-checks
+  <file>` and names them in `--markdown`, and the MCP tool names them and
+  gives them in full with `manualChecks: true`. The check's own sentences
+  are English; the labels round them are in all four languages.
+- **An audit skill for Claude Code.** `accessibility-audit` in the
+  `a11y-scan` plugin (now 1.1.0): scope, scan, what a scan can and cannot
+  decide, the manual checks handed to a person, and a report that keeps
+  measured, manual and untested apart.
+- The render collects the page's components (`domSignals.widgets`: tabs,
+  menus, carousels, disclosures, comboboxes, sliders, dialog triggers) and
+  whether an image is inside a link (`images[].inLink`).
 - **A page scan says what documents the page links to.** PDFs and Word,
   Excel and PowerPoint files are counted, one entry per document, on the
   report's new `documents` field. A page scan opens the first two PDFs on
