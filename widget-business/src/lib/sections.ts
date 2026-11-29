@@ -18,6 +18,7 @@ export type SectionKey =
   | "checklist"
   | "wcag22"
   | "team"
+  | "handchecks"
   | "notes"
   | "screenreader"
   | "statement"
@@ -37,6 +38,7 @@ export const PAGE_ORDER: SectionKey[] = [
   "checklist",
   "wcag22",
   "team",
+  "handchecks",
   "notes",
   "screenreader",
   "statement",
@@ -53,6 +55,7 @@ export const SHOWABLE: Array<{ key: SectionKey; command: string; label: () => st
   { key: "checklist", command: "checklist", label: () => t("Legal standard") },
   { key: "wcag22", command: "wcag22", label: () => t("WCAG 2.2") },
   { key: "team", command: "team", label: () => t("Designer and developer") },
+  { key: "handchecks", command: "handchecks", label: () => t("Checks by hand") },
   { key: "notes", command: "notes", label: () => t("Notes on the design") },
   { key: "screenreader", command: "screenreader", label: () => t("Screen reader simulation") },
   { key: "statement", command: "statement", label: () => t("Accessibility statement") },

@@ -193,6 +193,9 @@ export interface AccessibilityReport {
   // Downscaled base64 JPEG of the page, used by the vision simulators.
   // Checks the engine ran and could not settle — a person decides these.
   undecidedChecks?: Array<{ ruleId: string; count: number; help: string; helpUrl?: string }>;
+  // Checks a person makes by hand, written from what this scan saw. Never
+  // findings and never scored. Optional: older reports carry none.
+  manualChecks?: ManualCheck[];
   pagePreview?: string;
   // The preview with the consent layer hidden — present only when the scan
   // found a cookie banner covering the page.
@@ -287,7 +290,40 @@ export interface SiteOverlay {
   widgetPageCount: number;
 }
 
+/** One element of the scanned page a manual check applies to. */
+export interface ManualCheckTarget {
+  selector: string;
+  label?: string;
+  detail?: string;
+}
+
+/** A check a person makes by hand, written by the server for the scanned
+ *  page (backend/src/types/report.ts, manualCheckSchema). */
+export interface ManualCheck {
+  id: string;
+  title: string;
+  criteria: Array<{ id: string; name: string; level: "A" | "AA"; newIn22?: boolean }>;
+  found: string;
+  why: string;
+  needs: string;
+  targets: ManualCheckTarget[];
+  targetCount: number;
+  steps: string[];
+  pass: string;
+  fail: string;
+}
+
+/** The same check for a site: the pages it applies to, and the page its
+ *  steps were written for. */
+export interface SiteManualCheck extends ManualCheck {
+  writtenFor: string;
+  pages: Array<{ url: string; targetCount: number; targets: ManualCheckTarget[] }>;
+}
+
 export interface SiteAudit {
+  // Checks to do by hand across the scanned pages. Optional: older audits
+  // carry none.
+  manualChecks?: SiteManualCheck[];
   // Overlays seen on the scanned pages. Optional: older reports carry none.
   overlays?: SiteOverlay[];
   entryUrl: string;

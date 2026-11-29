@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual checks fixture: a page with video and audio</title>
+<!--
+  QA fixture for the manual checks, the other way round from
+  qa-manual-checks.html: this page has media and nothing else to test.
+
+    #tour     a video with sound and no captions track
+    #recipe   a video with sound and a captions track
+    #loop     a muted background video: no sound, so no question
+    #podcast  an audio recording
+
+  No form, no image, no dialog, no tabs, no carousel: the test reads this
+  page to prove that none of those checks is written here.
+-->
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; background: #fff; }
+  video { display: block; width: 320px; height: 180px; background: #000; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How our kettles are made</h1>
+  <video id="tour" controls aria-label="Factory tour"></video>
+  <video id="recipe" controls aria-label="Descaling a kettle">
+    <track kind="captions" srclang="en" label="English" src="data:text/vtt,WEBVTT">
+  </video>
+  <video id="loop" muted loop playsinline></video>
+  <h2>Listen</h2>
+  <audio id="podcast" controls aria-label="Interview with the founder"></audio>
+</main>
+</body>
+</html>
