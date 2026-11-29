@@ -15950,3 +15950,121 @@
     column-gap: var(--cds-grid-gutter);
   }
 }
+
+/* ── Email me this report form ──
+   User's instruction, 29 Nov 2026 ("design this form"): a filled grey field with no border and 12px corners, a small grey
+   label over it, a blue focus ring; Send a filled blue pill, Download in PDF
+   a grey pill. Sans words in the buttons, not the serif. Every pair 4.5:1 or
+   better: placeholder #6e6e73 on #f2f2f7 4.6:1, white on #0071e3 4.6:1. */
+:where(.a11y-widget-biz .a11y-report-actions) {
+  --ap-fill: #f2f2f7;
+  --ap-text: #1d1d1f;
+  --ap-label: #6e6e73;
+  --ap-blue: #0071e3;
+  --ap-blue-hover: #0062c4;
+  --ap-grey: #e8e8ed;
+  --ap-grey-hover: #dcdce1;
+}
+:where(.a11y-widget-biz[data-theme="dark"] .a11y-report-actions) {
+  --ap-fill: #2c2c2e;
+  --ap-text: #f5f5f7;
+  --ap-label: #a1a1a6;
+  --ap-grey: #3a3a3c;
+  --ap-grey-hover: #48484a;
+}
+@media (prefers-color-scheme: dark) {
+  :where(.a11y-widget-biz:not([data-theme="light"]) .a11y-report-actions) {
+    --ap-fill: #2c2c2e;
+    --ap-text: #f5f5f7;
+    --ap-label: #a1a1a6;
+    --ap-grey: #3a3a3c;
+    --ap-grey-hover: #48484a;
+  }
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field) {
+  gap: var(--cds-spacing-03);
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field-label) {
+  color: var(--ap-label);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input) {
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 0 var(--cds-spacing-05);
+  border: 0;
+  border-radius: 12px;
+  background: var(--ap-fill);
+  color: var(--ap-text);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 22px;
+  letter-spacing: 0;
+  box-shadow: none;
+  transition: box-shadow 0.15s ease;
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input)::placeholder {
+  color: var(--ap-label);
+  opacity: 1;
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input:focus-visible) {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ap-blue);
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input:disabled) {
+  opacity: 0.6;
+}
+:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf)) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+  min-height: 48px;
+  padding: 0 var(--cds-spacing-06);
+  border: 0;
+  border-radius: 980px;
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 1.2;
+  transition: background-color 0.15s ease;
+}
+:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf) :is(span, strong):not(.a11y-sr-only)) {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send) {
+  background: var(--ap-blue);
+  color: #fff;
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send:enabled:hover) {
+  --ink: #fff;
+  background: var(--ap-blue-hover);
+  color: #fff;
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-send:disabled) {
+  background: var(--ap-grey);
+  color: var(--ap-label);
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-pdf) {
+  background: var(--ap-grey);
+  color: var(--ap-text);
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-pdf:enabled:hover) {
+  background: var(--ap-grey-hover);
+  color: var(--ap-text);
+}
+:where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-send, .a11y-ra-pdf):focus-visible) {
+  outline: 3px solid var(--ap-blue);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-report-actions :is(.a11y-ra-field > input.a11y-ra-email-input, .a11y-ra-send, .a11y-ra-pdf)) {
+    border: 1px solid CanvasText;
+  }
+  :where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field > input.a11y-ra-email-input:focus-visible) {
+    outline: 3px solid Highlight;
+  }
+}
