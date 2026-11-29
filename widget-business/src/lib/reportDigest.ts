@@ -1,4 +1,4 @@
-import type { AccessibilityFinding, AccessibilityReport, SiteAudit } from "../api/scanClient";
+import type { AccessibilityFinding, AccessibilityReport, ManualCheck, SiteAudit } from "../api/scanClient";
 import { groupFindings } from "../components/FindingsList";
 import { TRIAGE_BADGE } from "../components/FindingGroup";
 import { plainForRule } from "./wcagPlain";
@@ -102,6 +102,24 @@ function digestConformance(c: NonNullable<AccessibilityReport["conformance"]>, f
   };
 }
 
+/** A check a person makes by hand, as the assistant reads it: enough to walk
+ *  a person through it, in the words the Checks by hand section shows. The
+ *  first few places only; the count says how many there are. */
+function digestManualCheck(check: ManualCheck) {
+  return {
+    check: check.title,
+    criteria: check.criteria.map((c) => `${c.id} ${c.name} (${c.level})`),
+    whatTheScanSaw: check.found,
+    whyAPerson: check.why,
+    needs: check.needs,
+    places: check.targetCount || undefined,
+    where: check.targets.slice(0, ELEMENTS_PER_FINDING).map((x) => [x.label, x.selector].filter(Boolean).join(" ")),
+    steps: check.steps,
+    passesWhen: check.pass,
+    failsWhen: check.fail,
+  };
+}
+
 const SKIPPED: Record<string, string> = {
   skipped_no_key: "did not run: this server has no AI key",
   skipped_timeout: "did not run: it ran out of time",
@@ -155,6 +173,9 @@ export function digestReport(report: AccessibilityReport) {
     whatCostsYouTrust: byCategory("dark-pattern"),
     notesOnTheDesign: byCategory("design-clarity"),
     needsAPerson: (report.undecidedChecks ?? []).map((u) => ({ check: u.help, places: u.count })),
+    // Tests for a person, written from what the scan saw on this page. Not
+    // findings: the assistant must not report one as a fault.
+    checksToDoByHand: report.manualChecks?.length ? report.manualChecks.map(digestManualCheck) : undefined,
   };
 }
 
@@ -199,5 +220,8 @@ export function digestAudit(audit: SiteAudit) {
       criterion: s.wcagCriterion,
     })),
     conformance: digestConformance(audit.conformance),
+    checksToDoByHand: audit.manualChecks?.length
+      ? audit.manualChecks.map((c) => ({ ...digestManualCheck(c), stepsWrittenFor: c.writtenFor, pages: c.pages.map((p) => p.url) }))
+      : undefined,
   };
 }
