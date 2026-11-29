@@ -99,7 +99,7 @@ export function ReportActions({
           {/* Both wordings sit in one grid cell and only the current one is
               shown, so the pill keeps its width while it sends. The hidden
               one is visibility: hidden, so it is not part of the name. */}
-          <button type="submit" className="a11y-ra-send" disabled={sending}>
+          <button type="submit" className="a11y-btn a11y-ra-send" disabled={sending}>
             <Icon name="email" className="a11y-ra-send-icon" />
             <span className="a11y-ra-send-words">
               <span className="a11y-ra-send-word" data-off={sending ? "" : undefined}>
@@ -121,7 +121,7 @@ export function ReportActions({
         {/* The icon set's download, not a glyph. */}
         <button
           type="button"
-          className="a11y-ra-pdf"
+          className="a11y-btn a11y-ra-pdf"
           onClick={() => {
             ensureHostPrintStyle();
             window.print();

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { SectionHeader } from "./SectionHeader";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import { getLang, type Lang } from "../lib/i18n";
 import type { AccessibilityReport, ConformanceSummary, RecordedVerdict } from "../api/scanClient";
 import { renderReply } from "./ScanChat";
@@ -249,6 +249,7 @@ function SpecCard({
   value,
   gloss,
   lead = false,
+  labelHidden = false,
 }: {
   field: string;
   value: string;
@@ -256,10 +257,13 @@ function SpecCard({
   /* The first card carries the accent.
      Black on the fill, like every other filled thing here — 5.7:1. */
   lead?: boolean;
+  /* The value says the field itself ("5 problems disclosed"), so the
+     label is kept for screen readers only. */
+  labelHidden?: boolean;
 }) {
   return (
     <div className={`a11y-spec-card${lead ? " a11y-spec-card-lead" : ""}`}>
-      <dt className="a11y-spec-label">{field}</dt>
+      <dt className={`a11y-spec-label${labelHidden ? " a11y-sr-only" : ""}`}>{field}</dt>
       <dd className="a11y-spec-value">
         {value}
         {gloss && <span className="a11y-spec-gloss">{gloss}</span>}
@@ -411,7 +415,12 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         />
         <SpecCard
           field={t("Problems disclosed")}
-          value={knownIssues.length === 0 ? t("None the scan can detect") : String(knownIssues.length)}
+          value={
+            knownIssues.length === 0
+              ? t("None the scan can detect")
+              : countTitle(knownIssues.length, "1 problem disclosed", "{count} problems disclosed")
+          }
+          labelHidden={knownIssues.length > 0}
         />
       </dl>
 
@@ -438,7 +447,12 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
           {copied ? t("Copied") : t("Copy")}
         </button>
       </div>
+      </div>
 
+      {/* The draft stands on the page under the form panel, in the report's
+          own columns, not in a frame of its own (user's instruction, 29 Nov
+          2026, "do not put it in its own frame"). Take the statement and
+          Copy stay in the panel, under the facts. */}
       <div className="a11y-stmt-card" data-open={draftOpen || undefined}>
         <div className="a11y-stmt-code" id="a11y-stmt-draft" hidden={!draftOpen}>
           {/* Focusable on purpose. The block scrolls (overflow: auto), and a
@@ -459,14 +473,14 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
           >
             {renderReply(statement)}
           </div>
-          {/* A collapse button that sticks to the foot of the window while
-              the long draft is open (user's instruction, 29 Nov 2026, "add
-              collapse button on scroll", "sticky collapse button"). It shuts
-              the draft and gives focus back to Take the statement, since the
-              button itself goes with the draft. */}
+          {/* Close, at the end of the draft, centred, in the widget's
+              button face on the yellow (user's instruction, 29 Nov 2026: it
+              floated sticky over the draft's right column and covered its
+              words). It shuts the draft and gives focus back to Take the
+              statement, since the button itself goes with the draft. */}
           <button
             type="button"
-            className="a11y-stmt-collapse"
+            className="a11y-sr-play a11y-stmt-collapse"
             aria-controls="a11y-stmt-draft"
             onClick={() => {
               setDraftOpen(false);
@@ -483,10 +497,6 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         </span>
         {/* No "Says partially conformant, based on N failed criteria" line:
             the Position and Problems disclosed cards above say both. */}
-      </div>
-      {/* Take the statement and its draft close the blue panel, under the
-          facts they are built from (user's instruction, 25 Nov 2026, "put
-          this in this one"). */}
       </div>
 
       <p className="a11y-conf-caveat">
