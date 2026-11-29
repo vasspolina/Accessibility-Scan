@@ -2582,14 +2582,16 @@ main.wrap > .title.title--lede {
    can't I just use AI? and Testing statements): a grey hairline across
    the width, the title as the 16px Jokker caption, the statement in Jokker
    wght 100 at --fs-48 in the page's blue --callout (7.4:1 on white; dark
-   #7d95ff), its closing sentence slanted (the em in about.html; the
-   sentences were reordered, the words kept), the rest of the words in the
-   serif from the middle of the page. The two follow-on links are Services
-   label rows: one line under its hairline with 48px over and under it,
+   #7d95ff), the paragraph after it in the serif from the middle of the
+   page, in its own order. The two follow-on links are Services label
+   rows, 48px under the paragraph: one line under its hairline with 32px
+   over and under it,
    the label in ink at weight 500, the link's words in the blue right after
    it, underlined to the words, the blue arrow at the row's far end; the
    rest of the row is the link, ink on hover and focus. On a phone one
-   column, the statement 24px, rows 18px with the link under the label. */
+   column, the statement 24px, rows 18px with the link under the label.
+   The statement is the first sentence alone ("closer to original
+   referense"), upright. */
 .content > .cols.cols--background:has(> .text > h2:first-child) {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: 0; align-items: start;
   padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
@@ -2612,11 +2614,11 @@ main.wrap > .title.title--lede {
   font-style: normal; font-variation-settings: "wght" 100, "slnt" -16;
 }
 .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links {
-  grid-column: 1 / -1; margin: var(--s10) 0 0; padding: 0; list-style: none;
+  grid-column: 1 / -1; margin: var(--s09) 0 0; padding: 0; list-style: none;
 }
 .content > .cols.cols--background > .bg__links > li {
   display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; row-gap: var(--s02);
-  padding: var(--s09) 0; border-top: 1px solid var(--edge);
+  padding: var(--s07) 0; border-top: 1px solid var(--edge);
   font-size: 24px; line-height: 1.2; letter-spacing: 0;
 }
 .content > .cols.cols--background > .bg__links > li::before { content: none; }
@@ -2639,8 +2641,8 @@ main.wrap > .title.title--lede {
   .content > .cols.cols--background:has(> .text > h2:first-child) { grid-template-columns: minmax(0, 1fr); }
   .content > .cols.cols--background:has(> .text > h2:first-child) > .text > :nth-child(n) { grid-column: 1; }
   .content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 24px; margin-bottom: var(--s05); }
-  .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links { margin-top: var(--s08); }
-  .content > .cols.cols--background > .bg__links > li { padding: var(--s07) 0; font-size: 18px; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links { margin-top: var(--s07); }
+  .content > .cols.cols--background > .bg__links > li { padding: var(--s05) 0; font-size: 18px; }
   .content > .cols.cols--background > .bg__links a { flex-basis: 100%; }
   .content > .cols.cols--background > .bg__links a::after { width: 20px; height: 20px; }
 }

@@ -419,7 +419,7 @@ page({
       "Background",
       p(
         "Our practice sits between language, design, and technology.",
-        "Educated in linguistics at Humboldt-Universität zu Berlin and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence – and that every project, no matter the scale, deserves both.",
+        "Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence – and that every project, no matter the scale, deserves both.",
       ),
     ),
     sec(
