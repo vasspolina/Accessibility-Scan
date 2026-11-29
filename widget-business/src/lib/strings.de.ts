@@ -334,7 +334,7 @@ export const STRINGS_DE: Record<string, string> = {
   "Scan the whole site": "Die ganze Website scannen",
   "Conformance report for buyers": "Konformitätsbericht für den Einkauf",
   "VPAT 2.5, draft": "VPAT 2.5, Entwurf",
-  "Public bodies and large customers ask for one before they buy.": "Öffentliche Stellen und große Kunden verlangen ihn, bevor sie kaufen.",
+  "Public sector buyers and some large companies ask for this report before they sign a contract.": "Öffentliche Auftraggeber und einige große Unternehmen verlangen diesen Bericht, bevor sie einen Vertrag unterschreiben.",
   "The scan fills in the rows where it found failures.": "Der Scan trägt die Zeilen ein, in denen er Verstöße gefunden hat.",
   "Fill in the rest yourself, and write “Supports” only for a row a person has checked.": "Füllen Sie den Rest selbst aus und schreiben Sie „Supports“ nur in Zeilen, die ein Mensch geprüft hat.",
   "In a procurement, you answer for every “Supports” in the report.": "In einem Beschaffungsverfahren stehen Sie für jedes „Supports“ im Bericht ein.",
