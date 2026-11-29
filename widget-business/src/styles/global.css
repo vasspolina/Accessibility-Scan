@@ -1822,11 +1822,16 @@
   :where(.a11y-widget-biz .a11y-sum-poster-mark) {
     transform-box: view-box;
     transform-origin: 50px 50px;
-    animation: a11y-poster-turn 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: a11y-poster-turn 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-play-state: paused;
   }
   :where(.a11y-widget-biz .a11y-sum-poster-piece) {
-    animation: a11y-poster-piece 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
+    animation: a11y-poster-piece 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+    animation-play-state: paused;
+  }
+  :where(.a11y-widget-biz .a11y-sum-poster[data-seen] :is(.a11y-sum-poster-mark, .a11y-sum-poster-piece)) {
+    animation-play-state: running;
   }
 }
 
@@ -18061,5 +18066,17 @@
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat-box textarea) {
     min-height: 44px;
+  }
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-section:has(.a11y-datatable-schedule) + .a11y-report-actions > .a11y-ra-panel > :is(.a11y-ra-head, .a11y-ra-body)) {
+  border-top: 0;
+}
+
+/* ── Findings and the opened finding, continued ── */
+@container a11y-ftable (max-width: 480px) {
+  :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row)) {
+    margin-bottom: 0;
   }
 }
