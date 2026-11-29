@@ -291,7 +291,11 @@ export function VoiceControl({ iconOnly = false }: { iconOnly?: boolean } = {}) 
         </button>
       ) : (
         <button type="button" className="a11y-btn a11y-btn-ghost a11y-btn-md" aria-pressed={on} onClick={toggle}>
-          {t("Voice control")}
+          {/* On a phone the button is its icon (user's instruction, 29 Nov
+              2026, "use icons for these on mobile"); the word is clipped
+              there, still the button's name. Wider, the icon is not drawn. */}
+          <Icon name="microphone" className="a11y-chat-box-icon-phone" />
+          <span className="a11y-chat-box-word">{t("Voice control")}</span>
         </button>
       )}
       <span className="a11y-voice-note" role="status">
