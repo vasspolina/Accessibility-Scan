@@ -234,7 +234,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "piece" : "pieces"} of text on this page ${n === 1 ? "sits" : "sit"} too close in colour to the background behind ${n === 1 ? "it" : "them"}.`,
     impact:
-      "Hard to read in bright light, on a cheap screen, in a dim room, or with imperfect eyesight.",
+      "Bright light, a cheap screen, a dim room or weak eyesight make it hard to read.",
   },
   "image-alt": {
     research:
@@ -286,7 +286,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages. Usually they are icon-only controls that were obvious to whoever designed them.",
     plain: "Buttons have no label",
     found: (n) =>
-      `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code. Nearly always an icon button: the symbol shows what it does, and the code does not say it.`,
+      `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code. It is nearly always an icon button: the symbol shows what it does, and the code does not say it.`,
     impact: "Screen reader users can't tell what it does before pressing it.",
   },
   label: {
