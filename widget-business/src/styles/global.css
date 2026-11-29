@@ -13502,6 +13502,16 @@
   margin-top: var(--cds-spacing-05);
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-grid > .a11y-sum-plains > .a11y-sum-plain:only-child) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz .a11y-sum-grid > .a11y-sum-plains > .a11y-sum-hand) {
+    grid-column: 2;
+  }
+}
+
 /* ── Screen reader simulation and vision, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-sim > .a11y-sim-controls > .a11y-sim-btn) {
@@ -13519,11 +13529,6 @@
 }
 :where(.a11y-widget-biz .a11y-chat-text :is(p, ul, ol, pre)) {
   margin-bottom: var(--cds-spacing-06);
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-grid > .a11y-sum-plains > .a11y-sum-plain:only-child) {
-  grid-column: 1 / -1;
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -16490,8 +16495,10 @@
 ) {
   font-variation-settings: "wght" 400;
 }
-:where(.a11y-widget-biz .a11y-chat-blockbody > .a11y-chat-handchecks) {
-  margin-top: var(--cds-spacing-07);
+:where(.a11y-widget-biz .a11y-sum-hand > .a11y-chat-handchecks) {
+  justify-self: start;
+  width: fit-content;
+  margin-top: var(--cds-spacing-05);
 }
 
 /* ── History, statement, report actions, professional, continued ── */
