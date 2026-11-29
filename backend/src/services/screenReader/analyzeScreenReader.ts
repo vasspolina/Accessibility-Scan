@@ -529,7 +529,7 @@ export function evaluateScreenReaderScript(
     "2.4.4",
     "A",
     (n, ex) =>
-      `${n === 1 ? "A link is announced" : `${n} links are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "says" : "say"} nothing about where ${n === 1 ? "it goes" : "they go"}. For example, ${ex.text}. Screen-reader users often pull up all links as a list, and every one of these is a mystery there.`,
+      `${n === 1 ? "A link is announced" : `${n} links are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "says" : "say"} nothing about where ${n === 1 ? "it goes" : "they go"}. For example, ${ex.text}. Screen-reader users often pull up all links as a list, where these names say nothing.`,
     "Name each link for its destination. \"View pricing\" rather than \"click here\", the document's title rather than a raw address. The name can come from visible text or an aria-label.",
     "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html"
   );
@@ -551,7 +551,7 @@ export function evaluateScreenReaderScript(
     "A",
     (n, ex) =>
       `${n === 1 ? "A button's only name is a symbol" : `${n} buttons have only a symbol for a name`}. For example, ${ex.text}. A screen reader announces the symbol or nothing, so the listener has no idea what pressing it does.`,
-    "Label each button with its action: \"Close\", \"Next slide\", \"Search\", \"Play\". If the visible design wants only an icon, put the words in an aria-label. The screen reader gets the label, the design keeps the icon.",
+    "Label each button with its action: \"Close\", \"Next slide\", \"Search\", \"Play\". If the visible design wants only an icon, put the words in an aria-label.",
     "https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html"
   );
   card(
@@ -562,7 +562,7 @@ export function evaluateScreenReaderScript(
     "AA",
     (n, ex) =>
       `${n === 1 ? "A button is announced" : `${n} buttons are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "doesn't" : "don't"} say what ${n === 1 ? "it does" : "they do"}. For example, ${ex.text}. A listener hears the label with no icon and no position to lean on, so "×" or ">" carries nothing.`,
-    "Label each button with its action: \"Close\", \"Next slide\", \"Search\", \"Play\". If the visible design wants only an icon, put the words in an aria-label. The screen reader gets the label, the design keeps the icon.",
+    "Label each button with its action: \"Close\", \"Next slide\", \"Search\", \"Play\". If the visible design wants only an icon, put the words in an aria-label.",
     "https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html"
   );
 
