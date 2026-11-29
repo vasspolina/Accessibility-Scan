@@ -410,8 +410,8 @@ page({
     sec(
       "Our team",
       cols([
-        ["Accessibility testing and audits on client projects", `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>`],
-        ["Content strategy and plain, accessible copy", `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>`],
+        ["Content strategy and plain, accessible copy", `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>`],
+        ["Accessibility testing and audits on client projects", `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>`],
         ["Co-Founder & Designer: design and accessible interfaces", `<a href="https://www.linkedin.com/in/polina-vasilyeva-265aa031/">Polina Vasilieva</a>`],
       ]),
     ),
