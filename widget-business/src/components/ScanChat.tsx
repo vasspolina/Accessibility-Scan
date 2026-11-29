@@ -2468,7 +2468,7 @@ export function ScanChat({
                 {backTo && (
                   <Button variant="ghost" onClick={goBack}>
                     <Icon name="arrow--left" />{" "}
-                    {t("Back")}
+                    <span className="a11y-chat-box-word">{t("Back")}</span>
                   </Button>
                 )}
                 <VoiceControl />
@@ -2493,7 +2493,7 @@ export function ScanChat({
                   onClick={() => fileRef.current?.click()}
                 >
                   <Icon name="image" />{" "}
-                  {t("Add an image")}
+                  <span className="a11y-chat-box-word">{t("Add an image")}</span>
                 </Button>
                 {/* In the box (user's instruction, 20 Nov 2026), and only
                     while a website is being scanned: the message names an
