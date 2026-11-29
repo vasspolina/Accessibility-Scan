@@ -1632,7 +1632,7 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
    terms beside a title starts with its rule on that line. */
 .cols:has(> .text > h2:first-child) { align-items: start; }
 .cols:has(> .text > h2:first-child) > .text > h2,
-.cols:has(> .text > h2:first-child) > .text > h2 + p { text-box: trim-start cap alphabetic; }
+.cols:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { text-box: trim-start cap alphabetic; }
 
 /* An opened offer's lede at the logo's size (user's instruction, 28 Nov
    2026, "make this same size as logo font"; it was 6vw, 112px cap):
@@ -2396,4 +2396,98 @@ main.wrap > .title.title--lede {
 .scanpanel::backdrop { background: var(--y); }
 @media (forced-colors: active) {
   .scanpanel::backdrop { background: Canvas; }
+}
+
+/* Services set as one ledger (user's request, 29 Nov 2026, two reference
+   pictures: a "Testing" statement between grey hairlines with its label
+   row, and the green Stay in touch band over the three-column footer).
+   Every titled section on Services takes the statements' setting: a grey
+   hairline across the full width, the title as the 16px Jokker caption,
+   its first paragraph as the statement (Jokker wght 100 at the logo's
+   size in red-orange, the closing sentence slanted from the em in the
+   markup), the rest of its words from the middle of the page in the
+   serif. A side note is no yellow card: a label row under a hairline,
+   the sentence in ink at the left, the link from the middle in the link
+   grey with the icon set's arrow, ink on hover. A note without a link
+   reads in the right column; a note with a title has the title at the
+   left in the label row's weight. Scoped by .content--ledger in
+   services.html; the other pages are unchanged. */
+.content.content--ledger > .cols { --spec: #d4360a; margin: 0 0 var(--s10); }
+:root[data-theme="dark"] .content.content--ledger > .cols { --spec: #ff6b45; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .content.content--ledger > .cols { --spec: #ff6b45; } }
+.content.content--ledger > .cols + .cols { margin-top: 0; }
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: start;
+  padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > :nth-child(n) {
+  grid-column: 2; grid-row: auto; padding-top: 0;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2:first-child {
+  grid-column: 1 / -1; margin: 0; color: var(--ink); text-box: normal;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-size: 16px; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+  line-height: 1.2; letter-spacing: 0;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2 + * { margin-top: var(--s06); }
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) {
+  grid-column: 1 / -1; margin-bottom: var(--s06); max-width: none; color: var(--spec); text-box: normal;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
+  font-size: var(--fs-48); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2 + p em {
+  font-style: normal; font-variation-settings: "wght" 100, "slnt" -16;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) {
+  --ink: inherit; --focus: inherit; --edge: inherit; --link-grey: inherit;
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
+  min-height: 0; margin: var(--s09) 0 0; padding: var(--s04) 0 0;
+  border: 0; border-top: 1px solid var(--edge); border-radius: 0; background: none; color: var(--ink);
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > :nth-child(n) {
+  grid-column: 2; margin: 0; color: var(--ink); font-size: 24px; line-height: 1.3; letter-spacing: 0;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > :nth-child(n) + * { margin-top: 1lh; }
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > h2:nth-child(n),
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a) {
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-size: var(--fs-32); line-height: 1.15;
+  font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0; color: var(--ink);
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > h2:nth-child(n) {
+  grid-column: 1; grid-row: 1 / span 5;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a) {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a:not(.btn), .btn) {
+  justify-self: start; padding: 0; border: 0; border-radius: 0; background: none; color: var(--link-grey); text-decoration: none;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) .btn { display: inline; min-height: 0; font-size: var(--fs-32); line-height: 1.15; }
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a:not(.btn), .btn)::after {
+  content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.25em; vertical-align: -0.1em; background: currentColor;
+  -webkit-mask: var(--arrow-right) center / contain no-repeat; mask: var(--arrow-right) center / contain no-repeat;
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a:not(.btn), .btn):is(:hover, :focus-visible) {
+  border: 0; background: none; color: var(--ink);
+}
+.content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a, .btn):focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 4px;
+}
+@media (max-width: 671px) {
+  .content.content--ledger > .cols { margin-bottom: var(--s08); }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child),
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)),
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child:has(> a) {
+    grid-template-columns: minmax(0, 1fr); row-gap: var(--s02);
+  }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > :is(.text, .card:not(:has(> .offer))) > :nth-child(n) { grid-column: 1; grid-row: auto; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 24px; margin-bottom: var(--s05); }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) { margin-top: var(--s07); }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > :nth-child(n) { font-size: 18px; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > h2:nth-child(n) { margin-bottom: var(--s03); }
+}
+@media (forced-colors: active) {
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) { border: 0; border-top: 1px solid CanvasText; }
+  .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a, .btn)::after { background: LinkText; forced-color-adjust: none; }
 }
