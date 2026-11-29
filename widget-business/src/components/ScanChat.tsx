@@ -2260,22 +2260,17 @@ export function ScanChat({
               // "delete all repetition" on "WCAG 2.2 · Hide details" over
               // "Ready for WCAG 2.2?"): every section carries its own
               // heading, so the line only said it again. A block stands
-              // open; one from an earlier scan is a single line naming it.
+              // open. One from an earlier scan is not drawn: its report is
+              // gone, and a row per section saying so ("Since last time –
+              // From an earlier scan. Run it again to see it.") was a list
+              // of nothing (user's instruction, 29 Nov 2026, "this is a
+              // slop").
+              if (!fresh) return null;
               return (
                 <li key={turn.id} id={`a11y-chat-block-${turn.id}`} className={`a11y-chat-turn a11y-chat-block${contClass}`}>
                   <div className="a11y-chat-blockbody">
-                    {fresh ? (
-                      <>
-                        {turn.section === "findings" && renderSection("protable")}
-                        {body}
-                      </>
-                    ) : (
-                      <p className="a11y-chat-stale">
-                        <span className="a11y-chat-stale-name">{sectionLabel(turn.section)}</span>
-                        <span className="a11y-sr-only"> – </span>
-                        <span className="a11y-chat-stale-note">{t("From an earlier scan. Run it again to see it.")}</span>
-                      </p>
-                    )}
+                    {turn.section === "findings" && renderSection("protable")}
+                    {body}
                   </div>
                 </li>
               );
