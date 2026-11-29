@@ -1,7 +1,7 @@
 import { ScoreDial } from "./ScoreDial";
 import { t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
-import { createContext, useContext, useState, type CSSProperties } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties } from "react";
 import { SeverityTag } from "./SeverityTag";
 import type { AccessibilityFinding } from "../api/scanClient";
 import { groupFindings } from "./FindingsList";
@@ -273,6 +273,30 @@ export function ScoreGauge({
   const pieces = posterPieces(score, style);
   const openHandChecks = useContext(ScoreHandChecks);
   const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
+  /* The sticks are drawn in when the panel comes into view, not on render
+     (user's instruction, 29 Nov 2026, "animate this as well"): the score
+     often renders below the fold, and the entrance had finished before
+     anyone saw it. Without IntersectionObserver it is shown at once. */
+  const posterRef = useRef<HTMLDivElement>(null);
+  const [posterSeen, setPosterSeen] = useState(false);
+  useEffect(() => {
+    const el = posterRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setPosterSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setPosterSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -356,7 +380,9 @@ export function ScoreGauge({
               part inside it is hidden: the mark and the corner type repeat
               what the label says. */}
           <div
+            ref={posterRef}
             className="a11y-sum-poster"
+            data-seen={posterSeen || undefined}
             role="img"
             aria-label={
               tookSeconds != null
