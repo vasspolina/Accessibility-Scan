@@ -37,7 +37,13 @@ export function ElementShot({
   bubble?: string;
 }) {
   if (!finding.elementScreenshot) return null;
-  const box = finding.elementBox;
+  // An outline round the whole picture marks nothing and read as a double
+  // black frame (user's instruction, 29 Nov 2026, "delete black double
+  // frame"), so the box is drawn only when it marks part of the frame.
+  const box =
+    finding.elementBox && !(finding.elementBox.width >= 0.9 && finding.elementBox.height >= 0.9)
+      ? finding.elementBox
+      : undefined;
   const shows = finding.pictureShows ? t(PICTURE_SHOWS[finding.pictureShows]) : null;
   return (
     <figure className={bubble ? "a11y-shot a11y-shot-has-bubble" : "a11y-shot"}>
