@@ -1,7 +1,7 @@
 import { ScoreDial } from "./ScoreDial";
 import { t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
-import { useState, type CSSProperties } from "react";
+import { createContext, useContext, useState, type CSSProperties } from "react";
 import { SeverityTag } from "./SeverityTag";
 import type { AccessibilityFinding } from "../api/scanClient";
 import { groupFindings } from "./FindingsList";
@@ -9,6 +9,13 @@ import { plainForRule } from "../lib/wcagPlain";
 import { Card } from "./Card";
 import { openFinding } from "../lib/openFinding";
 import { useReportView } from "./ReportViewContext";
+
+/* The way to the checks by hand, given by the chat, which owns the
+   section. When set, How the score works gets a second column explaining
+   the checks over a button that opens them (user's instruction, 29 Nov
+   2026, "make two columns in this case and explain checks by hand feature
+   above button"). */
+export const ScoreHandChecks = createContext<(() => void) | null>(null);
 
 /* The stat tiles ARE the Card component's anatomy — layer-01 fill, subtle
    hairline, 2px corner, 16px padding — so they use it rather than a div
@@ -213,6 +220,55 @@ function dialParts(score: number): { ticks: DialTick[]; figures: DialFigure[] } 
   return { ticks, figures };
 }
 
+/* The score as a poster panel (user's instructions, 29 Nov 2026, "design
+   score like this", then "make score more like this", on frames of an
+   animated poster: a near-black square in a thin yellow frame, a hairline
+   crosshair with a small plus at the crossing, one flat white mark round
+   it that changes form between frames, and heavy grotesque type in the
+   corners that moves with each frame). Taken as a look, nothing copied.
+   The crosshair and the plus are gone ("delet all lines behind the
+   score", 29 Nov 2026), and the type is Serrif ("dont use this type").
+
+   The mark is the sunburst at every score (user's instruction, 29 Nov
+   2026, "use the other score diagram do not use this one", on the
+   pinwheel of bars, then "Sunburst, all scores"): the bars under 70 and
+   the cut ring from 70 to 89 are gone. The type stands top right, the
+   scale bottom left. The drawing is aria-hidden: the panel's role="img"
+   label says the score, the band and the issue count. In the 100-unit box
+   of the whole panel, centre (50, 50). */
+type PosterPieceSpec = { tag: "rect"; props: Record<string, string | number> };
+/* Which sunburst a report draws ("show this score sometimes", 29 Nov
+   2026, on the thick anticlockwise one): read from the scan's seed, so a
+   report keeps its drawing between renders and roughly half of the scans
+   get each. "bold" is the thick one, "fine" the thin clockwise one. */
+export type PosterStyle = "bold" | "fine";
+export function posterStyle(seed: string): PosterStyle {
+  let hash = 7;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 33 + seed.charCodeAt(i)) | 0;
+  return (hash & 1) === 1 ? "bold" : "fine";
+}
+
+function posterPieces(score: number, style: PosterStyle = "bold"): PosterPieceSpec[] {
+  /* Ten sticks, ten points each, from twelve o'clock; only the scored
+     ones are drawn, so the missing share is an open gap in the circle
+     (user's instruction, 29 Nov 2026, "add more sticks here and show
+     incomplete circle"; then "make sticks longer and twice less add space
+     in berween": twenty sticks of five points became ten of ten). 62 is
+     six sticks.
+     bold: anticlockwise ("flip it"), 6.4 wide from radius 11 to 36
+     ("dashes 2x thicker"); at radius 11 they stand 6.9 apart, so their
+     inner ends keep a gap.
+     fine: clockwise, 3.2 wide from radius 8 to 34; 5 apart at radius 8. */
+  const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 10);
+  const bold = style === "bold";
+  return Array.from({ length: sticks }, (_, i) => ({
+    tag: "rect",
+    props: bold
+      ? { x: 46.8, y: 14, width: 6.4, height: 25, transform: `rotate(${-36 * i} 50 50)` }
+      : { x: 48.4, y: 16, width: 3.2, height: 26, transform: `rotate(${36 * i} 50 50)` },
+  }));
+}
+
 export function ScoreGauge({
   score,
   seed,
@@ -257,8 +313,17 @@ export function ScoreGauge({
      and a poor one runs fast. The figure top left is still the score. */
   const speed = 100 - Math.max(0, Math.min(100, score));
   const dial = dialParts(speed);
+  /* Both drawings are kept and one is picked at random when the score
+     mounts (user's answer, 29 Nov 2026, "keep both, change on load"): the
+     Saab dial or the ten-stick sunburst. Held in state so it does not
+     change between renders. */
+  const [drawing] = useState<"dial" | "sunburst">(() => (Math.random() < 0.5 ? "dial" : "sunburst"));
+  const style = posterStyle(seed);
+  const pieces = posterPieces(score, style);
   /* Each tick lights as the needle passes it on the way in. */
   const sweepFor = (v: number) => `${Math.round((v / Math.max(speed, 1)) * 1200)}ms`;
+  const openHandChecks = useContext(ScoreHandChecks);
+  const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -343,7 +408,7 @@ export function ScoreGauge({
               what the label says. */}
           <div
             className="a11y-sum-poster"
-            data-band="dial"
+            data-band={drawing}
             role="img"
             aria-label={
               tookSeconds != null
@@ -361,6 +426,8 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              {drawing === "dial" ? (
+                <>
               {dial.ticks.map((k) => (
                 <line
                   key={k.v}
@@ -394,11 +461,29 @@ export function ScoreGauge({
                 style={{ "--a": `${angleOf(speed)}deg`, transformOrigin: `${CX}px ${CY}px` } as CSSProperties}
               />
               <circle className="a11y-sum-saab-hub" cx={CX} cy={CY} r={2.4} />
+                </>
+              ) : (
+              <g className="a11y-sum-poster-mark" data-style={style}>
+                {pieces.map((p, i) => {
+                  const Tag = p.tag;
+                  return (
+                    <g key={i} className="a11y-sum-poster-piece" style={{ "--i": i } as CSSProperties}>
+                      <Tag className="a11y-sum-poster-solid" {...p.props} />
+                    </g>
+                  );
+                })}
+              </g>
+              )}
             </svg>
             <span className="a11y-sum-poster-head" aria-hidden="true">
               <span className="a11y-sum-poster-title">{t("Your score")}</span>
               <span className="a11y-sum-poster-num">{score}</span>
             </span>
+            {drawing === "sunburst" && (
+              <span className="a11y-sum-poster-scale" aria-hidden="true">
+                ({score}{"\u2014"}100)
+              </span>
+            )}
           </div>
 
           {/* What the range means, the line under the number. */}
@@ -481,6 +566,18 @@ export function ScoreGauge({
               <h3 className="a11y-sum-plain-title" id={warningId}>{t("Warning")}</h3>
               <p className="a11y-sum-plain-text">{warning.title}</p>
               <p className="a11y-sum-plain-text">{warning.subtitle}</p>
+            </section>
+          )}
+          {openHandChecks && (
+            <section className="a11y-sum-plain a11y-sum-hand" aria-labelledby={handId}>
+              <h3 className="a11y-sum-plain-title" id={handId}>{t("Checks by hand")}</h3>
+              <p className="a11y-sum-plain-text">
+                {t("Tests a person makes by hand, written for this page.")}{" "}
+                {t("Each one names the elements to test, gives the steps, and says what a pass and a fail look like.")}
+              </p>
+              <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
+                {t("See the checks")}
+              </button>
             </section>
           )}
         </div>
