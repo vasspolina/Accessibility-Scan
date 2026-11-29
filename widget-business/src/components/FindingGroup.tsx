@@ -1332,15 +1332,18 @@ function Occurrence({
   const { professional } = useReportView();
   return (
     <li className="a11y-occurrence">
-      {/* With a picture the name rides on it as a speech bubble (ElementShot);
-          without one it stays a plain label here. */}
+      {/* Without a picture the name is the label here. With one, the name
+          is a plain line under the picture, not a speech bubble over it
+          (user's instruction, 29 Nov 2026, "delete this green buble and add
+          the description under element"). */}
       {(!finding.elementScreenshot || repeatCount > 1) && (
         <div className="a11y-occurrence-head">
           {!finding.elementScreenshot && <span className="a11y-occurrence-label">{label}</span>}
           {repeatCount > 1 && <span className="a11y-occurrence-count">{repeatCount}×</span>}
         </div>
       )}
-      <ElementShot finding={finding} showLocator={professional} bubble={finding.elementScreenshot ? label : undefined} />
+      <ElementShot finding={finding} showLocator={professional} />
+      {finding.elementScreenshot && <p className="a11y-occurrence-caption">{label}</p>}
       {hasAlt && <AltTextSuggestion value={finding.suggestedAltText!} />}
       {finding.suggestedColour && <ColourSuggestion suggestion={finding.suggestedColour} />}
       {finding.suggestedCode && <CodeFixSuggestion fix={finding.suggestedCode} />}
