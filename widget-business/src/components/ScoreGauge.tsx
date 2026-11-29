@@ -1,7 +1,7 @@
 import { ScoreDial } from "./ScoreDial";
 import { t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
-import { useState, type CSSProperties } from "react";
+import { createContext, useContext, useState, type CSSProperties } from "react";
 import { SeverityTag } from "./SeverityTag";
 import type { AccessibilityFinding } from "../api/scanClient";
 import { groupFindings } from "./FindingsList";
@@ -9,6 +9,13 @@ import { plainForRule } from "../lib/wcagPlain";
 import { Card } from "./Card";
 import { openFinding } from "../lib/openFinding";
 import { useReportView } from "./ReportViewContext";
+
+/* The way to the checks by hand, given by the chat, which owns the
+   section. When set, How the score works gets a second column explaining
+   the checks over a button that opens them (user's instruction, 29 Nov
+   2026, "make two columns in this case and explain checks by hand feature
+   above button"). */
+export const ScoreHandChecks = createContext<(() => void) | null>(null);
 
 /* The stat tiles ARE the Card component's anatomy — layer-01 fill, subtle
    hairline, 2px corner, 16px padding — so they use it rather than a div
@@ -246,6 +253,8 @@ export function ScoreGauge({
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
   const pieces = posterPieces(score);
+  const openHandChecks = useContext(ScoreHandChecks);
+  const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -447,6 +456,18 @@ export function ScoreGauge({
               <h3 className="a11y-sum-plain-title" id={warningId}>{t("Warning")}</h3>
               <p className="a11y-sum-plain-text">{warning.title}</p>
               <p className="a11y-sum-plain-text">{warning.subtitle}</p>
+            </section>
+          )}
+          {openHandChecks && (
+            <section className="a11y-sum-plain a11y-sum-hand" aria-labelledby={handId}>
+              <h3 className="a11y-sum-plain-title" id={handId}>{t("Checks by hand")}</h3>
+              <p className="a11y-sum-plain-text">
+                {t("Tests a person makes by hand, written for this page.")}{" "}
+                {t("Each one names the elements to test, gives the steps, and says what a pass and a fail look like.")}
+              </p>
+              <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
+                {t("See the checks")}
+              </button>
             </section>
           )}
         </div>

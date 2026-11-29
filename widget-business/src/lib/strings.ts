@@ -58,6 +58,9 @@ export function checkNames(checks: string[]): string {
 export const CHROME_KEYS: string[] = [
   // Checks by hand (HandChecks): the labels round the checks the server writes
   "Checks by hand",
+  "Tests a person makes by hand, written for this page.",
+  "Each one names the elements to test, gives the steps, and says what a pass and a fail look like.",
+  "See the checks",
   "There is 1 check to do by hand on this page",
   "There are {count} checks to do by hand on this page",
   "There is 1 kind of check to do by hand on this site",
