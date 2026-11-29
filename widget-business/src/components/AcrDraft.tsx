@@ -20,7 +20,11 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
   const [productVersion, setProductVersion] = useState("");
   const [contact, setContact] = useState("");
   const [copied, setCopied] = useState(false);
+  // The notes on what the draft is, the draft's own text and its download
+  // stay folded until asked for.
+  const [more, setMore] = useState(false);
   const panelId = useId();
+  const moreId = useId();
   const firstField = useRef<HTMLInputElement>(null);
 
   const draft = useMemo(() => {
@@ -138,18 +142,6 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
       {/* Hidden rather than unrendered, so aria-controls always points at a
           real element. */}
       <div id={panelId} hidden={!open}>
-          {/* Three plain sentences (user's word, 29 Nov 2026, "looks like a
-              slop"): what the scan filled in, what is left and the one rule
-              for it, and why. The four answers the template allows are
-              already in the draft's rows, so they are not listed here. */}
-          <div className="a11y-conf-caveat">
-            <p>
-              {t("The scan fills in the rows where it found failures.")}{" "}
-              {t("Fill in the rest yourself, and write “Supports” only for a row a person has checked.")}{" "}
-              {t("In a procurement, you answer for every “Supports” in the report.")}
-            </p>
-          </div>
-
           {/* One panel, as the accessibility statement's form (user's
               instruction, 25 Nov 2026, "design this like the other forms"):
               the title, the three fields on top and the facts they feed
@@ -221,14 +213,23 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
               </dd>
             </div>
           </dl>
-          </div>
 
-          <div className="a11y-stmt-actions">
-            <button type="button" className="a11y-sr-play" onClick={copy}>
+          {/* The form's two actions, inside its panel (user's instruction,
+              29 Nov 2026, "only do a form with copy button for report and
+              add read more close button to it"). The second opens what is
+              folded under the form and reads Close while it is open. */}
+          <div className="a11y-acr-actions">
+            <button type="button" className="a11y-sr-play a11y-acr-copy" onClick={copy}>
               {copied ? t("Copied") : t("Copy the draft")}
             </button>
-            <button type="button" className="a11y-sr-play" onClick={download}>
-              {t("Download the report")}
+            <button
+              type="button"
+              className="a11y-sr-play a11y-acr-more"
+              aria-expanded={more}
+              aria-controls={moreId}
+              onClick={() => setMore((v) => !v)}
+            >
+              {more ? t("Close") : t("Read more")}
             </button>
             {/* The button's own text changing is not reliably announced;
                 this mounted status region is. */}
@@ -236,15 +237,39 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
               {copied ? t("Draft copied to the clipboard.") : ""}
             </span>
           </div>
+          </div>
 
-          <pre
-            className="a11y-stmt-text"
-            tabIndex={0}
-            role="region"
-            aria-label={t("Draft accessibility conformance report")}
-          >
-            {draft}
-          </pre>
+          {/* Hidden rather than unrendered, so aria-controls always points
+              at a real element, and a blocked clipboard still leaves the
+              text one press away to copy by hand. */}
+          <div id={moreId} className="a11y-acr-rest" hidden={!more}>
+            {/* Three plain sentences (user's word, 29 Nov 2026, "looks like a
+                slop"): what the scan filled in, what is left and the one rule
+                for it, and why. The four answers the template allows are
+                already in the draft's rows, so they are not listed here. */}
+            <div className="a11y-conf-caveat">
+              <p>
+                {t("The scan fills in the rows where it found failures.")}{" "}
+                {t("Fill in the rest yourself, and write “Supports” only for a row a person has checked.")}{" "}
+                {t("In a procurement, you answer for every “Supports” in the report.")}
+              </p>
+            </div>
+
+            <div className="a11y-stmt-actions">
+              <button type="button" className="a11y-sr-play a11y-acr-download" onClick={download}>
+                {t("Download the report")}
+              </button>
+            </div>
+
+            <pre
+              className="a11y-stmt-text"
+              tabIndex={0}
+              role="region"
+              aria-label={t("Draft accessibility conformance report")}
+            >
+              {draft}
+            </pre>
+          </div>
       </div>
     </section>
   );
