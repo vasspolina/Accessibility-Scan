@@ -2345,8 +2345,8 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: n
    line", on "The European Accessibility Act has applied…" with its arrow
    at the far end): one line at 24px, the label in ink and the link's
    words right after it in the link grey, the arrow at the row's far end
-   at the EAA line's 28px, no hairline over the row. The whole rest of
-   the row is the link. On a phone the link's words run under the label.
+   at the EAA line's 28px, no hairline over the row. The link is as wide
+   as its words, the arrow 0.3em after them.
    This replaces the two columns and the 32px of the same day for this
    row; the other statements' label rows are unchanged. */
 .cols.cols--eaa > .card > .action:nth-child(n) {
@@ -2354,7 +2354,7 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: n
   padding-top: var(--s05); border-top: 0; font-size: 24px; line-height: 1.15;
 }
 .cols.cols--eaa .action .btn {
-  flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s05);
+  flex: 0 1 auto; display: inline-flex; align-items: center; gap: 0.3em;
   padding-left: 0; font-size: inherit; line-height: inherit;
 }
 .cols.cols--eaa .action .btn::after { flex: none; width: 28px; height: 28px; margin: 0; background: #8d8d8d; }
@@ -2542,17 +2542,14 @@ main.wrap > .title.title--lede {
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a::after { width: 20px; height: 20px; }
 }
 
-/* The EAA statement's audit row as the Services label rows (user's
-   instruction, 29 Nov 2026, "restyle this as well, do not acsessobility
-   audit twice", on Accessibility audit / Request an accessibility audit
-   with its grey arrow at the far end): the label is real text in the
-   markup (it was CSS content), the link's words are Request one, in the
-   page's blue --callout, underlined to the words, and the blue arrow at
-   the row's far end; ink on hover and focus. The row reads "Accessibility
-   audit, Request one" to a screen reader, the link's purpose given by its
-   own sentence. No hairline over it, as before. */
+/* The EAA statement's audit row (user's instructions, 29 Nov 2026,
+   "restyle this as well, do not acsessobility audit twice", then
+   "request accessibility" with the arrow close to the words): one link,
+   Request accessibility audit, no separate label, in the page's blue
+   --callout, underlined to the words, the blue arrow 0.3em after them;
+   ink on hover and focus. The link names its purpose on its own. No
+   hairline over it, as before. */
 .cols.cols--eaa > .card > .action:nth-child(n)::before { content: none; }
-.cols.cols--eaa > .card > .action > .action__label { color: var(--ink); font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0; }
 .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n) { color: var(--callout); text-decoration: none; }
 .cols.cols--eaa > .card > .action > .btn > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n)::after { background: currentColor; }
@@ -2582,14 +2579,16 @@ main.wrap > .title.title--lede {
    can't I just use AI? and Testing statements): a grey hairline across
    the width, the title as the 16px Jokker caption, the statement in Jokker
    wght 100 at --fs-48 in the page's blue --callout (7.4:1 on white; dark
-   #7d95ff), its closing sentence slanted (the em in about.html; the
-   sentences were reordered, the words kept), the rest of the words in the
-   serif from the middle of the page. The two follow-on links are Services
-   label rows: one line under its hairline with 48px over and under it,
+   #7d95ff), the paragraph after it in the serif from the middle of the
+   page, in its own order. The two follow-on links are Services label
+   rows, 48px under the paragraph: one line under its hairline with 32px
+   over and under it,
    the label in ink at weight 500, the link's words in the blue right after
    it, underlined to the words, the blue arrow at the row's far end; the
    rest of the row is the link, ink on hover and focus. On a phone one
-   column, the statement 24px, rows 18px with the link under the label. */
+   column, the statement 24px, rows 18px with the link under the label.
+   The statement is the first sentence alone ("closer to original
+   referense"), upright. */
 .content > .cols.cols--background:has(> .text > h2:first-child) {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: 0; align-items: start;
   padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
@@ -2612,11 +2611,11 @@ main.wrap > .title.title--lede {
   font-style: normal; font-variation-settings: "wght" 100, "slnt" -16;
 }
 .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links {
-  grid-column: 1 / -1; margin: var(--s10) 0 0; padding: 0; list-style: none;
+  grid-column: 1 / -1; margin: var(--s09) 0 0; padding: 0; list-style: none;
 }
 .content > .cols.cols--background > .bg__links > li {
   display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; row-gap: var(--s02);
-  padding: var(--s09) 0; border-top: 1px solid var(--edge);
+  padding: var(--s07) 0; border-top: 1px solid var(--edge);
   font-size: 24px; line-height: 1.2; letter-spacing: 0;
 }
 .content > .cols.cols--background > .bg__links > li::before { content: none; }
@@ -2639,8 +2638,8 @@ main.wrap > .title.title--lede {
   .content > .cols.cols--background:has(> .text > h2:first-child) { grid-template-columns: minmax(0, 1fr); }
   .content > .cols.cols--background:has(> .text > h2:first-child) > .text > :nth-child(n) { grid-column: 1; }
   .content > .cols.cols--background:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { font-size: 24px; margin-bottom: var(--s05); }
-  .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links { margin-top: var(--s08); }
-  .content > .cols.cols--background > .bg__links > li { padding: var(--s07) 0; font-size: 18px; }
+  .content > .cols.cols--background:has(> .text > h2:first-child) > .bg__links { margin-top: var(--s07); }
+  .content > .cols.cols--background > .bg__links > li { padding: var(--s05) 0; font-size: 18px; }
   .content > .cols.cols--background > .bg__links a { flex-basis: 100%; }
   .content > .cols.cols--background > .bg__links a::after { width: 20px; height: 20px; }
 }
