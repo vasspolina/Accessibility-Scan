@@ -282,13 +282,13 @@ pages.push({
       p("With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive."),
     ], { h1: true }),
     sheet("Our team", [
-      { ...kv("Ernest A. Bryant III", " — ", "Runs accessibility testing and audits on client projects."), termHtml: `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>` },
-      { ...kv("Irina Morozova", " — ", "Shapes content strategy and plain, accessible copy."), termHtml: `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>` },
+      { ...kv("Ernest A. Bryant III", " — ", "Shapes content strategy and plain, accessible copy."), termHtml: `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>` },
+      { ...kv("Irina Morozova", " — ", "Runs accessibility testing and audits on client projects."), termHtml: `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>` },
       { ...kv("Polina Vasilieva", " — ", "Co-Founder & Designer: leads design and accessible interfaces."), termHtml: `<a href="https://www.linkedin.com/in/polina-vasilyeva-265aa031/">Polina Vasilieva</a>` },
     ]),
     sheet("Background", [
       p("Our practice sits between language, design, and technology."),
-      p("Educated in linguistics at Humboldt-Universität zu Berlin and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence — and that every project, no matter the scale, deserves both."),
+      p("Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence — and that every project, no matter the scale, deserves both."),
     ]),
     sheet(null, [
       { ...kv("Contact:", " ", ""), html: `<a href="${MAIL}">gf@barrierfreeweb.de</a>` },
