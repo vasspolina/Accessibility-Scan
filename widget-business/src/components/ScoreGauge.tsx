@@ -175,86 +175,63 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The score as a poster panel (user's instruction, 29 Nov 2026, "design
-   score like this", on three frames of an animated poster: a near-black
-   square in a thin yellow frame, a hairline crosshair with a small plus
-   at the crossing, one flat white mark made of radial pieces that
-   changes form between frames, and heavy grotesque type in the corners
-   that moves with each frame). Taken as a look, nothing copied.
+/* The score as a poster panel (user's instructions, 29 Nov 2026, "design
+   score like this", then "make score more like this", on frames of an
+   animated poster: a near-black square in a thin yellow frame, a hairline
+   crosshair with a small plus at the crossing, one flat white mark round
+   it that changes form between frames, and heavy grotesque type in the
+   corners that moves with each frame). Taken as a look, nothing copied.
 
-   The mark is pieces round the crossing that fill clockwise as points
-   are scored; what is missing stays drawn as an outline. Its form
-   follows the band, as the poster's frames change state, and so does
-   where the type stands:
-   - under 70, "bars": four long bars set as a pinwheel round the
-     crossing, 25 points each, a bar in progress solid from its inner end
-     out (48 is one bar solid and the next 92% solid); the number top
-     left, the scale bottom right. Four, not ten: ten offset bars read as
-     a loading spinner.
-   - 70 to 89, "ring": a thick ring cut into ten arcs, ten points each, as
-     many solid as the score's whole tens; everything centred.
-   - 90 or more, "burst": ten upright blocks in a sunburst, counted the
-     same way; the number top right, the scale bottom left.
-   The whole drawing is aria-hidden: the panel's role="img" label says the
-   score, the band and the issue count, and the number is also the large
-   type in the corner, so nothing rests on the shape. In the 100-unit box
-   of the whole panel, centre (50, 50). */
+   The mark is a few large flat white pieces, all drawn, spanning about
+   half the panel. Its form follows the band, as the frames change state,
+   and so do the type's corners:
+   - under 70, "bars": four bars set as a pinwheel round the crossing,
+     not meeting at it; the type top left, the scale bottom right.
+   - 70 to 89, "ring": a thick ring cut by a horizontal gap through the
+     centre, its lower half split again by a vertical gap; centred.
+   - 90 or more, "burst": eight blocks, upright on the axes and turned on
+     the diagonals; the type top right, the scale bottom left.
+   No piece is left out or outlined for missing points: with three or four
+   pieces that reads as broken, not as a measure. The number carries the
+   score, in the corner and in the scale "(48—100)". The drawing is
+   aria-hidden: the panel's role="img" label says the score, the band and
+   the issue count. In the 100-unit box of the whole panel, centre (50, 50). */
 type PosterBand = "poor" | "middling" | "good";
 const posterBand = (score: number): PosterBand =>
   score >= 90 ? "good" : score >= 70 ? "middling" : "poor";
-/* A point at radius r, `deg` degrees clockwise from twelve o'clock. */
-const polar = (r: number, deg: number) => {
-  const a = (deg * Math.PI) / 180;
-  return `${(50 + r * Math.sin(a)).toFixed(2)} ${(50 - r * Math.cos(a)).toFixed(2)}`;
-};
-/* One arc of the ring, the piece at twelve o'clock: 36 degrees less a
-   7-degree cut, between radii 14 and 23. */
-const RING_IN = 14;
-const RING_OUT = 23;
-const RING_CUT = 7;
-const RING_ARC =
-  `M${polar(RING_OUT, RING_CUT / 2)}A${RING_OUT} ${RING_OUT} 0 0 1 ${polar(RING_OUT, 36 - RING_CUT / 2)}` +
-  `L${polar(RING_IN, 36 - RING_CUT / 2)}A${RING_IN} ${RING_IN} 0 0 0 ${polar(RING_IN, RING_CUT / 2)}Z`;
-/* A pinwheel bar pointing up, 7 wide and 26 long, set 1 to the right of
-   the vertical so the four do not meet at the crossing; its inner end is
-   5 from the centre. The first stands at −38°, the rest a quarter turn on. */
-const BAR = { x: 51, w: 7, inner: 45, outer: 19 };
-const BAR_TURN0 = -38;
+/* The ring: outer radius 24, inner 16, gaps 8 wide. A circle of radius r
+   crosses a line 4 from the centre at 50 ± √(r² − 16). */
+const RING_O = 24;
+const RING_I = 16;
+const O = Math.sqrt(RING_O * RING_O - 16);
+const I = Math.sqrt(RING_I * RING_I - 16);
+const n = (v: number) => v.toFixed(2);
+const RING_PIECES = [
+  /* the top half, above the horizontal gap */
+  `M${n(50 - O)} 46A${RING_O} ${RING_O} 0 0 1 ${n(50 + O)} 46L${n(50 + I)} 46A${RING_I} ${RING_I} 0 0 0 ${n(50 - I)} 46Z`,
+  /* the lower right quarter */
+  `M${n(50 + I)} 54L${n(50 + O)} 54A${RING_O} ${RING_O} 0 0 1 54 ${n(50 + O)}L54 ${n(50 + I)}A${RING_I} ${RING_I} 0 0 0 ${n(50 + I)} 54Z`,
+  /* the lower left quarter */
+  `M${n(50 - I)} 54L${n(50 - O)} 54A${RING_O} ${RING_O} 0 0 0 46 ${n(50 + O)}L46 ${n(50 + I)}A${RING_I} ${RING_I} 0 0 1 ${n(50 - I)} 54Z`,
+];
 
-/* The pieces for a score, each with the share of it that is solid. */
-function posterPieces(band: PosterBand, score: number) {
-  const s = Math.max(0, Math.min(100, score));
-  if (band === "poor") {
-    return Array.from({ length: 4 }, (_, i) => ({
-      turn: BAR_TURN0 + 90 * i,
-      share: Math.max(0, Math.min(1, s / 25 - i)),
+/* The pieces for a band, each an SVG element's tag and props. Burst: a
+   block 8 wide from radius 12 to 24, turned an eighth at a time. Bars: a
+   bar 9 wide from radius 4 to 28, set 1 off the vertical, a quarter turn
+   apart, the first at −38°. */
+type PosterPieceSpec = { tag: "rect" | "path"; props: Record<string, string | number> };
+function posterPieces(band: PosterBand): PosterPieceSpec[] {
+  if (band === "good") {
+    return Array.from({ length: 8 }, (_, i) => ({
+      tag: "rect",
+      props: { x: 46, y: 26, width: 8, height: 12, transform: `rotate(${45 * i} 50 50)` },
     }));
   }
-  const tens = Math.floor(s / 10);
-  return Array.from({ length: 10 }, (_, i) => ({ turn: 36 * i, share: i < tens ? 1 : 0 }));
-}
-
-/* One piece: its outline, then the solid share over it. */
-function PosterPiece({ band, share }: { band: PosterBand; share: number }) {
-  if (band === "middling") {
-    return <path className={share >= 1 ? "a11y-sum-poster-solid" : "a11y-sum-poster-open"} d={RING_ARC} />;
-  }
-  if (band === "good") {
-    return (
-      <rect className={share >= 1 ? "a11y-sum-poster-solid" : "a11y-sum-poster-open"}
-        x={47} y={27} width={6} height={12} />
-    );
-  }
-  const len = BAR.inner - BAR.outer;
-  return (
-    <>
-      <rect className="a11y-sum-poster-open" x={BAR.x} y={BAR.outer} width={BAR.w} height={len} />
-      {share > 0 && (
-        <rect className="a11y-sum-poster-solid" x={BAR.x} y={BAR.inner - len * share}
-          width={BAR.w} height={len * share} />
-      )}
-    </>
-  );
+  if (band === "middling") return RING_PIECES.map((d) => ({ tag: "path", props: { d } }));
+  return Array.from({ length: 4 }, (_, i) => ({
+    tag: "rect",
+    props: { x: 51, y: 22, width: 9, height: 24, transform: `rotate(${-38 + 90 * i} 50 50)` },
+  }));
 }
 
 export function ScoreGauge({
@@ -296,7 +273,7 @@ export function ScoreGauge({
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
   const band = posterBand(score);
-  const pieces = posterPieces(band, score);
+  const pieces = posterPieces(band);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -399,22 +376,23 @@ export function ScoreGauge({
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
               <path className="a11y-sum-poster-hair" d="M50 0V100M0 50H100" />
               <g className="a11y-sum-poster-mark">
-                {pieces.map((p, i) => (
-                  <g key={i} className="a11y-sum-poster-piece" style={{ "--i": i } as CSSProperties}>
-                    <g transform={`rotate(${p.turn} 50 50)`}>
-                      <PosterPiece band={band} share={p.share} />
+                {pieces.map((p, i) => {
+                  const Tag = p.tag;
+                  return (
+                    <g key={i} className="a11y-sum-poster-piece" style={{ "--i": i } as CSSProperties}>
+                      <Tag className="a11y-sum-poster-solid" {...p.props} />
                     </g>
-                  </g>
-                ))}
+                  );
+                })}
               </g>
               <path className="a11y-sum-poster-plus" d="M47 50H53M50 47V53" />
             </svg>
-            <span className="a11y-sum-poster-num" aria-hidden="true">{score}</span>
-            <span className="a11y-sum-poster-count" aria-hidden="true">
-              {findings.length === 1 ? t("1 issue") : tf("{count} issues", { count: findings.length })}
+            <span className="a11y-sum-poster-head" aria-hidden="true">
+              <span className="a11y-sum-poster-title">{t("Your score")}</span>
+              <span className="a11y-sum-poster-num">{score}</span>
             </span>
             <span className="a11y-sum-poster-scale" aria-hidden="true">
-              ({score}{"—"}100)
+              ({score}{"\u2014"}100)
             </span>
           </div>
 
