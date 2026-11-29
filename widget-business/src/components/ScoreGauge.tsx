@@ -184,60 +184,23 @@ const BAND_WORD = (score: number) =>
    The crosshair and the plus are gone ("delet all lines behind the
    score", 29 Nov 2026), and the type is Serrif ("dont use this type").
 
-   The mark is a few large flat white pieces, all drawn, spanning about
-   half the panel. Its form follows the band, as the frames change state,
-   and so do the type's corners:
-   - under 70, "bars": four bars set as a pinwheel round the crossing,
-     not meeting at it; the type top left, the scale bottom right.
-   - 70 to 89, "ring": a thick ring cut by a horizontal gap through the
-     centre, its lower half split again by a vertical gap; centred.
-   - 90 or more, "burst": eight blocks, upright on the axes and turned on
-     the diagonals; the type top right, the scale bottom left.
-   No piece is left out or outlined for missing points: with three or four
-   pieces that reads as broken, not as a measure. The number carries the
-   score, in the corner and in the scale "(48—100)". The drawing is
-   aria-hidden: the panel's role="img" label says the score, the band and
-   the issue count. In the 100-unit box of the whole panel, centre (50, 50). */
-type PosterBand = "poor" | "middling" | "good";
-const posterBand = (score: number): PosterBand =>
-  score >= 90 ? "good" : score >= 70 ? "middling" : "poor";
-/* The ring: outer radius 24, inner 16, gaps 8 wide. A circle of radius r
-   crosses a line 4 from the centre at 50 ± √(r² − 16). */
-const RING_O = 24;
-const RING_I = 16;
-const O = Math.sqrt(RING_O * RING_O - 16);
-const I = Math.sqrt(RING_I * RING_I - 16);
-const n = (v: number) => v.toFixed(2);
-const RING_PIECES = [
-  /* the top half, above the horizontal gap */
-  `M${n(50 - O)} 46A${RING_O} ${RING_O} 0 0 1 ${n(50 + O)} 46L${n(50 + I)} 46A${RING_I} ${RING_I} 0 0 0 ${n(50 - I)} 46Z`,
-  /* the lower right quarter */
-  `M${n(50 + I)} 54L${n(50 + O)} 54A${RING_O} ${RING_O} 0 0 1 54 ${n(50 + O)}L54 ${n(50 + I)}A${RING_I} ${RING_I} 0 0 0 ${n(50 + I)} 54Z`,
-  /* the lower left quarter */
-  `M${n(50 - I)} 54L${n(50 - O)} 54A${RING_O} ${RING_O} 0 0 0 46 ${n(50 + O)}L46 ${n(50 + I)}A${RING_I} ${RING_I} 0 0 1 ${n(50 - I)} 54Z`,
-];
-
-/* The pieces for a band, each an SVG element's tag and props. Burst: a
-   block 8 wide from radius 12 to 24, turned an eighth at a time. Bars: a
-   bar 9 wide from radius 4 to 28, set 1 off the vertical, a quarter turn
-   apart, the first at −38°. */
-type PosterPieceSpec = { tag: "rect" | "path"; props: Record<string, string | number> };
-function posterPieces(band: PosterBand, score: number): PosterPieceSpec[] {
-  if (band === "good") {
-    /* Twenty sticks, five points each, clockwise from twelve o'clock; only
-       the scored ones are drawn, so the missing share is an open gap in
-       the circle (user's instruction, 29 Nov 2026, "add more sticks here
-       and show incomplete circle"): 96 is nineteen sticks and one gap. */
-    const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 5);
-    return Array.from({ length: sticks }, (_, i) => ({
-      tag: "rect",
-      props: { x: 48, y: 26, width: 4, height: 12, transform: `rotate(${18 * i} 50 50)` },
-    }));
-  }
-  if (band === "middling") return RING_PIECES.map((d) => ({ tag: "path", props: { d } }));
-  return Array.from({ length: 4 }, (_, i) => ({
+   The mark is the sunburst at every score (user's instruction, 29 Nov
+   2026, "use the other score diagram do not use this one", on the
+   pinwheel of bars, then "Sunburst, all scores"): the bars under 70 and
+   the cut ring from 70 to 89 are gone. The type stands top right, the
+   scale bottom left. The drawing is aria-hidden: the panel's role="img"
+   label says the score, the band and the issue count. In the 100-unit box
+   of the whole panel, centre (50, 50). */
+type PosterPieceSpec = { tag: "rect"; props: Record<string, string | number> };
+function posterPieces(score: number): PosterPieceSpec[] {
+  /* Twenty sticks, five points each, clockwise from twelve o'clock; only
+     the scored ones are drawn, so the missing share is an open gap in the
+     circle (user's instruction, 29 Nov 2026, "add more sticks here and
+     show incomplete circle"): 96 is nineteen sticks and one gap. */
+  const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 5);
+  return Array.from({ length: sticks }, (_, i) => ({
     tag: "rect",
-    props: { x: 51, y: 22, width: 9, height: 24, transform: `rotate(${-38 + 90 * i} 50 50)` },
+    props: { x: 48, y: 26, width: 4, height: 12, transform: `rotate(${18 * i} 50 50)` },
   }));
 }
 
@@ -279,8 +242,7 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const band = posterBand(score);
-  const pieces = posterPieces(band, score);
+  const pieces = posterPieces(score);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -365,7 +327,6 @@ export function ScoreGauge({
               what the label says. */}
           <div
             className="a11y-sum-poster"
-            data-band={band}
             role="img"
             aria-label={
               tookSeconds != null
