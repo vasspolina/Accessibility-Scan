@@ -282,8 +282,8 @@ pages.push({
       p("With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive."),
     ], { h1: true }),
     sheet("Our team", [
-      { ...kv("Ernest A. Bryant III", " — ", "Runs accessibility testing and audits on client projects."), termHtml: `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>` },
-      { ...kv("Irina Morozova", " — ", "Shapes content strategy and plain, accessible copy."), termHtml: `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>` },
+      { ...kv("Ernest A. Bryant III", " — ", "Shapes content strategy and plain, accessible copy."), termHtml: `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>` },
+      { ...kv("Irina Morozova", " — ", "Runs accessibility testing and audits on client projects."), termHtml: `<a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a>` },
       { ...kv("Polina Vasilieva", " — ", "Co-Founder & Designer: leads design and accessible interfaces."), termHtml: `<a href="https://www.linkedin.com/in/polina-vasilyeva-265aa031/">Polina Vasilieva</a>` },
     ]),
     sheet("Background", [
