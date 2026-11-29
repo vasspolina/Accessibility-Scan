@@ -67,7 +67,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "accessibility",
           r.selector,
           `${what} gives you no way out with the keyboard: pressing Escape did not close it, and fifteen Tab presses never moved focus back out to the page.`,
-          "Two changes, and it needs both. First, listen for the Escape key and close the dialog. Second, when it closes, put focus back on the page. Use the control that opened the dialog, or the main heading if it opened by itself. Holding focus inside an open dialog is correct and should stay. The fault is only that there is no way out. If a third party supplies this consent or newsletter banner, the bug is in their code, not yours. Send them this finding: it is their fix to make.",
+          "Two changes. First, listen for the Escape key and close the dialog. Second, when it closes, put focus back on the page. Use the control that opened the dialog, or the main heading if it opened by itself. Holding focus inside an open dialog is correct and should stay. The fault is only that there is no way out. If a third party supplies this consent or newsletter banner, the bug is in their code. Send them this finding.",
           { criterion: "2.1.2", level: "A" }
         )
       );
@@ -86,7 +86,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "accessibility",
           r.selector,
           `${what} does not close when you press Escape. You can still move focus away with Tab, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`,
-          "Listen for the Escape key on the dialog and close it, as the ARIA Authoring Practices dialog pattern describes. It is a few lines, and it is what every keyboard user expects."
+          "Listen for the Escape key on the dialog and close it, as the ARIA Authoring Practices dialog pattern describes."
         )
       );
     }
