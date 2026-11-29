@@ -182,6 +182,44 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
+/* The score as a dial after the Saab night panel (user's instruction, 29 Nov
+   2026, "lets create a score with referense to sab", on a plain dial with a
+   needle at twelve and the figure top left, and the 1990s Saab speedometer
+   whose scale is lit only as far as the needle). Taken as an idea, nothing
+   copied: ticks, a needle and a black hub, ink on paper, no circle and no
+   frame ("remove circle just leave dashes"); the scale
+   runs 0 to 100 over 270 degrees, from the lower left clockwise to the
+   lower right, and only the part up to the score is drawn, ticks and
+   figures, so the missing points are the dark part of the dial. In the
+   100-unit box, centre (CX, CY), radius R. */
+const CX = 53;
+const CY = 56;
+const R = 36;
+const SWEEP = 270;
+const angleOf = (v: number) => -SWEEP / 2 + (SWEEP * v) / 100;
+const at = (v: number, r: number): [number, number] => {
+  const a = (angleOf(v) * Math.PI) / 180;
+  return [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+};
+type DialTick = { v: number; major: boolean; x1: number; y1: number; x2: number; y2: number };
+type DialFigure = { v: number; x: number; y: number };
+function dialParts(score: number): { ticks: DialTick[]; figures: DialFigure[] } {
+  const s = Math.max(0, Math.min(100, score));
+  const ticks: DialTick[] = [];
+  const figures: DialFigure[] = [];
+  for (let v = 0; v <= s; v += 5) {
+    const major = v % 10 === 0;
+    const [x1, y1] = at(v, R - 2);
+    const [x2, y2] = at(v, major ? R - 7 : R - 5);
+    ticks.push({ v, major, x1, y1, x2, y2 });
+    if (v % 20 === 0) {
+      const [x, y] = at(v, R - 13);
+      figures.push({ v, x, y });
+    }
+  }
+  return { ticks, figures };
+}
+
 /* The score as a poster panel (user's instructions, 29 Nov 2026, "design
    score like this", then "make score more like this", on frames of an
    animated poster: a near-black square in a thin yellow frame, a hairline
@@ -269,8 +307,21 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
+  /* The dial reads the opposite of the score (user's instruction, 29 Nov
+     2026, "make the speed opposit of score"): the needle stands at the
+     missing points, 100 minus the score, so a good score is a slow dial
+     and a poor one runs fast. The figure top left is still the score. */
+  const speed = 100 - Math.max(0, Math.min(100, score));
+  const dial = dialParts(speed);
+  /* Both drawings are kept and one is picked at random when the score
+     mounts (user's answer, 29 Nov 2026, "keep both, change on load"): the
+     Saab dial or the ten-stick sunburst. Held in state so it does not
+     change between renders. */
+  const [drawing] = useState<"dial" | "sunburst">(() => (Math.random() < 0.5 ? "dial" : "sunburst"));
   const style = posterStyle(seed);
   const pieces = posterPieces(score, style);
+  /* Each tick lights as the needle passes it on the way in. */
+  const sweepFor = (v: number) => `${Math.round((v / Math.max(speed, 1)) * 1200)}ms`;
   const openHandChecks = useContext(ScoreHandChecks);
   const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   /* The sticks are drawn in when the panel comes into view, not on render
@@ -382,6 +433,7 @@ export function ScoreGauge({
           <div
             ref={posterRef}
             className="a11y-sum-poster"
+            data-band={drawing}
             data-seen={posterSeen || undefined}
             role="img"
             aria-label={
@@ -400,6 +452,43 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              {drawing === "dial" ? (
+                <>
+              {dial.ticks.map((k) => (
+                <line
+                  key={k.v}
+                  className={k.major ? "a11y-sum-saab-tick a11y-sum-saab-tick-major" : "a11y-sum-saab-tick"}
+                  x1={k.x1.toFixed(2)}
+                  y1={k.y1.toFixed(2)}
+                  x2={k.x2.toFixed(2)}
+                  y2={k.y2.toFixed(2)}
+                  style={{ "--d": sweepFor(k.v) } as CSSProperties}
+                />
+              ))}
+              {dial.figures.map((f) => (
+                <text
+                  key={f.v}
+                  className="a11y-sum-saab-figure"
+                  x={f.x.toFixed(2)}
+                  y={f.y.toFixed(2)}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  style={{ "--d": sweepFor(f.v) } as CSSProperties}
+                >
+                  {f.v}
+                </text>
+              ))}
+              <line
+                className="a11y-sum-saab-needle"
+                x1={CX}
+                y1={CY + 5}
+                x2={CX}
+                y2={CY - R + 6}
+                style={{ "--a": `${angleOf(speed)}deg`, transformOrigin: `${CX}px ${CY}px` } as CSSProperties}
+              />
+              <circle className="a11y-sum-saab-hub" cx={CX} cy={CY} r={2.4} />
+                </>
+              ) : (
               <g className="a11y-sum-poster-mark" data-style={style}>
                 {pieces.map((p, i) => {
                   const Tag = p.tag;
@@ -410,14 +499,17 @@ export function ScoreGauge({
                   );
                 })}
               </g>
+              )}
             </svg>
             <span className="a11y-sum-poster-head" aria-hidden="true">
               <span className="a11y-sum-poster-title">{t("Your score")}</span>
               <span className="a11y-sum-poster-num">{score}</span>
             </span>
-            <span className="a11y-sum-poster-scale" aria-hidden="true">
-              ({score}{"\u2014"}100)
-            </span>
+            {drawing === "sunburst" && (
+              <span className="a11y-sum-poster-scale" aria-hidden="true">
+                ({score}{"\u2014"}100)
+              </span>
+            )}
           </div>
 
           {/* What the range means, the line under the number. */}

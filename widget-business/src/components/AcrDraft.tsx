@@ -10,12 +10,9 @@ import { buildAcrDraft } from "../lib/buildAcrDraft";
 // body, usually before they will sign anything — and completing one by hand is
 // mostly the work of finding the failures. Those are already found.
 //
-// Collapsed by default. Most people scanning their own site have never been
-// asked for one, and it should not take space from the report until it is
-// wanted.
+// Always open since 29 Nov 2026 (user's instruction): no drawer.
 
 export function AcrDraft({ report }: { report: AccessibilityReport }) {
-  const [open, setOpen] = useState(false);
   const [productName, setProductName] = useState("");
   const [productVersion, setProductVersion] = useState("");
   const [contact, setContact] = useState("");
@@ -23,7 +20,6 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
   // The notes on what the draft is, the draft's own text and its download
   // stay folded until asked for.
   const [more, setMore] = useState(false);
-  const panelId = useId();
   const moreId = useId();
   const firstField = useRef<HTMLInputElement>(null);
   const moreButton = useRef<HTMLButtonElement>(null);
@@ -93,56 +89,19 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
           columns, so loose head siblings get pushed below a tall content item
           — 2,200px, in the section where that was measured. */}
       <div className="a11y-section-head">
-      <div className="a11y-accordion-row">
-        <h2 className="a11y-section-title a11y-accordion-title" id="a11y-acr-heading" data-nav-label={t("Conformance report")}>
-          <button
-            type="button"
-            className="a11y-accordion-head"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {/* A solid triangle at the start of the line, pointing right
-                shut and down open (user's instruction, 22 Nov 2026), in place of the chevron in a
-                round at the far end. Drawn, so it fills with currentColor
-                in forced colours too. */}
-            <svg className="a11y-acr-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-              <path d="M2.5 1 11 6 2.5 11z" fill="currentColor" />
-            </svg>
-            <span>
-              {t("Conformance report for buyers")}{" "}
-              <span className="a11y-section-count">{t("VPAT 2.5, draft")}</span>
-            </span>
-          </button>
-        </h2>
-      </div>
+      {/* Not a drawer (user's instruction, 29 Nov 2026, "do not do draver
+          and delet underline"): the title is plain, the form always shows. */}
+      <h2 className="a11y-section-title a11y-acr-title" id="a11y-acr-heading" data-nav-label={t("Conformance report")}>
+        {t("Conformance report for buyers")}{" "}
+        <span className="a11y-section-count">{t("VPAT 2.5, draft")}</span>
+      </h2>
 
       <p className="a11y-section-desc">
         {t("Public sector buyers and some large companies ask for this report before they sign a contract.")}
       </p>
-      {/* The way in that reads as one (user's instruction, 17 Nov 2026). The
-          title above was the only toggle, and nothing about it said it would
-          make anything. Opens the draft and puts the cursor in its first
-          field, the one thing the reader has to type. Gone once open: the
-          title still closes it. */}
-      {!open && (
-        <button
-          type="button"
-          className="a11y-btn a11y-btn-primary a11y-acr-make"
-          aria-controls={panelId}
-          onClick={() => {
-            setOpen(true);
-            requestAnimationFrame(() => firstField.current?.focus());
-          }}
-        >
-          {t("Make a conformance report")}
-        </button>
-      )}
       </div>
 
-      {/* Hidden rather than unrendered, so aria-controls always points at a
-          real element. */}
-      <div id={panelId} hidden={!open}>
+      <div>
           {/* One panel, as the accessibility statement's form (user's
               instruction, 25 Nov 2026, "design this like the other forms"):
               the title, the three fields on top and the facts they feed
