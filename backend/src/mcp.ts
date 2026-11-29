@@ -30,6 +30,7 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
 import { SEVERITY_ORDER, criterionOf, enClauseOf } from "./cliFormats.js";
+import { manualChecksMarkdown } from "./services/manualChecks/manualChecksMarkdown.js";
 import { documentsLine } from "./services/documents/inventoryDocuments.js";
 import type { AccessibilityFinding, AccessibilityReport, Severity } from "./types/report.js";
 
@@ -76,6 +77,11 @@ export const TOOLS = [
         ai: {
           type: "boolean",
           description: "Add the AI review of the rendered page. Needs ANTHROPIC_API_KEY in the server's environment. Default false.",
+        },
+        manualChecks: {
+          type: "boolean",
+          description:
+            "Add every manual check in full: the checks a person makes by hand, written from what the scan saw on this page (its forms, videos, dialogs, images), each with the elements it applies to, numbered steps, and what a pass and a fail look like. Without it the answer names the checks and gives the first one's steps. Default false.",
         },
       },
       required: ["url"],
@@ -193,6 +199,29 @@ export function digestReport(report: AccessibilityReport, shown: number = FINDIN
         (undecided.length > 12 ? ", …" : "")
     );
   }
+  // The checks a person makes by hand, written from what the scan saw on
+  // this page. Named here with where they apply, and the first one in full
+  // so the assistant sees the form; the JSON report carries every step.
+  const manual = report.manualChecks ?? [];
+  if (manual.length) {
+    lines.push("");
+    lines.push(
+      `${manual.length} manual check${manual.length === 1 ? "" : "s"} written for this page, for a person to make by hand (not findings, not in the score):`
+    );
+    manual.forEach((check, i) => {
+      const where = check.targets[0];
+      lines.push(
+        `${i + 1}. ${check.title} · WCAG ${check.criteria.map((c) => `${c.id} ${c.level}`).join(", ")}` +
+          (check.targetCount ? ` · ${check.targetCount} place${check.targetCount === 1 ? "" : "s"}` : "") +
+          (where ? `, first: ${oneLine(where.selector, 120)}` : "")
+      );
+    });
+    const first = manual[0];
+    lines.push(`Steps of the first (${first.title}):`);
+    first.steps.forEach((step, i) => lines.push(`   ${i + 1}. ${oneLine(step, 400)}`));
+    lines.push(`   Passes when: ${first.pass}`);
+    lines.push(`   Fails when: ${first.fail}`);
+  }
   lines.push("");
   // The limit of the method, said to the assistant so it does not tell its
   // user the page conforms.
@@ -251,7 +280,9 @@ function checkUrl(raw: unknown): string {
 async function callTool(name: string, args: Record<string, unknown>, deps: ScanDeps): Promise<string> {
   if (name === "scan_page") {
     const report = await deps.scanPage(checkUrl(args.url), args.ai === true);
-    return digestReport(report);
+    return args.manualChecks === true && report.manualChecks?.length
+      ? `${digestReport(report)}\n\n${manualChecksMarkdown([report])}`
+      : digestReport(report);
   }
   if (name === "scan_site") {
     const limit = Math.min(

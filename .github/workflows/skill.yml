@@ -52,9 +52,14 @@ jobs:
               const dir = p.source.replace(/^\.\//, "");
               const pj = JSON.parse(fs.readFileSync(dir + "/.claude-plugin/plugin.json", "utf8"));
               if (pj.name !== p.name) throw new Error(`marketplace names ${p.name}, plugin.json names ${pj.name}`);
-              const skill = fs.readFileSync(dir + "/skills/a11y-scan/SKILL.md", "utf8");
-              const fm = skill.match(/^---\n([\s\S]*?)\n---/);
-              if (!fm || !/^name: a11y-scan$/m.test(fm[1]) || !/^description: .{40,}/m.test(fm[1])) throw new Error("SKILL.md front matter");
+              // Every skill in the plugin: its folder is its name.
+              const skills = fs.readdirSync(dir + "/skills");
+              if (!skills.includes("a11y-scan")) throw new Error("the a11y-scan skill is missing");
+              for (const name of skills) {
+                const skill = fs.readFileSync(dir + "/skills/" + name + "/SKILL.md", "utf8");
+                const fm = skill.match(/^---\n([\s\S]*?)\n---/);
+                if (!fm || !new RegExp("^name: " + name + "$", "m").test(fm[1]) || !/^description: .{40,}/m.test(fm[1])) throw new Error(name + "/SKILL.md front matter");
+              }
             }
             console.log("ok");
           '
@@ -81,8 +86,11 @@ jobs:
           test -f "$CLAUDE_PLUGIN_DATA/.ready"
 
           out="$(mktemp -d)"
-          bash "$SCAN" https://example.com --markdown "$out/a11y.md" --json "$out/a11y.json" --quiet
+          bash "$SCAN" https://example.com --markdown "$out/a11y.md" --json "$out/a11y.json" --manual-checks "$out/manual.md" --quiet
           grep -q '## Accessibility scan' "$out/a11y.md"
+          # The audit skill reads these: the checks written for the page.
+          grep -q '# Manual checks' "$out/manual.md"
+          grep -q 'Passes when' "$out/manual.md"
           node -e "const r=JSON.parse(require('fs').readFileSync('$out/a11y.json','utf8')); if(typeof r.score!=='number'||!Array.isArray(r.findings)) process.exit(1)"
 
           # The exit codes the skill tells Claude about: 1 a threshold
