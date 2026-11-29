@@ -2560,3 +2560,78 @@ main.wrap > .title.title--lede {
 @media (forced-colors: active) {
   .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n)::after { background: LinkText; }
 }
+
+/* The team as a list (29 Nov 2026): each name its LinkedIn page, in the
+   same window, at the band's call-out size, its duty line under it at
+   24px (18px on a phone); the names underlined as the band's other links. */
+.band__team { display: grid; gap: var(--s06); margin: var(--s06) 0 0; padding: 0; list-style: none; }
+.band__team li { display: grid; gap: var(--s02); }
+.band__team a {
+  justify-self: start; color: #fff; background: none; border-radius: 0; padding: 0;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em;
+}
+.band__team a:hover { background: #fff5c2; color: #000; }
+.band__duty { font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+@media (max-width: 671px) {
+  .band__team { gap: var(--s05); margin-top: var(--s05); }
+  .band__duty { font-size: 18px; }
+}
+
+/* Background as one block (29 Nov 2026): the title at the left, and in
+   the right column its first sentence as a lede in the band's violet
+   (#5226e6, 7.6:1 on white; dark #b9a8ff) at the logo's size (30px on a
+   phone, where the serif paragraph's 24px reads larger), Jokker wght 100,
+   then the paragraph 24px under it. The two follow-on links close the section
+   as label rows across the full width, on the section's own two columns:
+   the label in ink at the left under the title, the link's words in the
+   violet, underlined, from the right column, the arrow at the row's far
+   end; a hairline over each row and one under the last. The yellow note
+   is gone. One column under 900px of content. */
+.cols--background { --bg-accent: #5226e6; }
+:root[data-theme="dark"] .cols--background { --bg-accent: #b9a8ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cols--background { --bg-accent: #b9a8ff; } }
+.cols.cols--background:has(> .text > h2:first-child) > .text > .bg__lede {
+  margin: 0 0 var(--s06); color: var(--bg-accent);
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
+  font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; letter-spacing: 0.01em; text-wrap: balance;
+}
+.cols.cols--background:has(> .text > h2:first-child) > .text > .bg__lede + p { margin-top: 0; padding-top: 0; }
+.cols.cols--background:has(> .text > h2:first-child) > .bg__links {
+  grid-column: 1 / -1; display: grid; margin: var(--s10) 0 0; padding: 0; list-style: none;
+  border-bottom: 1px solid var(--edge);
+}
+.cols.cols--background > .bg__links > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
+  padding: 0; border-top: 1px solid var(--edge);
+  font-size: 24px; line-height: 1.2; letter-spacing: 0;
+}
+.cols.cols--background > .bg__links > li::before { content: none; }
+.cols.cols--background > .bg__links .bg__label {
+  padding-block: var(--s07); color: var(--ink);
+  font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0;
+}
+.cols.cols--background > .bg__links a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s05);
+  padding: var(--s07) 0; border: 0; border-radius: 0; background: none;
+  color: var(--bg-accent); text-decoration: none;
+}
+.cols.cols--background > .bg__links a > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.cols.cols--background > .bg__links a::after {
+  content: ""; flex: none; align-self: center; width: 28px; height: 28px; background: currentColor;
+  -webkit-mask: var(--arrow-right) center / contain no-repeat; mask: var(--arrow-right) center / contain no-repeat;
+}
+.cols.cols--background > .bg__links a:is(:hover, :focus-visible) { background: none; color: var(--ink); }
+.cols.cols--background > .bg__links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+@container content (max-width: 900px) {
+  .cols.cols--background:has(> .text > h2:first-child) > .bg__links { grid-column: 1; margin-top: var(--s09); }
+}
+@media (max-width: 671px) {
+  .cols.cols--background:has(> .text > h2:first-child) > .text > .bg__lede { font-size: 30px; }
+  .cols.cols--background > .bg__links > li { grid-template-columns: minmax(0, 1fr); font-size: 18px; }
+  .cols.cols--background > .bg__links .bg__label { padding: var(--s05) 0 0; }
+  .cols.cols--background > .bg__links a { padding: var(--s02) 0 var(--s05); }
+  .cols.cols--background > .bg__links a::after { width: 20px; height: 20px; }
+}
+@media (forced-colors: active) {
+  .cols.cols--background > .bg__links a::after { background: LinkText; forced-color-adjust: none; }
+}
