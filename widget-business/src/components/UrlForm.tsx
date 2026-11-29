@@ -7,7 +7,6 @@ import { useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNo
 // callers until they move across too.
 import { Select } from "./Select2";
 import { Input } from "./Input";
-import { Icon } from "./Icon";
 import { LoginFields } from "./LoginFields";
 import type { AuthConfig } from "../api/scanClient";
 import type { AudienceMode } from "../lib/audienceMode";
@@ -161,9 +160,14 @@ export function UrlForm({
     >
       <h2 className="a11y-tester-name" id="a11y-newscan-title">{t("New scan")}</h2>
 
-      <h3 className="a11y-tester-sub">{t("Which site?")}</h3>
+      <h3 className="a11y-sr-only">{t("Which site?")}</h3>
       {/* The field's one description, for screen readers only. */}
       <span id="a11y-url-hint" className="a11y-sr-only">{t("Public pages only.")}</span>
+      {/* Set as the Settings panel (user's instruction, 29 Nov 2026, "design
+          all other forms like this"): one row per question in a light grey
+          border, the name at the left, the control at the right, every
+          two-way choice one switch. */}
+      <div className="a11y-form-rows">
       {/* describedBy is one of four ids depending on the error state. */}
       <Input
         id="a11y-url-input"
@@ -228,42 +232,39 @@ export function UrlForm({
       {/* Not "How much?" — that reads as price, and this is scope. */}
       {/* The group's name, for screen readers only (user's instruction, 18 Nov
           2026, "delete this text"): the toggles' own words say the choice. */}
-      <h3 className="a11y-sr-only" id="a11y-scope-q">{t("How much of it?")}</h3>
-      <div className="a11y-tester-choices" role="radiogroup" aria-labelledby="a11y-scope-q">
-        <Seg id="a11y-scope-page" name="a11y-scan-mode" value="page" label={t("This page")}
-          checked={mode === "page"} onChange={() => setMode("page")} disabled={loading} />
-        <Seg id="a11y-scope-site" name="a11y-scan-mode" value="site" label={t("Whole site")}
-          checked={mode === "site"} onChange={() => setMode("site")} disabled={loading} />
+      <div className="a11y-form-row">
+        <span className="a11y-form-label" id="a11y-scope-q">{t("Scope")}</span>
+        <div className="a11y-form-switch" role="radiogroup" aria-labelledby="a11y-scope-q">
+          <Seg id="a11y-scope-page" name="a11y-scan-mode" value="page" label={t("This page")}
+            checked={mode === "page"} onChange={() => setMode("page")} disabled={loading} />
+          <Seg id="a11y-scope-site" name="a11y-scan-mode" value="site" label={t("Whole site")}
+            checked={mode === "site"} onChange={() => setMode("site")} disabled={loading} />
+        </div>
       </div>
 
       {/* "For everyone", not "Business owners": the report is written for
           whoever has to act on it. */}
-      <h3 className="a11y-sr-only" id="a11y-aud-q">{t("Who reads it?")}</h3>
-      <div className="a11y-tester-choices" role="radiogroup" aria-labelledby="a11y-aud-q">
-        <Seg id="a11y-aud-biz" name="a11y-audience" value="business" label={t("For everyone")}
-          checked={audience === "business"} onChange={() => onAudienceChange("business")} />
-        <Seg id="a11y-aud-pro" name="a11y-audience" value="professional" label={t("Professionals")}
-          checked={audience === "professional"} onChange={() => onAudienceChange("professional")} />
+      <div className="a11y-form-row">
+        <span className="a11y-form-label" id="a11y-aud-q">{t("Report style")}</span>
+        <div className="a11y-form-switch" role="radiogroup" aria-labelledby="a11y-aud-q">
+          <Seg id="a11y-aud-biz" name="a11y-audience" value="business" label={t("For everyone")}
+            checked={audience === "business"} onChange={() => onAudienceChange("business")} />
+          <Seg id="a11y-aud-pro" name="a11y-audience" value="professional" label={t("Professionals")}
+            checked={audience === "professional"} onChange={() => onAudienceChange("professional")} />
+        </div>
       </div>
 
-      <div className="a11y-tester-rows">
         {mode === "page" ? (
-          /* A checkbox drawn as a button, like every other choice on the
-             form (user's instruction, 23 Nov 2026, "why are these designed
-             this way? this is a slop", on the big toggles and the "On"
-             word): outlined off, solid with the check mark on. */
-          <div className="a11y-tester-choices a11y-tester-ai">
-            <label htmlFor="a11y-ai" className={"a11y-seg" + (includeAiReview ? " a11y-seg-on" : "") + (loading ? " a11y-seg-disabled" : "")}>
-              <input
-                type="checkbox"
-                id="a11y-ai"
-                checked={includeAiReview}
-                onChange={(e) => setIncludeAiReview(e.target.checked)}
-                disabled={loading}
-              />
-              {includeAiReview && <Icon name="checkmark" />}
-              <span>{t("AI review")}</span>
-            </label>
+          /* Two ways, as the Settings panel's AI review: not included or
+             included. */
+          <div className="a11y-form-row">
+            <span className="a11y-form-label" id="a11y-ai-q">{t("AI review")}</span>
+            <div className="a11y-form-switch" role="radiogroup" aria-labelledby="a11y-ai-q">
+              <Seg id="a11y-ai-off" name="a11y-ai" value="off" label={t("Not included")}
+                checked={!includeAiReview} onChange={() => setIncludeAiReview(false)} disabled={loading} />
+              <Seg id="a11y-ai" name="a11y-ai" value="on" label={t("Included")}
+                checked={includeAiReview} onChange={() => setIncludeAiReview(true)} disabled={loading} />
+            </div>
           </div>
         ) : (
           <Select
