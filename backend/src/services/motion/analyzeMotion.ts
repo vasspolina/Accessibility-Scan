@@ -146,7 +146,7 @@ export function evaluateMotion(
           "motion-infinite-no-reduced-motion",
           "moderate",
           infinite[0].selector,
-          `Content animates non-stop (${infinite.length} element${infinite.length === 1 ? "" : "s"} with infinite animations). No stylesheet on this page mentions the visitor's "reduce motion" setting at all.`,
+          `Content animates non-stop (${infinite.length} element${infinite.length === 1 ? "" : "s"} with infinite animations). No stylesheet on this page mentions the visitor's "reduce motion" setting.`,
           "Wrap the animations in @media (prefers-reduced-motion: no-preference), or stop them after a few seconds. A visible pause control also passes."
         )
       );

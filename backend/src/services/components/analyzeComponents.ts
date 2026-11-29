@@ -190,7 +190,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
         "form-field-placeholder-label",
         worst.selector,
         `${placeholderOnly.length === 1 ? "A form field relies" : `${placeholderOnly.length} form fields rely`} on placeholder text as ${placeholderOnly.length === 1 ? "its" : "their"} only label. For example, "${(worst.placeholder ?? "").trim().slice(0, 40)}". The placeholder disappears as soon as typing starts, which is when people need to be reminded what the field asks for.`,
-        `Give each field a visible <label> tied to it with for/id. Keep the placeholder for an example of the format if you like. As a hint it is fine, as the only label it is not.`,
+        `Give each field a visible <label> tied to it with for/id. Keep the placeholder for an example of the format if you like.`,
         "https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html",
         "accessibility",
         "3.3.2",
@@ -209,7 +209,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
         "component-form-autocomplete",
         worst.selector,
         `Form fields that collect personal details (${missingAutocomplete.length} field${missingAutocomplete.length === 1 ? "" : "s"}, e.g. the ${purpose.label} field) are not labelled with what they collect. Browsers and password managers then can't offer to fill them in.`,
-        `Add the matching autocomplete token to each field. For example, autocomplete="${purpose.token}" on the ${purpose.label} field. This is a one-line change per field that makes forms far faster to complete.`,
+        `Add the matching autocomplete token to each field. For example, autocomplete="${purpose.token}" on the ${purpose.label} field. Browsers can then fill these fields in.`,
         "https://www.w3.org/WAI/WCAG21/Understanding/identify-input-purpose.html",
         // The comment on makeFinding names this exact defect, and this call
         // shipped with it anyway: detected precisely, filed as design-clarity,

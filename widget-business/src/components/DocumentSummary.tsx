@@ -23,7 +23,7 @@ function verdict(report: AccessibilityReport): { line: string; tone: "bad" | "wa
   }
   if (rules.has("pdf-not-tagged")) {
     return {
-      line: t("This document has no structure a screen reader can follow. That is the one to fix first."),
+      line: t("This document has no structure a screen reader can follow. Fix that first."),
       tone: "bad",
     };
   }
