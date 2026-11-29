@@ -6165,6 +6165,7 @@ from {
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat-dock .a11y-chat-composer .a11y-chat-box textarea) {
+    min-height: 1.4em;
     height: 1.4em;
     max-height: calc(1.4em * 5);
     overflow-y: auto;
@@ -16625,6 +16626,14 @@ from {
   font-variation-settings: "wght" 400;
 }
 
+/* ── Chat, conversations and Report a barrier, continued ── */
+:where(
+  .a11y-widget-biz .a11y-barrier .a11y-barrier-doc h5,
+  .a11y-widget-biz .a11y-barrier .a11y-barrier-check dt
+) {
+  font-variation-settings: "wght" 400;
+}
+
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz .a11y-pro-row > span:first-child) {
   font-variation-settings: "wght" 400;
@@ -16647,8 +16656,6 @@ from {
 
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(
-  .a11y-widget-biz .a11y-barrier .a11y-barrier-doc h5,
-  .a11y-widget-biz .a11y-barrier .a11y-barrier-check dt,
   .a11y-widget-biz .a11y-prompts .a11y-prompt-label,
   .a11y-widget-biz .a11y-prompts .a11y-prompt-ask,
   .a11y-widget-biz .a11y-prompts .a11y-prompt .a11y-prompt-label,
@@ -17983,6 +17990,52 @@ from {
   border-top: 0;
 }
 
+/* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-prompts .a11y-prompt-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--cds-spacing-05);
+  border-top: 0;
+}
+:where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cds-spacing-06);
+  width: 100%;
+  margin: 0;
+  padding: var(--cds-spacing-06);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+}
+:where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-q > .a11y-prompt-ask) {
+  color: #000;
+  font-size: var(--fs-22);
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+:where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-wcag) {
+  position: absolute;
+  right: var(--cds-spacing-06);
+  bottom: var(--cds-spacing-06);
+  left: auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: right;
+  color: #595959;
+  font-size: var(--fs-16);
+  letter-spacing: 0.01em;
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz :is(.a11y-input-shell > input, .a11y-select2-field, .a11y-tester input)) {
@@ -18073,17 +18126,6 @@ from {
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-chat-box textarea) {
-    min-height: 44px;
-  }
-}
-:where(.a11y-widget-biz .a11y-prompts .a11y-prompt-grid) {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--cds-spacing-05);
-  border-top: 0;
-}
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt-grid > .a11y-prompt) {
   position: relative;
   display: flex;
@@ -18109,29 +18151,6 @@ from {
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt-grid > .a11y-prompt:has(> .a11y-prompt-q:enabled):is(:hover, :has(> .a11y-prompt-q:focus-visible))) {
   background: #fbf99e;
 }
-:where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--cds-spacing-06);
-  width: 100%;
-  margin: 0;
-  padding: var(--cds-spacing-06);
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: #000;
-  text-align: left;
-  cursor: pointer;
-}
-:where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-q > .a11y-prompt-ask) {
-  color: #000;
-  font-size: var(--fs-22);
-  letter-spacing: 0;
-  line-height: 1.15;
-}
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-q > .a11y-prompt-go) {
   position: static;
   left: auto;
@@ -18154,19 +18173,4 @@ from {
   .a11y-widget-biz .a11y-prompts .a11y-prompt-barrier .a11y-prompt-go
 ) {
   visibility: visible;
-}
-:where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-wcag) {
-  position: absolute;
-  right: var(--cds-spacing-06);
-  bottom: var(--cds-spacing-06);
-  left: auto;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: right;
-  color: #595959;
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
 }
