@@ -518,53 +518,6 @@
 }
 
 
-/* ═══ Score summary ═════════════════════════════════════════════════════════ */
-
-:where(
-  .a11y-widget-biz .a11y-dial-band,
-  .a11y-widget-biz .a11y-dial-label,
-  .a11y-widget-biz .a11y-dial-number,
-  .a11y-widget-biz .a11y-dial-of,
-  .a11y-widget-biz .a11y-dial-sub,
-  .a11y-widget-biz .a11y-issue-row-meta,
-  .a11y-widget-biz .a11y-issue-row-title
-) {
-  margin-inline-end: var(--cds-spacing-03);
-}
-:where(.a11y-widget-biz .a11y-sum-grid) {
-  container: a11y-sum / inline-size;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-title)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible) {
-  outline: none;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible)::after {
-  outline: 2px solid var(--focus);
-  outline-offset: -6px;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title)::after {
-  border-radius: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-poster-solid) {
-  fill: var(--word-green);
-  stroke: none;
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-sum-poster-solid) {
-    fill: CanvasText;
-  }
-}
-:where(.a11y-widget-biz .a11y-sum-poster-piece) {
-  transform-box: view-box;
-  transform-origin: 50px 50px;
-}
-
-
 /* ═══ History, statement, report actions, professional ══════════════════════ */
 
 :where(
@@ -642,6 +595,53 @@
 }
 :where(.a11y-widget-biz .a11y-stmt .a11y-stmt-form .a11y-stmt-card > .a11y-stmt-code) {
   --ink: #000;
+}
+
+
+/* ═══ Score summary ═════════════════════════════════════════════════════════ */
+
+:where(
+  .a11y-widget-biz .a11y-dial-band,
+  .a11y-widget-biz .a11y-dial-label,
+  .a11y-widget-biz .a11y-dial-number,
+  .a11y-widget-biz .a11y-dial-of,
+  .a11y-widget-biz .a11y-dial-sub,
+  .a11y-widget-biz .a11y-issue-row-meta,
+  .a11y-widget-biz .a11y-issue-row-title
+) {
+  margin-inline-end: var(--cds-spacing-03);
+}
+:where(.a11y-widget-biz .a11y-sum-grid) {
+  container: a11y-sum / inline-size;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-title)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible) {
+  outline: none;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-title:focus-visible)::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -6px;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title)::after {
+  border-radius: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-poster-solid) {
+  fill: var(--word-green);
+  stroke: none;
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-sum-poster-solid) {
+    fill: CanvasText;
+  }
+}
+:where(.a11y-widget-biz .a11y-sum-poster-piece) {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
 }
 
 
@@ -9073,6 +9073,11 @@
   :where(.a11y-widget-biz .a11y-stmt .a11y-stmt-card .a11y-stmt-text) {
     columns: auto;
   }
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-grid > .a11y-sum-plains > .a11y-sum-plain:only-child > .a11y-sum-plain-text) {
+  max-width: 39em;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
