@@ -2541,3 +2541,22 @@ main.wrap > .title.title--lede {
   .content.content--ledger > .cols.cols--statement > .card > p > a::after,
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a::after { width: 20px; height: 20px; }
 }
+
+/* The EAA statement's audit row as the Services label rows (user's
+   instruction, 29 Nov 2026, "restyle this as well, do not acsessobility
+   audit twice", on Accessibility audit / Request an accessibility audit
+   with its grey arrow at the far end): the label is real text in the
+   markup (it was CSS content), the link's words are Request one, in the
+   page's blue --callout, underlined to the words, and the blue arrow at
+   the row's far end; ink on hover and focus. The row reads "Accessibility
+   audit, Request one" to a screen reader, the link's purpose given by its
+   own sentence. No hairline over it, as before. */
+.cols.cols--eaa > .card > .action:nth-child(n)::before { content: none; }
+.cols.cols--eaa > .card > .action > .action__label { color: var(--ink); font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0; }
+.cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n) { color: var(--callout); text-decoration: none; }
+.cols.cols--eaa > .card > .action > .btn > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n)::after { background: currentColor; }
+.cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n):is(:hover, :focus-visible) { color: var(--ink); }
+@media (forced-colors: active) {
+  .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n)::after { background: LinkText; }
+}
