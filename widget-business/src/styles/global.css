@@ -19394,6 +19394,11 @@ from {
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col > .a11y-finding-todo > .a11y-fd-body) {
   display: block;
 }
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-fd-cal > .a11y-fd-cal-words > *) {
+    min-width: 0;
+  }
+}
 
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-turn:is(.a11y-chat-you, .a11y-chat-checker:not(:has(.a11y-chat-blockbody)))) {
@@ -19684,6 +19689,10 @@ from {
   :where(.a11y-widget-biz .a11y-fd-cal > .a11y-fd-cal-words > .a11y-fd-cal-end) {
     margin-inline-start: auto;
   }
+  :where(.a11y-widget-biz .a11y-fd-cal > .a11y-fd-cal-words > :is(.a11y-fd-cal-end, :nth-child(2))) {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -19815,7 +19824,6 @@ from {
   }
   :where(.a11y-widget-biz .a11y-fd-cal > .a11y-fd-cal-words) {
     display: flex;
-    flex-wrap: wrap;
     row-gap: 0;
     min-width: 0;
   }
@@ -19833,6 +19841,7 @@ from {
   }
   :where(.a11y-widget-biz .a11y-fd-cal > .a11y-fd-cal-words) {
     column-gap: var(--cds-spacing-06);
+    flex-wrap: nowrap;
   }
   :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-cal + .a11y-fd-col > :first-child) {
     border-top: 1px solid var(--row-rule);

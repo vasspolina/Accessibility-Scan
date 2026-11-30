@@ -114,7 +114,7 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
                       toggle(id);
                     }}
                   >
-                    {open && <FindingDetails findings={group} asNotes />}
+                    {open && <FindingDetails findings={group} asNotes head />}
                   </div>
                 </li>
               );
