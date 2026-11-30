@@ -1233,6 +1233,14 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
 // those cases.)
 function neutralizeScrollClippingInPage(): void {
   try {
+    // The page's own sideways overflow, kept before it is overwritten: the
+    // 320px reflow pass needs it to know whether the page could scroll
+    // sideways at all, and after this function every page reads "visible".
+    // A window property, not an attribute, so no markup check sees it.
+    (window as unknown as { __a11yOwnOverflowX?: { html: string; body: string } }).__a11yOwnOverflowX = {
+      html: getComputedStyle(document.documentElement).overflowX,
+      body: getComputedStyle(document.body).overflowX,
+    };
     document.documentElement.style.setProperty("overflow", "visible", "important");
     document.body.style.setProperty("overflow", "visible", "important");
     document.body.style.setProperty("height", "auto", "important");
@@ -4475,6 +4483,7 @@ export async function renderAndScan(
         mobileSelectors = [
           ...mobileSignals.overflowingElements.map((o) => o.selector),
           ...(mobileSignals.reflow320?.overflowingElements.map((o) => o.selector) ?? []),
+          ...(mobileSignals.reflow320?.clippedText?.map((c) => c.selector) ?? []),
           ...mobileSignals.smallTapTargets.slice(0, 8).map((t) => t.selector),
           ...mobileSignals.crowdedPairs.slice(0, 4).map((c) => c.selector),
           ...mobileSignals.stickyCoverage.elements.slice(0, 2).map((e) => e.selector),
