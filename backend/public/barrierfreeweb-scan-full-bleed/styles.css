@@ -3014,3 +3014,30 @@ main.wrap > form.signup { padding-bottom: 84px; }
 @media (max-width: 671px) {
   .chat__turn:nth-child(even) .chat__text, .chat__thinking { font-size: 16px; line-height: 1.3; letter-spacing: 0; }
 }
+
+/* The opening title is set as a field of words (user's instruction,
+   30 Nov 2026, "i need the website opening to be typeset like that", on
+   the scanner's score drawn as one word repeated in tilted lines across
+   a sheared, waving grid). app.js wraps the title's words in
+   .lede-field > .lede-word; the h1's text is unchanged, so it reads as
+   one sentence. The lines run down to the right (the field turned 12
+   degrees about its lower left corner), each word bent off its line by
+   a small wave (--y, --r from app.js), the words spaced apart. The band
+   keeps room under the turned field so the request form stays clear.
+   The yellow band, its size and the weight are unchanged. */
+main.wrap > .title.title--lede .lede-field {
+  display: block; max-width: 11em;
+  word-spacing: 0.22em; line-height: 1.1;
+  transform: rotate(12deg); transform-origin: left bottom;
+  margin-block-end: min(2.4em, 21vw);
+}
+main.wrap > .title.title--lede .lede-word {
+  display: inline-block;
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+}
+@media (max-width: 671px) {
+  main.wrap > .title.title--lede .lede-field { max-width: 100%; margin-block-end: 22vw; }
+}
+@media (forced-colors: active) {
+  main.wrap > .title.title--lede .lede-word { forced-color-adjust: auto; }
+}
