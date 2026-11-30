@@ -195,8 +195,9 @@ function CodeCard({ code }: { code: string }) {
   return (
     <div className="a11y-chat-copy">
       <div className="a11y-chat-copy-bar">
-        <button type="button" className="a11y-chat-copy-btn" onClick={copy}>
+        <button type="button" className="a11y-btn a11y-btn-ghost a11y-btn-md a11y-chat-copy-btn" onClick={copy}>
           {copied ? t("Copied") : t("Copy")}
+          <Icon name={copied ? "checkmark" : "copy"} />
         </button>
       </div>
       <pre className="a11y-chat-pre">
