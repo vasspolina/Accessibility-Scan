@@ -2976,12 +2976,14 @@ main.wrap > form.signup { padding-bottom: 84px; }
 @media (max-width: 671px) { .band .band__why { font-size: 16px; margin-top: var(--s05); } }
 @media (forced-colors: active) { .band .band__why a::after { background: LinkText; forced-color-adjust: none; } }
 
-/* The scanner chat in two columns (user's instruction, 30 Nov 2026, "make
-   two columns", on the home page's chat): on the page's halves under the
-   hairline, the caption and the green statement at the left, the
-   question cards, the conversation and the box at the right. The cards
-   stand one under another there, each as tall as its question and the
-   room kept for Ask this. One column under 1056px, as before. */
+/* The scanner chat in two columns (user's instructions, 30 Nov 2026,
+   "make two columns", "3 in a row", then "just copy margins"): on the
+   page's halves under the hairline, the caption and the green statement
+   at the left, the question cards three in a row, the conversation and
+   the box at the right. The cards keep the full-width chat's proportion of
+   inside space to text (24px round 32px words, three quarters): 18px
+   round 24px words, 200px tall; 32px broke "Accessibility" inside the
+   word at a third of the column. One column under 1056px. */
 @media (min-width: 1056px) {
   .chat {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2989,6 +2991,26 @@ main.wrap > form.signup { padding-bottom: 84px; }
   }
   .chat > * { grid-column: 2; }
   .chat > .chat__label { grid-column: 1; grid-row: 1 / span 4; margin-bottom: 0; }
-  .chat > .chat__prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 200px; gap: var(--s05); font-size: 22px; line-height: 1.15; }
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
+    min-height: 200px; padding: 18px; gap: var(--s05); font-size: 24px; line-height: 1.1;
+  }
+}
+
+/* The scanner's question cards in the serif (user's instruction, 30 Nov
+   2026, "make this seriff"): Serrif Light at every width, its own
+   figures, the Jokker alternates off; Ask this stays in Jokker. */
+.chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
+  font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300;
+  font-variation-settings: normal; font-feature-settings: normal; letter-spacing: 0;
+}
+.chat__prompt::after { font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; }
+
+/* The assistant's replies in the chat are smaller (user's instruction,
+   30 Nov 2026, "make this text smaller on website"): they inherited the
+   page's statement size; now 24px on 1.25, the size of your own bubble,
+   16px on a phone. */
+.chat__turn:nth-child(even) .chat__text { font-size: 24px; line-height: 1.25; letter-spacing: 0.015em; }
+.chat__thinking { font-size: 24px; }
+@media (max-width: 671px) {
+  .chat__turn:nth-child(even) .chat__text, .chat__thinking { font-size: 16px; line-height: 1.3; letter-spacing: 0; }
 }
