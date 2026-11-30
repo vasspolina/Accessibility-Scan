@@ -404,6 +404,8 @@ export interface RenderResult {
   // What a real keyboard does to a modal that was open on arrival — Escape,
   // and where focus sits (services/dialog/analyzeDialogs.ts).
   dialogKeyboard: DialogKeyboardResult[];
+  /** Dialogs opened by the scan from a control on the page. Absent when the pass did not run. */
+  dialogOpeners?: DialogOpenerResult[];
   // How the page answers reduced-motion and forced-colours, measured by
   // asking for them rather than reading the stylesheet
   // (services/motion/analyzeMotion.ts).
@@ -1046,10 +1048,20 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     .map((el) => {
       const role = el.getAttribute("role") ?? "";
       const isNativeDialog = el.tagName.toLowerCase() === "dialog";
+      // A reference is a name only when it resolves to words. aria-labelledby
+      // pointing at an id that is not in the document names nothing, and
+      // counting the attribute alone passed exactly that (tinder.com's
+      // Create account dialog).
+      const labelledByText = (el.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => (document.getElementById(id)?.textContent ?? "").trim())
+        .join(" ")
+        .trim();
       const hasAccessibleName =
-        el.hasAttribute("aria-label") ||
-        el.hasAttribute("aria-labelledby") ||
-        el.hasAttribute("title");
+        !!(el.getAttribute("aria-label") ?? "").trim() ||
+        !!labelledByText ||
+        !!(el.getAttribute("title") ?? "").trim();
       const ariaModal = el.getAttribute("aria-modal") === "true";
       const cs = getComputedStyle(el);
       const looksLikeModalOverlay = cs.position === "fixed" || cs.position === "absolute";
@@ -3231,6 +3243,36 @@ export interface DialogKeyboardResult {
   focusEscapes: boolean;
   /** Only meaningful when it closed: focus fell back to nothing. */
   focusLostAfterClose: boolean;
+  /**
+   * Only measured when Escape failed and Tab never left: the words of a
+   * control inside it that Tab reached and Enter then closed the pop-up
+   * with. A banner whose "Decline" button works from the keyboard is no
+   * trap, however Tab cycles inside it.
+   */
+  keyboardExit?: string;
+}
+
+/**
+ * A dialog the scan opened itself, from a control on the page, with the
+ * keyboard: focus on the opener, Enter, then the name read off the open
+ * dialog, Escape, and where focus went. The dialogs read at load are only
+ * the ones already in the document; an account or newsletter dialog built
+ * on demand is not there until something opens it.
+ */
+export interface DialogOpenerResult {
+  openerSelector: string;
+  openerText: string;
+  dialogSelector: string;
+  /** The open dialog's name, resolved; empty when it has none. */
+  name: string;
+  /** aria-labelledby ids that are not in the document. */
+  brokenLabelledBy: string[];
+  focusMovedIn: boolean;
+  closedByEscape: boolean;
+  /** Closed by one of its own controls pressed with Enter, when Escape did not. */
+  closedBy?: string;
+  /** Where focus stood after it closed; null when it never closed. */
+  focusAfterClose: "opener" | "body" | "elsewhere" | null;
 }
 
 export interface DisclosureActivation {
@@ -3497,6 +3539,93 @@ async function probeDisclosureActivation(
 }
 
 
+/**
+ * Press the pop-up's own controls with Enter, as a keyboard user would, and
+ * report the first that closed it. Only controls the keyboard can reach
+ * (focusable, not disabled, on screen) are tried; focus is put on each
+ * directly, which is where Tab would have left it. A press that navigates
+ * away is undone with Back and not counted.
+ */
+async function tryKeyboardExit(
+  page: Page,
+  selector: string,
+  inspect: (s: string) => Promise<{ visible: boolean; focusInside: boolean; activeIsBody: boolean }>
+): Promise<{ text: string; focusLost: boolean } | null> {
+  const candidates = (await page
+    .evaluate(toBrowserScript(([sel]: [string]) => {
+      const root = document.querySelector(sel);
+      if (!root) return [];
+      const name = (el: Element) =>
+        (
+          el.getAttribute("aria-label") ||
+          (el as HTMLElement).innerText ||
+          el.getAttribute("title") ||
+          (el as HTMLInputElement).value ||
+          ""
+        )
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 80);
+      const els = Array.from(
+        root.querySelectorAll<HTMLElement>('button, [role="button"], a[href], input[type="button"], input[type="submit"]')
+      );
+      const reachable = els
+        .map((el, index) => ({ el, index }))
+        .filter(({ el }) => {
+          if ((el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true") return false;
+          if (el.tabIndex < 0) return false;
+          const cs = getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          return cs.visibility !== "hidden" && cs.display !== "none" && r.width > 0 && r.height > 0;
+        });
+      const rank = (t: string) =>
+        /(?<!\p{L})(close|dismiss|reject|decline|refuse|deny|no thanks|not now|necessary only|only necessary|ablehnen|schlie(ß|ss)en|refuser|fermer|weigeren|sluiten|rechazar|cerrar|rifiuta|chiudi|×|✕)(?!\p{L})/iu.test(t)
+          ? 0
+          : /(?<!\p{L})(accept|agree|allow|ok|okay|got it|continue|akzeptieren|accepter|accepteren|aceptar|accetta)(?!\p{L})/iu.test(t)
+            ? 1
+            : 2;
+      return reachable
+        .map(({ el, index }) => ({ index, text: name(el), r: rank(name(el)), link: el.tagName === "A" }))
+        // A link is the last resort: it is the control most likely to leave the page.
+        .sort((a, b) => a.r - b.r || Number(a.link) - Number(b.link))
+        .filter((c) => c.r < 2 || !c.link)
+        .slice(0, 4)
+        .map(({ index, text }) => ({ index, text }));
+    }, [selector]))
+    .catch(() => [])) as Array<{ index: number; text: string }>;
+
+  for (const c of candidates) {
+    const url = page.url();
+    try {
+      const focused = await page.evaluate(
+        ([sel, i]) => {
+          const root = document.querySelector(sel);
+          const el = root?.querySelectorAll<HTMLElement>(
+            'button, [role="button"], a[href], input[type="button"], input[type="submit"]'
+          )[i];
+          if (!el) return false;
+          el.focus();
+          return document.activeElement === el || el.contains(document.activeElement);
+        },
+        [selector, c.index] as const
+      );
+      if (!focused) continue;
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(450);
+      if (page.url() !== url) {
+        await page.goBack({ timeout: 4000 }).catch(() => undefined);
+        await page.waitForTimeout(300);
+        continue;
+      }
+      const after = await inspect(selector);
+      if (!after.visible) return { text: c.text || "a button", focusLost: after.activeIsBody };
+    } catch {
+      // A control that throws tells us nothing; try the next.
+    }
+  }
+  return null;
+}
+
 async function probeDialogKeyboard(
   page: Page,
   dialogs: Array<{ selector: string; hasFocusInside: boolean }>
@@ -3566,16 +3695,233 @@ async function probeDialogKeyboard(
           break;
         }
       }
+      // Tab never left. Before calling that a trap, try the way out a person
+      // would: the controls Tab reached inside the pop-up, pressed with
+      // Enter. Holding focus inside a modal is correct; it is a trap only
+      // when none of its own controls closes it. Close and refuse first, then
+      // the rest, and at most four: each press can change the page.
+      let keyboardExit: string | undefined;
+      let focusLostAfterClose = false;
+      if (!focusEscapes) {
+        const exit = await tryKeyboardExit(page, selector, inspect);
+        if (exit) {
+          keyboardExit = exit.text;
+          focusLostAfterClose = exit.focusLost;
+        }
+      }
       results.push({
         selector,
         role,
         focusMovedIn: dialog.hasFocusInside,
         closedByEscape: false,
-        focusEscapes,
-        focusLostAfterClose: false,
+        focusEscapes: focusEscapes || !!keyboardExit,
+        focusLostAfterClose,
+        ...(keyboardExit ? { keyboardExit } : {}),
       });
     } catch {
       // A dialog that tears itself down mid-probe tells us nothing; skip it.
+    }
+  }
+  return results;
+}
+
+// The openers the dialog pass presses. Marked dialog triggers first; then
+// buttons whose whole words name the dialogs sites build on demand (account,
+// sign-in, newsletter). Buttons and script links only: a real link leaves
+// the page. Never a control inside a pop-up already open, such as the
+// consent banner, which the arrival probe has handled.
+const OPENER_WORDS =
+  "create account|create an account|sign up|register|log in|login|sign in|subscribe|newsletter|contact us|get started" +
+  "|konto erstellen|registrieren|anmelden|einloggen|créer un compte|s'inscrire|se connecter" +
+  "|account aanmaken|inloggen|aanmelden|crear cuenta|registrarse|iniciar sesión";
+
+// Shared by the two in-page functions below; each carries its own copy,
+// since a page script cannot close over anything.
+function findDialogOpenersInPage(words: string): Array<{ selector: string; text: string }> {
+  function cssPath(el: Element): string {
+    if (el.id) return `#${CSS.escape(el.id)}`;
+    const parts: string[] = [];
+    let node: Element | null = el;
+    while (node && node.nodeType === 1 && parts.length < 6) {
+      let sel = node.tagName.toLowerCase();
+      const parent: Element | null = node.parentElement;
+      if (parent) {
+        const tag = node.tagName;
+        const sibs = Array.from(parent.children).filter((c) => c.tagName === tag);
+        if (sibs.length > 1) sel += `:nth-of-type(${sibs.indexOf(node) + 1})`;
+      }
+      parts.unshift(sel);
+      node = parent;
+    }
+    return parts.join(" > ");
+  }
+  function shown(el: Element): boolean {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0 && r.width > 0 && r.height > 0;
+  }
+  const openDialogs = Array.from(
+    document.querySelectorAll('[role="dialog"], [role="alertdialog"], dialog[open], [aria-modal="true"]')
+  ).filter(shown);
+  const wordRe = new RegExp(`^\\s*(?:${words})\\s*$`, "iu");
+  const marked =
+    '[aria-haspopup="dialog"], [data-bs-toggle="modal"], [data-toggle="modal"], [popovertarget], [data-micromodal-trigger], [data-a11y-dialog-show]';
+  const out: Array<{ selector: string; text: string; rank: number }> = [];
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('button, [role="button"], a, input[type="button"]'))) {
+    if (out.length >= 12) break;
+    if (openDialogs.some((d) => d.contains(el))) continue;
+    if (!shown(el) || el.tabIndex < 0 || (el as HTMLButtonElement).disabled) continue;
+    if (el.tagName === "A") {
+      const href = (el.getAttribute("href") ?? "").trim();
+      if (href && href !== "#" && !/^javascript:/i.test(href) && el.getAttribute("role") !== "button") continue;
+    }
+    const isMarked = el.matches(marked);
+    // A form's own submit button submits; it is not an opener.
+    if (!isMarked && el.closest("form") && el.matches('[type="submit"], button:not([type])')) continue;
+    const text = (el.getAttribute("aria-label") || el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!isMarked && !wordRe.test(text)) continue;
+    out.push({ selector: cssPath(el), text, rank: isMarked ? 0 : 1 });
+  }
+  return out
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, 3)
+    .map((o) => ({ selector: o.selector, text: o.text }));
+}
+
+// What the page shows right now: every open dialog with its name resolved,
+// and where focus is relative to a given opener.
+function readOpenDialogsInPage(opener: string): {
+  dialogs: Array<{ selector: string; name: string; broken: string[]; focusInside: boolean }>;
+  activeIsBody: boolean;
+  onOpener: boolean;
+} {
+  function cssPath(el: Element): string {
+    if (el.id) return `#${CSS.escape(el.id)}`;
+    const parts: string[] = [];
+    let node: Element | null = el;
+    while (node && node.nodeType === 1 && parts.length < 6) {
+      let sel = node.tagName.toLowerCase();
+      const parent: Element | null = node.parentElement;
+      if (parent) {
+        const tag = node.tagName;
+        const sibs = Array.from(parent.children).filter((c) => c.tagName === tag);
+        if (sibs.length > 1) sel += `:nth-of-type(${sibs.indexOf(node) + 1})`;
+      }
+      parts.unshift(sel);
+      node = parent;
+    }
+    return parts.join(" > ");
+  }
+  function shown(el: Element): boolean {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0 && r.width > 0 && r.height > 0;
+  }
+  let active: Element | null = document.activeElement;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  const activeIsBody = !active || active === document.body || active === document.documentElement;
+  const openerEl = document.querySelector(opener);
+  const open = Array.from(
+    document.querySelectorAll('[role="dialog"], [role="alertdialog"], dialog[open], [aria-modal="true"]')
+  ).filter(shown);
+  // The outermost only: a dialog role nested in another is the same pop-up.
+  const outer = open.filter((d) => !open.some((o) => o !== d && o.contains(d)));
+  const dialogs = outer.map((d) => {
+    const ids = (d.getAttribute("aria-labelledby") ?? "").split(/\s+/).filter(Boolean);
+    const broken = ids.filter((id) => !document.getElementById(id));
+    const labelled = ids
+      .map((id) => (document.getElementById(id)?.textContent ?? "").trim())
+      .join(" ")
+      .trim();
+    const name = ((d.getAttribute("aria-label") ?? "").trim() || labelled || (d.getAttribute("title") ?? "").trim()).slice(0, 120);
+    return { selector: cssPath(d), name, broken, focusInside: !!active && d.contains(active) };
+  });
+  return {
+    dialogs,
+    activeIsBody,
+    onOpener: !!openerEl && !!active && (active === openerEl || openerEl.contains(active)),
+  };
+}
+
+/**
+ * Open up to three dialogs from their openers with the keyboard, and for
+ * each read the name, close it with Escape (or its own close control), and
+ * see where focus lands. A press that leaves the page is undone with Back.
+ * Stops as soon as a dialog cannot be closed, since everything after it
+ * would be measured behind the pop-up.
+ */
+async function probeDialogOpeners(page: Page, budgetMs: number): Promise<DialogOpenerResult[]> {
+  const deadline = Date.now() + budgetMs;
+  const openers = (await page
+    .evaluate(toBrowserScript(findDialogOpenersInPage, OPENER_WORDS))
+    .catch(() => [])) as Array<{ selector: string; text: string }>;
+  const read = (opener: string) =>
+    page.evaluate(toBrowserScript(readOpenDialogsInPage, opener)) as Promise<ReturnType<typeof readOpenDialogsInPage>>;
+  const results: DialogOpenerResult[] = [];
+
+  for (const opener of openers) {
+    if (Date.now() > deadline - 1500) break;
+    const url = page.url();
+    try {
+      const before = await read(opener.selector);
+      const already = new Set(before.dialogs.map((d) => d.selector));
+      const focused = await page.evaluate(
+        ([sel]) => {
+          const el = document.querySelector<HTMLElement>(sel);
+          el?.focus();
+          return !!el && document.activeElement === el;
+        },
+        [opener.selector] as const
+      );
+      if (!focused) continue;
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(700); // dialogs fade or slide in
+      if (page.url() !== url) {
+        await page.goBack({ timeout: 4000 }).catch(() => undefined);
+        await page.waitForTimeout(400);
+        continue;
+      }
+      const opened = await read(opener.selector);
+      const dialog = opened.dialogs.find((d) => !already.has(d.selector));
+      if (!dialog) {
+        // Opened nothing a dialog role marks (a menu, a section, nothing).
+        // Escape tidies up after a menu and changes nothing otherwise.
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(200);
+        continue;
+      }
+
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(450);
+      let after = await read(opener.selector);
+      const closedByEscape = !after.dialogs.some((d) => d.selector === dialog.selector);
+      let closedBy: string | undefined;
+      if (!closedByEscape) {
+        const exit = await tryKeyboardExit(page, dialog.selector, async (sel) => {
+          const r = await read(opener.selector);
+          const d = r.dialogs.find((x) => x.selector === sel);
+          return { visible: !!d, focusInside: !!d?.focusInside, activeIsBody: r.activeIsBody };
+        });
+        if (exit) {
+          closedBy = exit.text;
+          after = await read(opener.selector);
+        }
+      }
+      const closed = closedByEscape || !!closedBy;
+      results.push({
+        openerSelector: opener.selector,
+        openerText: opener.text,
+        dialogSelector: dialog.selector,
+        name: dialog.name,
+        brokenLabelledBy: dialog.broken,
+        focusMovedIn: dialog.focusInside,
+        closedByEscape,
+        ...(closedBy ? { closedBy } : {}),
+        focusAfterClose: !closed ? null : after.onOpener ? "opener" : after.activeIsBody ? "body" : "elsewhere",
+      });
+      if (!closed) break;
+    } catch {
+      // A page that tears down mid-press tells us nothing about this opener.
     }
   }
   return results;
@@ -4556,6 +4902,17 @@ export async function renderAndScan(
         logger.warn({ err }, "Dialog keyboard probe failed. Reporting without it");
       }
 
+      // Dialogs built on demand: opened from their controls, named, closed,
+      // and focus followed. After the arrival probe (the consent banner is
+      // dealt with by then) and before the form test, with its own cap.
+      let dialogOpeners: DialogOpenerResult[] | undefined;
+      const arrivalStillOpen = dialogKeyboard.some((r) => !r.closedByEscape && !r.keyboardExit);
+      if (dialogProbeRan && !arrivalStillOpen && remaining() > 7000) {
+        dialogOpeners = await timed("dialogOpeners", () =>
+          probeDialogOpeners(page, Math.min(9000, remaining() - 5000))
+        ).catch(() => undefined);
+      }
+
       // The form test, last of all: it submits each form empty with every
       // network request aborted, so nothing reaches the site, and it leaves
       // error messages on the page that no probe above should have seen.
@@ -4572,6 +4929,7 @@ export async function renderAndScan(
 
       return {
         dialogKeyboard,
+        dialogOpeners,
         userPreferences,
         readingOrder,
         readability,

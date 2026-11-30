@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { DialogKeyboardResult, DomSignals } from "../render/renderPage.js";
+import type { DialogKeyboardResult, DialogOpenerResult, DomSignals } from "../render/renderPage.js";
 import type { AccessibilityFinding } from "../../types/report.js";
 
 // Modal / pop-up accessibility, grounded in the WAI-ARIA Authoring Practices
@@ -85,7 +85,9 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "moderate",
           "accessibility",
           r.selector,
-          `${what} does not close when you press Escape. You can still move focus away with Tab, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`,
+          r.keyboardExit
+            ? `${what} does not close when you press Escape. Its own "${r.keyboardExit}" button closes it from the keyboard, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`
+            : `${what} does not close when you press Escape. You can still move focus away with Tab, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`,
           "Listen for the Escape key on the dialog and close it, as the ARIA Authoring Practices dialog pattern describes."
         )
       );
@@ -104,14 +106,14 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
       );
     }
 
-    if (r.closedByEscape && r.focusLostAfterClose) {
+    if ((r.closedByEscape || r.keyboardExit) && r.focusLostAfterClose) {
       findings.push(
         makeFinding(
           "dialog-focus-lost-on-close",
           "serious",
           "accessibility",
           r.selector,
-          `${what} closed on Escape, but focus ended up nowhere. It fell back to the top of the document. The next Tab press starts again from the beginning of the page. Anyone who had worked their way down loses their place entirely.`,
+          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}, but focus ended up nowhere. It fell back to the top of the document. The next Tab press starts again from the beginning of the page. Anyone who had worked their way down loses their place entirely.`,
           "On close, put focus back on the control that opened the dialog. Where the dialog was open from the start and has no trigger, move focus to the main content instead. Its heading or first control is a sensible spot for tabbing to carry on from."
         )
       );
@@ -122,15 +124,95 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
 }
 
 /**
+ * Dialogs the scan opened from their controls. Each finding names the
+ * opener, since that is how a reader finds the dialog again: it is not on
+ * the page until pressed. Only what was observed is claimed. Focus that
+ * lands somewhere other than the opener but not on the body is left alone:
+ * a dialog that leads on to another step can rightly send it elsewhere.
+ * `skipNamed` holds dialogs the load-time rule already reports as nameless.
+ */
+export function evaluateDialogOpeners(
+  results: DialogOpenerResult[],
+  skipNamed: Set<string> = new Set()
+): AccessibilityFinding[] {
+  const findings: AccessibilityFinding[] = [];
+  for (const r of results) {
+    const opened = `The dialog that opens from "${r.openerText || "a button"}"`;
+    if (!r.name && !skipNamed.has(r.dialogSelector)) {
+      findings.push(
+        makeFinding(
+          "dialog-missing-name",
+          "moderate",
+          "accessibility",
+          r.dialogSelector,
+          r.brokenLabelledBy.length > 0
+            ? `${opened} has no name. Its aria-labelledby points at ${r.brokenLabelledBy.map((id) => `"${id}"`).join(", ")}, and no element on the page has that id, so there is no title for software to read out.`
+            : `${opened} has nothing in the code naming it, so there is no title for software to read out.`,
+          r.brokenLabelledBy.length > 0
+            ? "Give the dialog's heading the id that aria-labelledby names, or point aria-labelledby at the id the heading already has. Check it after the dialog opens: dialogs built on demand often generate a new id each time."
+            : "Add a name to the dialog itself: `aria-label`, or `aria-labelledby` pointing at the id of the heading inside it. Use the words of that visible heading.",
+          { criterion: "4.1.2", level: "A" }
+        )
+      );
+    }
+    if (!r.focusMovedIn) {
+      findings.push(
+        makeFinding(
+          "dialog-focus-not-moved",
+          "serious",
+          "accessibility",
+          r.dialogSelector,
+          `${opened} appeared, but focus stayed behind it. A screen reader user hears nothing about it, and a keyboard user must tab through the page to reach it.`,
+          "When the dialog opens, move focus to it: the dialog container itself, or the first control inside it."
+        )
+      );
+    }
+    if (r.focusAfterClose === "body") {
+      findings.push(
+        makeFinding(
+          "dialog-focus-lost-on-close",
+          "serious",
+          "accessibility",
+          r.dialogSelector,
+          `${opened} closed ${r.closedByEscape ? "on Escape" : `with its "${r.closedBy}" button`}, but focus went to the page itself, not back to "${r.openerText || "the button"}". The next Tab press starts again from the top of the page.`,
+          `On close, put focus back on the control that opened the dialog ("${r.openerText || "the button"}").`,
+          { criterion: "2.4.3", level: "A" }
+        )
+      );
+    }
+    if (!r.closedByEscape && r.closedBy) {
+      findings.push(
+        makeFinding(
+          "dialog-no-escape",
+          "moderate",
+          "accessibility",
+          r.dialogSelector,
+          `${opened} does not close when you press Escape. Its own "${r.closedBy}" button closes it from the keyboard, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`,
+          "Listen for the Escape key on the dialog and close it, as the ARIA Authoring Practices dialog pattern describes."
+        )
+      );
+    }
+  }
+  return findings;
+}
+
+/**
  * Pure and deterministic — one grouped finding per rule, consistent with the
  * other component/typography/motion layers.
  */
 export function evaluateDialogs(
   dialogs: Dialog[],
-  keyboard: DialogKeyboardResult[] = []
+  keyboard: DialogKeyboardResult[] = [],
+  openers: DialogOpenerResult[] = []
 ): AccessibilityFinding[] {
   const findings: AccessibilityFinding[] = [];
   findings.push(...evaluateDialogKeyboard(keyboard));
+  const namelessAtLoad = new Set(
+    dialogs
+      .filter((d) => (d.role === "dialog" || d.role === "alertdialog" || d.isNativeDialog) && !d.hasAccessibleName)
+      .map((d) => d.selector)
+  );
+  findings.push(...evaluateDialogOpeners(openers, namelessAtLoad));
   if (dialogs.length === 0) return findings;
 
   // Which dialog to name and photograph. A page often ships several

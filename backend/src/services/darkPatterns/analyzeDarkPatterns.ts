@@ -263,13 +263,28 @@ export function collectDarkPatternSignalsInPage(): DarkPatternSignals {
       // Measured on bundesregierung.de, whose banner nests three deep and puts
       // "Alle auswählen" and "Auswahl bestätigen" at one level and expandable
       // detail rows at another.
-      const carriesChoice = (node: Element) =>
-        Array.from(node.querySelectorAll(clickableSelector))
-          .filter(isVisible)
-          .some((c) => {
-            const t = accessibleText(c);
-            return !!t && (ACCEPT_RE.test(t) || REJECT_RE.test(t));
-          });
+      // And the descendant must carry every kind of choice this container
+      // does. An inner block holding the text and "I accept" while "I
+      // decline" sits beside it, one level up, used to win: the banner was
+      // then read as accept-only and reported as offering no way to refuse,
+      // with the refuse button on screen (measured on tinder.com).
+      const choiceKinds = (node: Element) => {
+        let accept = false;
+        let reject = false;
+        for (const c of Array.from(node.querySelectorAll(clickableSelector)).filter(isVisible)) {
+          const t = accessibleText(c);
+          if (!t) continue;
+          if (REJECT_RE.test(t)) reject = true;
+          else if (ACCEPT_RE.test(t)) accept = true;
+        }
+        return { accept, reject };
+      };
+      const own = choiceKinds(el);
+      const carriesChoice = (node: Element) => {
+        const k = choiceKinds(node);
+        if (!k.accept && !k.reject) return false;
+        return (!own.accept || k.accept) && (!own.reject || k.reject);
+      };
       // The descendant must clear the SAME length gate the candidate pass
       // applies, or the skip orphans the banner: a fixed scrim yields to its
       // inner card, the card then flunks its own length check, and nothing
