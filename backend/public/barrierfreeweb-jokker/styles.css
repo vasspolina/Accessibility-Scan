@@ -322,7 +322,7 @@ body { overflow-x: clip; }
 .text h3 { margin: 1lh 0 var(--s03); letter-spacing: 0.02em; text-transform: uppercase; }
 /* A list in the column (user's instruction, 25 Nov 2026): the heading in
    capitals in the body face at the prose size, each item behind a thin
-   cross (Carbon's close, as a mask) set inside the column, not hung in the
+   cross (the icon set's close, as a mask) set inside the column, not hung in the
    margin where the en dash used to sit against the window's edge. The
    cross is 0.7em, centred on the item's first line; the words start 1.15em in. */
 .text ul { padding: 0; list-style: none; }

@@ -74,11 +74,11 @@ function injectFonts(apiBase: string) {
   // Serrif Light sets the words of an opened finding (user's instruction,
   // 28 Nov 2026, "lets use serrif here"); a trial file, one cut, declared
   // for every weight.
-  // The chat-frame demo (`vite build --mode gemini`) is set in PP Telegraf
+  // The chat-frame demo (`vite build --mode chat-app`) is set in PP Telegraf
   // (user's instruction, 26 Nov 2026, "use pp telegraph font"): Regular for
   // 400 and Medium for 500 up, from the files beside Jokker. A build-time
   // constant, so the product bundle declares Jokker only.
-  if (import.meta.env.MODE === "gemini") {
+  if (import.meta.env.MODE === "chat-app") {
     style.textContent += `
 @font-face {
   font-family: "PP Telegraf";

@@ -1,15 +1,15 @@
-// demo-pangram.html: the demo with the widget's own CSS taken away and
-// demo-pangram.css put in its place. The widget bundle is unchanged; this file
+// demo-cards.html: the demo with the widget's own CSS taken away and
+// demo-cards.css put in its place. The widget bundle is unchanged; this file
 // removes what it adds. It is a separate file because the service sends
 // script-src 'self', which blocks an inline script.
 //
 // What it removes, wherever it appears (document or the widget's shadow root):
 // - <style> elements (the widget's global.css and its document-level @font-face)
-// - <link rel="stylesheet">, except demo-pangram.css (marked data-demo-pangram)
+// - <link rel="stylesheet">, except demo-cards.css (marked data-demo-cards)
 // - style="" attributes, except on the few elements whose inline style is data,
 //   not looks: a colour swatch's colour, the box drawn round an element on its
 //   picture, the vision simulator's filter, a progress bar's width.
-// Then it links demo-pangram.css into the shadow root, where the page's own
+// Then it links demo-cards.css into the shadow root, where the page's own
 // stylesheet cannot reach. It must load before widget-business.js so
 // attachShadow is wrapped first.
 
@@ -22,9 +22,9 @@
   if (widgetRoot) widgetRoot.setAttribute("data-api-base", location.origin);
 
   var here = document.currentScript && document.currentScript.src;
-  var cssUrl = new URL("demo-pangram.css", here || location.href).href;
+  var cssUrl = new URL("demo-cards.css", here || location.href).href;
 
-  var SHEETS = 'style, link[rel~="stylesheet"]:not([data-demo-pangram])';
+  var SHEETS = 'style, link[rel~="stylesheet"]:not([data-demo-cards])';
   var KEEP_STYLE =
     ".a11y-swatch, .a11y-sim-img, .a11y-shot-box, .a11y-progress-fill, " +
     ".a11y-dial-meter-fill, .a11y-dial-meter-tick";
@@ -70,7 +70,7 @@
     var link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = cssUrl;
-    link.setAttribute("data-demo-pangram", "");
+    link.setAttribute("data-demo-cards", "");
     shadow.appendChild(link);
   }
 
@@ -81,7 +81,7 @@
     // The widget clears the root (innerHTML = "") right after attaching, so
     // the sheet goes in once that has happened and again if it is ever cleared.
     new MutationObserver(function () {
-      if (!shadow.querySelector("link[data-demo-pangram]")) linkSheet(shadow);
+      if (!shadow.querySelector("link[data-demo-cards]")) linkSheet(shadow);
     }).observe(shadow, { childList: true });
     linkSheet(shadow);
     return shadow;

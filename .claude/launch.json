@@ -130,7 +130,7 @@
       "port": 4940
     },
     {
-      "name": "chess-irl-mesmarize",
+      "name": "chess-irl-poster",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-m",

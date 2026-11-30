@@ -11,24 +11,24 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // DOM root at mount time (see utils/shadowMount.ts) rather than appended to
 // document.head, so the bundle stays a single JS file with no separate CSS
 // asset for the embedder to remember.
-// `vite build --mode gemini` (and `vite --mode gemini` for the harness) swaps
-// the stylesheet for styles/gemini.css and writes widget-business-gemini.js,
-// for backend/public/demo-gemini.html (user's instruction, 26 Nov 2026: copy
+// `vite build --mode chat-app` (and `vite --mode chat-app` for the harness) swaps
+// the stylesheet for styles/chat-app.css and writes widget-business-chat-app.js,
+// for backend/public/demo-chat-app.html (user's instruction, 26 Nov 2026: copy
 // the demo, strip all CSS, design it as a chat app). The product bundle
 // and global.css are untouched by it.
-const geminiStyles = path.resolve(__dirname, "src/styles/gemini.css");
-function geminiTheme(): Plugin {
+const chatAppStyles = path.resolve(__dirname, "src/styles/chat-app.css");
+function chatAppTheme(): Plugin {
   return {
-    name: "gemini-theme",
+    name: "chat-app-theme",
     enforce: "pre",
     resolveId(source) {
-      return /styles\/global\.css\?inline$/.test(source) ? `${geminiStyles}?inline` : null;
+      return /styles\/global\.css\?inline$/.test(source) ? `${chatAppStyles}?inline` : null;
     },
   };
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: mode === "gemini" ? [geminiTheme(), react()] : [react()],
+  plugins: mode === "chat-app" ? [chatAppTheme(), react()] : [react()],
   server: {
     // widget/ already claims 5173 — distinct port so both dev servers can
     // run side by side.
@@ -47,11 +47,11 @@ export default defineConfig(({ mode }) => ({
       entry: path.resolve(__dirname, "src/index.tsx"),
       name: "A11yWidgetBusiness",
       formats: ["iife"],
-      fileName: () => (mode === "gemini" ? "widget-business-gemini.js" : "widget-business.js"),
+      fileName: () => (mode === "chat-app" ? "widget-business-chat-app.js" : "widget-business.js"),
     },
     // The demo build runs after the product build in the Docker image and
     // must not wipe dist/widget-business.js on its way.
-    emptyOutDir: mode !== "gemini",
+    emptyOutDir: mode !== "chat-app",
     rollupOptions: {
       output: {
         extend: true,
