@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type CSSProperties } from "react";
+import { Fragment, useId, useMemo, useState, type CSSProperties } from "react";
 import { t, tf } from "../lib/strings";
 import type { ConformanceSummary, CriterionResult, RecordedVerdict } from "../api/scanClient";
 import { statusWord } from "./ManualChecks";
@@ -331,7 +331,22 @@ export function ConformanceView({
                   <span className="a11y-legal-count">{r.n}</span>
                   <span className="a11y-legal-row-desc">
                     {r.mark && <span className={`a11y-legal-mark a11y-legal-mark-${r.severity}`}>{r.mark}</span>}
-                    {r.meaning && <span className="a11y-legal-row-meaning">{r.meaning}</span>}
+                    {/* Each part between commas held whole, so a line
+                        breaks only after a comma (user's instruction,
+                        30 Nov 2026, "break properly after comma"). */}
+                    {r.meaning && (
+                      <span className="a11y-legal-row-meaning">
+                        {r.meaning.split(", ").map((part, i, all) => (
+                          <Fragment key={i}>
+                            <span className="a11y-legal-phrase">
+                              {part}
+                              {i < all.length - 1 ? "," : ""}
+                            </span>
+                            {i < all.length - 1 ? " " : ""}
+                          </Fragment>
+                        ))}
+                      </span>
+                    )}
                   </span>
                 </button>
                 <div id={`${panelId}-${r.key}`} className="a11y-conf-panel a11y-legal-group" hidden={!open}>
