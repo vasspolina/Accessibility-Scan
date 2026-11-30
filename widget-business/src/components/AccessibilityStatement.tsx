@@ -354,12 +354,8 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         title="Your accessibility statement"
         id="a11y-stmt-heading"
         navLabel="Accessibility statement"
+        description={t("European law asks for one if you serve EU customers.")}
       />
-      <p className="a11y-section-desc">
-        {t(
-          "European law asks for one if you serve EU customers."
-        )}
-      </p>
 
       {/* One panel (user's instruction, 25 Nov 2026, "combine these two in
           one design, no need to number it"): the two fields and the facts
