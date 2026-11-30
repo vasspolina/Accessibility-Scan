@@ -19048,6 +19048,7 @@ from {
   font-feature-settings: normal;
   font-weight: 400;
   letter-spacing: 0;
+  padding-inline: calc(var(--cds-spacing-05) * 1.5);
 }
 @media (min-width: 1056px) {
   :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody))) {
