@@ -182,42 +182,48 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The score as a dial after the Saab night panel (user's instruction, 29 Nov
-   2026, "lets create a score with referense to sab", on a plain dial with a
-   needle at twelve and the figure top left, and the 1990s Saab speedometer
-   whose scale is lit only as far as the needle). Taken as an idea, nothing
-   copied: ticks, a needle and a black hub, ink on paper, no circle and no
-   frame ("remove circle just leave dashes"); the scale
-   runs 0 to 100 over 270 degrees, from the lower left clockwise to the
-   lower right, and only the part up to the score is drawn, ticks and
-   figures, so the missing points are the dark part of the dial. In the
-   100-unit box, centre (CX, CY), radius R. */
-const CX = 53;
-const CY = 56;
-const R = 36;
-const SWEEP = 270;
-const angleOf = (v: number) => -SWEEP / 2 + (SWEEP * v) / 100;
-const at = (v: number, r: number): [number, number] => {
-  const a = (angleOf(v) * Math.PI) / 180;
-  return [CX + r * Math.sin(a), CY - r * Math.cos(a)];
-};
-type DialTick = { v: number; major: boolean; x1: number; y1: number; x2: number; y2: number };
-type DialFigure = { v: number; x: number; y: number };
-function dialParts(score: number): { ticks: DialTick[]; figures: DialFigure[] } {
-  const s = Math.max(0, Math.min(100, score));
-  const ticks: DialTick[] = [];
-  const figures: DialFigure[] = [];
-  for (let v = 0; v <= s; v += 5) {
-    const major = v % 10 === 0;
-    const [x1, y1] = at(v, R - 2);
-    const [x2, y2] = at(v, major ? R - 7 : R - 5);
-    ticks.push({ v, major, x1, y1, x2, y2 });
-    if (v % 20 === 0) {
-      const [x, y] = at(v, R - 13);
-      figures.push({ v, x, y });
-    }
-  }
-  return { ticks, figures };
+/* The score as a field of words (user's instruction, 30 Nov 2026,
+   "design this like this", on the Saab dial beside a poster of one short
+   word repeated in tilted lines across a sheared, slightly waving grid,
+   with gaps where words are missing; taken as a look, no words from it).
+   A hundred places, ten lines of ten, one per point: the scored ones carry
+   the word, the missing ones are left empty, so 62 is 62 words and 38
+   gaps. Which places go missing is read from the scan's seed, weighted to
+   the far lines, so a report keeps its gaps between renders. In the
+   100-unit box: each line runs down to the right (STEP_ALONG), the lines
+   stack up to the right (STEP_ACROSS), a small wave bends them. */
+const FIELD_WORD = "a11y";
+const ORIGIN: [number, number] = [1.5, 76];
+const STEP_ALONG: [number, number] = [7.6, 2.0];
+const STEP_ACROSS: [number, number] = [2.3, -6.0];
+type FieldWord = { i: number; x: number; y: number; a: number };
+function wordField(score: number, seed: string): FieldWord[] {
+  const s = Math.round(Math.max(0, Math.min(100, score)));
+  let h = 2166136261;
+  for (let k = 0; k < seed.length; k++) h = Math.imul(h ^ seed.charCodeAt(k), 16777619);
+  const rand = () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+  const cells = Array.from({ length: 100 }, (_, n) => {
+    const line = Math.floor(n / 10);
+    const pos = n % 10;
+    // Far lines and the far end of each line go first.
+    return { n, line, pos, w: rand() + line * 0.09 + pos * 0.03 };
+  });
+  const missing = new Set(
+    [...cells].sort((p, q) => q.w - p.w).slice(0, 100 - s).map((c) => c.n)
+  );
+  const base = (Math.atan2(STEP_ALONG[1], STEP_ALONG[0]) * 180) / Math.PI;
+  return cells
+    .filter((c) => !missing.has(c.n))
+    .map((c, i) => {
+      const wave = Math.sin(c.pos * 0.55 + c.line * 0.35);
+      const x = ORIGIN[0] + c.pos * STEP_ALONG[0] + c.line * STEP_ACROSS[0];
+      const y = ORIGIN[1] + c.pos * STEP_ALONG[1] + c.line * STEP_ACROSS[1] + wave * 1.4;
+      return { i, x, y, a: base + Math.cos(c.pos * 0.55 + c.line * 0.35) * 6 };
+    });
 }
 
 /* The score as a poster panel (user's instructions, 29 Nov 2026, "design
@@ -307,21 +313,14 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  /* The dial reads the opposite of the score (user's instruction, 29 Nov
-     2026, "make the speed opposit of score"): the needle stands at the
-     missing points, 100 minus the score, so a good score is a slow dial
-     and a poor one runs fast. The figure top left is still the score. */
-  const speed = 100 - Math.max(0, Math.min(100, score));
-  const dial = dialParts(speed);
+  const field = wordField(score, seed);
   /* Both drawings are kept and one is picked at random when the score
      mounts (user's answer, 29 Nov 2026, "keep both, change on load"): the
-     Saab dial or the ten-stick sunburst. Held in state so it does not
+     field of words or the ten-stick sunburst. Held in state so it does not
      change between renders. */
-  const [drawing] = useState<"dial" | "sunburst">(() => (Math.random() < 0.5 ? "dial" : "sunburst"));
+  const [drawing] = useState<"words" | "sunburst">(() => (Math.random() < 0.5 ? "words" : "sunburst"));
   const style = posterStyle(seed);
   const pieces = posterPieces(score, style);
-  /* Each tick lights as the needle passes it on the way in. */
-  const sweepFor = (v: number) => `${Math.round((v / Math.max(speed, 1)) * 1200)}ms`;
   const openHandChecks = useContext(ScoreHandChecks);
   const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   /* The sticks are drawn in when the panel comes into view, not on render
@@ -452,42 +451,19 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              {drawing === "dial" ? (
-                <>
-              {dial.ticks.map((k) => (
-                <line
-                  key={k.v}
-                  className={k.major ? "a11y-sum-saab-tick a11y-sum-saab-tick-major" : "a11y-sum-saab-tick"}
-                  x1={k.x1.toFixed(2)}
-                  y1={k.y1.toFixed(2)}
-                  x2={k.x2.toFixed(2)}
-                  y2={k.y2.toFixed(2)}
-                  style={{ "--d": sweepFor(k.v) } as CSSProperties}
-                />
-              ))}
-              {dial.figures.map((f) => (
-                <text
-                  key={f.v}
-                  className="a11y-sum-saab-figure"
-                  x={f.x.toFixed(2)}
-                  y={f.y.toFixed(2)}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  style={{ "--d": sweepFor(f.v) } as CSSProperties}
-                >
-                  {f.v}
-                </text>
-              ))}
-              <line
-                className="a11y-sum-saab-needle"
-                x1={CX}
-                y1={CY + 5}
-                x2={CX}
-                y2={CY - R + 6}
-                style={{ "--a": `${angleOf(speed)}deg`, transformOrigin: `${CX}px ${CY}px` } as CSSProperties}
-              />
-              <circle className="a11y-sum-saab-hub" cx={CX} cy={CY} r={2.4} />
-                </>
+              {drawing === "words" ? (
+                <g className="a11y-sum-words">
+                  {field.map((w) => (
+                    <text
+                      key={w.i}
+                      className="a11y-sum-word"
+                      transform={`translate(${w.x.toFixed(2)} ${w.y.toFixed(2)}) rotate(${w.a.toFixed(1)})`}
+                      style={{ "--i": w.i } as CSSProperties}
+                    >
+                      {FIELD_WORD}
+                    </text>
+                  ))}
+                </g>
               ) : (
               <g className="a11y-sum-poster-mark" data-style={style}>
                 {pieces.map((p, i) => {
