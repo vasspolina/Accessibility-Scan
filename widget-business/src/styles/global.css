@@ -182,7 +182,7 @@ from {
   --row-rule: #d2d8e0;
   --row-arrow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M24.59 16.59 17 24.17V4h-2v20.17l-7.59-7.58L6 18l10 10 10-10-1.41-1.41z'/%3E%3C/svg%3E");
   --prompt-line: #6f6f6f;
-  --row-hover-ground: #f2f2f2;
+  --row-hover-ground: #f9f9f9;
   zoom: 0.95;
 }
 @media (max-width: 671px) {
@@ -16933,10 +16933,10 @@ from {
   }
 }
 :where(.a11y-widget-biz) {
-  --hover-cyan: #f2f2f2;
-  --hover-green: #f2f2f2;
-  --hover-grey: #f2f2f2;
-  --hover-yellow: #f2f2f2;
+  --hover-cyan: #f9f9f9;
+  --hover-green: #f9f9f9;
+  --hover-grey: #f9f9f9;
+  --hover-yellow: #f9f9f9;
   --drawer-prompt: #666666;
 }
 @media (prefers-color-scheme: dark) {
