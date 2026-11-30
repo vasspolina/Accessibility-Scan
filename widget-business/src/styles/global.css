@@ -17421,6 +17421,11 @@ from {
   font-variation-settings: "wght" 400;
 }
 
+/* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz .a11y-undecided-part > :is(.a11y-undecided-label, .a11y-undecided-ask)) {
+  font-size: calc(var(--fs-22) * 0.9);
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-hand-targets code) {
   font-size: var(--fs-16);
@@ -17489,11 +17494,6 @@ from {
     line-height: 1.3;
     letter-spacing: 0;
   }
-}
-
-/* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz .a11y-undecided-part > :is(.a11y-undecided-label, .a11y-undecided-ask)) {
-  font-size: calc(var(--fs-22) * 0.9);
 }
 
 /* ── Score summary, continued ── */
@@ -17726,7 +17726,6 @@ from {
   :where(.a11y-widget-biz .a11y-chats .a11y-lang-menu .a11y-lang-toggle) {
     width: auto;
     margin: 0;
-    padding: 0;
     border: 0;
     border-bottom: 1px solid currentColor;
     border-radius: 0;
@@ -19045,6 +19044,9 @@ from {
 }
 :where(.a11y-widget-biz section.a11y-sr .a11y-sr-log ~ .a11y-show-all[aria-expanded="true"]) {
   margin-inline: auto;
+}
+:where(.a11y-widget-biz .a11y-chats .a11y-lang-toggle) {
+  padding: var(--cds-spacing-03) calc(var(--cds-spacing-05) * 1.5);
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
