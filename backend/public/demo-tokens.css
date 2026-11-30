@@ -345,7 +345,7 @@ main > h1 {
   width: 24px; height: 24px;
   margin-top: -12px;
   background: var(--d-sys-color-on-surface-variant);
-  /* The "expand_more" icon (Apache-2.0), as a mask. */
+  /* Material Symbols "expand_more" (Apache-2.0), as a mask. */
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
