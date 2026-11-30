@@ -187,8 +187,9 @@ const BAND_WORD = (score: number) =>
    stroke with round ends and no track, the arc the score centred on nine
    o'clock, so the opening on the right is the missing points. r=42 in the
    100-unit box; an SVG circle's stroke starts at three o'clock and runs
-   clockwise, so turning it by 180·(1 − s) degrees centres an arc of s·C on
-   nine o'clock. The score stands in the bowl. */
+   clockwise, so starting the dash (0.5 − s/2)·C along it centres an arc of
+   s·C on nine o'clock (a dash offset, not a rotation: a rotated circle's
+   box measured wider than the screen at 320px). The score stands in the bowl. */
 const C_R = 42;
 const C_LEN = 2 * Math.PI * C_R;
 const C_W = 12;
@@ -371,7 +372,7 @@ export function ScoreGauge({
                 strokeWidth={C_W}
                 strokeLinecap="round"
                 strokeDasharray={`${(cShare * C_LEN).toFixed(2)} ${C_LEN.toFixed(2)}`}
-                transform={`rotate(${(180 * (1 - cShare)).toFixed(2)} 50 50)`}
+                strokeDashoffset={(-(0.5 - cShare / 2) * C_LEN).toFixed(2)}
               />
             </svg>
             <span className="a11y-sum-poster-head" aria-hidden="true">
