@@ -3035,3 +3035,16 @@ main.wrap > .title.title--lede .lede-col {
   transform: translateY(calc(var(--o, 0) * 1em));
 }
 main.wrap > .title.title--lede .lede-col--tight { margin-inline-start: -0.22em; }
+
+/* The opening title's groups shift into their steps on load (user's
+   instruction, 30 Nov 2026, "make this text shiwt on load"): each group
+   starts on the line and slides to its --o, one after another (--n from
+   app.js, 90ms apart), over 0.9s. Only without reduced motion; with it
+   the groups stand in their steps from the start. */
+@keyframes lede-shift { from { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  main.wrap > .title.title--lede .lede-col {
+    animation: lede-shift 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.25s + var(--n, 0) * 90ms);
+  }
+}

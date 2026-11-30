@@ -535,6 +535,7 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
     const col = document.createElement("span");
     col.className = tight ? "lede-col lede-col--tight" : "lede-col";
     col.style.setProperty("--o", String(o));
+    col.style.setProperty("--n", String(n));
     col.textContent = words;
     field.append(col);
   });
