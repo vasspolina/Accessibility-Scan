@@ -4228,6 +4228,11 @@ from {
   }
 }
 
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sim-frame + .a11y-sim-note) {
+  margin-top: var(--cds-spacing-07);
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt-go) {
   position: absolute;
@@ -4243,11 +4248,6 @@ from {
   :where(.a11y-widget-biz .a11y-prompts .a11y-prompt-q:enabled:is(:hover) .a11y-prompt-go) {
     visibility: visible;
   }
-}
-
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz .a11y-sim-frame + .a11y-sim-note) {
-  margin-top: var(--cds-spacing-07);
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -19523,8 +19523,8 @@ from {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--ink);
   font: inherit;
+  color: var(--prompt-line);
 }
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-row[data-current] .a11y-chats-open) {
   display: inline-block;
@@ -19544,4 +19544,12 @@ from {
   height: max(24px, calc(var(--fs-26) * 1.1));
   min-height: 0;
   margin: 0;
+}
+:where(.a11y-widget-biz .a11y-chats .a11y-chats-row:is([data-current], :focus-within) .a11y-chats-title) {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-row:hover .a11y-chats-title) {
+    color: var(--ink);
+  }
 }
