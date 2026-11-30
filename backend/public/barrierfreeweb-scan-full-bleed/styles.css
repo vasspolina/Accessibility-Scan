@@ -3026,15 +3026,14 @@ main.wrap > form.signup { padding-bottom: 84px; }
 main.wrap > .title.title--lede .lede-field {
   display: flex; flex-wrap: wrap; align-items: flex-start;
   column-gap: 0.22em; row-gap: 1.2em;
-  font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300;
-  font-variation-settings: normal; font-feature-settings: normal;
-  font-size: clamp(30px, 5.4vw, 92px); line-height: 1; letter-spacing: 0;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 500;
+  font-variation-settings: "wght" 500, "slnt" 0;
+  font-size: clamp(30px, 4.8vw, 84px); line-height: 1; letter-spacing: 0;
 }
 main.wrap > .title.title--lede .lede-col {
   white-space: nowrap;
   transform: translateY(calc(var(--o, 0) * 1em));
 }
-main.wrap > .title.title--lede .lede-col--tight { margin-inline-start: -0.22em; }
 
 /* The opening title's groups shift into their steps on load (user's
    instruction, 30 Nov 2026, "make this text shiwt on load"): each group
