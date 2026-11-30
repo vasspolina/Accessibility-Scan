@@ -182,98 +182,16 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The score as a field of words (user's instruction, 30 Nov 2026,
-   "design this like this", on the Saab dial beside a poster of one short
-   word repeated in tilted lines across a sheared, slightly waving grid,
-   with gaps where words are missing; taken as a look, no words from it).
-   A hundred places, ten lines of ten, one per point: the scored ones carry
-   the word, the missing ones are left empty, so 62 is 62 words and 38
-   gaps. Which places go missing is read from the scan's seed, weighted to
-   the far lines, so a report keeps its gaps between renders. In the
-   100-unit box: each line runs down to the right (STEP_ALONG), the lines
-   stack up to the right (STEP_ACROSS), a small wave bends them. */
-const FIELD_WORD = "a11y";
-const ORIGIN: [number, number] = [1.5, 76];
-const STEP_ALONG: [number, number] = [7.6, 2.0];
-const STEP_ACROSS: [number, number] = [2.3, -6.0];
-type FieldWord = { i: number; x: number; y: number; a: number };
-function wordField(score: number, seed: string): FieldWord[] {
-  const s = Math.round(Math.max(0, Math.min(100, score)));
-  let h = 2166136261;
-  for (let k = 0; k < seed.length; k++) h = Math.imul(h ^ seed.charCodeAt(k), 16777619);
-  const rand = () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    return ((h ^= h >>> 16) >>> 0) / 4294967296;
-  };
-  const cells = Array.from({ length: 100 }, (_, n) => {
-    const line = Math.floor(n / 10);
-    const pos = n % 10;
-    // Far lines and the far end of each line go first.
-    return { n, line, pos, w: rand() + line * 0.09 + pos * 0.03 };
-  });
-  const missing = new Set(
-    [...cells].sort((p, q) => q.w - p.w).slice(0, 100 - s).map((c) => c.n)
-  );
-  const base = (Math.atan2(STEP_ALONG[1], STEP_ALONG[0]) * 180) / Math.PI;
-  return cells
-    .filter((c) => !missing.has(c.n))
-    .map((c, i) => {
-      const wave = Math.sin(c.pos * 0.55 + c.line * 0.35);
-      const x = ORIGIN[0] + c.pos * STEP_ALONG[0] + c.line * STEP_ACROSS[0];
-      const y = ORIGIN[1] + c.pos * STEP_ALONG[1] + c.line * STEP_ACROSS[1] + wave * 1.4;
-      return { i, x, y, a: base + Math.cos(c.pos * 0.55 + c.line * 0.35) * 6 };
-    });
-}
-
-/* The score as a poster panel (user's instructions, 29 Nov 2026, "design
-   score like this", then "make score more like this", on frames of an
-   animated poster: a near-black square in a thin yellow frame, a hairline
-   crosshair with a small plus at the crossing, one flat white mark round
-   it that changes form between frames, and heavy grotesque type in the
-   corners that moves with each frame). Taken as a look, nothing copied.
-   The crosshair and the plus are gone ("delet all lines behind the
-   score", 29 Nov 2026), and the type is Serrif ("dont use this type").
-
-   The mark is the sunburst at every score (user's instruction, 29 Nov
-   2026, "use the other score diagram do not use this one", on the
-   pinwheel of bars, then "Sunburst, all scores"): the bars under 70 and
-   the cut ring from 70 to 89 are gone. The type stands top right, the
-   scale bottom left. The drawing is aria-hidden: the panel's role="img"
-   label says the score, the band and the issue count. In the 100-unit box
-   of the whole panel, centre (50, 50). */
-type PosterPieceSpec = { tag: "rect"; props: Record<string, string | number> };
-/* Which sunburst a report draws ("show this score sometimes", 29 Nov
-   2026, on the thick anticlockwise one): read from the scan's seed, so a
-   report keeps its drawing between renders and roughly half of the scans
-   get each. "bold" is the thick one, "fine" the thin clockwise one. */
-export type PosterStyle = "bold" | "fine";
-export function posterStyle(seed: string): PosterStyle {
-  let hash = 7;
-  for (let i = 0; i < seed.length; i++) hash = (hash * 33 + seed.charCodeAt(i)) | 0;
-  return (hash & 1) === 1 ? "bold" : "fine";
-}
-
-function posterPieces(score: number, style: PosterStyle = "bold"): PosterPieceSpec[] {
-  /* Ten sticks, ten points each, from twelve o'clock; only the scored
-     ones are drawn, so the missing share is an open gap in the circle
-     (user's instruction, 29 Nov 2026, "add more sticks here and show
-     incomplete circle"; then "make sticks longer and twice less add space
-     in berween": twenty sticks of five points became ten of ten). 62 is
-     six sticks.
-     bold: anticlockwise ("flip it"), 6.4 wide from radius 11 to 36
-     ("dashes 2x thicker"); at radius 11 they stand 6.9 apart, so their
-     inner ends keep a gap.
-     fine: clockwise, 3.2 wide from radius 8 to 34; 5 apart at radius 8. */
-  const sticks = Math.floor(Math.max(0, Math.min(100, score)) / 10);
-  const bold = style === "bold";
-  return Array.from({ length: sticks }, (_, i) => ({
-    tag: "rect",
-    props: bold
-      ? { x: 46.8, y: 14, width: 6.4, height: 25, transform: `rotate(${-36 * i} 50 50)` }
-      : { x: 48.4, y: 16, width: 3.2, height: 26, transform: `rotate(${36 * i} 50 50)` },
-  }));
-}
+/* The score as a C (user's instruction, 30 Nov 2026, "delet diagram,
+   actually make it back to letter c", on the sunburst): one thick ink
+   stroke with round ends and no track, the arc the score centred on nine
+   o'clock, so the opening on the right is the missing points. r=42 in the
+   100-unit box; an SVG circle's stroke starts at three o'clock and runs
+   clockwise, so turning it by 180·(1 − s) degrees centres an arc of s·C on
+   nine o'clock. The score stands in the bowl. */
+const C_R = 42;
+const C_LEN = 2 * Math.PI * C_R;
+const C_W = 12;
 
 export function ScoreGauge({
   score,
@@ -313,14 +231,7 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const field = wordField(score, seed);
-  /* Both drawings are kept and one is picked at random when the score
-     mounts (user's answer, 29 Nov 2026, "keep both, change on load"): the
-     field of words or the ten-stick sunburst. Held in state so it does not
-     change between renders. */
-  const [drawing] = useState<"words" | "sunburst">(() => (Math.random() < 0.5 ? "words" : "sunburst"));
-  const style = posterStyle(seed);
-  const pieces = posterPieces(score, style);
+  const cShare = Math.max(0, Math.min(100, score)) / 100;
   const openHandChecks = useContext(ScoreHandChecks);
   const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   /* The sticks are drawn in when the panel comes into view, not on render
@@ -432,7 +343,7 @@ export function ScoreGauge({
           <div
             ref={posterRef}
             className="a11y-sum-poster"
-            data-band={drawing}
+            data-band="c"
             data-seen={posterSeen || undefined}
             role="img"
             aria-label={
@@ -451,41 +362,22 @@ export function ScoreGauge({
             }
           >
             <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              {drawing === "words" ? (
-                <g className="a11y-sum-words">
-                  {field.map((w) => (
-                    <text
-                      key={w.i}
-                      className="a11y-sum-word"
-                      transform={`translate(${w.x.toFixed(2)} ${w.y.toFixed(2)}) rotate(${w.a.toFixed(1)})`}
-                      style={{ "--i": w.i } as CSSProperties}
-                    >
-                      {FIELD_WORD}
-                    </text>
-                  ))}
-                </g>
-              ) : (
-              <g className="a11y-sum-poster-mark" data-style={style}>
-                {pieces.map((p, i) => {
-                  const Tag = p.tag;
-                  return (
-                    <g key={i} className="a11y-sum-poster-piece" style={{ "--i": i } as CSSProperties}>
-                      <Tag className="a11y-sum-poster-solid" {...p.props} />
-                    </g>
-                  );
-                })}
-              </g>
-              )}
+              <circle
+                className="a11y-sum-c"
+                cx="50"
+                cy="50"
+                r={C_R}
+                fill="none"
+                strokeWidth={C_W}
+                strokeLinecap="round"
+                strokeDasharray={`${(cShare * C_LEN).toFixed(2)} ${C_LEN.toFixed(2)}`}
+                transform={`rotate(${(180 * (1 - cShare)).toFixed(2)} 50 50)`}
+              />
             </svg>
             <span className="a11y-sum-poster-head" aria-hidden="true">
               <span className="a11y-sum-poster-title">{t("Your score")}</span>
               <span className="a11y-sum-poster-num">{score}</span>
             </span>
-            {drawing === "sunburst" && (
-              <span className="a11y-sum-poster-scale" aria-hidden="true">
-                ({score}{"\u2014"}100)
-              </span>
-            )}
           </div>
 
           {/* What the range means, the line under the number. */}
