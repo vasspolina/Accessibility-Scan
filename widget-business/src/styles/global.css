@@ -7535,7 +7535,6 @@ from {
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-legal-cards :is(.a11y-legal-standard, .a11y-legal-eyebrow)) {
-  display: block;
   margin: 0 0 var(--cds-spacing-06);
   padding: 0;
   border: 0;
@@ -11951,7 +11950,6 @@ from {
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-legal-cards > * > :is(.a11y-legal-standard, .a11y-legal-eyebrow)) {
-  display: block;
   background: none;
 }
 :where(.a11y-widget-biz .a11y-legal-cards > * > .a11y-legal-card) {
@@ -16522,18 +16520,6 @@ from {
   font-variation-settings: "wght" 400;
 }
 
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-:where(
-  .a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-chevron,
-  .a11y-widget-biz .a11y-w22-call > .a11y-next-status[data-status],
-  .a11y-widget-biz .a11y-manual-row > .a11y-conf-id,
-  .a11y-widget-biz .a11y-next-list > li > .a11y-next-crit,
-  .a11y-widget-biz .a11y-manual-row > .a11y-conf-body > .a11y-conf-plain,
-  .a11y-widget-biz .a11y-w22 > .a11y-next > .a11y-next-toggle
-) {
-  font-variation-settings: "wght" 400;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(
   .a11y-widget-biz .a11y-chat-tabhint > kbd,
@@ -16550,6 +16536,18 @@ from {
   .a11y-widget-biz .a11y-barrier .a11y-chat-text .a11y-barrier-small,
   .a11y-widget-biz .a11y-barrier .a11y-barrier-doc .a11y-barrier-doc-note,
   .a11y-widget-biz .a11y-prompts .a11y-prompt-wcag
+) {
+  font-variation-settings: "wght" 400;
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(
+  .a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-chevron,
+  .a11y-widget-biz .a11y-w22-call > .a11y-next-status[data-status],
+  .a11y-widget-biz .a11y-manual-row > .a11y-conf-id,
+  .a11y-widget-biz .a11y-next-list > li > .a11y-next-crit,
+  .a11y-widget-biz .a11y-manual-row > .a11y-conf-body > .a11y-conf-plain,
+  .a11y-widget-biz .a11y-w22 > .a11y-next > .a11y-next-toggle
 ) {
   font-variation-settings: "wght" 400;
 }
@@ -19791,6 +19789,13 @@ from {
   }
 }
 
+/* ── Chat, conversations and Report a barrier, continued ── */
+@media (hover: hover) {
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-row:hover .a11y-chats-title) {
+    color: var(--row-hover);
+  }
+}
+
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz :is(.a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret)[data-open]) {
   background-color: var(--row-hover-ground);
@@ -19879,19 +19884,6 @@ from {
   color: var(--ink);
 }
 
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-:where(.a11y-widget-biz .a11y-w22 > .a11y-next > .a11y-next-desc) {
-  margin-top: 0;
-}
-:where(.a11y-widget-biz .a11y-w22 > .a11y-w22-panel) {
-  margin-top: var(--cds-spacing-06);
-}
-:where(.a11y-widget-biz .a11y-w22-row > .a11y-w22-count) {
-  margin: var(--cds-spacing-02) 0 0;
-  padding-bottom: var(--cds-spacing-04);
-  border-bottom: 1px solid var(--row-rule);
-}
-
 /* ── Designer and developer list, design notes, continued ── */
 :where(.a11y-widget-biz .a11y-undecided-q[aria-expanded="true"] > :is(.a11y-undecided-what, .a11y-undecided-kind)) {
   grid-row: 1;
@@ -19908,9 +19900,23 @@ from {
     background: none;
     box-shadow: none;
   }
-  :where(.a11y-widget-biz .a11y-chats .a11y-chats-row:hover .a11y-chats-title) {
-    color: var(--row-hover);
-  }
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz .a11y-w22 > .a11y-next > .a11y-next-desc) {
+  margin-top: 0;
+}
+:where(.a11y-widget-biz .a11y-w22 > .a11y-w22-panel) {
+  margin-top: var(--cds-spacing-06);
+}
+:where(.a11y-widget-biz .a11y-w22-row > .a11y-w22-count) {
+  margin: var(--cds-spacing-02) 0 0;
+  padding-bottom: var(--cds-spacing-04);
+  border-bottom: 1px solid var(--row-rule);
+}
+:where(.a11y-widget-biz .a11y-legal-cards :is(.a11y-legal-standard, .a11y-legal-eyebrow)) {
+  display: block;
+  text-box: trim-both cap alphabetic;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -19967,4 +19973,9 @@ from {
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section.a11y-dn > :first-child) {
     padding-top: 17.6px;
   }
+}
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz .a11y-legal-cards .a11y-legal-eyebrow + .a11y-legal-card) {
+  margin-top: 14.1px;
 }
