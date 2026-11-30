@@ -4660,7 +4660,6 @@ from {
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-picks) {
   display: flex;
-  flex-wrap: wrap;
   margin-top: var(--cds-spacing-05);
   min-width: 0;
 }
@@ -11724,6 +11723,14 @@ from {
   vertical-align: bottom;
 }
 
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sr-play > svg) {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat) {
   min-height: calc(100dvh / 0.95);
@@ -11740,14 +11747,6 @@ from {
   right: var(--cds-spacing-06);
   bottom: var(--cds-spacing-06);
   left: auto;
-}
-
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz .a11y-sr-play > svg) {
-  display: block;
-  flex: none;
-  width: 1em;
-  height: 1em;
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -13271,6 +13270,9 @@ from {
   position: relative;
   padding-inline-start: 1em;
 }
+:where(.a11y-widget-biz .a11y-barrier .a11y-barrier-picks) {
+  flex-wrap: wrap;
+}
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-audit-head .a11y-conf-cap > em) {
@@ -14478,6 +14480,46 @@ from {
   }
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > :is(.a11y-stmt-fields, .a11y-spec-grid)) {
+    grid-template-columns: calc((100% + 2 * var(--grid-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--grid-inset)) minmax(0, 1fr);
+    column-gap: var(--cds-grid-gutter);
+  }
+  :where(.a11y-widget-biz .a11y-acr .a11y-stmt-form > .a11y-stmt-fields) {
+    grid-template-columns: calc((100% + 2 * var(--grid-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--grid-inset)) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+:where(.a11y-widget-biz .a11y-ra-panel) {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+}
+@media (max-width: 1055px) {
+  :where(.a11y-widget-biz .a11y-ra-panel) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-body) {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--cds-spacing-05) var(--cds-spacing-03);
+  min-width: 0;
+}
+@media (max-width: 671px) {
+  :where(
+    .a11y-widget-biz .a11y-hist .a11y-hist-card > .a11y-hist-head,
+    .a11y-widget-biz .a11y-hist :is(.a11y-hist-year, .a11y-hist-date, .a11y-hist-times, .a11y-hist-note, .a11y-hist-fact-label)
+  ) {
+    letter-spacing: 0.01em;
+  }
+}
+:where(.a11y-widget-biz .a11y-acr .a11y-stmt-text) {
+  white-space: pre-wrap;
+  line-height: 1.25;
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-new[type="button"]:has(+ .a11y-chats-new)) {
   margin-inline-end: var(--cds-spacing-03);
@@ -14560,46 +14602,6 @@ from {
 }
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-new) {
   white-space: nowrap;
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form > :is(.a11y-stmt-fields, .a11y-spec-grid)) {
-    grid-template-columns: calc((100% + 2 * var(--grid-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--grid-inset)) minmax(0, 1fr);
-    column-gap: var(--cds-grid-gutter);
-  }
-  :where(.a11y-widget-biz .a11y-acr .a11y-stmt-form > .a11y-stmt-fields) {
-    grid-template-columns: calc((100% + 2 * var(--grid-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--grid-inset)) minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-:where(.a11y-widget-biz .a11y-ra-panel) {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
-}
-@media (max-width: 1055px) {
-  :where(.a11y-widget-biz .a11y-ra-panel) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-:where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-body) {
-  display: flex;
-  flex-flow: row wrap;
-  align-items: center;
-  gap: var(--cds-spacing-05) var(--cds-spacing-03);
-  min-width: 0;
-}
-@media (max-width: 671px) {
-  :where(
-    .a11y-widget-biz .a11y-hist .a11y-hist-card > .a11y-hist-head,
-    .a11y-widget-biz .a11y-hist :is(.a11y-hist-year, .a11y-hist-date, .a11y-hist-times, .a11y-hist-note, .a11y-hist-fact-label)
-  ) {
-    letter-spacing: 0.01em;
-  }
-}
-:where(.a11y-widget-biz .a11y-acr .a11y-stmt-text) {
-  white-space: pre-wrap;
-  line-height: 1.25;
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -19058,6 +19060,11 @@ from {
   }
 }
 
+/* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q) {
+  padding-top: var(--cds-spacing-01);
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-new) {
   width: auto;
@@ -19183,9 +19190,6 @@ from {
 }
 
 /* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q) {
-  padding-top: var(--cds-spacing-01);
-}
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table) {
   margin-top: calc(var(--cds-spacing-05) - var(--cds-spacing-01));
 }
@@ -19321,6 +19325,15 @@ from {
     letter-spacing: 0;
   }
 }
+@media (min-width: 1440px) {
+  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > :not(.a11y-chat-who)) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > .a11y-barrier-small) {
+    grid-column: 1;
+  }
+}
 
 /* ── Score summary, continued ── */
 @media (min-width: 1056px) and (max-width: 1439px) {
@@ -19340,5 +19353,14 @@ from {
 @media (min-width: 1056px) and (max-width: 1439px) {
   :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > .a11y-chat-who) {
     margin-bottom: var(--cds-spacing-03);
+  }
+}
+@media (min-width: 1440px) {
+  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > .a11y-chat-who) {
+    grid-row: 1;
+  }
+  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > .a11y-barrier-small) {
+    grid-row: 2 / span 4;
+    margin-top: var(--cds-spacing-03);
   }
 }
