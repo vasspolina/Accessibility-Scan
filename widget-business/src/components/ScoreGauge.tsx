@@ -581,7 +581,10 @@ export function ScoreGauge({
             one line apart. Side by side where there is room. The warning
             is a status, so it waits its turn to be read. */}
         <div className="a11y-sum-plains">
-          <section className="a11y-sum-plain" aria-labelledby={countsId}>
+          {/* Its words in the serif, the warning's in the sans (user's
+              instruction, 29 Nov 2026, "make this text serif and keep
+              worning text sans"). */}
+          <section className="a11y-sum-plain a11y-sum-counts" aria-labelledby={countsId}>
             <h3 className="a11y-sum-plain-title" id={countsId}>{t("How the score works")}</h3>
             {SCORE_POINTS.map((point) => (
               <p key={point} className="a11y-sum-plain-text">{t(point)}</p>
