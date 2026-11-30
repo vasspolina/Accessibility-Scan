@@ -107,6 +107,10 @@ Comments in the backend and the components record what was measured and why a va
 
 > **Restyled (user's instruction, 15 Oct 2026).** `global.css` was stripped to functional rules, then rebuilt as big plain ink-on-paper type in a tight block, with a marker highlight (orange, blue or green, yellow and pink end caps) laid over key phrases (severity words, rule ids, levels, status marks). **Highlights carry black text in both themes and every fill measures 7:1 or better**; this is the one place colour is allowed, so the black-and-white rule below still holds everywhere else. The per-section hung-gutter layout, round chat window and Hochuli chat typesetting below describe the previous design and are not currently in force.
 
+## No hover on touch screens (user's instruction, 29 Nov 2026, "No hover on touch")
+- **Every hover style stands inside `@media (hover: hover)`**, so a phone or tablet never shows a hover fill, edge or colour, and a tapped row or button does not stay lit. Where a selector also matches without a pointer over it (`:is(:hover, :focus-visible)`, `[aria-current]`, an open row), that part stays outside the query, so keyboard focus and current states are unchanged; `:not(:hover)` is not counted as hover. A new `:hover` rule goes inside the query (or a `… and (hover: hover)` one). Not checked on a real touch device.
+- **The opening cards' questions are Serrif Light at 16px** (same day, "make font serriff and smaller"), +0.01em on 1.25; they were Jokker at 22px. Checked at 1440px in `?fixture=chat`.
+
 ## The spread words and stacked numbers: deleted (user's instruction, 20 Nov 2026)
 - **The decorative layer is gone** ("delete, this is a design slop"): no word spread letter by letter along the top or the foot (`PosterMark` is removed), no section number stacked digit under digit, no spaced-capital section titles. Section titles are sentence case again, and the report's host · date line is back in the rail's footer (`SideNav` `meta`). Do not bring back a decorative spread word, a vertical counter or tracked capitals without the user asking.
 
