@@ -17331,6 +17331,11 @@ from {
   font-variation-settings: "wght" 300;
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
+  font-variation-settings: "wght" 300;
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box) {
   border-color: #8e8e93;
@@ -17340,11 +17345,6 @@ from {
 }
 :where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box textarea) {
   color: #fff;
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
-  font-variation-settings: "wght" 300;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -18324,6 +18324,9 @@ from {
   margin: 0;
   justify-content: center;
   text-align: center;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-new.a11y-chats-barrier[type="button"]) {
   --paper: #ffff57;
@@ -18358,6 +18361,11 @@ from {
   line-clamp: 2;
   white-space: normal;
   overflow-wrap: break-word;
+}
+@media (max-width: 1055px) {
+  :where(.a11y-widget-biz .a11y-chats:not([data-open]) > .a11y-chats-body) {
+    display: none;
+  }
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
