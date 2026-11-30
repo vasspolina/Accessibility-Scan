@@ -8377,6 +8377,25 @@ from {
   letter-spacing: inherit;
 }
 
+/* ── Screen reader simulation and vision, continued ── */
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-log) {
+  container: a11y-srlog / inline-size;
+  margin: var(--cds-spacing-08) 0 0;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-sr .a11y-sr-log) {
+    margin-top: var(--cds-spacing-06);
+  }
+}
+:where(.a11y-widget-biz .a11y-sr .a11y-sr-note) {
+  margin: var(--cds-spacing-05) 0 0;
+  color: var(--ink);
+  font-size: var(--fs-16);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-align: left;
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt .a11y-prompt-ask) {
   margin-top: var(--cds-spacing-02);
@@ -8425,25 +8444,6 @@ from {
   :where(.a11y-widget-biz .a11y-prompts .a11y-prompt:has(> .a11y-prompt-q:enabled):is(:hover) > .a11y-prompt-wcag) {
     translate: none;
   }
-}
-
-/* ── Screen reader simulation and vision, continued ── */
-:where(.a11y-widget-biz .a11y-sr .a11y-sr-log) {
-  container: a11y-srlog / inline-size;
-  margin: var(--cds-spacing-08) 0 0;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-sr .a11y-sr-log) {
-    margin-top: var(--cds-spacing-06);
-  }
-}
-:where(.a11y-widget-biz .a11y-sr .a11y-sr-note) {
-  margin: var(--cds-spacing-05) 0 0;
-  color: var(--ink);
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
-  line-height: 1.1;
-  text-align: left;
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -15381,8 +15381,8 @@ from {
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-you) {
-    margin-bottom: 65px;
-    margin-top: 65px;
+    margin-bottom: 32px;
+    margin-top: 32px;
   }
 }
 :where(.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-you + *) {
@@ -18496,4 +18496,16 @@ from {
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-check > div + div) {
   margin-top: 0;
+}
+:where(.a11y-widget-biz .a11y-chat-when) {
+  align-self: stretch;
+  margin: 0 0 var(--cds-spacing-05);
+  font-size: var(--fs-16);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--prompt-line);
+  font-variant-numeric: proportional-nums;
+}
+:where(.a11y-widget-biz .a11y-chat-when-day) {
+  color: var(--ink);
 }
