@@ -2975,3 +2975,20 @@ main.wrap > form.signup { padding-bottom: 84px; }
 }
 @media (max-width: 671px) { .band .band__why { font-size: 16px; margin-top: var(--s05); } }
 @media (forced-colors: active) { .band .band__why a::after { background: LinkText; forced-color-adjust: none; } }
+
+/* The scanner chat in two columns (user's instruction, 30 Nov 2026, "make
+   two columns", on the home page's chat): on the page's halves under the
+   hairline, the caption and the green statement at the left, the
+   question cards, the conversation and the box at the right. The cards
+   stand one under another there, each as tall as its question and the
+   room kept for Ask this. One column under 1056px, as before. */
+@media (min-width: 1056px) {
+  .chat {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter); align-items: start;
+  }
+  .chat > * { grid-column: 2; }
+  .chat > .chat__label { grid-column: 1; grid-row: 1 / span 4; margin-bottom: 0; }
+  .chat > .chat__prompts { grid-template-columns: minmax(0, 1fr); }
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 0; gap: var(--s05); }
+}
