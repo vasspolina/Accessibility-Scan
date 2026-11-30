@@ -3026,8 +3026,8 @@ main.wrap > form.signup { padding-bottom: 84px; }
 main.wrap > .title.title--lede .lede-field {
   display: flex; flex-wrap: wrap; align-items: flex-start;
   column-gap: 0.22em; row-gap: 1.2em;
-  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 500;
-  font-variation-settings: "wght" 500, "slnt" 0;
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400;
+  font-variation-settings: "wght" 400, "slnt" 0;
   font-size: clamp(30px, 4.8vw, 84px); line-height: 1; letter-spacing: 0;
 }
 main.wrap > .title.title--lede .lede-col {
