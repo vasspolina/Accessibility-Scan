@@ -1867,20 +1867,6 @@ from {
   letter-spacing: 0.01em;
 }
 
-/* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-code) {
-  color: var(--word-blue);
-}
-:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-content) {
-  color: var(--word-green);
-}
-:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-design) {
-  color: var(--word-purple);
-}
-:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-document) {
-  color: var(--word-ochre);
-}
-
 /* ── Findings and the opened finding, continued ── */
 :where(
   .a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > * > :is(.a11y-fd-points, ul:not(.a11y-occurrence-list))[class] > li,
@@ -1981,6 +1967,20 @@ from {
 }
 :where(.a11y-widget-biz .a11y-undecided-answer > .a11y-fd-meta > span)::after {
   content: none;
+}
+
+/* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-code) {
+  color: var(--word-blue);
+}
+:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-content) {
+  color: var(--word-green);
+}
+:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-design) {
+  color: var(--word-purple);
+}
+:where(.a11y-widget-biz .a11y-undecided-kind.a11y-kind-document) {
+  color: var(--word-ochre);
 }
 
 /* ── Screen reader simulation and vision, continued ── */
@@ -3121,19 +3121,21 @@ from {
   }
 }
 :where(.a11y-widget-biz .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q[aria-expanded="true"])::before {
-  inset: calc(var(--cds-spacing-05) + 19.2px + var(--cds-spacing-03) + (1.1em - 32px) / 2) 0 auto auto;
   margin: 0;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q[aria-expanded="true"])::before {
-    inset: calc(var(--cds-spacing-05) + 19.2px + var(--cds-spacing-03) + (1.1em - 24px) / 2) 0 auto auto;
-  }
 }
 :where(
   .a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q[aria-expanded="false"],
   .a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q[aria-expanded="false"]
 )::before {
   top: calc(var(--cds-spacing-03) - 3px);
+}
+:where(.a11y-widget-biz .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q[aria-expanded="true"])::before {
+  inset: calc(var(--cds-spacing-05) + (1.1em - 32px) / 2) 0 auto auto;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q[aria-expanded="true"])::before {
+    inset: calc(var(--cds-spacing-05) + (1.1em - 24px) / 2) 0 auto auto;
+  }
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -14239,9 +14241,6 @@ from {
 }
 
 /* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz .a11y-undecided-q[aria-expanded="true"] > :is(.a11y-undecided-what, .a11y-undecided-kind)) {
-  grid-row: 2;
-}
 :where(.a11y-widget-biz .a11y-dn-caret[data-open]) {
   border-bottom: 1px solid var(--row-rule);
   transition: background-color 0.15s ease;
@@ -14293,14 +14292,12 @@ from {
 }
 :where(.a11y-widget-biz .a11y-undecided-q[aria-expanded="true"] > .a11y-undecided-facts) {
   display: block;
-  order: -1;
   grid-column: 1 / -1;
   color: var(--prompt-line);
   font-size: var(--fs-16);
   letter-spacing: 0.01em;
   line-height: 1.2;
   text-align: left;
-  grid-row: 1;
 }
 :where(.a11y-widget-biz .a11y-undecided-cell > .a11y-undecided-answer[hidden]) {
   display: none;
@@ -15950,13 +15947,6 @@ from {
   margin: 0;
 }
 
-/* ── Designer and developer list, design notes, continued ── */
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-undecided-cell > .a11y-undecided-answer) {
-    grid-template-columns: calc((100% + 2 * var(--drawer-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--drawer-inset)) minmax(0, 1fr);
-  }
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz :is(.a11y-form-rows, form.a11y-manual-form) > * > :not(:is(.a11y-form-label, .a11y-input-label, .a11y-select2-label, .a11y-textarea-label))) {
   min-width: 0;
@@ -16050,6 +16040,13 @@ from {
   color: #6f6f6f;
   font-size: 16px;
   letter-spacing: 0.01em;
+}
+
+/* ── Designer and developer list, design notes, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-undecided-cell > .a11y-undecided-answer) {
+    grid-template-columns: calc((100% + 2 * var(--drawer-inset) - var(--cds-grid-gutter)) * 5 / 12 - var(--drawer-inset)) minmax(0, 1fr);
+  }
 }
 
 /* ── Score summary, continued ── */
@@ -17980,11 +17977,6 @@ from {
   }
 }
 
-/* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q) {
-  border-bottom: 0;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
   flex: 1;
@@ -18058,6 +18050,9 @@ from {
 }
 
 /* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell > .a11y-undecided-q) {
+  border-bottom: 0;
+}
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell) {
   margin: 0;
 }
@@ -18781,6 +18776,14 @@ from {
   border-bottom: 1px solid var(--row-rule);
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+:where(
+  .a11y-widget-biz .a11y-stmt-form .a11y-stmt-toggle:last-child,
+  .a11y-widget-biz .a11y-stmt-form > :last-child .a11y-stmt-toggle
+) {
+  border-bottom: 0;
+}
+
 /* ── Designer and developer list, design notes, continued ── */
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q) {
   padding-top: var(--cds-spacing-01);
@@ -18790,14 +18793,6 @@ from {
   .a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q
 ) {
   padding-block: var(--cds-spacing-03);
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-:where(
-  .a11y-widget-biz .a11y-stmt-form .a11y-stmt-toggle:last-child,
-  .a11y-widget-biz .a11y-stmt-form > :last-child .a11y-stmt-toggle
-) {
-  border-bottom: 0;
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -19116,14 +19111,14 @@ from {
   gap: var(--cds-spacing-04);
 }
 
-/* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table) {
-  margin-top: var(--cds-spacing-03);
-}
-
 /* ── Screen reader simulation and vision, continued ── */
 :where(.a11y-widget-biz .a11y-sim-controls) {
   gap: var(--cds-spacing-04);
+}
+
+/* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table) {
+  margin-top: var(--cds-spacing-03);
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -19853,4 +19848,14 @@ from {
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section:has(> .a11y-findings-table) > :first-child) {
     padding-top: calc(var(--cds-spacing-05) + 7px);
   }
+}
+
+/* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz .a11y-undecided-q[aria-expanded="true"] > :is(.a11y-undecided-what, .a11y-undecided-kind)) {
+  grid-row: 1;
+}
+:where(.a11y-widget-biz .a11y-undecided-q[aria-expanded="true"] > .a11y-undecided-facts) {
+  order: 0;
+  grid-row: 2;
+  margin-top: var(--cds-spacing-02);
 }
