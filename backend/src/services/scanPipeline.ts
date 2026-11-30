@@ -520,7 +520,7 @@ export async function scanUrlToReport(
   deterministic.push(...evaluateTiming(renderResult.domSignals));
   deterministic.push(...evaluateKeyboardNav(renderResult.keyboardNav));
   deterministic.push(...evaluateComponents(renderResult.domSignals));
-  deterministic.push(...evaluateDialogs(renderResult.domSignals.dialogs, renderResult.dialogKeyboard));
+  deterministic.push(...evaluateDialogs(renderResult.domSignals.dialogs, renderResult.dialogKeyboard, renderResult.dialogOpeners ?? []));
   deterministic.push(
     ...evaluateForcedColors(renderResult.keyboardNav.stops, renderResult.userPreferences)
   );
