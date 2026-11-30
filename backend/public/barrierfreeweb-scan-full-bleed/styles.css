@@ -3015,28 +3015,20 @@ main.wrap > form.signup { padding-bottom: 84px; }
   .chat__turn:nth-child(even) .chat__text, .chat__thinking { font-size: 16px; line-height: 1.3; letter-spacing: 0; }
 }
 
-/* The opening title is set as staggered columns of words (user's
-   instructions, 30 Nov 2026, "i need the website opening to be typeset
-   like that", then "design it like this", on a poster that repeats one
-   phrase row under row, each group of words a column, the columns
-   dropped or raised against each other so the rows step). app.js keeps
-   the sentence once for screen readers (.sr-only) and draws the field
-   aria-hidden: one .lede-col per group of words, each the group repeated
-   (seven times, five on a phone), lifted or dropped by its --o of a
-   line. The columns wrap into a second band where the row is too wide.
-   Jokker wght 100 as before, on the yellow band. */
+/* The opening title is set as staggered groups of words (user's
+   instructions, 30 Nov 2026, "design it like this", on a poster whose
+   groups of words are raised or dropped against each other, then "do
+   not repet text"): the sentence once, app.js wrapping each group of
+   words in a .lede-col moved by its --o of a line; the heading's text is
+   unchanged. The groups wrap onto further lines, row-gap keeping a
+   dropped group clear of the line under it. Jokker wght 100 as before,
+   on the yellow band. */
 main.wrap > .title.title--lede .lede-field {
   display: flex; flex-wrap: wrap; align-items: flex-start;
-  column-gap: 0.28em; row-gap: 1.6em;
-  font-size: clamp(16px, 2.75vw, 48px); line-height: 1.12;
-  white-space: nowrap;
+  column-gap: 0.28em; row-gap: 0.7em;
+  font-size: clamp(28px, 5.6vw, 96px); line-height: 1.05;
 }
 main.wrap > .title.title--lede .lede-col {
-  display: flex; flex-direction: column;
-  transform: translateY(calc(var(--o, 0) * 1.12em));
-}
-main.wrap > .title.title--lede .lede-col > span:nth-child(n + 8) { display: none; }
-@media (max-width: 671px) {
-  main.wrap > .title.title--lede .lede-field { font-size: 22px; row-gap: 1.4em; }
-  main.wrap > .title.title--lede .lede-col > span:nth-child(n + 6) { display: none; }
+  white-space: nowrap;
+  transform: translateY(calc(var(--o, 0) * 1.05em));
 }
