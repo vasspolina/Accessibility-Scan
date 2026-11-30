@@ -655,7 +655,9 @@ export function FindingDetails({
         <p className="a11y-fd-meta">
           {findingFacts(findings, asNotes)
             .map((item) => (
-              <span key={item}>{item}</span>
+              <span key={item} className={item === fixKindForFinding(findings[0]).label ? "a11y-fact-tag" : undefined}>
+                {item}
+              </span>
             ))}
         </p>
       )}
@@ -1037,8 +1039,12 @@ export function findingRow(
           28 Nov 2026, "typeset this like this"). */}
       {facts.length > 0 && (
         <span className="a11y-finding-facts">
+          {/* The fix kind is set as a tag (user's instruction, 30 Nov
+              2026, "wrapp as tag"). */}
           {facts.map((item) => (
-            <span key={item}>{item}</span>
+            <span key={item} className={item === fixKindForFinding(rep).label ? "a11y-fact-tag" : undefined}>
+              {item}
+            </span>
           ))}
         </span>
       )}
