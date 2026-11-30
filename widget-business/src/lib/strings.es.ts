@@ -1038,7 +1038,7 @@ export const STRINGS_ES: Record<string, string> = {
   "Type what to correct.": "Escriba qué hay que corregir.",
   "Yes, write it": "Sí, escríbalo",
   "You use": "Usa",
-  "No address": "Sin dirección",
+  "Not given": "No indicada",
   "What happened": "Qué pasó",
   "Your correction": "Su corrección",
   "Your report is written again.": "Su informe se ha escrito de nuevo.",

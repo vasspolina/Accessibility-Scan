@@ -1089,7 +1089,7 @@ export const CHROME_KEYS: string[] = [
   "Type what to correct.",
   "Yes, write it",
   "You use",
-  "No address",
+  "Not given",
   "What happened",
   "Your correction",
   "Your report is written again.",
