@@ -19475,3 +19475,35 @@ from {
 :where(.a11y-widget-biz :is(.a11y-finding-facts, .a11y-fd-meta) > .a11y-fact-tag:first-child) {
   margin-inline-start: 0;
 }
+
+/* ── Chat, conversations and Report a barrier, continued ── */
+/* The assistant's reply is one typeset column in the regular face (user's
+   instruction, 30 Nov 2026, "typeset, use regular font"): no columns at any
+   width, every paragraph on one left edge, a list's dash standing on that
+   edge with its words one em in, and Copy, Try again and the other buttons
+   under the reply in Jokker Regular at the reply's size, not Serrif. */
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text) {
+  columns: auto;
+}
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text ul) {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text ul > li) {
+  position: relative;
+  margin-inline-start: 0;
+  padding-inline-start: 1em;
+  text-indent: 0;
+}
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text ul > li)::before {
+  position: absolute;
+  left: 0;
+  margin: 0;
+}
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text :is(.a11y-chat-actions, .a11y-chat-confirm, .a11y-chat-copy-bar) :is(button, .a11y-btn)) {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  font-feature-settings: inherit;
+  letter-spacing: 0.01em;
+}
