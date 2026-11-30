@@ -58,7 +58,7 @@ async function scanFixture(name: string): Promise<AccessibilityFinding[]> {
   );
   findings.push(...evaluateKeyboardNav(r.keyboardNav));
   findings.push(...evaluateComponents(r.domSignals));
-  findings.push(...evaluateDialogs(r.domSignals.dialogs, r.dialogKeyboard));
+  findings.push(...evaluateDialogs(r.domSignals.dialogs, r.dialogKeyboard, r.dialogOpeners ?? []));
   findings.push(...evaluateForcedColors(r.keyboardNav.stops, r.userPreferences));
   findings.push(...evaluateReadingOrder(r.readingOrder));
   findings.push(...evaluateMobile(r.mobileSignals));
@@ -354,6 +354,32 @@ describe("the dialog keyboard probe", () => {
     // which is legal HTML and an invalid CSS identifier, so it has to arrive
     // escaped or nothing downstream can resolve it.
     expect(trap!.selector).toContain("\\");
+  }, 180_000);
+
+  it("does not call a banner a trap when its own decline button closes it", async () => {
+    const findings = await scanFixture("qa-dialog-exit.html");
+    const ids = findings.map((f) => f.ruleId);
+    expect(ids).not.toContain("dialog-keyboard-trap");
+    const noEscape = findings.find((f) => f.ruleId === "dialog-no-escape");
+    expect(noEscape?.description).toContain("I decline");
+    // The decline button sits one level above the text and "I accept".
+    expect(ids).not.toContain("dark-consent-no-reject");
+  }, 180_000);
+
+  it("opens dialogs built on demand and reports what they get wrong", async () => {
+    const findings = await scanFixture("qa-dialog-opener.html");
+    const name = findings.find(
+      (f) => f.ruleId === "dialog-missing-name" && f.selector === "#account-dialog"
+    );
+    expect(name?.description).toContain('"account-title"');
+    expect(
+      findings.find((f) => f.ruleId === "dialog-focus-lost-on-close" && f.selector === "#account-dialog")
+    ).toBeDefined();
+    expect(
+      findings
+        .filter((f) => (f.ruleId ?? "").startsWith("dialog-") && f.selector === "#signin-dialog")
+        .map((f) => f.ruleId)
+    ).toEqual([]);
   }, 180_000);
 });
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { evaluateDialogs } from "../src/services/dialog/analyzeDialogs.js";
-import type { DialogKeyboardResult, DomSignals } from "../src/services/render/renderPage.js";
+import type { DialogKeyboardResult, DialogOpenerResult, DomSignals } from "../src/services/render/renderPage.js";
 
 type Dialog = DomSignals["dialogs"][number];
 
@@ -174,5 +174,76 @@ describe("evaluateDialogs: dialogs that were never on screen", () => {
   it("falls back to the first when none were visible", () => {
     const findings = evaluateDialogs([hidden({ selector: "#only-one", hasAccessibleName: false })]);
     expect(findings.find((x) => x.ruleId === "dialog-missing-name")!.selector).toBe("#only-one");
+  });
+});
+
+describe("a pop-up whose own button closes it from the keyboard", () => {
+  const base: DialogKeyboardResult = {
+    selector: "#cookie",
+    role: "dialog",
+    focusMovedIn: true,
+    closedByEscape: false,
+    focusEscapes: true,
+    focusLostAfterClose: false,
+    keyboardExit: "Cookies weigeren",
+  };
+
+  it("is not a keyboard trap, though Escape fails and Tab cycles inside it", () => {
+    // accessibility.nl: Tab stayed in the banner and Escape did nothing, but
+    // "Cookies weigeren" closed it with Enter. That is a way out.
+    const findings = evaluateDialogs([], [base]);
+    expect(findings.map((f) => f.ruleId)).toEqual(["dialog-no-escape"]);
+    expect(findings[0].description).toContain("Cookies weigeren");
+  });
+
+  it("still reports focus lost after that button closed it", () => {
+    const ids = evaluateDialogs([], [{ ...base, focusLostAfterClose: true }]).map((f) => f.ruleId);
+    expect(ids).toContain("dialog-focus-lost-on-close");
+    expect(ids).not.toContain("dialog-keyboard-trap");
+  });
+});
+
+describe("dialogs the scan opened from their controls", () => {
+  const opened: DialogOpenerResult = {
+    openerSelector: "#create",
+    openerText: "Create account",
+    dialogSelector: "#modal",
+    name: "Create account",
+    brokenLabelledBy: [],
+    focusMovedIn: true,
+    closedByEscape: true,
+    focusAfterClose: "opener",
+  };
+  const ids = (r: DialogOpenerResult) => evaluateDialogs([], [], [r]).map((f) => f.ruleId);
+
+  it("says nothing about one that is named, takes focus and gives it back", () => {
+    expect(ids(opened)).toEqual([]);
+  });
+
+  it("names a dialog whose aria-labelledby points at a missing id", () => {
+    const f = evaluateDialogs([], [], [{ ...opened, name: "", brokenLabelledBy: ["modal-title"] }]);
+    expect(f.map((x) => x.ruleId)).toEqual(["dialog-missing-name"]);
+    expect(f[0].description).toContain('"modal-title"');
+    expect(f[0].description).toContain("Create account");
+    expect(f[0].wcagCriterion).toBe("4.1.2");
+  });
+
+  it("reports focus that falls to the page on close, against 2.4.3", () => {
+    const f = evaluateDialogs([], [], [{ ...opened, focusAfterClose: "body" }]);
+    expect(f.map((x) => x.ruleId)).toEqual(["dialog-focus-lost-on-close"]);
+    expect(f[0].wcagCriterion).toBe("2.4.3");
+  });
+
+  it("leaves focus that went somewhere other than the body alone", () => {
+    expect(ids({ ...opened, focusAfterClose: "elsewhere" })).toEqual([]);
+  });
+
+  it("does not repeat a name finding the load-time rule already makes", () => {
+    const found = evaluateDialogs(
+      [dialog({ selector: "#modal", hasAccessibleName: false, visible: false })],
+      [],
+      [{ ...opened, name: "" }]
+    ).filter((f) => f.ruleId === "dialog-missing-name");
+    expect(found).toHaveLength(1);
   });
 });
