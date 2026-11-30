@@ -3206,9 +3206,25 @@ from {
   position: absolute;
   left: 0;
   inset-inline-start: 0;
-  top: 0.65em;
-  transform: translateY(-50%);
+  top: 0;
+  transform: none;
   margin: 0;
+  display: block;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: start;
 }
 
 /* ── Score summary, continued ── */
@@ -19560,6 +19576,6 @@ from {
 :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text ol:not(.a11y-chat-plan) > li) {
   position: relative;
   margin-inline-start: 0;
-  padding-inline-start: 2.4em;
+  padding-inline-start: 2em;
   text-indent: 0;
 }
