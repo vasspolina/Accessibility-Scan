@@ -1,31 +1,3 @@
-/* BarrierFreeWeb, set in the Accessible Scan's design (user's instruction,
-   25 Nov 2026: "copy this and use accessible scan design to design this
-   website"). The pages, the copy and app.js are the studio site's in
-   ../barrierfreeweb/, copied as they were; only this file is new. Every
-   value below is taken from the scan widget's own stylesheet
-   (widget-business/src/styles/global.css) as it stood that day:
-
-   - One face, PP Telegraf Ultralight (200), for everything; PP Lettra Mono
-     Ultralight for the centred callouts, the cards' words and the small
-     keys, as the scan sets "New scan", "Your score" and its opening cards.
-     No bold, no italic, no synthesis.
-   - Sizes 18, 24 and 32px only, each with its tracking and leading:
-     18px +0.025em 1.2, 24px +0.015em 1.15, 32px +0.01em 1.1. The prose is
-     32px, 24px on a phone (under 672px).
-   - The colours: blue #2848c8 and green #486048 with white words
-     (7.4:1, 6.9:1), red #f03c38 with black words (5.4:1), black; the grey
-     paper #dcdbd5, the cream tile #f4efe2, the pills' grey #e6e6e6 and the
-     pale yellow hover #fff5c2, each with black words. Callout titles in
-     #2848c8 (7.4:1 on white), #7d95ff on black.
-   - Every button a grey pill (999px, 34px tall, 18px words); the main
-     action and the chosen one solid; hover the pale yellow; disabled
-     dashed. A disclosure is a full-width bar with the solid caret, opened
-     a 28px-cornered panel with white cards inside.
-   - Sections open on a 1px ink rule with the title 8px under it.
-   - One scale of spacing steps for every margin, padding and gap.
-   - Focus is a 2px green line inside the edge (#198038; #6fdc8c in dark),
-     white on the blue, green and black grounds. */
-
 @font-face {
   font-family: "Jokker";
   src: url("../fonts/JokkerVF-TRIAL.woff2") format("woff2-variations"), url("../fonts/JokkerVF-TRIAL.woff2") format("woff2");
@@ -36,13 +8,13 @@
   --ink: #000; --paper: #fff;
   --blue: #2848c8; --green: #486048; --red: #f03c38; --black: #000;
   --on-blue: #fff; --on-green: #fff; --on-red: #000; --on-black: #fff;
-  --grey-paper: #dcdbd5;       /* the scan form's panel, kept light in dark */
-  --field: #fff;               /* a white field on the grey panel (user's instruction, 25 Nov 2026, "make this white forms"; was #e6e6e6) */
+  --grey-paper: #dcdbd5;
+  --field: #fff;
   --tile: #f4efe2; --tile-ink: #000;
   --bubble: #e6e6e6; --bubble-ink: #000; --bubble-pill: #fff;
   --hover: #fff5c2; --hover-ink: #000;
   --solid: #000; --solid-ink: #fff;
-  --edge: #8e8e93;             /* the chat box's edge, 3.3:1 on white */
+  --edge: #8e8e93;
   --callout: #2848c8;
   --focus: #198038;
   --r-panel: 6px; --r-card: 6px;
@@ -78,7 +50,6 @@
   }
 }
 
-/* ---------- Type ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -113,11 +84,9 @@ main:focus { outline: none; }
 }
 .skip:focus { transform: none; }
 
-/* ---------- The page ---------- */
 .wrap { max-width: 1312px; margin-inline: auto; padding-inline: var(--s07); }
 main.wrap { padding-top: var(--s10); }
 
-/* ---------- Pills: one shape for every button ---------- */
 .nav a, .toc a, .plates__btn, .theme, .btn, .signup__btn, .chat__send, .request__link {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s03);
   min-height: 34px; padding: var(--s02) var(--s04);
@@ -134,7 +103,7 @@ main.wrap { padding-top: var(--s10); }
 :is(.plates__btn, .theme, .signup__btn, .chat__send, .chat__prompt):disabled {
   border: 1px dashed var(--ink); background: transparent; color: var(--ink); cursor: default;
 }
-/* The arrow after a button's words is the scan's icon set's, drawn as a mask. */
+
 .signup__arrow { display: none; }
 .signup__btn::after, .plates__btn::before, .news__btn::before {
   content: ""; display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
@@ -142,7 +111,6 @@ main.wrap { padding-top: var(--s10); }
 }
 .request__row .signup__btn::after, .request__send .signup__btn::after, .request__mail::after { content: none; }
 
-/* ---------- Header: the brand, the crumb, the pages as pills ---------- */
 .top {
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--s05);
   padding-block: var(--s06);
@@ -150,7 +118,7 @@ main.wrap { padding-top: var(--s10); }
 .brand {
   display: inline-block; justify-self: start;
   font-size: 24px; line-height: 1.15; letter-spacing: 0.015em; text-decoration: none;
-  /* The wordmark: Jokker Heavy Italic, the variable file's own slant axis at its end (-16). */
+
   font-family: "Jokker", sans-serif; font-weight: 900; font-variation-settings: "slnt" -16;
   letter-spacing: -0.01em;
 }
@@ -161,27 +129,20 @@ main.wrap { padding-top: var(--s10); }
 .nav { justify-self: end; }
 .nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s02); margin: 0; padding: 0; list-style: none; }
 
-/* ---------- The page's title: a centred callout, as "New scan" ---------- */
 .title, .title h1 {
   font-family: var(--mono); font-size: 32px; line-height: 1.15; letter-spacing: 0;
   text-align: center; color: var(--callout);
 }
 .title { max-width: 30ch; margin: 0 auto var(--s10); text-wrap: balance; }
 .title__sub { margin-top: var(--s05); color: var(--ink); font-size: 24px; }
-/* The home page's lede at a display size (user's instructions, 25 Nov 2026;
-   the same
-   day, "make text blue and no black background"): the page's blue Lettra
-   callout on the paper, Ultralight at 56px, 1.15, no tracking, centred
-   across the column's width; #2848c8 on white 7.4:1, #7d95ff on black.
-   No panel. The phone takes 32px. */
+
 .title--lede { max-width: none; margin: 0 0 var(--s10); font-size: 48px; line-height: 1.15; }
 @media (max-width: 671px) {
   .title.title--lede { font-size: 32px; }
 }
 
-/* ---------- The request form: the scan form's grey panel ---------- */
 .signup, .request {
-  /* The panel stays light in dark, so its pills keep the light theme's. */
+
   --ink: #000; --focus: #198038; --solid: #000; --solid-ink: #fff;
   display: grid; gap: var(--s05);
   margin: 0 0 var(--s10); padding: var(--s09) var(--s10);
@@ -200,16 +161,7 @@ main.wrap { padding-top: var(--s10); }
 }
 .signup__input:focus-visible { outline: none; }
 .signup__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-/* The home page's request form as one outlined row (user's instructions,
-   25 Nov 2026, "delete background on form as well", then a row of two outlined
-   fields and an outlined Send request): no grey ground, the page's own paper and words in both
-   themes. Email, Your request and Send request side by side, 8px apart,
-   centred in at most 980px; each 56px tall, 12px corners, a 1px edge in
-   the chat box's #8e8e93 (3.3:1 on white, 6.2:1 on black), no fill. Each
-   field's label stays visible, at its left on the field's line at 18px,
-   the typed words after it. Send request is the same outline with the
-   arrow; hover the pale yellow. One column on a phone. form.signup
-   out-ranks the shared .signup rules and their phone padding. */
+
 form.signup {
   --ink: inherit; --focus: inherit; --solid: inherit; --solid-ink: inherit;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: var(--s03); align-items: stretch;
@@ -235,7 +187,6 @@ form.signup > .signup__btn:hover { border-color: var(--hover); background: var(-
   min-height: 56px; padding: 0 var(--s06); font-size: 24px; letter-spacing: 0.015em;
 }
 
-/* The questions that follow, in the same panel. */
 .request { justify-items: center; text-align: center; }
 .request[hidden] { display: none; }
 .request__note, .request__status { font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; }
@@ -266,7 +217,6 @@ form.signup > .signup__btn:hover { border-color: var(--hover); background: var(-
 }
 .request__consent input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* ---------- The statements: cards in the palette's colours, in turn ---------- */
 .plates { margin: 0 0 var(--s10); }
 .plates__track {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: pointer;
@@ -284,13 +234,7 @@ form.signup > .signup__btn:hover { border-color: var(--hover); background: var(-
 .plate:nth-child(4n + 3) { background: var(--red); --on: var(--on-red); }
 .plate:nth-child(4n + 4) { background: var(--black); --on: var(--on-black); }
 .plate p { max-width: 24ch; font-family: var(--mono); font-size: 32px; line-height: 1.15; letter-spacing: 0; text-align: center; text-wrap: balance; }
-/* The statements full screen, like cards (user's instruction, 25 Nov 2026,
-   "make this slide full screen like cards", on the red "Accessibility is a
-   human right." slide): the track breaks out of the 1312px column to the
-   window's width less 8px each side, so the 28px corners still read as a
-   card, and each slide is the window's height less the arrows' bar
-   (104px: their 16px gap, 34px and air). The body clips sideways so the
-   breakout never scrolls the page. */
+
 body { overflow-x: clip; }
 .plates .plates__track { width: calc(100vw - 2 * var(--s03)); margin-left: calc(50% - 50vw + var(--s03)); }
 .plates .plate { min-height: calc(100svh - 104px); }
@@ -300,7 +244,6 @@ body { overflow-x: clip; }
 .plates__btn[data-prev]::before { -webkit-mask-image: var(--arrow-left); mask-image: var(--arrow-left); }
 .plates__count { min-width: 4ch; font-family: var(--mono); font-size: 16px; line-height: 1.2; letter-spacing: 0; text-align: center; font-variant-numeric: lining-nums; }
 
-/* ---------- Sections: a page of text ---------- */
 .content { container: content / inline-size; min-width: 0; }
 .cols {
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gutter); align-items: start;
@@ -310,19 +253,11 @@ body { overflow-x: clip; }
 @container content (max-width: 760px) {
   .cols { grid-template-columns: minmax(0, 1fr); gap: var(--s06); }
 }
-/* The column's words 10% under the body's 32px (user's instruction, 25 Nov
-   2026, "make this font 10% smaller", on Why not just fix your current
-   site?): 29px, the title with them; then 15% under that (the same day,
-   "make this font 15% smaller", on the same passage): 25px. The phone
-   keeps its 24px. */
+
 .text { font-size: 24px; }
 .text h2, .card h2 { margin-bottom: var(--s05); }
 .text h3 { margin: 1lh 0 var(--s03); letter-spacing: 0.02em; text-transform: uppercase; }
-/* A list in the column (user's instruction, 25 Nov 2026): the heading in
-   capitals in the body face at the prose size, each item behind a thin
-   cross (Carbon's close, as a mask) set inside the column, not hung in the
-   margin where the en dash used to sit against the window's edge. The
-   cross is 0.7em, centred on the item's first line; the words start 1.15em in. */
+
 .text ul { padding: 0; list-style: none; }
 .text li { position: relative; padding-left: 1.15em; }
 .text li::before {
@@ -330,7 +265,6 @@ body { overflow-x: clip; }
   -webkit-mask: var(--close) center / contain no-repeat; mask: var(--close) center / contain no-repeat;
 }
 
-/* The side note: a cream card. */
 .card {
   padding: var(--s06); border-radius: 6px; background: var(--tile); color: var(--tile-ink);
   font-size: 24px; line-height: 1.15; letter-spacing: 0.015em;
@@ -346,36 +280,18 @@ body { overflow-x: clip; }
 .offer__link:hover { text-decoration: underline; }
 .action { margin-top: 1lh; }
 
-/* Terms as labelled paragraphs (user's choice, 25 Nov 2026, over the
-   cross rows of the same afternoon): each term over its meaning,
-   one empty line between terms. */
 .terms { display: grid; gap: 1lh; margin: 0; }
 .terms dd { margin: 0; }
-/* The term as a callout in Lettra (user's instruction, 25 Nov 2026, "put
-   call outs in letra", beside the scan's outlined pills "1.1.1", "Fix soon",
-   "2 places"): PP Lettra Mono, sentence case, no tracking, a 1px edge in the
-   words' colour round it with round ends, 0.83em of the words beside it
-   (24px in the 29px column), 0.3em over its meaning. Replaces the capitals
-   and colon of the same afternoon. */
+
 .terms dt {
   display: inline-block; margin-bottom: 0.3em; padding: 0.15em 0.6em 0.1em; border: 1px solid currentColor; border-radius: 6px;
   font-family: var(--mono); font-size: 0.83em; line-height: 1.2; letter-spacing: 0;
 }
-/* The What we offer panels' terms two to a row (user's instruction, 25 Nov
-   2026, "make it two columns", on Copywriting): read across, row by row,
-   the gutter between them, one column where the panel's words are under
-   560px wide. The lists in the text column stay one column.
-   Each term centred in its column, the pill over its words (the same
-   day, "now center pillows"). */
+
 @container content (min-width: 560px) {
   .acc__body .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
 }
-/* The What we offer terms as labelled columns
-   (user's instruction, 25 Nov 2026): the term a small capital label centred over its
-   column, Telegraf at 18px tracked +0.04em with no pill; its meaning set
-   left under it at the column's 24px, one 16px step down; 32px between
-   rows, two lines of the words. Replaces the centred Lettra pills of the
-   same day, in these panels only; the text column's lists keep theirs. */
+
 .acc__body .terms { row-gap: var(--s07); }
 .acc__body .terms dt {
   display: block; margin-bottom: var(--s05); padding: 0; border: 0; border-radius: 0;
@@ -384,22 +300,16 @@ body { overflow-x: clip; }
 }
 .acc__body .terms dd { text-align: start; }
 
-/* Links in the column and the cards on a pale yellow highlight, no
-   underline. Black words on
-   #fff5c2 in both themes; hover adds the underline. Buttons and the offer
-   list keep their own look. */
 .text a:not(.btn), .card p a:not(.btn) {
   padding: 0 0.08em; border-radius: 6px; background: var(--hover); color: var(--hover-ink);
   text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .text a:not(.btn):hover, .card p a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
-/* ---------- On this page: the scan's rail, as pills ---------- */
 .toc-layout { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr); gap: var(--gutter); align-items: start; }
 .toc { position: sticky; top: var(--s07); }
 .toc ul { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s02); margin: 0; padding: 0; list-style: none; }
-/* A long section name runs to two lines: half the pill's height keeps one
-   line round-ended and two a rounded block, not a lozenge. */
+
 .toc a { justify-content: flex-start; text-align: start; border-radius: 6px; }
 @media (max-width: 1055px) {
   .toc-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s07); }
@@ -407,7 +317,6 @@ body { overflow-x: clip; }
   .toc ul { flex-direction: row; flex-wrap: wrap; }
 }
 
-/* ---------- Four services: the scan's opening cards ---------- */
 .slogans {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter-narrow);
   margin: 0 0 var(--s10); padding: 0; list-style: none;
@@ -429,7 +338,6 @@ body { overflow-x: clip; }
 @media (max-width: 1055px) { .slogans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 671px) { .slogans { grid-template-columns: minmax(0, 1fr); } .slogan__link { min-height: 0; } }
 
-/* ---------- The scanner invite: a message bubble on the right ---------- */
 .bubble { display: flex; justify-content: flex-end; margin: var(--s10) 0; }
 .bubble__msg {
   max-width: min(36ch, 80%); padding: var(--s05) var(--s06); border-radius: 6px;
@@ -437,7 +345,6 @@ body { overflow-x: clip; }
   font-size: 24px; line-height: 1.15; letter-spacing: 0.015em;
 }
 
-/* ---------- The chat ---------- */
 .chat, .related { margin-top: var(--s10); padding-top: var(--s03); border-top: 1px solid var(--ink); }
 .chat__label, .related__label { margin-bottom: var(--s06); }
 .chat__prompts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter-narrow); margin-bottom: var(--s06); }
@@ -467,7 +374,6 @@ body { overflow-x: clip; }
 .chat__box textarea:focus-visible { outline: none; }
 .chat__row { display: flex; justify-content: flex-end; }
 
-/* ---------- What we offer: carets as full bars ---------- */
 .acc { display: grid; gap: var(--s03); }
 .acc__head { margin: 0; }
 .acc__btn {
@@ -476,15 +382,11 @@ body { overflow-x: clip; }
   background: var(--bubble); color: var(--bubble-ink); text-align: start; cursor: pointer;
   font-size: 32px; line-height: 1.1; letter-spacing: 0.01em;
 }
-/* No caret and no box inside the opened panel (user's instruction, 25 Nov
-   2026, "do not add dots and box inside of box for this element"): the
-   bar opening into its panel shows the state; aria-expanded says it. */
+
 .acc__btn:hover { border-color: var(--hover); background: var(--hover); color: var(--hover-ink); }
 .acc__row:has(> .acc__head [aria-expanded="true"]) { border-radius: 6px; background: var(--bubble); color: var(--bubble-ink); }
 .acc__row:has(> .acc__head [aria-expanded="true"]) .acc__btn { border-radius: 6px; }
-/* Three times the space between an opened service's lede and its terms
-   (user's instruction, 25 Nov 2026, "add 3 times more paragraph break
-   here"): 16px became 48px. The panel holds only those two. */
+
 .acc__panel { display: grid; gap: var(--s09); padding: var(--s03) var(--s07) var(--s07); }
 .acc__panel[hidden] { display: none; }
 .acc__lede { font-size: 32px; }
@@ -493,18 +395,14 @@ body { overflow-x: clip; }
   font-size: 24px; line-height: 1.15; letter-spacing: 0.015em;
 }
 
-/* ---------- Footer ---------- */
 footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
-/* The EAA notice in Lettra, centred (user's instructions, 25 Nov 2026,
-   "letra", "centered"): PP Lettra Mono, no tracking, 1.15 leading, every
-   line centred and the box centred in the column. */
+
 .notice {
   width: fit-content; max-width: 100%; margin-inline: auto; padding: var(--s05) var(--s06); border-radius: 6px;
   background: var(--hover); color: var(--hover-ink); font-family: var(--mono); font-size: 24px; line-height: 1.15; letter-spacing: 0;
   text-align: center;
 }
 
-/* Stay in touch: the scan's "Email me this report", the green panel. */
 .news {
   --focus: #fff;
   display: flex; flex-direction: column; align-items: center; gap: var(--s06);
@@ -520,9 +418,7 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   font-size: 24px; letter-spacing: 0.015em;
 }
 .news__input::placeholder { color: inherit; opacity: 1; }
-/* Flex, not grid (user's instruction, 25 Nov 2026, "center"): as a grid the
-   hidden arrow character made a second row (39px and 15px) and the drawn
-   arrow sat in the upper one. */
+
 .news__btn {
   display: inline-flex; align-items: center; justify-content: center; line-height: 0; flex: none; width: 56px; height: 56px; padding: 0;
   border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font-size: 0; cursor: pointer;
@@ -542,7 +438,6 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
 .foot__base { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: var(--s05); margin-top: var(--s09); }
 .theme[hidden] { display: none; }
 
-/* ---------- A phone ---------- */
 @media (max-width: 1055px) {
   .top { grid-template-columns: minmax(0, 1fr) auto; }
   .crumb { grid-column: 1 / -1; grid-row: 2; }
@@ -574,21 +469,12 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   .notice { letter-spacing: 0; }
 }
 
-/* ---------- Forced colours ---------- */
 @media (forced-colors: active) {
   .signup, .request, .plate, .card, .slogan__link, .chat__prompt, .bubble__msg, .acc__btn, .acc__row, .notice, .news,
   .nav a, .toc a, .plates__btn, .theme, .btn, .signup__btn, .chat__send, .request__link, .signup__field { border: 1px solid CanvasText; }
   .signup__btn::after, .plates__btn::before, .news__btn::before, .offer__link::before, .text li::before { background: ButtonText; forced-color-adjust: none; }
 }
 
-/* ---------- More air between the pieces (user's instruction, 25 Nov 2026,
-   "add more space between content", on the home page's EAA section, the
-   scanner invite and the chat). Everything here stood one step of 64px
-   apart, the title 8px under its rule, and the chat's title, cards and box
-   24px apart, so the sections read as one run. On a desktop the sections
-   now stand 96px apart (the scale's top step), a title sits 16px under its
-   rule with 24px under it, and the chat's parts are 40px apart. A phone
-   keeps 64px between sections and takes 32px inside the chat. ---------- */
 .plates { margin-bottom: var(--s12); }
 .cols + .cols { margin-top: var(--s12); }
 .cols:has(> .text > h2:first-child), .chat, .related { padding-top: var(--s05); }
@@ -603,16 +489,6 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   .chat__label, .related__label, .chat__prompts { margin-bottom: var(--s07); }
 }
 
-/* ---------- The Services page's "What we offer" card as a numbered list
-   in a bubble (user's instruction, 25 Nov 2026, "keep it in
-   buble"; then, on the terracotta version, "keep this but put on yellow
-   beige and in lettra font"). The card keeps its rounded shape on the pale
-   yellow #fff5c2 with black words (19.1:1), in both themes. Everything in it
-   is PP Lettra Mono Ultralight: on top "What we offer" at 18px over a 1px
-   rule; then the six services, each with its number at the right, between
-   1px rules. In lower case, as written, no tracking (user's instruction,
-   the same day, "lower case", on the card in capitals). The number is drawn with alt text
-   "" so a link's name stays the service. No marker triangles. ---------- */
 .card:has(> .offer) {
   --ink: #000; --focus: #198038;
   padding: var(--s06); border-radius: 6px; background: #fff5c2; color: #000;
@@ -640,71 +516,26 @@ footer.wrap { margin-top: var(--s12); padding-bottom: var(--s07); }
   .card:has(> .offer) { border: 1px solid CanvasText; }
 }
 
-/* ---------- The other cream side cards in Lettra (user's instruction, 25 Nov
-   2026, "this need to go in letra", on "The four principles behind it").
-   PP Lettra Mono Ultralight, no tracking, 1.15 leading. Set left, the
-   button with it (user's instruction, the same day, "left align", on the
-   exemption card of services.html; they were centred that
-   morning). The card's cream, corners and 24px size stay. ---------- */
-/* Lettra 15% smaller in these cards (user's instruction, the same day,
-   "make lettra font be smaller 15%", on the exemption card): 24px became
-   20px, the phone's 18px 15px; the button keeps its own size. */
 .card:not(:has(> .offer)) {
   font-family: var(--mono); font-size: 24px; letter-spacing: 0; line-height: 1.15;
 }
 .card:not(:has(> .offer)) h2 { font-family: var(--mono); font-size: 24px; letter-spacing: 0; }
-/* Buttons stay in the body face, as every pill in the scan. */
+
 .card:not(:has(> .offer)) .btn { font-family: "Jokker", "DejaVu Sans", sans-serif; letter-spacing: 0.025em; line-height: 1.2; text-wrap: nowrap; }
 @media (max-width: 671px) {
   .card:not(:has(> .offer)) { font-size: 16px; letter-spacing: 0; line-height: 1.2; }
 }
 
-/* ---------- Full bleed (user's instruction, 26 Nov 2026, "lets make it
-   full bleed", on a copy of /barrierfreeweb-scan/) ----------
-   This copy only: the 1312px column is lifted, so the header, the page and
-   the footer run the window's full width, keeping the page's side gutter
-   (--s07, --s05 on a phone) so no words touch the window's edge. The
-   request form drops its 980px cap and spans the column. The statements
-   run edge to edge, the window's full width with no side gap and no
-   corners, since a slide that meets the window's edge is not a card. */
 .wrap { max-width: none; }
 form.signup { max-width: none; }
 .plates .plates__track { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0; }
 .plates .plate { border-radius: 0; }
 
-/* ---------- Jokker and the callouts
-   (user's instruction, 26 Nov 2026: "use joker font instead
-   of pp telegraph", "use alt figures": a
-   yellow hero of big centred type and a small caption under it, a black
-   panel of bold italic, statements between corner brackets
-   with a counter pill over each, and section titles under a heavy rule).
-   This copy only. ----------
-   - One face, Jokker VF (trial, ../fonts/JokkerVF-TRIAL.woff2; weight
-     100 to 900, slant 0 to -16). It replaces PP Telegraf and PP Lettra
-     Mono both: --mono points at it, so the small keys, the crumb and the
-     footer's labels are Jokker too, every small
-     line in the same face. The body keeps the copy's weight, 200.
-   - The alternates: ss01 (the single-storey a), ss02 (the wedge
-     parentheses) and ss05 (the alternate r) on every callout, and tabular
-     figures on the counters. The trial file has no other figure sets (its
-     features are tnum, pnum, zero, sups, frac and ss01 to ss06; the
-     retail's ten figure sets are not in it).
-   - Colours: the yellow #fcfb9e and the cream
-     #f3f0e8, each with black words, black with white, fixed in both
-     themes like the copy's other plates. */
 :root { --mono: "Jokker", "DejaVu Sans", sans-serif; --y: #fcfb9e; --cream: #f3f0e8; }
 .title, .title h1, .plate p, .chat__label, .related__label, .text h2, .news__title, .chat__prompt {
   font-feature-settings: "ss01", "ss02", "ss05";
 }
 
-/* The hero: the header, the page's title and (on the home page) the request
-   form share one yellow band across the window. Each part paints the band
-   past its own edges with a border image, so the band runs edge to edge
-   without wrapping the markup; the body already clips sideways. The title
-   is big centred black type, Jokker Regular, 7vw (48px floor, 160px cap),
-   0.95 leading, -0.015em, lines balanced; it stands at least 60% of the
-   window tall. A page's line under the title (About) is the small caption
-   at the band's foot, 24px. */
 header.wrap, main.wrap > .title, main.wrap > form.signup {
   --ink: #000; --callout: #2848c8; --focus: #198038; --edge: #000; --bubble: #fff; --bubble-ink: #000;
   color: #000;
@@ -723,19 +554,10 @@ main.wrap > .title .title__sub {
   margin-top: auto; padding-top: var(--s09); color: #000;
   font-size: 24px; font-weight: 400; line-height: 1.15; letter-spacing: 0.015em; font-feature-settings: normal;
 }
-/* The home page's form closes the band: no gap above it, the band's
-   bottom padding under it. */
+
 main.wrap > .title--lede { margin-bottom: 0; padding-bottom: var(--s10); }
 main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10); }
 
-/* The statements, each slide in its own setting in
-   turn: white bold italic on black; black bold italic on white
-   between four corner brackets; black Regular on the yellow; black
-   SemiBold on the cream. 6.5vw (44px floor, 140px cap), 0.95 leading,
-   -0.02em, at most 14 characters a line, balanced. Over the words a small
-   counter pill, black with white figures (white with black on the black
-   slide): the slide's number of four, drawn from a counter with alt text
-   "", since the slide's own label says "1 of 4" to a screen reader. */
 .plates__track { counter-reset: plate; }
 .plates .plate {
   counter-increment: plate; align-content: center; gap: var(--s06);
@@ -768,9 +590,6 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
 .plates .plate:nth-child(4n + 3) p { font-weight: 400; font-variation-settings: "slnt" 0; }
 .plates .plate:nth-child(4n + 4) p { font-weight: 600; font-variation-settings: "slnt" 0; }
 
-/* Section titles: a 4px ink rule across the column (the
-   1px rule it replaces), the title 8px under it in Jokker Medium at 56px,
-   1.0 leading, -0.02em; 32px on a phone. */
 .cols:has(> .text > h2:first-child), .chat, .related { padding-top: var(--s03); border-top-width: 4px; }
 .text h2, .chat__label, .related__label {
   font-family: var(--mono); font-weight: 500; font-size: 48px; line-height: 1; letter-spacing: -0.02em;
@@ -780,9 +599,6 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   .text h2, .chat__label, .related__label, .news__title { font-size: 32px; line-height: 1.05; }
 }
 
-/* The opening questions as cards: the cream ground, square
-   corners, tall, black words centred at a display size (2.6vw, 24px floor,
-   48px cap, Regular, 1.0, -0.01em); hover and focus the yellow. */
 .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
   --on: #000; min-height: 360px; padding: var(--s07); border-radius: 0; background: var(--cream); color: #000;
   font-weight: 400; font-size: var(--fs-32); line-height: 1; letter-spacing: -0.01em; text-wrap: balance;
@@ -790,32 +606,12 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
 .chat__prompt:is(:hover, :focus-visible):not(:disabled) { background: var(--y); color: #000; }
 @media (max-width: 671px) { .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 200px; } }
 
-/* ---------- What we offer as a list of rows (user's instruction, 27 Nov 2026:
-   clean white rows separated by 1px rules, service name left,
-   a grey chevron arrow right; keep the serif Description / Details layout
-   inside the opened panel). ----------
-   - Each row: 1px top rule, no background, no rounded pill.
-   - Button: left label in Jokker Medium at 32px, right grey ↓/↑ arrow icon.
-   - Hover: pale yellow band (existing --hover).
-   - Opened row: white panel beneath the button, same padding as before;
-     the two-column Description / Details serif layout stays unchanged.
-   The .acc__btn / .acc__row rules above are overridden here. */
 @font-face {
   font-family: "EB Garamond";
   src: url("../fonts/EBGaramond-latin-400-normal.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 
-/* FAQ-list accordion: each row is a 1px-ruled item, white ground, no pill shape.
-   The button spans the row: service name on the left, grey ↓/↑ arrow on the right.
-   Opening reveals the Description / Details panel beneath (layout unchanged). */
-/* Rows of questions (user's instruction, 28 Nov 2026, "keep two columns
-   and serif"): rows parted by a thin light rule, the
-   service name at 32px, a thin arrow at the right, grey, pointing down shut
-   and up open, black on hover (the arrow is the icon set's arrow--right,
-   turned; #8d8d8d on white 3.3:1). No fill on hover. Opened, the copy stands
-   straight under the title with no labels and no rule between: the serif
-   description on the left, the terms as a key and value table on the right. */
 .acc { gap: 0; }
 .acc__row { border-top: 1px solid #d0d0d0; }
 .acc__row:last-child { border-bottom: 1px solid #d0d0d0; }
@@ -860,7 +656,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   grid-column: 2; grid-row: 1 / -1;
   display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); column-gap: var(--s05); row-gap: var(--s04);
   margin: 0; padding: 0; border: 0;
-  /* One size with the description beside it ("make this text all same size", 28 Nov 2026). */
+
   font-size: 24px; font-weight: 400; line-height: 1.3; letter-spacing: 0;
 }
 .acc__panel .terms > div { display: contents; }
@@ -877,16 +673,6 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   .acc__panel > .acc__lede, .acc__panel .acc__body > p, .acc__panel .acc__body > .terms { font-size: 16px; letter-spacing: 0; line-height: 1.3; }
 }
 
-/* ---------- The header as one top bar (user's instructions, 27 Nov
-   2026; then the same on sub pages) ----------
-   The wordmark and the three main pages are one line of big type, the
-   wordmark and the page you are on in black, the others grey; Newsletters is
-   a small grey link at the right. A 1px rule runs under each side, broken
-   between them. A sub page adds a second row under the rule: its sections
-   as small grey links, the one being read in black, with a rule under the
-   row (the old "On this page" rail beside the text, moved up). The crumb is
-   kept for screen readers only, since the black page name says it.
-   Grey #5e5e5e on the band's #fcfb9e measures 6.0:1. */
 .top {
   grid-template-columns: auto auto auto auto minmax(0, 1fr) minmax(max-content, 20%);
   align-items: end; column-gap: var(--s05); row-gap: 0;
@@ -910,7 +696,7 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
 .top .nav li:last-child { grid-column: 6; padding-bottom: 0.3em; }
 .top .nav li:last-child a { font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; }
 .top .brand:hover, .top .nav a:hover, .top .toc a:hover {
-  /* No underline (user's instruction, 28 Nov 2026, "do not underline"): a grey link turns black. */
+
   background: none; color: #000; text-decoration: none;
 }
 .top::before, .top::after {
@@ -928,10 +714,9 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   color: #5e5e5e; font-size: 16px; line-height: 1.2; letter-spacing: 0.025em; text-decoration: none;
 }
 .top .toc a[aria-current] { background: none; color: #000; }
-/* The rail's column beside the text is gone with the rail. */
+
 .toc-layout { grid-template-columns: minmax(0, 1fr); }
 
-/* Narrower: the words wrap as a run, one rule under them. */
 @media (max-width: 1055px) {
   .top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s04); row-gap: var(--s02); }
   .top::before, .top::after { content: none; }
@@ -942,14 +727,6 @@ main.wrap > form.signup { margin-bottom: var(--s12); padding-bottom: var(--s10);
   .top .toc { flex-basis: 100%; margin-top: var(--s03); border-top: 1px solid #000; }
 }
 
-/* ---------- About opens on its slogans (user's instruction, 27 Nov 2026,
-   "dont say about just say We're a design studio in Berlin building websites
-   that work for everyone. and other slogans on slider") ----------
-   No "About BarrierFreeWeb" title: the yellow hero is a slider of the
-   studio's line and the four statements, set as the hero title was (black
-   Jokker Regular, 7vw with a 48px floor and 160px cap, 0.95, -0.015em),
-   left, top, on the band. The first slide's words are the page's h1. The
-   arrows and the count sit on the band under the words. */
 main.wrap:has(> .plates--hero) { padding-top: 0; }
 main.wrap > .plates--hero {
   --ink: #000; --focus: #198038; --bubble: #fff; --bubble-ink: #000; --solid: #000; --solid-ink: #fff;
@@ -971,23 +748,11 @@ main.wrap > .plates--hero {
   .plates--hero .plates__track .plate:nth-child(n) { min-height: 50svh; padding: var(--s07) 0; }
 }
 
-/* The header stays at the top on scroll (user's instruction, 27 Nov 2026,
-   "make this sticky"), with its yellow band, over the page; on a sub page
-   the section row under it then marks the section being read. */
 header.wrap { position: sticky; top: 0; z-index: 5; }
-/* A section link lands under the sticky header, not behind it. */
+
 html:has(header .toc) { scroll-padding-top: 220px; }
 @media (max-width: 1055px) { header.wrap { position: static; } html:has(header .toc) { scroll-padding-top: 0; } }
 
-/* ---------- A titled section as a foundry's FAQ group (user's reference,
-   28 Nov 2026, "design this like this", then "but do not fold content in
-   caret") ----------
-   A thin light rule across the page in place of the 4px black one; the
-   title small at the left (32px Regular, 24px on a phone); the section's
-   words in the right half, all open, nothing folded; the side note under
-   them in the same column. .text gives up its box so its title and its
-   words sit on the section's own two columns. One column under 900px of
-   content. */
 .cols:has(> .text > h2:first-child) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: 0;
   padding-top: var(--s04); border-top: 1px solid #d0d0d0;
@@ -1006,27 +771,14 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols:has(> .text > h2:first-child) > .text > :not(h2), .cols:has(> .text > h2:first-child) > .card { grid-column: 1; }
 }
 
-/* What we offer's head (user's instructions, 28 Nov 2026, "make this
-   line thinner and what we offer in this font as well", then "make it big
-   and the line thin but black"): a 1px black rule in place of the 4px one,
-   the title big in the rows' face, Jokker Regular 56px, 1.0, -0.02em
-   (32px on a phone). */
 .related { padding-top: var(--s04); border-top: 1px solid #000; }
 .related .related__label {
   font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; font-feature-settings: normal;
 }
 @media (max-width: 671px) { .related .related__label { font-size: 32px; line-height: 1.05; } }
 
-/* A titled section typeset as What we offer (user's instruction, 28 Nov
-   2026, "typeset", on The European Accessibility Act is here): the 1px
-   black rule, 12px to a big title, Jokker Regular 56px, 1.0, -0.02em
-   (32px under 900px of content); the words beside it on the title's first
-   baseline, 24px at 1.3; the side note's words the same 24px, one line
-   apart from its button, the note 24px inside. */
 .cols:has(> .text > h2:first-child) { align-items: first baseline; padding-top: var(--s04); border-top: 1px solid #000; }
-/* The title in the opening statements' face ("make font same as opening
-   title"), Jokker Bold, but upright: italic is for sayings and statements
-   only ("use italicks only on sayings and statements"). */
+
 .cols:has(> .text > h2:first-child) > .text > h2 {
   font-family: var(--mono); font-weight: 700; font-variation-settings: "slnt" 0;
   font-size: 48px; line-height: 0.95; letter-spacing: -0.02em;
@@ -1042,15 +794,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols:has(> .text > h2:first-child) > .card p { font-size: 16px; }
 }
 
-/* The EAA statement as a type specimen, like the statement slides
-   (user's instruction, 28 Nov 2026, "redo this one as well"; it was an
-   olive panel of black and white type that morning): on the page's paper
-   and margin. The title is the caption, 16px Jokker Regular under a
-   hairline; the words run on at Jokker's thinnest (wght 100), 4.5vw
-   (29px floor, 83px cap; 24px on a phone; "make 20% smaller", from
-   5.6vw, 104px and 30px), 1.06, +0.01em, in green #486048 (6.9:1 on
-   white; dark #8fb08f, 8.8:1 on black), the fines sentence slanted; the
-   audit link an 18px ink line at the right under a closing hairline. */
 .cols.cols--eaa {
   --spec: #486048;
   display: block; margin: 0 0 var(--s10); padding: var(--s06) 0 0; border-top: 0;
@@ -1063,7 +806,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .cols.cols--eaa > :is(.text, .card) {
   display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; min-height: 0; background: none; color: inherit;
   font: inherit; letter-spacing: inherit; font-variation-settings: inherit;
-  /* The note cards set white ink; here the card is the page's own. */
+
   --ink: inherit; --focus: inherit;
 }
 .cols.cols--eaa :is(h2, p, span), .cols.cols--eaa > .card > p:first-child {
@@ -1091,12 +834,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols.cols--eaa > .card > .action:nth-child(n) { margin-top: var(--s07); }
 }
 
-/* Notes as violet panels (user's instruction, 28 Nov 2026, "make notes
-   like this", on a violet note card: a white first line, a paler second,
-   room, small words at the foot): the side-note cards and the EAA notice.
-   Violet #5a2df0 in both themes, white 6.9:1, lavender #dcd6ff 4.8:1; 6px
-   corners; Jokker Regular, the first line 24px white, the rest lavender,
-   the last line 18px at the foot when there is more than one. */
 .card:not(:has(> .offer)), .notice {
   --ink: #fff; --focus: #fff;
   border-radius: 6px; background: #5a2df0; color: #dcd6ff;
@@ -1111,8 +848,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .card:not(:has(> .offer)) > :first-child + :not(:last-child) { margin-top: 0; }
 .card:not(:has(> .offer)) p + p { margin-top: 0; }
 .card:not(:has(> .offer)) a:not(.btn) { color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-/* A link on the violet keeps the pale yellow highlight with black words
-   ("make selected text black"; white on #fff5c2 measured 1.1:1). */
+
 .card:not(:has(> .offer)) a:not(.btn):hover { color: #000; text-decoration-thickness: 2px; }
 .notice a:hover { background: none; color: #fff; text-decoration-thickness: 2px; }
 .card:not(:has(> .offer)) a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -1127,16 +863,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .card:not(:has(> .offer)), .notice { border: 1px solid CanvasText; }
 }
 
-/* An opened offer typeset (user's instruction, 28 Nov 2026, "typeset
-   these"): the lede a real lede, EB Garamond 32px at 1.15 on a 26ch
-   measure; the terms a ruled index, each term and its description on one
-   row between 1px rules in the edge grey (#8e8e93, both themes), 12px
-   above and below, the term column 35%; the lede starts on the first
-   row's line. Later the same day ("typeset, make same font size as
-   title", then "seriff"): the lede stays EB Garamond and is sized to read
-   as large as the row's Jokker title. Garamond's x-height is about five
-   sixths of Jokker's, so it is 38px against the title's 32px (28px
-   against 24px on a phone), at 1.1, two balanced lines. */
 .acc__panel > .acc__lede { padding-top: var(--s03); max-width: 28ch; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance; }
 .acc__panel .acc__body > p { max-width: 40ch; }
 .acc__panel .acc__body > .terms { grid-template-columns: minmax(0, 35%) minmax(0, 1fr); column-gap: 0; row-gap: 0; }
@@ -1148,19 +874,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .acc__panel .terms dt { padding-right: var(--s04); }
 }
 
-/* The statement slides as type specimens (user's instruction, 28 Nov
-   2026, "typeset statements like these", on the EAA panel and a specimen
-   of thin running type under a caption line): each slide is the page's
-   paper, full bleed, on the opening title's margin. A hairline, then a
-   16px caption (Statement at the left, the slide's number of four at the
-   right, both drawn with alt text "" since the slide's label says it),
-   then the statement set left in Jokker at its thinnest (wght 100),
-   6vw (36px floor, 120px cap, 30px on a phone; 7.4vw left "entrance?" alone on a line,
-   "can go smaller so no one word on line"), 1.04, +0.01em, lines balanced so
-   none holds one word, its closing phrase slanted (the em in the markup, slnt -16). One
-   colour a slide, in turn: red-orange, blue, green, ink; each 4.4:1 or
-   better on the paper in light and dark (the type is never under 30px). Slides are as tall as the
-   tallest statement, not the window. */
 .plates:not(.plates--hero) .plate:nth-child(n) {
   --spec: #e03a0c;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
@@ -1184,9 +897,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-size: 16px; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
   line-height: 1.2; letter-spacing: 0; font-variant-numeric: tabular-nums;
 }
-/* The caption names the slide's topic ("change to topick name"): Access,
-   Law, Human rights, Design, from data-topic in the markup; Statement
-   where a slide has none. */
+
 .plates:not(.plates--hero) .plate:nth-child(n)::before { content: "Statement" / ""; grid-area: 1 / 1; }
 .plates:not(.plates--hero) .plate[data-topic]:nth-child(n)::before { content: attr(data-topic) / ""; }
 .plates:not(.plates--hero) .plate:nth-child(n)::after { content: counter(plate) "/4" / ""; grid-area: 1 / 2; text-align: right; }
@@ -1196,26 +907,13 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   font-size: var(--fs-96); line-height: 1.04; letter-spacing: 0.01em;
   text-align: left; text-wrap: balance; color: inherit;
 }
-/* The slanted phrase starts its own line ("weird nreak", on "The European
-   / Accessibility Act is here."): balancing alone broke the sentence
-   where the widths were equal, not where the sense turns. Each part is
-   balanced within itself. */
+
 .plates:not(.plates--hero) .plate p em { display: block; font-style: normal; font-variation-settings: "wght" 100, "slnt" -16; }
 @media (max-width: 671px) {
   .plates:not(.plates--hero) .plate:nth-child(n) { padding: 0 var(--s05) var(--s08); }
   .plates:not(.plates--hero) .plate:nth-child(n) p { margin-top: var(--s05); font-size: 32px; }
 }
 
-/* The four service cards as specimens (user's instruction, 28 Nov
-   2026, "design these like these", on a specimen of thin type in blue
-   under a caption line; then "use serrif instead of letra"): no fills and
-   no corners. Each is a column on the page's paper: a hairline, the
-   service's name as a 16px Jokker caption with its number of four at the
-   right (CSS content, alt text ""), then the sentence set left in the
-   site's serif, EB Garamond, 2.2vw (24px floor, 36px cap), 1.15, in the
-   page's blue (--callout: #2848c8, 7.4:1 on white; dark #7d95ff, 7.6:1 on
-   black). Hover and focus turn the words ink and underline the caption;
-   nothing moves. */
 .slogans { counter-reset: slogan; column-gap: var(--gutter); row-gap: var(--s08); }
 .slogan .slogan__link:nth-child(n) {
   counter-increment: slogan;
@@ -1243,15 +941,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .slogan .slogan__link p { margin-top: var(--s05); }
 }
 
-/* The scanner invite as a type specimen (user's instruction, 28 Nov
-   2026, "typeset this", on the grey message bubble at the right): no
-   bubble. The link is a block on the page's margin: a hairline, a 16px
-   Jokker caption (Accessibility scan, CSS content with alt text "", since
-   the link's hidden words say it) with the icon set's arrow at the right,
-   then the question set left in Jokker wght 100 at the EAA statement's
-   size (4.5vw, 29px floor, 83px cap; 24px on a phone), 1.06, +0.01em, in
-   the page's blue (--callout), its second sentence slanted (the em in the
-   markup). Hover and focus turn the words ink; nothing moves. */
 .bubble { display: block; margin: 0 0 var(--s10); }
 .bubble .bubble__msg {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
@@ -1284,15 +973,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .bubble .bubble__msg::after { background: LinkText; forced-color-adjust: none; }
 }
 
-/* The Services page's opening words as a statement (user's instruction,
-   28 Nov 2026, "typeset this as statement"; the yellow What we offer card
-   beside them was deleted the same day as a repetition of the offers
-   list, "delet repetition"): a hairline, the 16px caption Services (CSS
-   content, alt text ""), then the two paragraphs in Jokker wght 100 at
-   the EAA statement's size (4.5vw, 29px floor, 83px cap; 24px on a
-   phone), 1.06, +0.01em, in red-orange #e03a0c (4.4:1 on white; dark
-   #ff6b45), half a line apart, the last sentence slanted (the em in the
-   markup). */
 .cols.cols--statement {
   --spec: #e03a0c;
   display: block; margin: 0 0 var(--s10); padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
@@ -1307,7 +987,7 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .cols.cols--statement > .text > p {
   margin: 0; max-width: none; color: inherit;
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
-  /* The logo's size ("runs too. big make it same size as logo size"; it was 4.5vw, 83px cap). */
+
   font-size: var(--fs-48); line-height: 1.1; letter-spacing: 0.01em; text-wrap: pretty;
 }
 .cols.cols--statement > .text > p + p { margin-top: 0.5lh; }
@@ -1318,15 +998,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols.cols--statement > .text > p { font-size: 24px; }
 }
 
-/* The serif call-outs in Serrif Light (user's instruction, 28 Nov 2026,
-   "use this font for some call uots instead of current serrif", pointing
-   at the atlas's Serrif Light glyph folder; those are map glyph ranges,
-   so the face comes from this service's own fonts/Serrif-TRIAL-Light.otf,
-   a trial file like Jokker). The two things set in EB Garamond: the four
-   service cards' sentences, and an opened offer's lede and paragraphs.
-   Serrif's lowercase is larger than Garamond's, so the lede is 34px (was
-   38px) beside the 32px title and the cards 2vw (22px floor, 32px cap).
-   EB Garamond stays behind it as the fallback. */
 @font-face {
   font-family: "Serrif";
   src: url("../fonts/Serrif-TRIAL-Light.otf") format("opentype");
@@ -1339,14 +1010,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 .acc__panel > .acc__lede { font-size: 32px; letter-spacing: -0.005em; }
 @media (max-width: 671px) { .acc__panel > .acc__lede { font-size: 24px; } }
 
-/* A titled section's terms as a ruled index (user's instruction, 28 Nov
-   2026, "typeset", on Our approach: outlined pills over their sentences,
-   then a tall violet note with one line in it). As an opened offer's
-   terms: each term and its description on one row between 1px rules in
-   the edge grey, 12px above and below, the term in a 35% column, no pill,
-   both 24px at 1.3 (18px on a phone); the paragraph after the list one
-   line under it. A note that holds one paragraph is as tall as its
-   words, not 200px. */
 .cols > .text > .terms { grid-template-columns: minmax(0, 35%) minmax(0, 1fr); column-gap: 0; row-gap: 0; margin: 0; }
 .cols > .text > .terms > div { display: contents; }
 .cols > .text > .terms :is(dt, dd) {
@@ -1361,28 +1024,11 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols > .text > .terms dt { padding-right: var(--s04); }
 }
 
-/* The faces' alternate figures on the statements and the serif call-outs
-   (user's instruction, 28 Nov 2026, "use alternate figures"). The trial
-   Jokker and Serrif Light carry two figure alternates and no others (no
-   old-style set): the tabular figures and the slashed zero. Set through
-   font-variant-numeric so the stylistic sets a rule already has stay on. */
 .plates:not(.plates--hero) .plate p, .cols.cols--eaa, .bubble__text, .cols.cols--statement > .text > p,
 .slogan .slogan__link p, .acc__panel > .acc__lede, .acc__panel .acc__body > p {
   font-variant-numeric: tabular-nums slashed-zero;
 }
 
-/* A statement's link as a label row at its foot (user's instruction, 28
-   Nov 2026, "design these like this", on a row under a hairline with a
-   label at the left and a grey link with an arrow at the middle; then
-   "make the referese side and do not mix wit eybrows"): the row is its
-   own line under the statement, never the 16px caption over it. 22px
-   Jokker at 1.2 (18px on a phone), 12px under a hairline; the label ink
-   at weight 500 at the left edge, the link from the middle of the page in
-   grey (#666, 5.7:1 on white; dark #a8a8a8, 8.7:1 on black) with the icon
-   set's arrow after it, no underline, ink on hover and focus. One column
-   on a phone, the link under the label. The labels are CSS content with
-   alt text "" (the link's words say it); the invite's link words are its
-   own hidden words, shown. */
 :root { --link-grey: #666; }
 :root[data-theme="dark"] { --link-grey: #a8a8a8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --link-grey: #a8a8a8; } }
@@ -1401,10 +1047,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 }
 .cols.cols--eaa .action .btn:is(:hover, :focus-visible) { color: var(--ink); }
 
-/* The invite: caption (row 1), question (row 2), label row (row 3). The
-   row's rule is the two cells' top edges, so the columns have no gap and
-   the link is set in by half the gutter to start where the audit link
-   does. */
 .bubble .bubble__msg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
 .bubble .bubble__msg::before { grid-area: 1 / 1 / 2 / -1; }
 .bubble .bubble__msg::after, .bubble .bubble__msg > .sr-only {
@@ -1432,22 +1074,10 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .cols.cols--eaa .action .btn::after, .bubble .bubble__msg > .sr-only::after { background: LinkText; forced-color-adjust: none; }
 }
 
-/* A titled section's title at the logo's size, in grey (user's
-   instruction, 28 Nov 2026, "same with this and make it grey", on "Why
-   not just fix your current site?" at 56px black): clamp(32px, 3.4vw,
-   56px), the logo's and the menu's size, in the link rows' grey (#666,
-   5.7:1 on white; dark #a8a8a8). The weight is unchanged. */
 .cols:has(> .text > h2:first-child) > .text > h2 {
   font-size: var(--fs-48); line-height: 1; color: var(--link-grey);
 }
 
-/* The button on a violet note (user's instruction, 28 Nov 2026, "design
-   this button", on Request a quote today as a small white pill): the
-   note's closing row. As wide as the note, 56px tall, the note's own 6px
-   corners, white with the violet's words (6.9:1) at 24px set left and
-   the arrow at the far end; hover and focus are the pale yellow with
-   black words (19.1:1), the arrow stepping 4px along unless motion is
-   reduced. */
 .card:not(:has(> .offer)):not(.cols--eaa > .card) > .action { display: flex; }
 .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn {
   flex: 1 1 auto; justify-content: space-between; gap: var(--s05);
@@ -1474,15 +1104,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .card:not(:has(> .offer)):not(.cols--eaa > .card) .btn::after { background: LinkText; forced-color-adjust: none; }
 }
 
-/* Every statement at one size, on one line, set left and centred
-   vertically (user's instructions, 28 Nov 2026, "make one line and center
-   horisontally", then "i mean same fonts for every statement left
-   alligned and centered vertically"): above 672px the slanted phrase runs
-   on in the same line; the size is the largest at which the longest
-   statement (55 characters, about 0.49em each in Jokker at weight 100)
-   stays inside the window, 3.3vw, and all four take it. The line stands
-   in the middle of its slide, the same space over it as under it. On a
-   phone a statement still breaks before the slanted phrase. */
 .plates:not(.plates--hero) .plate:nth-child(n) { padding-bottom: var(--s09); }
 .plates:not(.plates--hero) .plate:nth-child(n) p { align-self: center; margin-top: var(--s09); text-align: left; }
 @media (min-width: 672px) {
@@ -1494,16 +1115,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .plates:not(.plates--hero) .plate:nth-child(n) p { margin-top: var(--s07); }
 }
 
-/* The scanner invite as a type specimen, like the EAA statement (user's
-   instruction, 28 Nov 2026, "design this like this", on the invite at
-   56px Regular under a 4px rule beside the EAA statement; "regular font"
-   earlier the same day is replaced by this): a hairline in the edge
-   grey, a 16px Jokker Regular caption in ink (drawn, with alt text "",
-   since the sentence under it names the scanner), then the sentence at
-   Jokker's thinnest (wght 100), 4.5vw (29px floor, 83px cap; 24px on a
-   phone), 1.06, +0.01em, in the EAA green (#486048, 6.9:1 on white; dark
-   #8fb08f, 8.8:1 on black). The link is the slanted phrase, under a 1px
-   line; hover and focus turn it ink. */
 .chat { --spec: #486048; padding-top: var(--s03); border-top: 1px solid var(--edge); }
 :root[data-theme="dark"] .chat { --spec: #8fb08f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat { --spec: #8fb08f; } }
@@ -1525,12 +1136,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .chat__label { margin-bottom: var(--s08); font-size: 24px; }
 }
 
-/* An opened offer's lede as a specimen line (user's instruction, 28 Nov
-   2026, "make this like this keep serrif font", on a type specimen: big
-   lines filling the width, set solid): Serrif Light across both columns,
-   clamp(36px, 6vw, 112px) at 1.02, -0.015em, each line filled to the
-   measure (no balancing, no measure cap); the terms and the body start
-   under it. */
 .acc__panel > .acc__lede {
   grid-column: 1 / -1; grid-row: 1; max-width: none; margin: 0 0 var(--s08); padding-top: var(--s03);
   font-size: var(--fs-96); line-height: 1.02; letter-spacing: -0.015em; text-wrap: wrap;
@@ -1540,65 +1145,23 @@ html:has(header .toc) { scroll-padding-top: 220px; }
   .acc__panel > .acc__lede { margin-bottom: var(--s06); padding-top: 0; font-size: 32px; line-height: 1.05; letter-spacing: -0.01em; }
   .acc__panel .acc__body > .terms { grid-row: auto; }
 }
-/* Faults the accessibility scan found (28 Nov 2026, the scanner run on all
-   five pages in light, dark and at phone width).
-   1. The yellow band and the white EAA line were painted only by a border
-      image, so the header, the title, the request form and that line had
-      no background colour of their own. A contrast checker read their
-      black and grey words against the dark theme's black page and failed
-      them (the pixels were yellow and passed). Each now also carries the
-      band's colour as its own background; the look is unchanged.
-   2. WCAG 2.4.7: the request form's fields showed focus only as a 2px
-      green line on their wrapper, on yellow. A focused field is now white
-      with a 2px black line inside its edge.
-   3. WCAG 1.4.11: the statements' arrows and the theme button were a grey
-      fill with an edge in the same grey (1.3:1 on white). The edge is the
-      edge grey (#8e8e93, 3.3:1 on white, 6.2:1 on black). */
+
 header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--hero { background-color: var(--y); }
 .act-statement { background-color: #fff; }
 form.signup .signup__field:focus-within { background: #fff; outline: 2px solid #000; outline-offset: -2px; }
 form.signup .signup__btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .plates__btn:enabled, .theme { border-color: var(--edge); }
-/* 2, continued. The focus line now sits on the control that holds focus,
-   not only on the box round it: the request form's inputs turn white
-   themselves, and the chat's text area carries the 2px focus line (the
-   box's own line is dropped so there is one line, not two). */
+
 form.signup .signup__input:focus-visible { background-color: #fff; }
 .chat__box:focus-within { outline: none; }
 .chat__box textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
-/* In forced colours a background change is not drawn, so the focused
-   input also carries a transparent outline: unseen here, where the white
-   fill and the field's black line show focus, and painted as a real line
-   by that mode. */
+
 form.signup .signup__input:focus-visible { outline: 2px solid transparent; outline-offset: 2px; }
 
-/* A titled section's title at Jokker's thinnest (user's instruction, 28
-   Nov 2026, "make thin like this", on "Our approach" in the heavy weight
-   beside the statement's thin type): wght 100, upright, +0.01em as the
-   statements; its size and grey are unchanged (#666 is 5.7:1 on white,
-   and the title is never under 24px). */
 .cols:has(> .text > h2:first-child) > .text > h2 {
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0; letter-spacing: 0.01em;
 }
 
-/* Text contrast at WCAG AAA (user's instruction, 28 Nov 2026, "make sure
-   all contrast works AAA"): 7:1 for text under 24px, 4.5:1 from 24px up,
-   measured on every visible text of the five pages in light and dark.
-   What was under it, and what it is now:
-   - the header's grey links #5e5e5e on the yellow band, 6.0:1: #525252,
-     7.2:1 (8.0:1 on white);
-   - the breadcrumb's current page, blue #2848c8 on the band, 6.8:1:
-     #1f3aa8, 8.7:1;
-   - the link rows' grey #666 at 18 to 23px, 5.7:1: #575757, 7.2:1;
-   - the first statement's red-orange #e03a0c, 4.4:1 at any size: #d4360a,
-     4.9:1, and a statement is never under 24px (one line starts at 768px
-     of window, where 3.3vw is 25px; it wraps below that);
-   - white on the green #486048 at 18px, 6.9:1: the green is #425a42, 7.6:1;
-   - black on the red #f03c38 at 18px, 5.4:1: the red is #ff6b66, 7.6:1;
-   - the violet notes #5a2df0, white 6.8:1 and lavender 4.9:1 at 18px: the
-     violet is #5226e6 (white 7.6:1, and 7.6:1 as the button's words on
-     white); lavender only at 24px (5.4:1), every smaller line white;
-   - dark mode's solid buttons, white on #636366, 6.0:1: #48484a, 9.1:1. */
 :root { --green: #425a42; --red: #ff6b66; --link-grey: #575757; }
 :root[data-theme="dark"] { --solid: #48484a; --link-grey: #a8a8a8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --solid: #48484a; --link-grey: #a8a8a8; } }
@@ -1624,47 +1187,23 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
   .card:not(:has(> .offer)) { color: #fff; }
 }
 
-/* A titled section's title and its words on one top line (user's
-   instruction, 28 Nov 2026, "allign properly", on "Mobile-first design"
-   at 49px beside 24px words: they shared a baseline, so the words began
-   half a title's height down). Both are trimmed to their capitals, so the
-   tops of the capitals stand on one line 12px under the rule; a list of
-   terms beside a title starts with its rule on that line. */
 .cols:has(> .text > h2:first-child) { align-items: start; }
 .cols:has(> .text > h2:first-child) > .text > h2,
 .cols:has(> .text > h2:first-child) > .text > h2 + p:nth-child(n) { text-box: trim-start cap alphabetic; }
 
-/* An opened offer's lede at the logo's size (user's instruction, 28 Nov
-   2026, "make this same size as logo font"; it was 6vw, 112px cap):
-   clamp(32px, 3.4vw, 56px) at every width, 1.08; its face, its place
-   across both columns and its filled lines are unchanged. */
 .acc__panel > .acc__lede { font-size: var(--fs-48); line-height: 1.08; letter-spacing: -0.01em; }
 @media (max-width: 671px) {
   .acc__panel > .acc__lede { font-size: 32px; line-height: 1.08; }
 }
 
-/* No hole under a section's first paragraph ("whats this gap?", on "Short
-   answer: Probably yes." standing 200px over the next paragraph): the
-   title shared the grid's first row with the first paragraph only, so a
-   title of two or three lines made that row as tall as itself and pushed
-   the rest down. The title now spans every row of its section, and the
-   words run on beside it at their own spacing. */
 @container content (min-width: 900.02px) {
   .cols:has(> .text > h2:first-child) > .text > h2 { grid-row: 1 / span 30; }
 }
-/* Stacked (under 900px of content), the title stands 24px over its words;
-   trimming both to their capitals had left them almost touching. */
+
 @container content (max-width: 900px) {
   .cols:has(> .text > h2:first-child) > .text > h2 { margin-bottom: var(--s06); }
 }
 
-/* An opened offer's terms across the full width (user's instruction, 28
-   Nov 2026, "now make bottom part full bleed", on the ruled index in the
-   right half under a full-width lede): the index spans both columns, its
-   rules run edge to edge, the term at the left edge and its description
-   from the middle of the page, where the label rows' links start. Any
-   paragraphs of the offer stay over it. One narrow column on a phone, as
-   before. */
 @media (min-width: 672px) {
   .acc__panel .acc__body > .terms {
     grid-column: 1 / -1; grid-row: auto; margin-top: var(--s07);
@@ -1675,21 +1214,6 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
   .acc__panel .terms dd { padding-left: calc(var(--gutter) / 2); }
 }
 
-/* One corner for every round shape (user's instructions, 28 Nov 2026,
-   "dont do round corners anywhere", then "just make corners like these",
-   on a violet note): 6px, the notes' corner. Every border-radius in this
-   file that was not 0 is 6px (pills, round arrow buttons, panels, fields
-   and cards alike), and so are --r-panel and --r-card. Shapes that were
-   square stay square. A new shape takes 6px or none. */
-
-/* A paragraph set as a statement (user's instruction, 28 Nov 2026,
-   "typeset as statemetnt", on "Remember: When you build a house…" on the
-   Accessibility page): p.statement, like the Services statement. Jokker
-   at its thinnest (wght 100), the logo's size (clamp(32px, 3.4vw, 56px),
-   24px on a phone), 1.1, +0.01em, in the statements' green (#486048,
-   6.9:1 on white; dark #8fb08f, 8.8:1 on black; never under 24px), its
-   closing phrase slanted (the em in the markup), one line of space over
-   it. */
 .text > p.statement {
   --spec: #486048;
   max-width: none; margin: 1lh 0 0; color: var(--spec);
@@ -1703,40 +1227,14 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
   .text > p.statement { font-size: 24px; }
 }
 
-/* Vertical steps in a titled section (user's instruction, 28 Nov 2026,
-   "add proper vertical spacing", on "What makes a website accessible?"
-   stacked, its lead-in sentence touching the first rule of the index of
-   terms): the lead-in stands 24px over the index, the step the stacked
-   title has over its words; the index's zero margin had cancelled the
-   paragraph space. Words after the index are 24px under its closing rule,
-   and the side note 32px under what is above it, as before. */
 .cols > .text > :is(p, ul) + .terms { margin-top: var(--s06); }
 .cols > .text > .terms + :is(p, ul, h3) { margin-top: var(--s06); }
 
-/* The home page's call-outs at the logo's size (user's instruction, 28
-   Nov 2026, "make call outs same font size as logo"; they were 4.5vw,
-   83px cap): the EAA statement, the scanner invite and the scanner's
-   sentence over the chat are clamp(32px, 3.4vw, 56px) at 1.1, 24px on a
-   phone, like the Services statement. Face, weight, colour and the
-   slanted phrase are unchanged. */
 .cols.cols--eaa, .bubble__text, .chat__label { font-size: var(--fs-48); line-height: 1.1; }
 @media (max-width: 671px) {
   .cols.cols--eaa, .bubble__text, .chat__label { font-size: 24px; }
 }
 
-/* An opened offer as an info block (user's instructions, 28 Nov 2026,
-   "typeset", then "something like these but keep typesizes", on a
-   specimen page's info: a label column beside groups of lines, each group
-   a title in ink over its lines in grey, set solid, no rules between
-   them). Two columns, five and seven of twelve, each opening on a
-   hairline at the same height: the lede at the left at its own size (the
-   logo's), its lines never ending on one word; at the right the offer's
-   terms as groups two across, the term in ink and its description under
-   it in the link grey (5.9:1 or better on the paper), both the index's
-   24px, at 1.2, 32px between groups. No rules between groups and none to
-   close: the next offer's rule does. An offer's paragraphs stand in the
-   right column over the terms. One column under 1056px of window, the
-   groups still two across; one across on a phone at 18px. */
 .acc .acc__panel {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(5, auto) 1fr;
   column-gap: var(--gutter); padding: var(--s03) 0 var(--s09);
@@ -1766,28 +1264,14 @@ p.act-statement a:hover .act-statement__text span + span { color: #000; }
   .acc__panel .acc__body > .terms { grid-template-columns: minmax(0, 1fr); row-gap: var(--s05); font-size: 16px; line-height: 1.3; }
 }
 
-/* The opening title in Jokker's thinnest (user's instruction, 28 Nov
-   2026, "use thin here", on "We're a design studio in Berlin…" in Regular
-   on the yellow band): wght 100, like the statements; its size, leading
-   and place are unchanged, its tracking 0 (the thin strokes need no
-   tightening). Black on the yellow, 18:1. */
 main.wrap > .title {
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
   letter-spacing: 0;
 }
 
-/* The Accessibility page opens on a statement (user's instruction, 28
-   Nov 2026, "typeset this as this", on its two opening paragraphs beside
-   a violet note, shown a statement slide): the Services statement's
-   setting, a hairline, a 16px caption (the section's data-topic, drawn,
-   alt text ""), the words in Jokker wght 100 at the logo's size in
-   red-orange, the closing phrase slanted. Its note is no card: a label
-   row at the statement's foot, like the EAA statement's, a hairline, the
-   sentence in ink at the left and its link from the middle in the link
-   grey with the icon set's arrow, ink on hover. */
 .cols.cols--statement[data-topic]::before { content: attr(data-topic) / ""; }
 .cols.cols--statement > .card:nth-child(n) {
-  /* The note card's own white ink and focus are given back to the page's. */
+
   --ink: inherit; --focus: inherit; --edge: inherit; --link-grey: inherit;
   display: block; min-height: 0; margin: var(--s09) 0 0; padding: var(--s04) 0 0;
   border: 0; border-top: 1px solid var(--edge); border-radius: 0; background: none; color: var(--ink);
@@ -1815,69 +1299,25 @@ main.wrap > .title {
   .cols.cols--statement > .card a::after { background: LinkText; forced-color-adjust: none; }
 }
 
-/* No double line over an index beside a title (user's instruction, 28
-   Nov 2026, "double line", on "Our approach": the section's black rule,
-   and 12px under it the first row's grey rule). Side by side, an index
-   that directly follows the title gives up its first row's rule and top
-   padding: the section's rule is its top line, and the first term's
-   capitals stand on the title's line. Stacked, the title is between the
-   two rules and the row keeps its own. */
 @container content (min-width: 900.02px) {
   .cols:has(> .text > h2:first-child) > .text > h2 + .terms > div:first-child > :is(dt, dd) {
     border-top: 0; padding-top: 0; text-box: trim-start cap alphabetic;
   }
 }
 
-/* The first row of that index stands as far under its rule as the rows
-   after it (user's instruction, 28 Nov 2026, "add space above focused so
-   its consistent with whats below it"). A later row's capitals are its
-   12px padding plus 6.5px under its rule: the space over the capitals in
-   an untrimmed line of Serrif Light at 24px on 1.3 (half the leading,
-   plus ascender less cap height, 0.269em, measured on the file). The
-   trimmed first row takes the same 6.5px, and so does the title beside
-   it, so the two still share a top line. */
 @container content (min-width: 900.02px) {
   .cols:has(> .text > h2:first-child) > .text > h2 + .terms > div:first-child > :is(dt, dd),
   .cols > .text > h2:first-child:has(+ .terms) { padding-top: 6.5px; }
 }
 
-/* A section's index of terms in the serif (user's instruction, 28 Nov
-   2026, "this can be in serriff", on Focused / User-centered /
-   Future-proof): Serrif Light for the terms and their descriptions, at
-   the size and leading they had. The opened offers' indexes are
-   unchanged. */
 .cols > .text > .terms { font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; }
 
-/* A titled section's words in the serif (user's instruction, 28 Nov
-   2026, "serriff", on "Retrofitting older websites…"): Serrif Light for
-   the paragraphs, lists and small headings beside a section's title, at
-   the size and leading they had; with the index of terms, all of a
-   section's reading text is now the serif. The title, a paragraph set as
-   a statement and the side note keep Jokker. */
 .cols:has(> .text > h2:first-child) > .text > :is(p, ul, ol, h3):not(.statement) {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300;
 }
 
-/* Nothing is underlined on hover (user's instruction, 28 Nov 2026, "do
-   not underline anythinh on ghover", on a note's link with the yellow
-   highlight and a thick line under it): a hovered link or button draws no
-   line, whatever it had at rest; hover is said by the highlight or the
-   colour change each one already has. A link's underline at rest is
-   unchanged, so links in running text are still told apart without
-   colour. One rule with !important, since some twenty hover rules set a
-   line or thicken one. */
 :is(a, button):hover, :is(a, button):hover * { text-decoration: none !important; }
 
-/* The scanner in a full-window panel (user's instruction, 28 Nov 2026,
-   "make scan chat load like this"): a link to the scanner opens it over
-   the page as a modal dialog. The page's paper covers what is behind; a
-   near-black sheet stands 24px inside the window (8px on a phone) with
-   12px corners, a bar across its top with the panel's name at the left
-   and Close at the right, a white button with the cross in a black
-   square, and the scanner's page fills the rest. app.js grows the sheet
-   from the pressed link's place (a clip-path, 0.9s) and takes it back on
-   Close; with reduced motion it only appears. White on the sheet's
-   #141414 is 18.4:1; the focus line is white, 2px outside the button. */
 html:has(.scanpanel[open]) { overflow: hidden; }
 .scanpanel {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
@@ -1924,48 +1364,21 @@ html:has(.scanpanel[open]) { overflow: hidden; }
   .scanpanel__x { background: ButtonText; forced-color-adjust: none; }
   .scanpanel__x::before, .scanpanel__x::after { background: ButtonFace; }
 }
-/* On Services the invite follows the last section's note card, so it takes the space the home page's has above it. */
+
 .toc-layout + .bubble { margin-top: var(--s10); }
 
-/* A titled section's title smaller (user's instruction, 28 Nov 2026,
-   "use smaller font size here", on "The EAA deadline has passed." at the
-   logo's size, 3.4vw up to 56px, breaking into two lines beside its
-   words): 32px at every width from 672px (24px on a phone), 1.1, the thin
-   weight and the grey unchanged (#575757, 7.2:1 on white). */
 .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 32px; line-height: 1.1; }
 @media (max-width: 671px) {
   .cols:has(> .text > h2:first-child) > .text > h2 { font-size: 24px; }
 }
 
-/* No yellow band (user's instruction, 28 Nov 2026, "delet yellow
-   background", on the header and the page's title on #fcfb9e): the
-   header, the title, the home page's request form and the About slides
-   stand on white. White in dark mode too, for now: every word and line of
-   the band is set in black for the yellow, so the band stays a light
-   surface (black 21:1, the grey links #525252 8.0:1, the blue 9.6:1). */
 header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--hero {
   background-color: #fff;
   border-image: linear-gradient(#fff 0 0) fill 0 / 0 / 0 100vw;
 }
 
-/* A note's link has no line under it (user's instruction, 28 Nov 2026,
-   "there is still underline here", on "Perceivable" in a violet note):
-   the pale yellow highlight with black words marks the link at rest, so
-   the 1px line under it said the same thing twice. Not colour alone: the
-   highlight is a filled shape round the words. */
 .card:not(:has(> .offer)) a:not(.btn), .notice a { text-decoration: none; }
 
-/* The quotes as a slider (user's instruction, 28 Nov 2026, "typeset as
-   qwote, pull other qwotes here and make a slider", on "Good accessible
-   design…" on the Accessibility page): the page's two quotes, "Remember:
-   When you build a house…" and "Good accessible design…", move out of the
-   text into a slider after "Accessibility benefits everyone.", with the
-   Services page's door line as a third (it stays on Services too). Each
-   slide is set as the home page's statement slides (caption and count
-   over a hairline, Jokker at its thinnest, one colour a slide), but a
-   quote wraps: the logo's size, clamp(32px, 3.4vw, 56px), 1.1, lines
-   filled, the opening mark hung into the margin so the words keep the
-   left edge, the closing phrase slanted. */
 .plates--quotes { margin: var(--s10) 0; }
 .plates.plates--quotes:not(.plates--hero) .plate:nth-child(n) p,
 .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 1) p, .plates.plates--quotes:not(.plates--hero) .plate:nth-child(4n + 2) p,
@@ -1979,20 +1392,11 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
   .plates.plates--quotes:not(.plates--hero) .plate:nth-child(n) p { font-size: 24px; text-indent: -0.35em; }
 }
 
-/* The yellow band back on the home page (user's instruction, 28 Nov 2026,
-   "add yellow back on fromt page"): the page with the request form keeps
-   the band; every other page keeps the white of "delet yellow background". */
 :root:has(main.wrap > form.signup) :is(header.wrap, main.wrap > .title, main.wrap > form.signup) {
   background-color: var(--y);
   border-image: linear-gradient(var(--y) 0 0) fill 0 / 0 / 0 100vw;
 }
 
-/* The scanner's question cards typeset (user's instruction, 28 Nov 2026,
-   "typeset these", on three cream cards with their questions centred in
-   the middle, broken short): each question set left at the card's top in
-   Jokker Regular, clamp(24px, 2.2vw, 32px) at 1.1, lines filled; the
-   cards 240px tall (160px on a phone), the grid inset inside. Cream and
-   the yellow hover are unchanged. */
 .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
   align-items: flex-start; justify-content: flex-start; text-align: left;
   min-height: 240px; padding: var(--s06);
@@ -2002,13 +1406,6 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
   .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 160px; font-size: 24px; }
 }
 
-/* The question cards' button on hover (user's instruction, 28 Nov 2026,
-   "add buttons at bottom on hover", on a hovered yellow card with only
-   its question): hover and keyboard focus show "Ask this" at the card's
-   foot, left, as the site's solid button (black, white words, 6px
-   corners, 44px tall, 18px words, the arrow after them). The card is the
-   button, so this is drawn, with alt text "" since the card's name is
-   its question. Its room is kept while hidden, so nothing moves. */
 .chat__prompt::after {
   content: "Ask this \2192" / ""; display: inline-flex; align-items: center;
   margin-top: auto; min-height: 44px; padding: 0 var(--s05); border-radius: 6px;
@@ -2019,26 +1416,13 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
 @media (forced-colors: active) {
   .chat__prompt::after { border: 1px solid ButtonText; }
 }
-/* The question cards take the site's 6px corner ("and add round corners
-   as on other ellements"); they were square. */
+
 .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { border-radius: 6px; }
 
-/* More space under a stacked section title (user's instruction, 28 Nov
-   2026, "add more space uner title", on "Who needs accessibility?" 16px
-   over its words): 40px from the title's baseline to the first line's
-   capitals under 900px of content, where the title stands over its
-   words; side by side the two share a top line and are unchanged. */
 @container content (max-width: 900px) {
   .cols:has(> .text > h2:first-child) > .text > h2 { margin-bottom: var(--s08); }
 }
 
-/* The section links typeset as a table of contents (user's instruction,
-   28 Nov 2026, "typeset", on the row of links under the header that ran
-   on and wrapped with one or two left on a second line): the links stand
-   in four equal columns, a gutter apart, read across, each link's words
-   left in its column and wrapping inside it; rows 8px apart, 12px over
-   and under them inside the rules. Two columns under 900px, one on a
-   phone. Size, grey and the current page's black are unchanged. */
 .top .toc { padding-block: var(--s04); }
 .top .toc ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s03); }
 .top .toc li { min-width: 0; }
@@ -2046,100 +1430,40 @@ header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--h
 @media (max-width: 900px) { .top .toc ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 671px) { .top .toc ul { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); } }
 
-/* The About slides' words back on the page margin (user's question, 28
-   Nov 2026, "where did the marging go?", on "We're a design studio in
-   Berlin…" at the window's edge): the slides' track runs the window's
-   width, so each slide carries the page's side margin (32px, 16px on a
-   phone) and its words start where the header and the arrows do. */
 .plates--hero .plates__track .plate:nth-child(n) { padding-inline: var(--s07); }
 @media (max-width: 671px) {
   .plates--hero .plates__track .plate:nth-child(n) { padding-inline: var(--s05); }
 }
 
-/* Five type sizes (user's instruction, 28 Nov 2026, "make sure this web
-   uses like 5 max typesizes"; a census of every visible text on the five
-   pages had found thirteen): 16, 24, 32, 48 and 96px and no others. Every
-   font-size in this file was moved to the nearest of the five (15 and 18 to
-   16, 20 to 26 to 24, 28 to 38 to 32, 56 to 48), and every fluid
-   size to a step that changes at a breakpoint instead of with the window:
-   --fs-96 is the page titles (48px under 1056px), --fs-48 the logo, the
-   menu, the big section titles and the statements (32px under 1400px,
-   where 48px no longer fits the logo row or a statement's one line),
-   --fs-32 the lesser display lines (24px on a phone). A new rule takes
-   one of the five, or one of these three. */
 :root { --fs-32: 32px; --fs-48: 48px; --fs-96: 96px; }
 @media (max-width: 1399px) { :root { --fs-48: 32px; } }
 @media (max-width: 1055px) { :root { --fs-96: 48px; } }
 @media (max-width: 671px) { :root { --fs-32: 24px; } }
-/* A statement slide keeps one line only where 32px fits its longest
-   sentence (55 characters, about 870px); under 1000px it wraps. */
+
 @media (max-width: 999px) {
   .plates:not(.plates--hero) .plate:nth-child(n) p { white-space: normal; text-wrap: balance; }
   .plates:not(.plates--hero) .plate p em { display: block; }
 }
 
-/* The page titles in the serif (user's instruction, 28 Nov 2026, "make
-   in seriff", on "Building websites that work for everyone." on
-   Services): every page's big title, the home page's included, is Serrif
-   Light at the size, leading and centring it had; tracking 0, since the
-   serif is fitted for display. */
 main.wrap > .title, main.wrap > .title h1 {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; font-variation-settings: normal; letter-spacing: 0;
 }
 
-/* The Services title as a slider of slogans (user's instruction, 28 Nov
-   2026, "turn into slider, add slogans", on "Building websites that work
-   for everyone."): the title is the first slide and the four service
-   slogans that stood as cards under it ("Type that stays readable at
-   400% zoom." and the rest) the next four, as on About; the cards are
-   gone. The slides' words are Serrif Light like every page title. */
 main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; font-variation-settings: normal; letter-spacing: 0;
 }
 
-/* The section links on one line on a desktop (user's instruction, 28 Nov
-   2026, "make these be always folded like these so it cal go in one line
-   on desctop", on the links in two rows of four, each folded onto two
-   lines): from 1400px every link of the page stands in one row, 16px
-   apart, each column as wide as its words ask for a share of, so a link
-   folds onto two lines at most, lines balanced (measured on Services'
-   eight links at 1400 and 1440px). Under 1400px eight links would fold to
-   three lines, so the links keep four columns, two under 900px. */
 @media (min-width: 1400px) {
   .top .toc ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; column-gap: var(--s05); }
   .top .toc a { text-wrap: balance; }
 }
 
-/* No capitals (user's instruction, 28 Nov 2026, "do not use capitals",
-   on the scanner panel's CLOSE): nothing on the site is set in capital
-   letters any more. The small headings in the text, the footer's column
-   labels, the terms and the scanner panel's Close button show their words
-   as written, with the letter spacing capitals needed taken off. */
 *, *::before, *::after { text-transform: none !important; }
 .text h3, .foot__label, .scanpanel__close { letter-spacing: 0; }
 
-/* More room under an opened offer's title (user's instruction, 28 Nov
-   2026, "add more under brand development", "like 50 px"): the two
-   hairlines stand 48px under the row, where they stood 8px; 24px on a
-   phone. */
 .acc .acc__panel { padding-top: var(--s09); }
 @media (max-width: 671px) { .acc .acc__panel { padding-top: var(--s06); } }
 
-/* Our team as a full-bleed band, with the request form in it (user's
-   instructions, 28 Nov 2026, "design this like this", then "add reqwest
-   and audit form"; the violet note in the text column is gone). The
-   note's violet #5226e6 from one window edge to the other, in both
-   themes, every word white (7.6:1). Two rows, each two columns on the
-   page's own halves, the words on the page's margin: the team at the
-   left and the contact at the right in the call-outs' size; then, under
-   a hairline, the form's title at the left and at the right its sentence
-   over the fields. A field is its label at 16px over a line to write on,
-   24px words, a 1px white line under it; Send request is a white button
-   with violet words, the pale yellow with black words on hover. The form
-   is the home page's request form (data-signup): its questions open in
-   the panel under the band, on the page's paper. One column on a phone.
-   The colour is a real background-color as well as the border image, so
-   a contrast check reads the words against it. */
 .band {
   --ink: #fff; --focus: #fff;
   margin: var(--s12) 0; padding: var(--s05) 0 var(--s12);
@@ -2151,8 +1475,7 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 .band + .request { margin-bottom: var(--s12); }
 .band__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; }
 .band__row + .band__row { margin-top: var(--s12); padding-top: var(--s05); border-top: 1px solid #b9a8ff; }
-/* The form's title and its sentence are the text size, 24px, not the
-   call-outs' (user's instruction, 28 Nov 2026, "make this font smaller"). */
+
 .band__row + .band__row { font-size: 24px; line-height: 1.2; letter-spacing: 0; }
 .band :is(h2, h3, p) { margin: 0; max-width: none; color: inherit; font: inherit; letter-spacing: inherit; text-wrap: pretty; }
 .band p a {
@@ -2189,19 +1512,8 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
   .band { border-image: none; border-block: 1px solid CanvasText; }
 }
 
-/* A statement between two sections (user's instruction, 28 Nov 2026,
-   "add one more qwote like this in betwen some content raws"): it stands
-   as far under the section before it as the next section stands under it. */
 .cols + .cols.cols--statement { margin-top: var(--s12); }
 @media (max-width: 671px) { .cols + .cols.cols--statement { margin-top: var(--s10); } }
-
-/* Every side note is the outline (user's instruction, 28 Nov 2026, "make
-   all these call outs look like this", on the outlined note; the violet
-   and the pale yellow settings of the same day are gone): a 1px line in
-   the page's ink, the page's own words, the link on the pale yellow
-   #fff5c2 with black words in both themes. A button in a note is white
-   with black words and a 1px black edge ("white with black text").
-   Statements, the EAA card and the offers are not notes and are left. */
 
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) {
   --ink: inherit; --focus: inherit; border: 1px solid var(--ink); background: none; color: var(--ink);
@@ -2212,26 +1524,10 @@ main.wrap > .plates--hero .plates__track .plate:nth-child(n) :is(p, h1) {
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) .btn { border-color: #000; background: #fff; color: #000; }
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) .btn:is(:hover, :focus-visible) { border-color: #fff5c2; background: #fff5c2; color: #000; }
 
-/* The home page's opening title in Jokker's thinnest again (user's
-   instruction, 28 Nov 2026, "this can go in joker thin", on "We're a
-   design studio in Berlin…" in the serif): wght 100, tracking 0, its
-   size, leading and place unchanged. The other pages' titles stay in the
-   serif. */
 main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0; letter-spacing: 0;
 }
 
-/* Stay in touch as a full-bleed band, its field and arrow one line (user's
-   instruction, 28 Nov 2026, "typeset merge", on the centred green panel).
-   Set as the About page's band: the green from one window edge to the
-   other, no corners, every word white, two columns on the page's halves
-   under the page's margin. The title at the left and, at the right, the
-   sentence, both at the call-outs' size; under the sentence the address
-   is a line to write on, 24px words over a 1px white line, with the arrow
-   at the line's end, so the field and its button read as one row. The
-   markup is unchanged: the title spans the rows of the grid. One column
-   on a phone. The colour is a real background-color as well as the border
-   image, so a contrast check reads the words against it. */
 .news {
   --focus: #fff;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s10);
@@ -2264,17 +1560,8 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
   .news { border-image: none; border-block: 1px solid CanvasText; }
 }
 
-/* Stay in touch in the serif (user's instruction, 28 Nov 2026, "make it
-   serif"): the title, the sentence and the address line are Serrif Light,
-   the site's serif for call-outs, at the sizes they had. */
 .news, .news__input { font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; letter-spacing: 0; }
 
-/* Every side note is the pale yellow one (user's instruction, 28 Nov 2026,
-   "like middle picture 2", on the note "Why a scanner can't judge this for
-   you"; this replaces the outline of the same day): #fff5c2 with black
-   words (19.1:1) in both themes, no edge, its link on the violet #5226e6
-   with white words (7.6:1), ink on hover. A button in a note is the violet
-   with white words. Statements, the EAA card and the offers are left. */
 .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) {
   --ink: #000; --focus: #000; border: 0; background: #fff5c2; color: #000;
 }
@@ -2288,13 +1575,6 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
   .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) { border: 1px solid CanvasText; }
 }
 
-/* The home page's opening title as a paragraph at the top left (user's
-   instruction, 28 Nov 2026, "should be like this but keep yellow
-   background", on a site's intro set left in a regular weight over open
-   space): Jokker wght 400, clamp(28px, 3.6vw, 60px) on a 1.2 line,
-   tracking 0, set left on the page's left edge 32px under the menu, about
-   three lines on a 27em measure, the band's open space under it. The
-   yellow band, the form and the other pages' titles are unchanged. */
 main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
   font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
   font-size: clamp(28px, 3.6vw, 60px); line-height: 1.2; letter-spacing: 0;
@@ -2308,14 +1588,6 @@ main.wrap > .title.title--lede h1 { max-width: 27em; margin: 0; }
   main.wrap > .title.title--lede { min-height: 0; padding-top: var(--s06); }
 }
 
-/* The home page's opening title set as the Services slider's title, in
-   Jokker (user's instruction, 28 Nov 2026, "make opening title like this
-   but use joker and keep the form", on the Services title large at the
-   top left, and on the home title in Jokker's thinnest): the slider's
-   size (--fs-96), set left at the top of the band on its 48px, the band
-   60svh tall (50svh on a phone), lines balanced; Jokker wght 100 on a
-   1.0 line, tracking 0. The yellow band and the request form under it
-   are unchanged. This replaces the regular paragraph of the same day. */
 main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 {
   font-weight: 100; font-variation-settings: "wght" 100, "slnt" 0;
   font-size: var(--fs-96); line-height: 1; letter-spacing: 0; text-wrap: balance;
@@ -2325,30 +1597,11 @@ main.wrap > .title.title--lede { min-height: 60svh; padding-top: var(--s09); }
   main.wrap > .title.title--lede { min-height: 50svh; padding-top: var(--s07); }
 }
 
-/* The opening title is not ragged (user's instruction, 28 Nov 2026, "do
-   not rag this", on its three balanced lines): each line runs to the
-   band's right margin before it breaks; no balancing. The last line
-   never holds one word alone (text-wrap: pretty; "use." stood alone on a
-   phone). */
 main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: none; text-wrap: pretty; }
 
-/* A statement's label row is a size up (user's instruction, 28 Nov 2026,
-   "make font size like this", on Accessibility audit / Request an
-   accessibility audit beside a row of larger links): 32px (24px on a
-   phone) for the label and its link, on the EAA statement and on every
-   statement's row; they were 24px and 16px. */
 .cols.cols--eaa > .card > .action:nth-child(n), .cols.cols--statement > .card > p:nth-child(n) { font-size: var(--fs-32); line-height: 1.15; }
 .cols.cols--eaa .action .btn { font-size: inherit; line-height: inherit; }
 
-/* The EAA statement's audit row set as the EAA line over the statements
-   (user's instruction, 28 Nov 2026, "make this like this but no black
-   line", on "The European Accessibility Act has applied…" with its arrow
-   at the far end): one line at 24px, the label in ink and the link's
-   words right after it in the link grey, the arrow at the row's far end
-   at the EAA line's 28px, no hairline over the row. The link is as wide
-   as its words, the arrow 0.3em after them.
-   This replaces the two columns and the 32px of the same day for this
-   row; the other statements' label rows are unchanged. */
 .cols.cols--eaa > .card > .action:nth-child(n) {
   display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; row-gap: var(--s02);
   padding-top: var(--s05); border-top: 0; font-size: 24px; line-height: 1.15;
@@ -2367,21 +1620,11 @@ main.wrap > .title.title--lede, main.wrap > .title.title--lede h1 { max-width: n
   .cols.cols--eaa .action .btn::after { background: LinkText; }
 }
 
-/* The space under the opening title is the space over it (user's
-   instruction, 28 Nov 2026, "make bottom height same as above text"):
-   the band is as tall as the title asks, no 60svh floor, and the title
-   has the same 48px under it as over it (32px on a phone) before the
-   request form. */
 main.wrap > .title.title--lede { min-height: 0; padding-bottom: var(--s09); }
 @media (max-width: 671px) {
   main.wrap > .title.title--lede { min-height: 0; padding-bottom: var(--s07); }
 }
 
-/* The opening title's band is tall again, the title centred in it
-   (user's instruction, 28 Nov 2026, "make it back to tall one and center
-   text vertically"): 60svh (50svh on a phone), the same 48px over and
-   under the title (32px on a phone), the words set left on the band's
-   middle. This replaces the band as tall as the title of the same day. */
 main.wrap > .title.title--lede {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   min-height: 60svh; padding-block: var(--s09);
@@ -2390,28 +1633,11 @@ main.wrap > .title.title--lede {
   main.wrap > .title.title--lede { min-height: 50svh; padding-block: var(--s07); }
 }
 
-/* The scan panel stands on the yellow (user's instruction, 28 Nov 2026,
-   "add yellow background behind window"): the band's yellow behind the
-   dark sheet in both themes, in place of the page's paper. */
 .scanpanel::backdrop { background: var(--y); }
 @media (forced-colors: active) {
   .scanpanel::backdrop { background: Canvas; }
 }
 
-/* Services set as one ledger (user's request, 29 Nov 2026, two reference
-   pictures: a "Testing" statement between grey hairlines with its label
-   row, and the green Stay in touch band over the three-column footer).
-   Every titled section on Services takes the statements' setting: a grey
-   hairline across the full width, the title as the 16px Jokker caption,
-   its first paragraph as the statement (Jokker wght 100 at the logo's
-   size in red-orange, the closing sentence slanted from the em in the
-   markup), the rest of its words from the middle of the page in the
-   serif. A side note is no yellow card: a label row under a hairline,
-   the sentence in ink at the left, the link from the middle in the link
-   grey with the icon set's arrow, ink on hover. A note without a link
-   reads in the right column; a note with a title has the title at the
-   left in the label row's weight. Scoped by .content--ledger in
-   services.html; the other pages are unchanged. */
 .content.content--ledger > .cols { --spec: #d4360a; margin: 0 0 var(--s10); }
 :root[data-theme="dark"] .content.content--ledger > .cols { --spec: #ff6b45; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .content.content--ledger > .cols { --spec: #ff6b45; } }
@@ -2492,18 +1718,6 @@ main.wrap > .title.title--lede {
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) :is(a, .btn)::after { background: LinkText; forced-color-adjust: none; }
 }
 
-/* Services in the page's blue, its link rows underlined with the arrow at
-   the far end (user's request, 29 Nov 2026, "design this like this and add
-   underline and arrow and make blue", on a row "Accessibility audit /
-   Request an accessibility audit" with its arrow at the right edge, and a
-   thin statement with a slanted sentence mid-paragraph). Every statement
-   on Services, the opening one, the titled sections' lead paragraphs and
-   the topic statements, is set in --callout (#2848c8, 7.4:1 on white; dark
-   #7d95ff, 7.6:1), slashed zero kept. Each label row is one line under its
-   hairline with room over and under it: the label in ink at weight 500,
-   then the link's words in the blue, underlined, and the blue arrow at the
-   row's far end; the whole rest of the row is the link, ink on hover and
-   focus. On a phone the link runs under the label. */
 :root .content.content--ledger > .cols:nth-child(n):nth-child(n):nth-child(n) { --spec: var(--callout); }
 .content.content--ledger > .cols.cols--statement > .card:nth-child(n),
 .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)):has(> p:only-child > a) {
@@ -2542,13 +1756,6 @@ main.wrap > .title.title--lede {
   .content.content--ledger > .cols:not(.cols--statement, .cols--eaa):has(> .text > h2:first-child) > .card:not(:has(> .offer)) > p:only-child > a::after { width: 20px; height: 20px; }
 }
 
-/* The EAA statement's audit row (user's instructions, 29 Nov 2026,
-   "restyle this as well, do not acsessobility audit twice", then
-   "request accessibility" with the arrow close to the words): one link,
-   Request accessibility audit, no separate label, in the page's blue
-   --callout, underlined to the words, the blue arrow 0.3em after them;
-   ink on hover and focus. The link names its purpose on its own. No
-   hairline over it, as before. */
 .cols.cols--eaa > .card > .action:nth-child(n)::before { content: none; }
 .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n) { color: var(--callout); text-decoration: none; }
 .cols.cols--eaa > .card > .action > .btn > .row-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -2558,9 +1765,6 @@ main.wrap > .title.title--lede {
   .cols.cols--eaa > .card > .action > .btn:nth-child(n):nth-child(n)::after { background: LinkText; }
 }
 
-/* The team as a list (29 Nov 2026): each name its LinkedIn page, in the
-   same window, at the band's call-out size, its duty line under it at
-   24px (18px on a phone); the names underlined as the band's other links. */
 .band__team { display: grid; gap: var(--s06); margin: var(--s06) 0 0; padding: 0; list-style: none; }
 .band__team li { display: grid; gap: var(--s02); }
 .band__team a {
@@ -2574,21 +1778,6 @@ main.wrap > .title.title--lede {
   .band__duty { font-size: 18px; }
 }
 
-/* Background set as a Services ledger section (user's request, 29 Nov
-   2026, "change this text and design this like this", on Services' But
-   can't I just use AI? and Testing statements): a grey hairline across
-   the width, the title as the 16px Jokker caption, the statement in Jokker
-   wght 100 at --fs-48 in the page's blue --callout (7.4:1 on white; dark
-   #7d95ff), the paragraph after it in the serif from the middle of the
-   page, in its own order. The two follow-on links are Services label
-   rows, 48px under the paragraph: one line under its hairline with 32px
-   over and under it,
-   the label in ink at weight 500, the link's words in the blue right after
-   it, underlined to the words, the blue arrow at the row's far end; the
-   rest of the row is the link, ink on hover and focus. On a phone one
-   column, the statement 24px, rows 18px with the link under the label.
-   The statement is the first sentence alone ("closer to original
-   referense"), upright. */
 .content > .cols.cols--background:has(> .text > h2:first-child) {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: 0; align-items: start;
   padding: var(--s03) 0 0; border-top: 1px solid var(--edge);
@@ -2647,46 +1836,19 @@ main.wrap > .title.title--lede {
   .content > .cols.cols--background > .bg__links a::after { background: LinkText; forced-color-adjust: none; }
 }
 
-/* The chat box's focus line is the box's own edge (user's instruction,
-   29 Nov 2026, "fix this", on the green line drawn round the text area
-   inside the box, its placeholder touching it): the text area draws no
-   line of its own, the box's grey edge turns the focus green, 2px, with
-   the text standing in the box's padding. The text area keeps a
-   transparent outline so forced colours still draw a focus line. */
 .chat__box textarea:focus-visible { outline: 2px solid transparent; outline-offset: 2px; border-radius: 0; }
 .chat__box:has(textarea:focus-visible) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
 @media (forced-colors: active) {
   .chat__box textarea:focus-visible { outline-color: Highlight; }
 }
 
-/* 48px between the EAA line and the statements' hairline under it (user's
-   instruction, 29 Nov 2026, "add 50 px space under accessibility … and
-   line below"; 48px is the scale's step). */
 .act-statement + .plates { margin-top: var(--s09); }
 
-/* Our approach set as Background (user's instruction, 29 Nov 2026, "make
-   this like this", on its grey title beside Background's blue statement):
-   about.html gives the section .cols--background and its first sentence a
-   paragraph of its own; the serif paragraphs after it stand one line
-   apart, and the section keeps 64px before the team band. */
 .content > .cols.cols--background:has(> .text > h2:first-child) > .text > p + p + p:nth-child(n) { margin-top: 1lh; }
 .content > .cols.cols--background:has(> .text > h2:first-child):not(:has(.bg__links)) { padding-bottom: var(--s10); }
 
-/* Background's link rows read as the Services label rows (user's
-   instruction, 29 Nov 2026, "and this like this", on "Who else this
-   helps: Who needs accessibility?"): the label closes on a colon (in
-   about.html) and the link's words are Jokker Regular, wght 400, not the
-   page's thin weight. */
 .content > .cols.cols--background > .bg__links a { font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0; }
 
-/* Background's link rows set as the Accessibility page's note row (user's
-   instruction, 29 Nov 2026, "or like this", on "Most studios add
-   accessibility at the end. / We start with it. →"): this replaces the
-   colon, the blue underlined words and the arrow at the far end of the
-   same day. Two columns on the page's halves under the hairline: the
-   label in ink at weight 500 at the left, the link from the middle in the
-   link grey, Jokker Regular, no underline, the arrow 0.3em after its
-   words; ink on hover and focus. One column on a phone. */
 .content > .cols.cols--background > .bg__links > li {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
 }
@@ -2700,7 +1862,6 @@ main.wrap > .title.title--lede {
   .content > .cols.cols--background > .bg__links > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s02); }
 }
 
-/* Phones: small type from 14px (user's instruction, 29 Nov 2026, "optimise page for mobile with small fonts starting at 14", all five pages). Every rule that sets a size, copied in its own order and specificity, under 671px: 16px to 14 (small print), 18 and 24px to 16 (text), serif text 18, thin statements and the 32px menu, wordmark and titles 20, 48px titles 28. Generated once; a later rule that sets a size takes one of these. */
 @media (max-width: 671px) {
   body { font-size: 16px; }
   .skip { font-size: 14px; }
@@ -2882,25 +2043,7 @@ main.wrap > .title.title--lede {
   .cols.cols--eaa > .text, .cols.cols--eaa > .card > p:not(.action) { font-size: 20px; }
 }
 
-/* The yellow under the request form is 30% taller (user's instruction,
-   29 Nov 2026, "make this yellow space 30% taller"): 64px to 84px, at
-   every width. */
 main.wrap > form.signup { padding-bottom: 84px; }
-
-/* A proper dark mode (user's instruction, 29 Nov 2026, "do proper dark
-   mode", all five pages). Before it the header, the page titles, the
-   About and Services sliders and the home page's request form stayed white
-   (yellow on the home page) with black words in dark mode, and the chat's
-   question cards, the EAA line, the fourth statement slide, the slider
-   arrows and the pale yellow side notes stayed light. In dark they now
-   take the dark paper with white words: the bands the page's black, their
-   links grey #a8a8a8 and the current one white, their blue #7d95ff; the
-   home page's band a deep olive #23220c in place of the yellow; the cards
-   and the fourth slide the dark tile #1c1c1e; the side notes a dark
-   yellow-brown #2b2810 with white words, their links still white on the
-   violet. A question card's hover keeps the yellow with black words. The
-   light theme is unchanged. Written for the toggle and again for the
-   system setting. */
 
 :root[data-theme="dark"] header.wrap, :root[data-theme="dark"] main.wrap > .title, :root[data-theme="dark"] main.wrap > form.signup, :root[data-theme="dark"] main.wrap > .plates--hero {
   --ink: #fff; --callout: #7d95ff; --focus: #6fdc8c; --edge: #8e8e93; --bubble: #1c1c1e; --bubble-ink: #fff;
@@ -2948,7 +2091,6 @@ main.wrap > form.signup { padding-bottom: 84px; }
 :root:not([data-theme="light"]) .cols:not(.cols--statement, .cols--eaa):nth-of-type(n) > .card:not(:has(> .offer)) > :nth-child(n) { color: #fff; }
 }
 
-/* Dark mode, continued: the wordmark, the sliders' words and the EAA line's link were set in black on their own rules. */
 :root[data-theme="dark"] .top .brand { color: #fff; }
 :root[data-theme="dark"] .plates--hero .plates__track .plate:nth-child(n) { color: #fff; }
 :root[data-theme="dark"] .act-statement a { color: #fff; }
@@ -2958,11 +2100,6 @@ main.wrap > form.signup { padding-bottom: 84px; }
 :root:not([data-theme="light"]) .act-statement a { color: #fff; }
 }
 
-/* Why it matters stands in the team band, under the contact (user's
-   instruction, 30 Nov 2026, "move this to here", on the Background row
-   "Why it matters / Accessibility is a human right"): its label in white
-   at weight 500 over the link, white and underlined like the address,
-   the arrow 0.3em after its words; 24px, 32px under the address. */
 .band .band__why {
   display: grid; justify-items: start; row-gap: var(--s02); margin-top: var(--s07);
   font-size: 24px; line-height: 1.2; letter-spacing: 0;
@@ -2976,14 +2113,6 @@ main.wrap > form.signup { padding-bottom: 84px; }
 @media (max-width: 671px) { .band .band__why { font-size: 16px; margin-top: var(--s05); } }
 @media (forced-colors: active) { .band .band__why a::after { background: LinkText; forced-color-adjust: none; } }
 
-/* The scanner chat in two columns (user's instructions, 30 Nov 2026,
-   "make two columns", "3 in a row", then "just copy margins"): on the
-   page's halves under the hairline, the caption and the green statement
-   at the left, the question cards three in a row, the conversation and
-   the box at the right. The cards keep the full-width chat's proportion of
-   inside space to text (24px round 32px words, three quarters): 18px
-   round 24px words, 200px tall; 32px broke "Accessibility" inside the
-   word at a third of the column. One column under 1056px. */
 @media (min-width: 1056px) {
   .chat {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2996,33 +2125,18 @@ main.wrap > form.signup { padding-bottom: 84px; }
   }
 }
 
-/* The scanner's question cards in the serif (user's instruction, 30 Nov
-   2026, "make this seriff"): Serrif Light at every width, its own
-   figures, the Jokker alternates off; Ask this stays in Jokker. */
 .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) {
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300;
   font-variation-settings: normal; font-feature-settings: normal; letter-spacing: 0;
 }
 .chat__prompt::after { font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; }
 
-/* The assistant's replies in the chat are smaller (user's instruction,
-   30 Nov 2026, "make this text smaller on website"): they inherited the
-   page's statement size; now 24px on 1.25, the size of your own bubble,
-   16px on a phone. */
 .chat__turn:nth-child(even) .chat__text { font-size: 24px; line-height: 1.25; letter-spacing: 0.015em; }
 .chat__thinking { font-size: 24px; }
 @media (max-width: 671px) {
   .chat__turn:nth-child(even) .chat__text, .chat__thinking { font-size: 16px; line-height: 1.3; letter-spacing: 0; }
 }
 
-/* The opening title is set as staggered groups of words (user's
-   instructions, 30 Nov 2026, "design it like this", on a poster whose
-   groups of words are raised or dropped against each other, then "do
-   not repet text"): the sentence once, app.js wrapping each group of
-   words in a .lede-col moved by its --o of a line; the heading's text is
-   unchanged. The groups wrap onto further lines, row-gap keeping a
-   dropped group clear of the line under it. Jokker wght 100 as before,
-   on the yellow band. */
 main.wrap > .title.title--lede .lede-field {
   display: flex; flex-wrap: wrap; align-items: flex-start;
   column-gap: 0.22em; row-gap: 1.2em;
@@ -3035,11 +2149,6 @@ main.wrap > .title.title--lede .lede-col {
   transform: translateY(calc(var(--o, 0) * 1em));
 }
 
-/* The opening title's groups shift into their steps on load (user's
-   instruction, 30 Nov 2026, "make this text shiwt on load"): each group
-   starts on the line and slides to its --o, one after another (--n from
-   app.js, 90ms apart), over 0.9s. Only without reduced motion; with it
-   the groups stand in their steps from the start. */
 @keyframes lede-shift { from { transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
   main.wrap > .title.title--lede .lede-col {
