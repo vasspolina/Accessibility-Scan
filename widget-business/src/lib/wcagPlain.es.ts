@@ -495,6 +495,12 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     impact:
       "La mayoría de los visitantes están en el móvil. Muchos se van cuando tienen que deslizar de lado para leer cada línea.",
   },
+  "reflow-clipped-text": {
+    found: (n) => (n === 1 ? "A 320 px de ancho, un texto sobresale del borde y queda cortado. La página no se desplaza hasta él." : "A 320 px de ancho, {n} textos sobresalen del borde y quedan cortados. La página no se desplaza hasta ellos.".replace("{n}", String(n))),
+    plain: "El texto se corta en pantallas estrechas",
+    impact:
+      "En un móvil pequeño, o con el ordenador al 400 % de zoom, el final del texto queda oculto. La página no se desplaza hasta él. Esas palabras no se pueden leer.",
+  },
   "mobile-tap-target": {
     found: (n) => (n === 1 ? "En ancho de móvil, una zona de pulsación mide menos de 24 px de ancho o de alto. Otra está justo a su lado. Un toque que falla por poco cae fácilmente en la vecina." : "En ancho de móvil, {n} zonas de pulsación miden menos de 24 px de ancho o de alto. Cada una tiene otra justo al lado. Un toque que falla por poco cae fácilmente en la vecina.".replace("{n}", String(n))),
     plain: "Zonas de pulsación demasiado pequeñas",
@@ -864,6 +870,10 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "mobile-horizontal-scroll": [
     "Deje que el contenido se reajuste al ancho de la pantalla.",
     "Busque un ancho fijo o una imagen demasiado grande que estire la página.",
+  ],
+  "reflow-clipped-text": [
+    "Deje que las palabras largas se partan en el borde de la pantalla.",
+    "Quite los anchos fijos y los ajustes que impiden el salto de línea en el texto.",
   ],
   "mobile-tap-target":
     "Haga los botones y los enlaces al menos tan grandes como la yema de un dedo, y déjeles aire alrededor.",

@@ -26,7 +26,16 @@ export interface MobileSignals {
   // The WCAG 1.4.10 measurement, taken at 320 CSS px by the renderer — the
   // width the criterion is actually defined at. Optional because the phase
   // can fail independently of the 390 pass.
-  reflow320?: { viewportWidth: number; documentScrollWidth: number; overflowingElements: Array<{ selector: string; snippet: string; overflowPx: number }> };
+  reflow320?: {
+    viewportWidth: number;
+    documentScrollWidth: number;
+    overflowingElements: Array<{ selector: string; snippet: string; overflowPx: number }>;
+    // Text cut off at 320px with no way to scroll to the rest: it runs past
+    // the window on a page that does not scroll sideways, or past a box that
+    // hides its overflow. The page-scroll measurement above cannot see this,
+    // because nothing scrolls. Optional: older stored reports lack it.
+    clippedText?: Array<{ selector: string; snippet: string; clippedPx: number; text: string }>;
+  };
 }
 
 // Runs inside the browser page context via page.evaluate — must be fully
@@ -264,10 +273,22 @@ export function collectMobileSignalsInPage(): MobileSignals {
  */
 export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]> {
   const vw = window.innerWidth;
-  const scrollWidth = Math.max(
-    document.documentElement.scrollWidth,
-    document.body ? document.body.scrollWidth : 0
-  );
+  // overflow-x on html, or on body when html leaves it visible, is the
+  // window's own. hidden or clip there means the page cannot scroll
+  // sideways, though scrollWidth still reports the hidden width. Reported as
+  // the window's width then: nothing scrolls, and what is cut off is the
+  // clipped-text measurement's to name.
+  // The renderer sets html and body to overflow: visible before the phone
+  // pass, so its full-page picture holds everything; it keeps the page's own
+  // values on the window first. Read those where they exist.
+  const own = (window as unknown as { __a11yOwnOverflowX?: { html: string; body: string } }).__a11yOwnOverflowX;
+  const htmlX = own ? own.html : getComputedStyle(document.documentElement).overflowX;
+  const bodyX = own ? own.body : document.body ? getComputedStyle(document.body).overflowX : "visible";
+  const viewportX = htmlX !== "visible" ? htmlX : bodyX;
+  const viewportClips = viewportX === "hidden" || viewportX === "clip";
+  const scrollWidth = viewportClips
+    ? vw
+    : Math.max(document.documentElement.scrollWidth, document.body ? document.body.scrollWidth : 0);
   const overflowingElements: NonNullable<MobileSignals["reflow320"]>["overflowingElements"] = [];
   if (scrollWidth > vw + 3) {
     for (const el of Array.from(document.querySelectorAll("*"))) {
@@ -316,11 +337,118 @@ export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]
       }
     }
   }
-  return { viewportWidth: vw, documentScrollWidth: Math.round(scrollWidth), overflowingElements };
+  // Clipped text. A page that hides its sideways overflow (overflow-x: hidden
+  // on html or body is common) never scrolls, so the loop above never runs,
+  // yet a long word or a fixed-width heading can still run past the edge and
+  // be cut off. Measured on the text itself (a Range over each text node),
+  // not on the element's box, because the box of a block heading is the
+  // window's width while its one long word runs past it.
+  const clippedText: NonNullable<NonNullable<MobileSignals["reflow320"]>["clippedText"]> = [];
+  const pageScrolls = scrollWidth > vw + 3;
+  const PATTERN_EXEMPT = /carousel|slider|swiper|slick|splide|glide|marquee|ticker|flickity|embla/i;
+  const seen = new Set<Element>();
+  const walker = document.createTreeWalker(document.body ?? document.documentElement, NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode()) && clippedText.length < 6) {
+    try {
+      const textNode = node as Text;
+      const words = (textNode.data ?? "").trim();
+      if (words.length < 3) continue;
+      const el = textNode.parentElement;
+      if (!el || seen.has(el)) continue;
+      if (el.closest("script, style, noscript, template, svg, [aria-hidden='true'], [hidden]")) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility !== "visible" || cs.display === "none") continue;
+      // Ellipsis truncation is a deliberate setting, usually with the full
+      // words elsewhere (a title attribute, a detail page). Not claimed here.
+      if (cs.textOverflow === "ellipsis") continue;
+
+      const range = document.createRange();
+      range.selectNodeContents(textNode);
+      const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
+      if (rects.length === 0) continue;
+      const textLeft = Math.min(...rects.map((r) => r.left));
+      const textRight = Math.max(...rects.map((r) => r.right));
+
+      // The nearest ancestor that cuts horizontal overflow, and whether a
+      // scrolling container comes first (the 2D-content exception, or at
+      // least a way to reach the rest).
+      let clipRight = Infinity;
+      let clipLeft = -Infinity;
+      let reachable = false;
+      let exempt = false;
+      let tiny = false;
+      let p: Element | null = el;
+      while (p && p !== document.documentElement) {
+        const pcs = getComputedStyle(p);
+        if (pcs.position === "fixed") { exempt = true; break; }
+        const cls = `${typeof p.className === "string" ? p.className : ""} ${p.id}`;
+        if (PATTERN_EXEMPT.test(cls) || p.getAttribute("aria-roledescription")?.match(/carousel|slide/i)) { exempt = true; break; }
+        // Body's overflow is the window's when html leaves its own visible;
+        // the window edge below stands for it then.
+        // body's computed value is the renderer's "visible" by now; its own
+        // value is the one kept on the window.
+        const px = p === document.body ? bodyX : pcs.overflowX;
+        if (p !== document.body || htmlX !== "visible") {
+          if (/(auto|scroll)/.test(px)) { reachable = true; break; }
+          if (/(hidden|clip)/.test(px)) {
+            const pr = p.getBoundingClientRect();
+            // A 1px clipped box is the visually-hidden pattern: the text is
+            // meant for screen readers and is not lost.
+            if (pr.width <= 2 || pr.height <= 2) { tiny = true; break; }
+            clipRight = Math.min(clipRight, pr.right - (parseFloat(pcs.borderRightWidth) || 0));
+            clipLeft = Math.max(clipLeft, pr.left);
+          }
+        }
+        if (pcs.clip && pcs.clip !== "auto" && /rect\(\s*0/.test(pcs.clip)) { tiny = true; break; }
+        p = p.parentElement;
+      }
+      if (reachable || exempt || tiny) continue;
+      // With no clipping box, the window is the edge only when the page does
+      // not scroll sideways: if it scrolls, the rest can be reached, and the
+      // page-scroll finding above already names it.
+      if (!pageScrolls) clipRight = Math.min(clipRight, vw);
+      if (!Number.isFinite(clipRight)) continue;
+
+      const clippedPx = Math.round(textRight - clipRight);
+      if (clippedPx <= 4) continue;
+      // Wholly outside the visible box is a closed drawer or an off-screen
+      // panel, not cut-off words. Only text that starts inside and is cut
+      // part-way counts.
+      if (textLeft >= clipRight - 4 || textLeft < clipLeft - 4) continue;
+
+      seen.add(el);
+      const parts: string[] = [];
+      let n: Element | null = el;
+      while (n && n.nodeType === 1 && parts.length < 6) {
+        let selector = n.tagName.toLowerCase();
+        const par: Element | null = n.parentElement;
+        if (par) {
+          const tag = n.tagName;
+          const siblings = Array.from(par.children).filter((c) => c.tagName === tag);
+          if (siblings.length > 1) selector += `:nth-of-type(${siblings.indexOf(n) + 1})`;
+        }
+        parts.unshift(selector);
+        n = par;
+      }
+      clippedText.push({
+        selector: parts.join(" > "),
+        snippet: (el.outerHTML ?? "").replace(/\s+/g, " ").trim().slice(0, 220),
+        clippedPx,
+        text: words.replace(/\s+/g, " ").slice(0, 80),
+      });
+    } catch {
+      // skip
+    }
+  }
+
+  return { viewportWidth: vw, documentScrollWidth: Math.round(scrollWidth), overflowingElements, clippedText };
 }
 
 const FIX_HSCROLL =
   "Make the layout fit the screen. Put max-width:100% on images, videos, tables, and embedded frames. Avoid fixed pixel widths wider than the screen, and let content wrap. Test the page at 320px wide.";
+const FIX_CLIPPED =
+  "Let the text wrap. Put overflow-wrap: break-word (or hyphens: auto with a lang attribute) on headings and text, and remove fixed widths and white-space: nowrap from them. Test the page at 320px wide.";
 const FIX_TAP =
   "Make tap targets at least 24×24px, with a little space between them (44×44px is more comfortable). Add padding to the element rather than shrinking it.";
 
@@ -415,6 +543,24 @@ export function evaluateMobile(m: MobileSignals): AccessibilityFinding[] {
         )
       );
     }
+  }
+
+  // Text cut off at 320px that nothing scrolls to. The criterion's own
+  // failure: "content is lost". Only the 320 measurement makes this claim.
+  for (const c of m.reflow320?.clippedText ?? []) {
+    findings.push(
+      makeFinding(
+        "reflow-clipped-text",
+        "serious",
+        "1.4.10",
+        "AA",
+        c.selector,
+        c.snippet,
+        `At the 320px width WCAG defines for reflow, the text "${c.text}" runs about ${c.clippedPx}px past the edge and is cut off. The page does not scroll to it, so the end of the text cannot be read.`,
+        FIX_CLIPPED,
+        "https://www.w3.org/WAI/WCAG21/Understanding/reflow.html"
+      )
+    );
   }
 
   for (const t of m.smallTapTargets) {
