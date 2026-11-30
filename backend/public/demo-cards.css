@@ -1,4 +1,4 @@
-/* demo-pangram.css: this demo's one stylesheet. demo-pangram.js
+/* demo-cards.css: this demo's one stylesheet. demo-cards.js
    links it in the page head and inside the widget's shadow root, after
    removing the widget's own CSS. Nothing here adds content: it only sets how
    the widget's existing markup looks.

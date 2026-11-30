@@ -142,10 +142,10 @@ export interface ChatApi {
 /** Past this, the next message starts a fresh API conversation seeded with
  *  the latest report, rather than running into the server's caps (60
  *  messages, 400k characters) mid-turn. The thread on screen is kept. */
-// The chat-frame demo build (`vite build --mode gemini`, demo-gemini.html)
+// The chat-frame demo build (`vite build --mode chat-app`, demo-chat-app.html)
 // takes a placeholder in the box and tooltip words on the rail's icon
 // buttons. A build-time constant, so the product bundle is unchanged.
-const GEMINI = import.meta.env.MODE === "gemini";
+const CHAT_APP = import.meta.env.MODE === "chat-app";
 
 const MAX_HISTORY_MESSAGES = 50;
 const MAX_HISTORY_CHARS = 300_000;
@@ -695,7 +695,7 @@ export function ScanChat({
   const focusBlock = useRef<number | null>(null);
   // The conversation in the API's shape. Append-only — see chatClient.
   const history = useRef<ChatMessage[]>([]);
-  /** Stop, as in Claude's chat: aborts the reply streaming in. */
+  /** Stop: aborts the reply streaming in. */
   const stopRef = useRef<AbortController | null>(null);
   /** The last question sent, for Try again under a reply that failed. */
   const lastAsk = useRef<{ text: string; images: ChatImage[]; source?: ChatSource } | null>(null);
@@ -780,7 +780,7 @@ export function ScanChat({
     else focusInput();
   }
 
-  // A reply streaming in is followed down, as in Claude's chat, while the
+  // A reply streaming in is followed down, while the
   // reader is at the foot of the page; scrolled up to read, it stays put.
   useEffect(() => {
     const onScroll = () => {
@@ -1416,7 +1416,7 @@ export function ScanChat({
       try {
         await assistantTurn(sent, source);
       } catch (err) {
-        // Stopped by the reader: the words so far stay, as in Claude's chat.
+        // Stopped by the reader: the words so far stay.
         // The question stays in the history, so the next message joins it
         // and the assistant still knows what was asked.
         if (isAbort(err)) {
@@ -1489,7 +1489,7 @@ export function ScanChat({
   }
 
   /** Try again under the last answer: it is answered afresh from the same
-   *  question, as Claude's chat does. Only a plain last answer: the history
+   *  question. Only a plain last answer: the history
    *  must end on it and it must be the thread's last turn. */
   function redoLastAnswer() {
     if (busy || loading || assistantDown.current) return false;
@@ -1621,8 +1621,8 @@ export function ScanChat({
   // Switching threads mid-turn would land the reply in the wrong one.
   const switchLocked = busy || loading;
 
-  if (GEMINI) {
-    // The demo's own view (demo-gemini.html), built only in the gemini mode.
+  if (CHAT_APP) {
+    // The demo's own view (demo-chat-app.html), built only in the chat-app mode.
     // Laid out at the user's instruction of 26 Nov 2026: small label pills stacked in the left margin, a row of
     // fixed-width tabs over a 1px rule, then two columns, each a 13px title
     // over a rule and rows between 1px rules. One face, three sizes (16, 13,
@@ -1761,7 +1761,7 @@ export function ScanChat({
               {t("Report a barrier")}
             </button>
           )}
-          <GeminiLanguage value={language} onChange={onLanguageChange} />
+          <ChatAppLanguage value={language} onChange={onLanguageChange} />
           {/* Recent, in the margin under the pills (user's instruction, 26 Nov 2026: "move recent ... underneath buttons"). */}
           {chats.length > 0 && (
             <section className="g-nav-recent" aria-labelledby="g-recent-title">
@@ -2408,7 +2408,7 @@ export function ScanChat({
                           ))}
                         </p>
                       )}
-                      {/* Under a finished reply, as in Claude's chat: Copy, and
+                      {/* Under a finished reply: Copy, and
                           Try again on the last one; a failed reply offers
                           Try again only. */}
                       {!turn.streaming && turn.text && (turn.failed ? turn.id === lastReplyId && lastAsk.current : true) && (
@@ -2608,7 +2608,7 @@ export function ScanChat({
                   <span className="a11y-chat-tabhint-text">{smarten(suggestion, getLang())}</span>
                 </p>
               )}
-              {/* While a reply streams in, Send is Stop, as in Claude's chat
+              {/* While a reply streams in, Send is Stop
                   (Escape in the box does the same). */}
               {replying ? (
                 <Button type="button" variant="primary" onClick={stopReply}>
@@ -2677,7 +2677,7 @@ function StepFold({ folded, children }: { folded: boolean; children: ReactNode }
  *  chosen language, opening the four languages under it. A disclosure, as
  *  LanguageMenu is:
  *  Escape, a press outside and focus leaving close it. */
-function GeminiLanguage({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
+function ChatAppLanguage({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);

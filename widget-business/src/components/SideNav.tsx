@@ -86,7 +86,7 @@ export function SideNav({
     /* Labelled BY the visible heading rather than with aria-label: the
        heading is on screen now, and a landmark whose name matches what a
        sighted user reads is one fewer thing that can drift apart. */
-    <nav className="a11y-shell-nav a11y-shell-nav-material" aria-labelledby={headingId}>
+    <nav className="a11y-shell-nav" aria-labelledby={headingId}>
       {/* The card's header IS the disclosure control — there is no separate
           toggle pill. A tinted card whose only content was a white pill was
           a bubble inside a bubble, and at narrow widths that pill was the
