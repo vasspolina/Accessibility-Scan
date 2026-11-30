@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QA: nothing cut off at 320px</title>
+    <style>
+      /* The same hidden overflow as the sibling fixture. Every part below is
+         built so no words are lost, and the check must say nothing. */
+      html { overflow-x: hidden; }
+      body { font-family: system-ui, sans-serif; margin: 0; color: #111; }
+      main { padding: 16px; }
+      /* The long word wraps inside itself. */
+      h1 { font-size: 40px; line-height: 1.1; margin: 0 0 16px; overflow-wrap: break-word; }
+      /* Visually hidden text for screen readers: a 1px clipped box. */
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      /* A deliberate truncation with the full words in the title attribute. */
+      .truncate { width: 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      /* A closed drawer, wholly outside the window. */
+      .drawer { position: absolute; top: 0; left: 100%; width: 280px; }
+      /* Wide data behind the criterion's scroll-container exception. */
+      .table-scroll { overflow-x: auto; }
+      table { border-collapse: collapse; width: 640px; }
+      td, th { border: 1px solid #999; padding: 8px; text-align: left; white-space: nowrap; }
+      /* A carousel whose next slide peeks in from the right. */
+      .carousel { overflow: hidden; }
+      .carousel-track { display: flex; gap: 16px; }
+      .carousel-track > div { flex: 0 0 85%; border: 1px solid #999; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Toegankelijkheidsverklaring</h1>
+      <p>Deze pagina beschrijft hoe toegankelijk deze website is.<span class="sr-only">Deze tekst is alleen voor schermlezers bedoeld en blijft verborgen.</span></p>
+      <p class="truncate" title="Feedback en contactgegevens voor vragen over toegankelijkheid">Feedback en contactgegevens voor vragen over toegankelijkheid</p>
+      <nav class="drawer" aria-label="Menu"><a href="#">Toegankelijkheidsverklaring en contactgegevens</a></nav>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Cijfers per kwartaal">
+        <table>
+          <caption>Cijfers per kwartaal</caption>
+          <tr><th scope="col">Kwartaal</th><th scope="col">Bezoekers</th><th scope="col">Bestellingen</th><th scope="col">Opmerkingen</th></tr>
+          <tr><td>Eerste kwartaal</td><td>12.400</td><td>310</td><td>Nieuwe website gelanceerd</td></tr>
+        </table>
+      </div>
+      <section class="carousel" aria-roledescription="carousel" aria-label="Nieuws">
+        <div class="carousel-track">
+          <div role="group" aria-roledescription="slide" aria-label="1 van 2">Nieuwe toegankelijkheidsverklaring gepubliceerd</div>
+          <div role="group" aria-roledescription="slide" aria-label="2 van 2">Onderzoek naar schermlezers afgerond</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

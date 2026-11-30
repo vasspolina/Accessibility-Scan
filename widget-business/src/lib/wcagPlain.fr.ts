@@ -497,6 +497,12 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     impact:
       "La plupart des gens sont sur téléphone. Beaucoup partent quand ils doivent balayer de côté pour lire chaque ligne.",
   },
+  "reflow-clipped-text": {
+    found: (n) => (n === 1 ? "À 320 px de large, un texte dépasse du bord et il est coupé. La page ne défile pas jusqu’à lui." : "À 320 px de large, {n} textes dépassent du bord et ils sont coupés. La page ne défile pas jusqu’à eux.".replace("{n}", String(n))),
+    plain: "Le texte est coupé sur les écrans étroits",
+    impact:
+      "Sur un petit téléphone, ou sur un ordinateur zoomé à 400 %, la fin du texte est masquée. La page ne défile pas jusqu’à elle. Ces mots sont illisibles.",
+  },
   "mobile-tap-target": {
     found: (n) => (n === 1 ? "En largeur de téléphone, une cible tactile mesure moins de 24 px de large ou de haut. Une autre se trouve juste à côté. Un appui qui rate de peu tombe facilement sur la voisine." : "En largeur de téléphone, {n} cibles tactiles mesurent moins de 24 px de large ou de haut. Chacune en a une autre juste à côté. Un appui qui rate de peu tombe facilement sur la voisine.".replace("{n}", String(n))),
     plain: "Cibles tactiles trop petites",
@@ -866,6 +872,10 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "mobile-horizontal-scroll": [
     "Laissez le contenu se réagencer à la largeur de l’écran.",
     "Cherchez une largeur figée ou une image trop grande qui élargit la page.",
+  ],
+  "reflow-clipped-text": [
+    "Laissez les mots longs passer à la ligne au bord de l’écran.",
+    "Retirez les largeurs figées et les réglages qui empêchent le retour à la ligne.",
   ],
   "mobile-tap-target":
     "Faites les boutons et les liens au moins aussi grands qu’un bout de doigt, et laissez de la place autour.",

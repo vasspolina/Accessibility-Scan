@@ -446,6 +446,11 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Die Seite scrollt auf dem Handy seitwärts",
     impact: "Die meisten Menschen sind am Handy unterwegs. Viele gehen, wenn sie für jede Zeile seitwärts wischen müssen.",
   },
+  "reflow-clipped-text": {
+    found: (n) => (n === 1 ? "Bei 320 px Breite ragt ein Text über den Rand hinaus und wird abgeschnitten. Die Seite scrollt nicht dorthin." : "Bei 320 px Breite ragen {n} Texte über den Rand hinaus und werden abgeschnitten. Die Seite scrollt nicht dorthin.".replace("{n}", String(n))),
+    plain: "Text wird auf schmalen Bildschirmen abgeschnitten",
+    impact: "Auf einem kleinen Handy oder bei 400 % Zoom am Computer ist das Ende des Textes verdeckt. Die Seite scrollt nicht dorthin. Diese Wörter kann niemand lesen.",
+  },
   "mobile-tap-target": {
     found: (n) => (n === 1 ? "In Handybreite ist ein Tippziel unter 24 px breit oder hoch, und ein anderes liegt direkt daneben. Ein knapp verfehlter Tipper landet leicht beim Nachbarn." : "In Handybreite sind {n} Tippziele unter 24 px breit oder hoch, und jedes hat ein anderes direkt daneben. Ein knapp verfehlter Tipper landet leicht beim Nachbarn.".replace("{n}", String(n))),
     plain: "Tippziele zu klein",
@@ -781,6 +786,10 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "mobile-horizontal-scroll": [
     "Lassen Sie den Inhalt auf die Breite des Bildschirms umbrechen.",
     "Suchen Sie nach einer festen Breite oder einem zu großen Bild, das die Seite auseinanderzieht.",
+  ],
+  "reflow-clipped-text": [
+    "Lassen Sie lange Wörter am Bildschirmrand umbrechen.",
+    "Entfernen Sie feste Breiten und Einstellungen gegen den Zeilenumbruch beim Text.",
   ],
   "mobile-tap-target": "Machen Sie Knöpfe und Links mindestens so groß wie eine Fingerkuppe und lassen Sie Platz am Rand.",
   "text-spacing-clipped": [
