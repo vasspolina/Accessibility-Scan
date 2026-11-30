@@ -5653,17 +5653,17 @@ from {
   break-inside: avoid;
 }
 
-/* ── Shell, sections and navigation, continued ── */
-:where(.a11y-widget-biz .a11y-acr .a11y-section-head > :not(.a11y-accordion-row)) {
-  margin-inline-start: var(--acr-indent);
-}
-
 /* ── Screen reader simulation and vision, continued ── */
 @media (hover: hover) {
   :where(.a11y-widget-biz .a11y-sr-row:enabled:hover) {
     background: none;
     color: var(--ink);
   }
+}
+
+/* ── Shell, sections and navigation, continued ── */
+:where(.a11y-widget-biz .a11y-acr .a11y-section-head > :not(.a11y-accordion-row)) {
+  margin-inline-start: var(--acr-indent);
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -18353,6 +18353,44 @@ from {
   font-size: var(--fs-22);
 }
 
+/* ── Buttons, fields and shared controls, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, a.a11y-learn-prompt, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-undecided-export, .a11y-login-toggle, .a11y-sim-btn, .a11y-sr-play, .a11y-mode-btn, .a11y-tab, .a11y-blockflag-jump, .a11y-show-all):not(.a11y-chat-box *, .a11y-sr .a11y-show-all)) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 var(--cds-spacing-05);
+    border: 1px solid var(--row-rule);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+    font-feature-settings: normal;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-sim-btn, .a11y-mode-btn, .a11y-tab):not(.a11y-chat-box *):is([aria-pressed="true"], [aria-current], [aria-selected="true"])) {
+    border-color: var(--solid);
+    background: var(--solid);
+    color: var(--solid-ink);
+  }
+  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, a.a11y-learn-prompt, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-undecided-export, .a11y-login-toggle, .a11y-sim-btn, .a11y-sr-play, .a11y-mode-btn, .a11y-tab, .a11y-blockflag-jump, .a11y-show-all):not(.a11y-chat-box *, .a11y-sr .a11y-show-all):disabled) {
+    border-style: dashed;
+    border-color: #6f6f6f;
+    background: transparent;
+    color: #6f6f6f;
+  }
+}
+@media (max-width: 671px) and (hover: hover) {
+  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, a.a11y-learn-prompt, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-undecided-export, .a11y-login-toggle, .a11y-sim-btn, .a11y-sr-play, .a11y-mode-btn, .a11y-tab, .a11y-blockflag-jump, .a11y-show-all):not(.a11y-chat-box *, .a11y-sr .a11y-show-all):hover:not(:disabled)) {
+    border-color: var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat-copy) {
   --ink: inherit;
@@ -18443,49 +18481,11 @@ from {
     color: var(--ink);
   }
 }
-
-/* ── Buttons, fields and shared controls, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, a.a11y-learn-prompt, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-undecided-export, .a11y-login-toggle, .a11y-sim-btn, .a11y-sr-play, .a11y-mode-btn, .a11y-tab, .a11y-blockflag-jump, .a11y-show-all):not(.a11y-chat-box *, .a11y-sr .a11y-show-all)) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    min-height: 36px;
-    padding: 0 var(--cds-spacing-05);
-    border: 1px solid var(--row-rule);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--ink);
-    font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
-    font-feature-settings: normal;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-sim-btn, .a11y-mode-btn, .a11y-tab):not(.a11y-chat-box *):is([aria-pressed="true"], [aria-current], [aria-selected="true"])) {
-    border-color: var(--solid);
-    background: var(--solid);
-    color: var(--solid-ink);
-  }
-  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, a.a11y-learn-prompt, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-undecided-export, .a11y-login-toggle, .a11y-sim-btn, .a11y-sr-play, .a11y-mode-btn, .a11y-tab, .a11y-blockflag-jump, .a11y-show-all):not(.a11y-chat-box *, .a11y-sr .a11y-show-all):disabled) {
-    border-style: dashed;
-    border-color: #6f6f6f;
-    background: transparent;
-    color: #6f6f6f;
-  }
-}
-@media (max-width: 671px) and (hover: hover) {
-  :where(.a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, a.a11y-learn-prompt, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-undecided-export, .a11y-login-toggle, .a11y-sim-btn, .a11y-sr-play, .a11y-mode-btn, .a11y-tab, .a11y-blockflag-jump, .a11y-show-all):not(.a11y-chat-box *, .a11y-sr .a11y-show-all):hover:not(:disabled)) {
-    border-color: var(--ink);
-    background: transparent;
-    color: var(--ink);
-  }
-}
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]) > td:last-child) {
-    vertical-align: top;
-    padding-top: var(--cds-spacing-05);
-  }
+:where(.a11y-widget-biz .a11y-chat-copy .a11y-chat-copy-btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+  background: var(--paper);
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -18529,27 +18529,9 @@ from {
     letter-spacing: 0;
     color: var(--ink);
   }
-}
-
-/* ── Score summary, continued ── */
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sum-specimen > .a11y-sum-actions) {
-    grid-column: 1;
-    grid-row: 4;
-    margin: 0;
-  }
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sum-specimen > .a11y-sum-plains) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > *) {
     grid-column: 2;
-    grid-row: 3 / span 2;
-    margin: 0;
-  }
-}
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec :is(.a11y-sum-spec-body, .a11y-sum-spec-cap)) {
-  display: contents;
-}
-@media (min-width: 1056px) and (max-width: 1439px) {
-  :where(.a11y-widget-biz .a11y-chat-blockbody .a11y-sum-specimen) {
-    display: block;
+    min-width: 0;
   }
 }
 
@@ -18564,32 +18546,6 @@ from {
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-findings-table tr:not(.a11y-dt-expand-row) > td) {
   border-bottom: 0;
 }
-
-/* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz .a11y-chat-copy .a11y-chat-copy-btn) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--cds-spacing-03);
-  background: var(--paper);
-}
-
-/* ── Buttons, fields and shared controls, continued ── */
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > .a11y-section-head .a11y-accordion-head > svg) {
-    grid-column: 2;
-    grid-row: 1;
-  }
-}
-
-/* ── Shell, sections and navigation, continued ── */
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > *) {
-    grid-column: 2;
-    min-width: 0;
-  }
-}
-
-/* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-groups) {
   display: flex;
   flex-direction: column;
@@ -18676,6 +18632,18 @@ from {
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]) > td:last-child) {
+    vertical-align: top;
+    padding-top: var(--cds-spacing-05);
+  }
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > .a11y-section-head .a11y-accordion-head > svg) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
 @media (min-width: 1312px) {
   :where(.a11y-widget-biz .a11y-report .a11y-principle-group > .a11y-pg-head) {
     grid-column: 1;
@@ -18824,6 +18792,26 @@ from {
 }
 
 /* ── Score summary, continued ── */
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sum-specimen > .a11y-sum-actions) {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+  }
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sum-specimen > .a11y-sum-plains) {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    margin: 0;
+  }
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec :is(.a11y-sum-spec-body, .a11y-sum-spec-cap)) {
+  display: contents;
+}
+@media (min-width: 1056px) and (max-width: 1439px) {
+  :where(.a11y-widget-biz .a11y-chat-blockbody .a11y-sum-specimen) {
+    display: block;
+  }
+}
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-score) {
   border-top: 1px solid var(--row-rule);
   padding-top: var(--cds-spacing-05);
@@ -19170,6 +19158,9 @@ from {
   border-top: 0;
   padding-top: 0;
 }
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text:has(.a11y-chat-copy, pre, table, .a11y-chat-plan)) {
+  columns: auto;
+}
 
 /* ── Score summary, continued ── */
 @media (max-width: 671px) {
@@ -19311,6 +19302,10 @@ from {
     grid-column: 1;
   }
 }
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text .a11y-chat-copy) {
+  max-width: 100%;
+  min-width: 0;
+}
 
 /* ── Score summary, continued ── */
 @media (min-width: 1056px) and (max-width: 1439px) {
@@ -19323,6 +19318,23 @@ from {
 @media (min-width: 1056px) and (max-width: 1439px) {
   :where(.a11y-widget-biz .a11y-chat-blockbody .a11y-section > :first-child) {
     margin-bottom: var(--cds-spacing-05);
+  }
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > :first-child + .a11y-section-desc) {
+    grid-column: 1;
+    grid-row: 2 / span 11;
+    margin: var(--cds-spacing-05) 0 0;
+    padding: 0;
+    font-family: "Jokker", "DejaVu Sans", sans-serif;
+    font-size: var(--fs-16);
+    font-variation-settings: "wght" 400;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--prompt-line);
+  }
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section:has(> :first-child + .a11y-section-desc) > :first-child) {
+    grid-row: 1;
   }
 }
 
