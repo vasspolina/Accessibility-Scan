@@ -1134,6 +1134,9 @@ from {
 :where(.a11y-widget-biz .a11y-filter + .a11y-tabs + *) {
   clear: both;
 }
+:where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):has(.a11y-dt-toggle[aria-expanded="true"]) > td:last-child)::after {
+  background: var(--row-hover);
+}
 
 
 /* ═══ Score summary ═════════════════════════════════════════════════════════ */
@@ -3622,18 +3625,6 @@ from {
   letter-spacing: 0.01em;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-spec-shot) {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2;
-  object-fit: cover;
-  background: #fff;
-}
-:where(.a11y-widget-biz :is(.a11y-sum-run, .a11y-sum-actions) :is(p, h3)) {
-  margin-inline: 0;
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-next-list > li) {
   box-sizing: border-box;
@@ -3658,6 +3649,9 @@ from {
   :where(.a11y-widget-biz .a11y-w22-list > .a11y-w22-row + .a11y-w22-row > .a11y-w22-toggle)::before {
     margin-top: calc(var(--cds-spacing-04) + var(--cds-spacing-05) + var(--fs-22) * 0.6 - 16px);
   }
+}
+:where(.a11y-widget-biz :is(.a11y-legal-row, .a11y-undecided-q, .a11y-dn-bar, .a11y-accordion-head, .a11y-stmt-toggle, .a11y-w22-head, .a11y-w22-toggle, .a11y-finding-header)[aria-expanded="true"])::before {
+  background: var(--row-hover);
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -3730,6 +3724,9 @@ from {
   box-sizing: border-box;
   overflow-wrap: anywhere;
   transform-origin: 100% 100%;
+}
+:where(.a11y-widget-biz .a11y-chat-stepfold[open] > summary)::before {
+  background: var(--row-hover);
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -3885,6 +3882,9 @@ from {
     content: none;
   }
 }
+:where(.a11y-widget-biz .a11y-tech-details[open] > summary)::before {
+  background: var(--row-hover);
+}
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-legal-tiles > .a11y-legal-row) {
@@ -3963,6 +3963,18 @@ from {
   :where(.a11y-widget-biz :is(.a11y-conf-status, .a11y-w22-row .a11y-next-status)) {
     color: CanvasText;
   }
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-spec-shot) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  background: #fff;
+}
+:where(.a11y-widget-biz :is(.a11y-sum-run, .a11y-sum-actions) :is(p, h3)) {
+  margin-inline: 0;
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
