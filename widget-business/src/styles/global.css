@@ -19489,12 +19489,14 @@ from {
   font-feature-settings: inherit;
   letter-spacing: 0.01em;
 }
-:where(.a11y-widget-biz .a11y-filter:has(+ .a11y-tabs)) {
-  float: left;
-  margin: 0 var(--cds-spacing-07) var(--cds-spacing-04) 0;
-}
-:where(.a11y-widget-biz .a11y-filter + .a11y-tabs) {
-  margin-top: 0;
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-filter:has(+ .a11y-tabs)) {
+    float: left;
+    margin: 0 var(--cds-spacing-07) var(--cds-spacing-04) 0;
+  }
+  :where(.a11y-widget-biz .a11y-filter + .a11y-tabs) {
+    margin-top: 0;
+  }
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
