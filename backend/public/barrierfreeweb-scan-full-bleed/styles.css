@@ -2957,3 +2957,21 @@ main.wrap > form.signup { padding-bottom: 84px; }
 :root:not([data-theme="light"]) .plates--hero .plates__track .plate:nth-child(n) { color: #fff; }
 :root:not([data-theme="light"]) .act-statement a { color: #fff; }
 }
+
+/* Why it matters stands in the team band, under the contact (user's
+   instruction, 30 Nov 2026, "move this to here", on the Background row
+   "Why it matters / Accessibility is a human right"): its label in white
+   at weight 500 over the link, white and underlined like the address,
+   the arrow 0.3em after its words; 24px, 32px under the address. */
+.band .band__why {
+  display: grid; justify-items: start; row-gap: var(--s02); margin-top: var(--s07);
+  font-size: 24px; line-height: 1.2; letter-spacing: 0;
+}
+.band .band__why-label { font-weight: 500; font-variation-settings: "wght" 500, "slnt" 0; }
+.band .band__why a { display: inline-flex; align-items: baseline; gap: 0.3em; text-decoration-thickness: 1px; }
+.band .band__why a::after {
+  content: ""; flex: none; align-self: center; width: 0.8em; height: 0.8em; background: currentColor;
+  -webkit-mask: var(--arrow-right) center / contain no-repeat; mask: var(--arrow-right) center / contain no-repeat;
+}
+@media (max-width: 671px) { .band .band__why { font-size: 16px; margin-top: var(--s05); } }
+@media (forced-colors: active) { .band .band__why a::after { background: LinkText; forced-color-adjust: none; } }
