@@ -66,15 +66,16 @@ export function ProfessionalTable({
     return {
       id: rep.id,
       cells: [
-        // Severity folds above the title instead of holding its own
+        // Severity follows the title (user, 30 Nov 2026, "put badges after
+        // title") instead of holding its own
         // column — same fix as the business-mode findings table: the
         // badge, the rule-id chip, and the issue text together already
         // ran past a phone's width with Severity as a separate column,
         // forcing horizontal scroll before a reader reached the row.
         <span key="title" className="a11y-pro-title-cell" data-finding={rep.id}>
-          <SeverityTag severity={rep.severity} label={severityWord[rep.severity]} />
           <span>
-            {title}
+            {title}{" "}
+            <SeverityTag severity={rep.severity} label={severityWord[rep.severity]} />
             {rep.ruleId && (
               <>
                 {" "}
