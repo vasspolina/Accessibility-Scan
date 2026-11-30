@@ -203,14 +203,12 @@ from {
   --fs-16: 16px;
   --fs-22: 22px;
   --fs-26: 26px;
-  --fs-43: 43px;
 }
 @media (min-width: 1584px) {
   :where(.a11y-widget-biz) {
     --fs-16: 18px;
     --fs-22: 25px;
     --fs-26: 29px;
-    --fs-43: 48px;
   }
 }
 @media (max-width: 1055px) {
@@ -218,7 +216,6 @@ from {
     --fs-16: 16px;
     --fs-22: 20px;
     --fs-26: 23px;
-    --fs-43: 38px;
   }
 }
 @media (max-width: 671px) {
@@ -226,7 +223,6 @@ from {
     --fs-16: 16px;
     --fs-22: 18px;
     --fs-26: 21px;
-    --fs-43: 34px;
   }
 }
 :where(.a11y-widget-biz img) {
@@ -9546,7 +9542,7 @@ from {
 :where(.a11y-widget-biz .a11y-hist .a11y-hist-run > .a11y-hist-score) {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-weight: 400;
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
   line-height: 1.1;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -12885,7 +12881,7 @@ from {
 }
 :where(.a11y-widget-biz form.a11y-url-form > .a11y-tester-name) {
   color: #000;
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
@@ -13353,7 +13349,7 @@ from {
 :where(.a11y-widget-biz .a11y-audit-head .a11y-conf-tile > .a11y-conf-num) {
   margin: 0;
   color: var(--ink);
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
@@ -14524,7 +14520,7 @@ from {
   border-top: 0;
   color: var(--statement);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
   letter-spacing: -0.01em;
   line-height: 1.1;
   text-box: none;
@@ -15289,7 +15285,7 @@ from {
   border-bottom: 0;
   color: var(--statement);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
   letter-spacing: -0.01em;
   line-height: 1.1;
   font-feature-settings: "ss01", "ss04", "ss05";
@@ -15319,7 +15315,7 @@ from {
   }
   :where(.a11y-widget-biz .a11y-chat-turn .a11y-chat-text :is(h1, h2, h3, h4)) {
     letter-spacing: -0.01em;
-    font-size: var(--fs-43);
+    font-size: var(--fs-26);
     line-height: 1.1;
   }
 }
@@ -17354,7 +17350,7 @@ from {
   }
 }
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head)) {
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
 }
 :where(.a11y-widget-biz[data-theme="dark"] .a11y-chat-box .a11y-chat-box-row :is(.a11y-btn, button)) {
   border-color: #8e8e93;
@@ -17398,7 +17394,7 @@ from {
   .a11y-widget-biz .a11y-report h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only):not(.a11y-accordion-title):not(.a11y-w22-title),
   .a11y-widget-biz .a11y-chat-blockbody h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only)
 ) {
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
 }
 
 /* ── Tokens and base, continued ── */
@@ -18702,7 +18698,7 @@ from {
   letter-spacing: 0.01em;
 }
 :where(.a11y-widget-biz .a11y-sum-poster[data-band="c"] .a11y-sum-poster-num) {
-  font-size: var(--fs-43);
+  font-size: var(--fs-26);
   line-height: 1;
   letter-spacing: -0.01em;
 }
