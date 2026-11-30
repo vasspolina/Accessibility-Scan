@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA fixture: dialogs built when a button opens them</title>
+<!--
+  Two dialogs that are not in the document until a button opens them, so
+  the load-time dialog rules never see either. The scan has to press the
+  opener, read the open dialog, press Escape and follow focus.
+
+  "Create account" opens the faulty one, as on tinder.com:
+  EXPECTED dialog-missing-name, naming "account-title", the id its
+           aria-labelledby points at and that no element has.
+  EXPECTED dialog-focus-lost-on-close: Escape closes it and focus is left
+           on the body, not on "Create account".
+
+  "Sign in" opens a correct one: named by its heading, focus moved in, and
+  put back on "Sign in" when Escape closes it.
+  MUST NOT  any dialog- finding on #signin-dialog.
+-->
+<style>
+  body { font-family: system-ui; margin: 0; padding: 24px; color: #1a1a1a; }
+  .modal { position: fixed; z-index: 100; top: 15%; left: 50%; transform: translateX(-50%);
+           width: 360px; background: #fff; border: 2px solid #333; padding: 24px; }
+  button { font: inherit; padding: 8px 16px; margin-right: 8px; }
+</style>
+</head>
+<body>
+<main id="main">
+  <h1>A page whose dialogs are built on demand</h1>
+  <button id="create" type="button">Create account</button>
+  <button id="signin" type="button">Sign in</button>
+</main>
+
+<script>
+  // The faulty dialog: a dangling aria-labelledby, and on Escape it is
+  // removed with focus inside it, so focus falls to the body.
+  document.getElementById("create").addEventListener("click", function () {
+    var d = document.createElement("div");
+    d.id = "account-dialog";
+    d.className = "modal";
+    d.setAttribute("role", "dialog");
+    d.setAttribute("aria-modal", "true");
+    d.setAttribute("aria-labelledby", "account-title");
+    d.innerHTML = '<h2 id="account-heading">Create your account</h2>' +
+      '<p>Choose how to sign up.</p><button type="button" id="phone">Use a phone number</button>';
+    document.body.appendChild(d);
+    d.querySelector("#phone").focus();
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") d.remove();
+    });
+  });
+
+  // The correct one.
+  var signin = document.getElementById("signin");
+  signin.addEventListener("click", function () {
+    var d = document.createElement("div");
+    d.id = "signin-dialog";
+    d.className = "modal";
+    d.setAttribute("role", "dialog");
+    d.setAttribute("aria-modal", "true");
+    d.setAttribute("aria-labelledby", "signin-title");
+    d.innerHTML = '<h2 id="signin-title">Sign in</h2>' +
+      '<p>Use your email address.</p><button type="button" id="signin-close">Close</button>';
+    document.body.appendChild(d);
+    var closeBtn = d.querySelector("#signin-close");
+    closeBtn.focus();
+    function close() { d.remove(); signin.focus(); }
+    closeBtn.addEventListener("click", close);
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+  });
+</script>
+</body>
+</html>

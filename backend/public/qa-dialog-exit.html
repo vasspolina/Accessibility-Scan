@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA fixture: a cookie banner with a keyboard way out</title>
+<!--
+  The false positive this page exists to prevent. The banner ignores Escape
+  and cycles Tab inside itself, as qa-dialog-trap.html does, but its own
+  "I decline" button closes it when pressed with Enter. That is a way out, so
+  it is not a keyboard trap (WCAG 2.1.2). Reported as a trap on
+  accessibility.nl, whose "Cookies weigeren" worked from the keyboard.
+
+  EXPECTED dialog-no-escape, naming "I decline" as the way out.
+  MUST NOT  dialog-keyboard-trap.
+
+  The markup is also the one that hid the refuse button on tinder.com: the
+  text and "I accept" share an inner block, and "I decline" sits one level
+  up beside it. Read as accept-only, the banner was reported as offering no
+  way to refuse.
+
+  MUST NOT  dark-consent-no-reject.
+-->
+<style>
+  body { font-family: system-ui; margin: 0; padding: 24px; color: #1a1a1a; }
+  .banner { position: fixed; z-index: 100; left: 0; right: 0; bottom: 0;
+            background: #fff; border-top: 2px solid #333; padding: 24px; }
+  .banner button { font: inherit; padding: 8px 16px; margin: 8px 8px 0 0; }
+</style>
+</head>
+<body>
+<main id="main">
+  <h1>A page with a cookie banner you can refuse</h1>
+  <p>The banner holds focus while it is open and closes from its own buttons.</p>
+  <a href="#main">A link on the page</a>
+</main>
+
+<div class="banner" id="banner" role="dialog" aria-modal="true" aria-label="Cookies">
+  <div class="banner-body">
+    <p>We use cookies to understand how the site is used and to show relevant ads.</p>
+    <button id="accept" type="button">I accept</button>
+  </div>
+  <button id="decline" type="button">I decline</button>
+</div>
+
+<script>
+  var banner = document.getElementById("banner");
+  var accept = document.getElementById("accept");
+  var decline = document.getElementById("decline");
+  accept.focus();
+
+  function close() {
+    banner.remove();
+    document.getElementById("main").querySelector("h1").setAttribute("tabindex", "-1");
+    document.getElementById("main").querySelector("h1").focus();
+  }
+  accept.addEventListener("click", close);
+  decline.addEventListener("click", close);
+
+  // Focus stays in the banner while it is open; no Escape handler.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !document.body.contains(banner)) return;
+    e.preventDefault();
+    (document.activeElement === accept ? decline : accept).focus();
+  });
+</script>
+</body>
+</html>
