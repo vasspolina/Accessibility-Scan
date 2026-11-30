@@ -17276,6 +17276,55 @@ from {
   font-variation-settings: "wght" 400;
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-poster-title) {
+  width: min-content;
+  font-size: 5.5cqi;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+:where(.a11y-widget-biz .a11y-sum-poster-num) {
+  font-size: 8cqi;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
+  max-width: 440px;
+  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
+  font-size: var(--fs-26);
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
+  font-variation-settings: "wght" 400;
+  font-weight: 400;
+  text-transform: none;
+}
+:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title) {
+  font-variation-settings: "wght" 400;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-poster[data-band="dial"] .a11y-sum-poster-title) {
+  width: auto;
+  white-space: nowrap;
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 39em;
+    margin: 0;
+  }
+}
+
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-hand-targets code) {
   font-size: var(--fs-16);
@@ -17343,55 +17392,6 @@ from {
     font-variation-settings: "wght" 400;
     line-height: 1.3;
     letter-spacing: 0;
-  }
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-poster-title) {
-  width: min-content;
-  font-size: 5.5cqi;
-  line-height: 0.95;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-:where(.a11y-widget-biz .a11y-sum-poster-num) {
-  font-size: 8cqi;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
-  max-width: 440px;
-  font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
-  font-size: var(--fs-26);
-  font-feature-settings: normal;
-  font-variation-settings: normal;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.1;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
-  font-variation-settings: "wght" 400;
-  font-weight: 400;
-  text-transform: none;
-}
-:where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-title) {
-  font-variation-settings: "wght" 400;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-poster[data-band="dial"] .a11y-sum-poster-title) {
-  width: auto;
-  white-space: nowrap;
-}
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sum-specimen > .a11y-sum-run > .a11y-sum-verdict) {
-    grid-column: 2;
-    grid-row: 1;
-    max-width: 39em;
-    margin: 0;
   }
 }
 
@@ -19784,6 +19784,13 @@ from {
     min-width: 0;
   }
 }
+:where(.a11y-widget-biz .a11y-finding-sev-word > .a11y-finding-sev-fix) {
+  display: inline-block;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  margin-inline-end: 0;
+}
 
 /* ── Shell, sections and navigation, continued ── */
 @media (min-width: 672px) {
@@ -19879,6 +19886,11 @@ from {
     background: none;
     box-shadow: none;
     color: var(--row-hover);
+  }
+}
+@container a11y-ftable (min-width: 481px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-datatable-schedule:has(.a11y-finding-sev-fix) th[data-col="severity"]) {
+    width: 330px;
   }
 }
 

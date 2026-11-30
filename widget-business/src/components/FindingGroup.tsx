@@ -649,7 +649,7 @@ export function FindingDetails({
       : "";
   const calCriterion = !asNotes ? criterion : "";
   const calWords = !asNotes
-    ? [rep.wcagLevel ? levelFraming(rep.wcagLevel) : "", fix.label].filter(Boolean)
+    ? [rep.wcagLevel ? levelFraming(rep.wcagLevel) : "", fixBesideSeverity(rep) ? "" : fix.label].filter(Boolean)
     : [];
 
   return (
@@ -1019,6 +1019,15 @@ export function CountPill({ count }: { count: number }) {
 // The opened finding's facts: WCAG criterion, level, fix kind and count.
 // The schedule sets them as a small row over the opened row's title
 // (findingRow); the meta strip of FindingDetails uses the same list.
+// A finding with no criterion and no level (a dark pattern) carries its
+// fix kind beside the severity, "Content fix, Fix eventually" (user's
+// instruction, 30 Nov 2026), not as a lone fact.
+export function fixBesideSeverity(rep: AccessibilityFinding): boolean {
+  const criterion =
+    rep.wcagCriterion && rep.wcagCriterion !== "N/A" ? /^\d\.\d+\.\d+/.test(rep.wcagCriterion) : false;
+  return !criterion && !rep.wcagLevel;
+}
+
 export function findingFacts(findings: AccessibilityFinding[], asNotes = false): string[] {
   const rep = findings[0];
   const count = findings.length;
@@ -1032,8 +1041,9 @@ export function findingFacts(findings: AccessibilityFinding[], asNotes = false):
     !asNotes && criterion ? `${t("WCAG:")} ${criterion}` : "",
     !asNotes && rep.wcagLevel ? levelFraming(rep.wcagLevel) : "",
     // The fix kind alone ("Content fix"): a "Fix:" key before it said
-    // fix twice (user's instruction, 25 Nov 2026).
-    !asNotes ? fixKindForFinding(rep).label : "",
+    // fix twice (user's instruction, 25 Nov 2026). With no criterion and
+    // no level it stands beside the severity instead (fixBesideSeverity).
+    !asNotes && !fixBesideSeverity(rep) ? fixKindForFinding(rep).label : "",
     // French sets a space before the colon, as its "WCAG :" key does.
     count > 1 ? `${t("Instances")}${getLang() === "fr" ? " :" : ":"} ${count}` : "",
   ].filter(Boolean);
@@ -1106,6 +1116,11 @@ export function findingRow(
               <span className="a11y-method-badge a11y-method-keyboard a11y-finding-sev-method">
                 {t("Keyboard test")},{" "}
               </span>
+            )}
+            {fixBesideSeverity(rep) && (
+              <>
+                <span className="a11y-finding-sev-fix">{fixKindForFinding(rep).label},</span>{" "}
+              </>
             )}
             <span className="a11y-finding-sev-label">{t(severityLabel[rep.severity])}</span>
           </span>,
