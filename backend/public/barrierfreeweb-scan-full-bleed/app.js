@@ -524,16 +524,16 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   if (!title || title.querySelector(".lede-field")) return;
   const text = title.textContent.trim();
   const groups = [
-    ["We’re", 0], ["a design", 0.45], ["studio", 0], ["in Berlin", -0.35],
-    ["building", 0.2], ["websites", 0.2], ["that", -0.4], ["everyone", 0.35], ["can use.", -0.45],
+    ["We’re", 0], ["a design", 0.55], ["studio in Berlin", 0], ["building", -0.55, true],
+    ["websites", 0], ["that", 0.55], ["everyone can", 0], ["use.", -0.55, true],
   ];
   if (groups.map((g) => g[0]).join(" ") !== text) return;
   const field = document.createElement("span");
   field.className = "lede-field";
-  groups.forEach(([words, o], n) => {
+  groups.forEach(([words, o, tight], n) => {
     if (n) field.append(" ");
     const col = document.createElement("span");
-    col.className = "lede-col";
+    col.className = tight ? "lede-col lede-col--tight" : "lede-col";
     col.style.setProperty("--o", String(o));
     col.textContent = words;
     field.append(col);
