@@ -643,6 +643,49 @@ describe("qa-mobile-good.html: phone-width done right", () => {
   });
 });
 
+// Text cut off at 320px on a page that does not scroll sideways. The page
+// hides its sideways overflow, so the page-scroll measurement sees nothing;
+// the clipped text has to be measured on the words themselves. The good
+// sibling keeps the hidden overflow and every pattern that clips on purpose
+// (a screen-reader-only span, an ellipsis, a closed drawer, a scrolling
+// table, a peeking carousel) and must draw nothing.
+describe("qa-reflow-clip.html: text cut off with no sideways scroll", () => {
+  let findings: AccessibilityFinding[];
+  beforeAll(async () => {
+    findings = await scanFixture("qa-reflow-clip.html");
+  }, 120_000);
+
+  it("finds the long heading cut off at the window's edge", () => {
+    const f = findings.find((x) => x.ruleId === "reflow-clipped-text" && x.description.includes("Toegankelijkheidsverklaring"));
+    expect(f).toBeDefined();
+    expect(f!.wcagCriterion).toBe("1.4.10");
+    expect(f!.description).toContain("320px");
+  });
+
+  it("finds the label cut off by its own box", () => {
+    expect(findings.some((x) => x.ruleId === "reflow-clipped-text" && x.description.includes("Feedback en contactgegevens"))).toBe(true);
+  });
+
+  it("does not also say the page scrolls sideways", () => {
+    expect(findings.some((x) => x.ruleId === "mobile-horizontal-scroll" && x.wcagCriterion === "1.4.10")).toBe(false);
+  });
+
+  it("writes its findings inside the audit-copy rules", () => {
+    expectAuditCopyClean(findings);
+  });
+});
+
+describe("qa-reflow-clip-good.html: nothing cut off at 320px", () => {
+  let findings: AccessibilityFinding[];
+  beforeAll(async () => {
+    findings = await scanFixture("qa-reflow-clip-good.html");
+  }, 120_000);
+
+  it("stays silent about every pattern that clips on purpose", () => {
+    expect(findings.filter((f) => f.ruleId === "reflow-clipped-text").map((f) => f.description)).toEqual([]);
+  });
+});
+
 // The vertical half of 1.4.10: a window 256px tall. One fixture holds a
 // pinned cookie panel whose buttons fall below the edge and two bars that
 // leave 16px to read through; the other holds the same parts built right (a

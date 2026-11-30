@@ -608,6 +608,11 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact:
       "Most visitors are on phones. Many leave when they have to swipe sideways to read each line.",
   },
+  "reflow-clipped-text": {
+    plain: "Text cut off on narrow screens",
+    impact:
+      "On a small phone, or a desktop zoomed to 400%, the end of the text is hidden. The page does not scroll to it, so those words cannot be read.",
+  },
   "mobile-tap-target": {
     plain: "Tap targets too small",
     impact:
@@ -1049,6 +1054,10 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "mobile-horizontal-scroll": [
     "Let the content reflow to the width of the screen.",
     "Look for a fixed width or an oversized image forcing the page wider.",
+  ],
+  "reflow-clipped-text": [
+    "Let long words wrap at the edge of the screen.",
+    "Remove fixed widths and no-wrap settings from the text.",
   ],
   "mobile-tap-target":
     "Make buttons and links at least as big as a fingertip, and give them room around the edge.",

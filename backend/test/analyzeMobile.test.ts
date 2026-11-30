@@ -280,4 +280,47 @@ describe("1.4.10: each measurement names only its own culprits", () => {
     expect(scroll).toHaveLength(1);
     expect(scroll[0].selector).toBe("img.hero");
   });
+
+  describe("text cut off at 320px", () => {
+    const clipped = { selector: "main > h1", snippet: "<h1>Toegankelijkheidsverklaring</h1>", clippedPx: 62, text: "Toegankelijkheidsverklaring" };
+
+    it("claims 1.4.10 for text the page does not scroll to", () => {
+      const f = evaluateMobile(
+        signals({ reflow320: { viewportWidth: 320, documentScrollWidth: 320, overflowingElements: [], clippedText: [clipped] } })
+      );
+      const c = f.find((x) => x.ruleId === "reflow-clipped-text")!;
+      expect(c).toBeDefined();
+      expect(c.wcagCriterion).toBe("1.4.10");
+      expect(c.wcagLevel).toBe("AA");
+      expect(c.severity).toBe("serious");
+      expect(c.category).toBe("accessibility");
+      expect(c.selector).toBe("main > h1");
+      expect(c.description).toContain("320px");
+      expect(c.description).toContain("62px");
+      expect(c.description).toContain("Toegankelijkheidsverklaring");
+      // Nothing scrolls, so no sideways-scroll claim beside it.
+      expect(f.some((x) => x.ruleId === "mobile-horizontal-scroll")).toBe(false);
+    });
+
+    it("says nothing when the list is empty or missing", () => {
+      expect(rules(signals())).not.toContain("reflow-clipped-text");
+      expect(
+        rules(signals({ reflow320: { viewportWidth: 320, documentScrollWidth: 320, overflowingElements: [] } }))
+      ).not.toContain("reflow-clipped-text");
+    });
+
+    it("gives one finding per cut-off text", () => {
+      const f = evaluateMobile(
+        signals({
+          reflow320: {
+            viewportWidth: 320,
+            documentScrollWidth: 320,
+            overflowingElements: [],
+            clippedText: [clipped, { ...clipped, selector: "nav > a", text: "Feedbackencontactgegevens" }],
+          },
+        })
+      );
+      expect(f.filter((x) => x.ruleId === "reflow-clipped-text")).toHaveLength(2);
+    });
+  });
 });
