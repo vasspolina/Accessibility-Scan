@@ -2362,22 +2362,16 @@ export function ScanChat({
                 aria-busy={turn.who === "checker" && turn.streaming ? true : undefined}
               >
                 {/* Set as a printed calendar (user's instruction, 30 Nov
-                    2026, "design it like this"): the day is the title line
-                    over the exchange, and each of your messages carries
-                    its time, flush right on its row. */}
+                    2026, "design it like this"): the day and the time are
+                    the title line over the exchange ("put time here"). */}
                 {turn.who === "you" && turn.at && showWhen(i) && (
                   <p className="a11y-chat-when">
-                    <time className="a11y-chat-when-day" dateTime={new Date(turn.at).toISOString().slice(0, 10)}>
-                      {chatWhen(turn.at).day}
+                    <time dateTime={new Date(turn.at).toISOString()}>
+                      <span className="a11y-chat-when-day">{chatWhen(turn.at).day}</span> {chatWhen(turn.at).time}
                     </time>
                   </p>
                 )}
                 <p className={whoClass}>{turn.who === "you" ? t("You") : t("Assistant")}</p>
-                {turn.who === "you" && turn.at && (
-                  <time className="a11y-chat-at" dateTime={new Date(turn.at).toISOString()}>
-                    {chatWhen(turn.at).time}
-                  </time>
-                )}
                 <div className="a11y-chat-text">
                   {turn.who === "checker" ? (
                     <>
