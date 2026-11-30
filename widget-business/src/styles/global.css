@@ -8256,11 +8256,6 @@ from {
   line-height: 1.1;
 }
 
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-actions > .a11y-score-copy) {
-  margin: 0;
-}
-
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz .a11y-section-title) {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
@@ -8269,6 +8264,11 @@ from {
   font-synthesis: none;
   letter-spacing: 0;
   line-height: 1.1;
+}
+
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-actions > .a11y-score-copy) {
+  margin: 0;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -17530,7 +17530,10 @@ from {
   line-height: 1;
   letter-spacing: -0.02em;
 }
-:where(.a11y-widget-biz :is(.a11y-sum-poster[data-band="sunburst"] .a11y-sum-poster-head, .a11y-sum-poster-scale)) {
+:where(
+  .a11y-widget-biz :is(.a11y-sum-poster[data-band="sunburst"] .a11y-sum-poster-head, .a11y-sum-poster-scale),
+  .a11y-widget-biz .a11y-sum-counts > .a11y-sum-plain-text
+) {
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-feature-settings: normal;
   font-variation-settings: normal;
