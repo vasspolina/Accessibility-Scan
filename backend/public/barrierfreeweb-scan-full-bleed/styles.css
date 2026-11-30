@@ -2989,6 +2989,6 @@ main.wrap > form.signup { padding-bottom: 84px; }
   }
   .chat > * { grid-column: 2; }
   .chat > .chat__label { grid-column: 1; grid-row: 1 / span 4; margin-bottom: 0; }
-  .chat > .chat__prompts { grid-template-columns: minmax(0, 1fr); }
-  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 0; gap: var(--s05); }
+  .chat > .chat__prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chat__prompt, .chat__prompt:nth-child(3n + 2), .chat__prompt:nth-child(3n + 3) { min-height: 200px; gap: var(--s05); font-size: 22px; line-height: 1.15; }
 }
