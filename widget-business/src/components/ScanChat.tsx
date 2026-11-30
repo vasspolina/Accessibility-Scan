@@ -1,3 +1,4 @@
+import { chatWhen, WHEN_GAP_MS } from "../lib/chatWhen";
 import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type MutableRefObject, type ReactNode } from "react";
 import { t, tf } from "../lib/strings";
 import { getLang, LANG_NAMES, SUPPORTED_LANGS } from "../lib/i18n";
@@ -107,6 +108,9 @@ type Turn =
       id: number;
       who: "you" | "checker";
       text: string;
+      /** When the reader sent it (ms); drawn as a date line over the
+       *  message (chatWhen). Turns saved before 29 Nov 2026 have none. */
+      at?: number;
       streaming?: boolean;
       marks?: Mark[];
       searching?: string | null;
@@ -1201,7 +1205,7 @@ export function ScanChat({
     const c = CRITERIA[id];
     if (!c || busy || loading) return;
     setBackTo(null);
-    add({ id: nextId++, who: "you", text: tf("What does WCAG {id} ask for?", { id }) });
+    add({ id: nextId++, who: "you", at: Date.now(), text: tf("What does WCAG {id} ask for?", { id }) });
     const line = tf("**{id} {name}**, level {level}. The question it asks: {plain}", {
       id,
       name: c.name,
@@ -1274,7 +1278,7 @@ export function ScanChat({
    *  result, so the next question carries it, as after a form scan. */
   async function scanAddress(url: string) {
     setBackTo(null);
-    add({ id: nextId++, who: "you", text: url });
+    add({ id: nextId++, who: "you", at: Date.now(), text: url });
     setBusy(true);
     try {
       const outcome = await runScan(url, "page", true);
@@ -1351,7 +1355,7 @@ export function ScanChat({
     // A new question moves the conversation on; there is nowhere to go back to.
     setBackTo(null);
     // Try again sends the same question: its line is already in the thread.
-    if (!again) add({ id: nextId++, who: "you", text, ...(images.length ? { images } : {}) });
+    if (!again) add({ id: nextId++, who: "you", at: Date.now(), text, ...(images.length ? { images } : {}) });
     lastAsk.current = { text, images, source };
     atBottom.current = true;
     followDown();
@@ -2229,6 +2233,17 @@ export function ScanChat({
         // eslint-disable-next-line jsx-a11y/no-redundant-roles
         <ol className="a11y-chat-thread" role="list" aria-label={t("Conversation")}>
           {turns.map((turn, i) => {
+            // A date line over the reader's message, as a phone's messages
+            // app sets one (user's instruction, 29 Nov 2026, "add date"):
+            // over the first stamped message, then again only after a
+            // quiet gap of WHEN_GAP_MS.
+            const showWhen = (at: number) => {
+              for (let j = at - 1; j >= 0; j--) {
+                const p = turns[j];
+                if (p.who === "you" && p.at) return (turns[at] as { at: number }).at - p.at >= WHEN_GAP_MS;
+              }
+              return true;
+            };
             // One assistant message, however many parts it lands in. A scan
             // line, the blocks it opens and the reply about them follow one
             // another as one speaker's turn: the label is said once, on the
@@ -2345,6 +2360,16 @@ export function ScanChat({
                 className={`a11y-chat-turn a11y-chat-${turn.who}${contClass}`}
                 aria-busy={turn.who === "checker" && turn.streaming ? true : undefined}
               >
+                {turn.who === "you" && turn.at && showWhen(i) && (() => {
+                  const when = chatWhen(turn.at);
+                  return (
+                    <p className="a11y-chat-when">
+                      <time dateTime={new Date(turn.at).toISOString()}>
+                        <span className="a11y-chat-when-day">{when.day}</span> {when.time}
+                      </time>
+                    </p>
+                  );
+                })()}
                 <p className={whoClass}>{turn.who === "you" ? t("You") : t("Assistant")}</p>
                 <div className="a11y-chat-text">
                   {turn.who === "checker" ? (
