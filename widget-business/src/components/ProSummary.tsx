@@ -39,7 +39,6 @@ function hostnameOf(url: string): string {
 export function ProSummary({
   report,
   issueCount,
-  cleanCount,
 }: {
   report: AccessibilityReport;
   issueCount: number;
@@ -50,9 +49,6 @@ export function ProSummary({
 }) {
   const total = report.summary.total;
   const host = hostnameOf(report.url);
-  const clean = (report.conformance?.criteria ?? []).filter(
-    (c) => c.status === "no-issues-found"
-  );
   const incomplete = report.meta.incompleteChecks ?? [];
   // A person's decisions, on the rows the scan left open. Listed under
   // their own head rather than folded into "no issues found": the two are
@@ -92,28 +88,6 @@ export function ProSummary({
               </li>
             ))}
           </ul>
-
-          {/* "No issues found", never "Passes": a scan evidences failures, it
-              cannot evidence conformance. */}
-          <h3 className="a11y-pro-eyebrow" id="a11y-pro-clean-heading">
-            {tf("No issues found ({count})", { count: cleanCount })}
-          </h3>
-          {clean.length === 0 ? (
-            <p className="a11y-pro-empty">
-              {t("No check on this page finished with nothing found.")}
-            </p>
-          ) : (
-            <ul className="a11y-pro-rows" aria-labelledby="a11y-pro-clean-heading">
-              {clean.map((c) => (
-                <li key={c.id} className="a11y-pro-row">
-                  <span>{c.name}</span>
-                  {/* Never "pass": a scan evidences failure, not conformance —
-                      the module's own rule, which this literal broke. */}
-                  <span className="a11y-pro-row-pass">{t("Nothing found")}</span>
-                </li>
-              ))}
-            </ul>
-          )}
 
           {decided.length > 0 && (
             <>
