@@ -515,3 +515,25 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
 
   fetch(src, { method: "HEAD" }).then((r) => { if (r.ok) bind(); }).catch(() => {});
 })();
+
+/* The opening title as a field of words (30 Nov 2026): each word in its
+   own span, bent off its line by a small wave; the words, their order
+   and the spaces between them are unchanged, so the heading reads as
+   before. The look is in styles.css (.lede-field). */
+(() => {
+  const title = document.querySelector("main.wrap > .title--lede");
+  if (!title || title.querySelector(".lede-field")) return;
+  const field = document.createElement("span");
+  field.className = "lede-field";
+  title.textContent.trim().split(/(\s+)/).forEach((part, n) => {
+    if (/^\s+$/.test(part)) { field.append(" "); return; }
+    const i = n / 2;
+    const word = document.createElement("span");
+    word.className = "lede-word";
+    word.textContent = part;
+    word.style.setProperty("--y", `${(Math.sin(i * 0.9) * 0.12).toFixed(3)}em`);
+    word.style.setProperty("--r", `${(Math.cos(i * 0.9) * 4).toFixed(1)}deg`);
+    field.append(word);
+  });
+  title.replaceChildren(field);
+})();
