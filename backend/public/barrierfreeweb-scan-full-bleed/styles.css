@@ -2156,3 +2156,32 @@ main.wrap > .title.title--lede .lede-col {
     animation-delay: calc(0.25s + var(--n, 0) * 90ms);
   }
 }
+
+main.wrap > p.act-statement { padding-block: var(--s09) var(--s07); font-size: 24px; line-height: 1.2; letter-spacing: normal; white-space: normal; }
+main.wrap > p.act-statement::before { content: ""; display: block; margin-bottom: var(--s07); border-top: 1px solid var(--edge); }
+main.wrap > p.act-statement a { align-items: baseline; justify-content: space-between; gap: var(--s05); }
+main.wrap > p.act-statement .act-statement__text > span:first-child { font-weight: 500; font-variation-settings: "slnt" 0, "wght" 500; }
+:root main.wrap > p.act-statement .act-statement__text > span + span,
+:root[data-theme] main.wrap > p.act-statement .act-statement__text > span + span {
+  color: var(--callout); font-weight: 400; font-variation-settings: "slnt" 0, "wght" 400;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+}
+:root main.wrap > p.act-statement a::after, :root[data-theme] main.wrap > p.act-statement a::after { align-self: center; background: var(--callout); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) main.wrap > p.act-statement .act-statement__text > span + span { color: var(--callout); }
+}
+@media (hover: hover) {
+  :root main.wrap > p.act-statement a:hover .act-statement__text > span + span,
+  :root[data-theme] main.wrap > p.act-statement a:hover .act-statement__text > span + span { color: var(--ink); }
+  :root main.wrap > p.act-statement a:hover::after, :root[data-theme] main.wrap > p.act-statement a:hover::after { background: var(--ink); }
+}
+main.wrap > p.act-statement a:focus-visible .act-statement__text > span + span { color: var(--ink); }
+@media (max-width: 671px) {
+  main.wrap > p.act-statement { padding-block: var(--s07) var(--s05); font-size: 16px; }
+  main.wrap > p.act-statement::before { margin-bottom: var(--s05); }
+  main.wrap > p.act-statement a::after { width: 20px; height: 20px; }
+}
+@media (forced-colors: active) {
+  main.wrap > p.act-statement::before { border-top-color: CanvasText; }
+  main.wrap > p.act-statement a::after { background: LinkText; forced-color-adjust: none; }
+}
