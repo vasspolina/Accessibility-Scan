@@ -19,6 +19,7 @@ export function SectionHeader({
   action,
   id,
   navLabel,
+  description,
 }: {
   title: ReactNode;
   /** Secondary, weight 400, inline after the title — "16 announcements". */
@@ -34,6 +35,10 @@ export function SectionHeader({
       in ("Issues that could turn away users (2)") — the nav wants the
       plain, stable name instead. */
   navLabel?: string;
+  /** The grey line under the title, kept inside the header so it stands
+      under the title in the ledger's label column (user's instruction,
+      30 Nov 2026, "put grey text underneath title"). */
+  description?: ReactNode;
 }) {
   return (
     <div className="a11y-section-head">
@@ -49,6 +54,7 @@ export function SectionHeader({
           {count !== undefined && <>{" "}<span className="a11y-section-count a11y-count-dot">{count}</span></>}
         </h2>
       </div>
+      {description && <p className="a11y-section-desc">{description}</p>}
       {(chip || action) && (
         <div className="a11y-section-head-aside">
           {chip}

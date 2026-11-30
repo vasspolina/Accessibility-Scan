@@ -58,8 +58,8 @@ export function ReportSection({
         count={findings.length}
         id={id}
         navLabel={title}
+        description={description}
       />
-      {description && <p className="a11y-section-desc">{description}</p>}
       <FindingsList findings={findings} asNotes={asNotes} />
     </section>
   );
