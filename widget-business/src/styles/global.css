@@ -19040,7 +19040,7 @@ from {
   width: max-content;
   margin-inline: auto;
   padding-inline: calc(var(--cds-spacing-06) * 1.4);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.1);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.042), 0 1px 3px rgb(0 0 0 / 0.03);
 }
 @media (forced-colors: active) {
   :where(.a11y-widget-biz section.a11y-sr .a11y-show-all) {
