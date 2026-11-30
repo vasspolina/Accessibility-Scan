@@ -516,35 +516,27 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   fetch(src, { method: "HEAD" }).then((r) => { if (r.ok) bind(); }).catch(() => {});
 })();
 
-/* The opening title as staggered columns of words (30 Nov 2026): the
-   sentence stays once, for screen readers; the field beside it is
-   aria-hidden, each group of words a column of seven copies, raised or
-   dropped by --o (a fraction of a line). The look is in styles.css. */
+/* The opening title as staggered groups of words (30 Nov 2026): the
+   sentence once, each group of words in its own span, raised or dropped
+   by --o (a fraction of a line). The look is in styles.css. */
 (() => {
   const title = document.querySelector("main.wrap > .title--lede");
   if (!title || title.querySelector(".lede-field")) return;
   const text = title.textContent.trim();
   const groups = [
-    ["We’re", 0], ["a design", 0.55], ["studio", 0], ["in Berlin", -0.4],
-    ["building", 0.2], ["websites", 0.2], ["that", -0.5], ["everyone", 0.4], ["can use.", -0.6],
+    ["We’re", 0], ["a design", 0.45], ["studio", 0], ["in Berlin", -0.35],
+    ["building", 0.2], ["websites", 0.2], ["that", -0.4], ["everyone", 0.35], ["can use.", -0.45],
   ];
   if (groups.map((g) => g[0]).join(" ") !== text) return;
-  const said = document.createElement("span");
-  said.className = "sr-only";
-  said.textContent = text;
   const field = document.createElement("span");
   field.className = "lede-field";
-  field.setAttribute("aria-hidden", "true");
-  groups.forEach(([words, o]) => {
+  groups.forEach(([words, o], n) => {
+    if (n) field.append(" ");
     const col = document.createElement("span");
     col.className = "lede-col";
     col.style.setProperty("--o", String(o));
-    for (let k = 0; k < 7; k++) {
-      const cell = document.createElement("span");
-      cell.textContent = words;
-      col.append(cell);
-    }
+    col.textContent = words;
     field.append(col);
   });
-  title.replaceChildren(said, field);
+  title.replaceChildren(field);
 })();
