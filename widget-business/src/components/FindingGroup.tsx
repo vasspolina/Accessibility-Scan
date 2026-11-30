@@ -600,6 +600,7 @@ export function FindingDetails({
   asNotes = false,
   meta = false,
   badged = false,
+  head = false,
 }: {
   findings: AccessibilityFinding[];
   asNotes?: boolean;
@@ -612,6 +613,9 @@ export function FindingDetails({
    *  for them. The printed cards and the professional table carry them
    *  in their own heads and leave this off. */
   meta?: boolean;
+  /** The calendar's header row over the parts (schedule rows and design
+   *  notes on screen). */
+  head?: boolean;
 }) {
   const [showAll, setShowAll] = useState(false);
   const { professional, criterionNames, ask } = useReportView();
@@ -643,6 +647,10 @@ export function FindingDetails({
     rep.wcagCriterion && rep.wcagCriterion !== "N/A"
       ? (rep.wcagCriterion.match(/^\d\.\d+\.\d+/)?.[0] ?? "")
       : "";
+  const calCriterion = !asNotes ? criterion : "";
+  const calWords = !asNotes
+    ? [rep.wcagLevel ? levelFraming(rep.wcagLevel) : "", fix.label].filter(Boolean)
+    : [];
 
   return (
     /* A real element, not a fragment. The two-column layout has to live on
@@ -659,6 +667,25 @@ export function FindingDetails({
                 {item}
               </span>
             ))}
+        </p>
+      )}
+      {/* The calendar's header row (user's instruction, 30 Nov 2026,
+          "try designing the whole thing like this, including top"): the
+          criterion in the label column, level and fix kind beside it,
+          the places flush right like the calendar's times. On screen it
+          replaces the facts line over the row's title (CSS hides that
+          from 672px); phones keep the facts line. */}
+      {head && (calCriterion || calWords.length > 0 || count > 1) && (
+        <p className="a11y-fd-cal">
+          <span className="a11y-fd-cal-key">{calCriterion ? `WCAG ${calCriterion}` : ""}</span>
+          <span className="a11y-fd-cal-words">
+            {calWords.map((w) => (
+              <span key={w}>{w}</span>
+            ))}
+            {count > 1 && (
+              <span className="a11y-fd-cal-end">{tf("{count} places", { count })}</span>
+            )}
+          </span>
         </p>
       )}
       {/* Two real column boxes. The children
@@ -1084,7 +1111,7 @@ export function findingRow(
             <span className="a11y-finding-sev-label">{t(severityLabel[rep.severity])}</span>
           </span>,
         ],
-    expand: <FindingDetails findings={findings} asNotes={asNotes} badged />,
+    expand: <FindingDetails findings={findings} asNotes={asNotes} badged head />,
   };
 }
 
