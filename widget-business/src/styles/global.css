@@ -17154,8 +17154,12 @@ from {
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz .a11y-legal-cards > * > :is(.a11y-legal-standard, .a11y-legal-eyebrow)) {
+  font-variation-settings: "wght" 300;
+  overflow: visible;
+  overflow-x: clip;
+}
 :where(
-  .a11y-widget-biz .a11y-legal-cards > * > :is(.a11y-legal-standard, .a11y-legal-eyebrow),
   .a11y-widget-biz .a11y-legal-cards :is(.a11y-legal-lead, .a11y-legal-questions, .a11y-legal-questions *),
   .a11y-widget-biz .a11y-legal-cards > .a11y-legal-std > .a11y-legal-intro
 ) {
