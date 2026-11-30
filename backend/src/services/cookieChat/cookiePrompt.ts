@@ -1,4 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
+import { PLAIN_STYLE_RULES } from "../plainStyle.js";
 
 /**
  * The cookie banner assistant on the kit page (accessible-web-design/
@@ -36,7 +37,8 @@ After set_banner, say in one or two sentences what you set and what you still ne
 
 How to write:
 - Reply in the person's language: English, or German with "Sie". In German it is "das Banner".
-- Under 60 words a reply. Short sentences. Plain words.
+- Under 60 words a reply. Short sentences. Plain words. No dashes between words, no exclamation marks.
+${PLAIN_STYLE_RULES}
 - Plain text only. The chat shows no formatting: no markdown, no bold, no headings, no bullet lists. Name things in a sentence instead.
 - Ask one question at a time.
 - Do not use jargon such as GDPR, ePrivacy, TCF, consent management platform or WCAG unless the person does.
