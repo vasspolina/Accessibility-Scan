@@ -672,19 +672,18 @@ export function FindingDetails({
       {/* The calendar's header row (user's instruction, 30 Nov 2026,
           "try designing the whole thing like this, including top"): the
           criterion in the label column, level and fix kind beside it,
-          the places flush right like the calendar's times. On screen it
+          then the places, as one phrase. On screen it
           replaces the facts line over the row's title (CSS hides that
           from 672px); phones keep the facts line. */}
       {head && (calCriterion || calWords.length > 0 || count > 1) && (
         <p className="a11y-fd-cal">
           <span className="a11y-fd-cal-key">{calCriterion ? `WCAG ${calCriterion}` : ""}</span>
+          {/* One phrase, commas between (user's instruction, 30 Nov
+              2026: "Basic requirement (Level A), Code fix, in 2 places"). */}
           <span className="a11y-fd-cal-words">
-            {calWords.map((w) => (
-              <span key={w}>{w}</span>
-            ))}
-            {count > 1 && (
-              <span className="a11y-fd-cal-end">{tf("{count} places", { count })}</span>
-            )}
+            {[...calWords, count > 1 ? tf("in {count} places", { count }) : ""]
+              .filter(Boolean)
+              .join(", ")}
           </span>
         </p>
       )}

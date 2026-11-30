@@ -403,6 +403,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Most places": "Le plus d’endroits",
   "1 place": "1 endroit",
   "{count} places": "{count} endroits",
+  "in {count} places": "à {count} endroits",
   "Learn more {arrow} about this check": "En savoir plus {arrow} sur cette vérification",
   "Show all {count}": "Afficher les {count}",
   "Export the list": "Exporter la liste",

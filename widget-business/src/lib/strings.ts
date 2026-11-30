@@ -382,6 +382,7 @@ export const CHROME_KEYS: string[] = [
   "Most places",
   "1 place",
   "{count} places",
+  "in {count} places",
   "Learn more {arrow} about this check",
   "Show all {count}",
   "Export the list",
