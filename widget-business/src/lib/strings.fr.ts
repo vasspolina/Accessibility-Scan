@@ -1038,7 +1038,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Type what to correct.": "Écrivez ce qu’il faut corriger.",
   "Yes, write it": "Oui, rédigez-le",
   "You use": "Vous utilisez",
-  "No address": "Pas d’adresse",
+  "Not given": "Non indiquée",
   "What happened": "Ce qui s’est passé",
   "Your correction": "Votre correction",
   "Your report is written again.": "Votre rapport est réécrit.",

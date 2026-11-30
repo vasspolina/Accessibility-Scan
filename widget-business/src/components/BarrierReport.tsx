@@ -426,7 +426,7 @@ class Talk {
     const summary: Array<{ label: string; value: string }> = [];
     const use = f.assistiveTechDetail || t(useLabel(f.assistiveTech));
     if (use) summary.push({ label: t("You use"), value: use });
-    summary.push({ label: t("Page"), value: f.pageUrl || t("No address") });
+    summary.push({ label: t("Page"), value: f.pageUrl || t("Not given") });
     summary.push({
       label: t("What happened"),
       value: f.barrier ? (f.barrierPicked ? t(f.barrier) : f.barrier) : t("Scan the page instead"),
