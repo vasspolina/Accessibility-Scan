@@ -4583,6 +4583,30 @@ from {
   gap: var(--cds-spacing-02);
 }
 
+/* ── Score summary, continued ── */
+:where(.a11y-widget-biz .a11y-sum-run .a11y-score-clean) {
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-run + .a11y-sum-actions) {
+  text-align: start;
+  margin: 0 0 var(--cds-spacing-07);
+}
+:where(.a11y-widget-biz .a11y-chat-block .a11y-sum-grid .a11y-sum-run) {
+  padding-block: 0;
+  margin-bottom: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-body) {
+  min-width: 0;
+}
+:where(.a11y-widget-biz .a11y-sum-spec-pill) {
+  box-sizing: border-box;
+  max-width: 100%;
+  color: #000;
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat .a11y-chat-box-start) {
@@ -4762,30 +4786,6 @@ from {
 :where(.a11y-widget-biz .a11y-findings-csv > .a11y-icon.a11y-findings-csv-icon) {
   width: 20px;
   height: 20px;
-}
-
-/* ── Score summary, continued ── */
-:where(.a11y-widget-biz .a11y-sum-run .a11y-score-clean) {
-  font-size: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  margin: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-run + .a11y-sum-actions) {
-  text-align: start;
-  margin: 0 0 var(--cds-spacing-07);
-}
-:where(.a11y-widget-biz .a11y-chat-block .a11y-sum-grid .a11y-sum-run) {
-  padding-block: 0;
-  margin-bottom: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-body) {
-  min-width: 0;
-}
-:where(.a11y-widget-biz .a11y-sum-spec-pill) {
-  box-sizing: border-box;
-  max-width: 100%;
-  color: #000;
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -18967,14 +18967,6 @@ from {
   border-bottom: 1px solid var(--row-rule);
 }
 
-/* ── History, statement, report actions, professional, continued ── */
-:where(
-  .a11y-widget-biz .a11y-stmt-form .a11y-stmt-toggle:last-child,
-  .a11y-widget-biz .a11y-stmt-form > :last-child .a11y-stmt-toggle
-) {
-  border-bottom: 0;
-}
-
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz .a11y-fd .a11y-tech-details) {
   border: 0;
@@ -19029,6 +19021,17 @@ from {
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-findings-table) {
   margin-top: calc(var(--cds-spacing-05) - var(--cds-spacing-01));
 }
+:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-findings-table tbody > tr:first-child > td) {
+  padding-top: var(--cds-spacing-01);
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+:where(
+  .a11y-widget-biz .a11y-stmt-form .a11y-stmt-toggle:last-child,
+  .a11y-widget-biz .a11y-stmt-form > :last-child .a11y-stmt-toggle
+) {
+  border-bottom: 0;
+}
 
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz section.a11y-sr .a11y-show-all) {
@@ -19049,10 +19052,10 @@ from {
 :where(.a11y-widget-biz .a11y-chats .a11y-lang-toggle) {
   padding: var(--cds-spacing-03) calc(var(--cds-spacing-05) * 1.5);
 }
-
-/* ── Designer and developer list, design notes, continued ── */
-:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q) {
-  padding-top: var(--cds-spacing-01);
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]) > td:last-child) {
+    padding-top: var(--cds-spacing-01);
+  }
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
@@ -19076,8 +19079,6 @@ from {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
     column-gap: var(--cds-grid-gutter);
     align-items: start;
-    padding-top: var(--cds-spacing-05);
-    border-top: 1px solid var(--row-rule);
   }
 }
 @media (min-width: 1056px) and (max-width: 1439px) {
@@ -19169,18 +19170,12 @@ from {
     columns: auto;
   }
 }
-
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-findings-table tbody > tr:first-child > td) {
-  padding-top: var(--cds-spacing-01);
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody))) {
+  border-top: 0;
+  padding-top: 0;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]) > td:last-child) {
-    padding-top: var(--cds-spacing-01);
-  }
-}
 @container a11y-ftable (min-width: 481px) {
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-datatable-schedule th[data-col="severity"]) {
     width: 220px;
@@ -19188,6 +19183,9 @@ from {
 }
 
 /* ── Designer and developer list, design notes, continued ── */
+:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table > .a11y-undecided-cell:first-child > .a11y-undecided-q) {
+  padding-top: var(--cds-spacing-01);
+}
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-undecided-table) {
   margin-top: calc(var(--cds-spacing-05) - var(--cds-spacing-01));
 }
