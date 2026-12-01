@@ -424,20 +424,46 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
       {/* A toggle rather than a button that removes itself: a control that
           disappears under the keyboard focus that just used it strands the
           user at the top of the page. */}
-      {filtered.length > 12 && (
-        <button
-          ref={showAllRef}
-          type="button"
-          className="a11y-show-all"
-          aria-expanded={expanded}
-          onClick={() => setExpanded((v) => !v)}
+      {/* Pause, set as Show fewer and beside it, while the page is read
+          aloud (user's instructions, 1 Dec 2026): the row sticks to the
+          window's foot while it reads or while the list is open in full.
+          Paused, it reads Resume, so it never vanishes from under the
+          pointer that pressed it. The sticky bar's Pause stays at the top. */}
+      {(filtered.length > 12 || (supported && active)) && (
+        <div
+          className="a11y-sr-foot"
+          data-sticky={active || expanded ? "true" : undefined}
         >
-          {expanded
-            ? t("Show fewer")
-            : onlyIssues
-              ? tf("Show all {count} with problems", { count: filtered.length })
-              : tf("Show all {count} announcements", { count: filtered.length })}
-        </button>
+          {supported && active && (
+            <button
+              type="button"
+              className="a11y-show-all a11y-sr-foot-pause"
+              onClick={() => {
+                const p = playerRef.current;
+                if (!p) return;
+                if (player.status === "playing") p.pause();
+                else if (player.status === "paused") p.resume();
+              }}
+            >
+              {playing ? t("Pause") : t("Resume")}
+            </button>
+          )}
+          {filtered.length > 12 && (
+            <button
+              ref={showAllRef}
+              type="button"
+              className="a11y-show-all"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((v) => !v)}
+            >
+              {expanded
+                ? t("Show fewer")
+                : onlyIssues
+                  ? tf("Show all {count} with problems", { count: filtered.length })
+                  : tf("Show all {count} announcements", { count: filtered.length })}
+            </button>
+          )}
+        </div>
       )}
       {script.truncated && (
         <p className="a11y-sr-note">
