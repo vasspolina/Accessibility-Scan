@@ -8541,7 +8541,7 @@ from {
 
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz :is(.a11y-chat-box-start, .a11y-chat-suggest, .a11y-sim-controls, .a11y-barrier-picks, .a11y-barrier-actions, .a11y-sr-transport, .a11y-sr-tools)) {
-  gap: var(--cds-spacing-02);
+  gap: var(--cds-spacing-03);
 }
 @media (hover: hover) {
   :where(.a11y-widget-biz .a11y-chat-attached-remove[type="button"]:hover) {
