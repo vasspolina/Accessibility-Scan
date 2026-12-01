@@ -1147,7 +1147,6 @@ html:has(header .toc) { scroll-padding-top: 220px; }
 }
 
 header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--hero { background-color: var(--y); }
-.act-statement { background-color: #fff; }
 form.signup .signup__field:focus-within { background: #fff; outline: 2px solid #000; outline-offset: -2px; }
 form.signup .signup__btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .plates__btn:enabled, .theme { border-color: var(--edge); }
@@ -1168,8 +1167,6 @@ form.signup .signup__input:focus-visible { outline: 2px solid transparent; outli
 header.wrap, main.wrap > .title, main.wrap > form.signup, main.wrap > .plates--hero { --callout: #1f3aa8; }
 .top .nav a, .top .toc a { color: #525252; }
 .top .nav a[aria-current], .top .toc a[aria-current], .top .nav a:hover, .top .toc a:hover { color: #000; }
-p.act-statement .act-statement__text span + span { color: #575757; }
-p.act-statement a:hover .act-statement__text span + span { color: #000; }
 .plates:not(.plates--hero) .plate:nth-child(4n + 1), .cols.cols--statement { --spec: #d4360a; }
 :root[data-theme="dark"] :is(.plates:not(.plates--hero) .plate:nth-child(4n + 1), .cols.cols--statement) { --spec: #ff6b45; }
 @media (prefers-color-scheme: dark) {
@@ -1842,7 +1839,6 @@ main.wrap > .title.title--lede {
   .chat__box textarea:focus-visible { outline-color: Highlight; }
 }
 
-.act-statement + .plates { margin-top: var(--s09); }
 
 .content > .cols.cols--background:has(> .text > h2:first-child) > .text > p + p + p:nth-child(n) { margin-top: 1lh; }
 .content > .cols.cols--background:has(> .text > h2:first-child):not(:has(.bg__links)) { padding-bottom: var(--s10); }
@@ -2057,9 +2053,6 @@ main.wrap > form.signup { padding-bottom: 84px; }
 }
 :root[data-theme="dark"] .top .nav a, :root[data-theme="dark"] .top .toc a { color: #a8a8a8; }
 :root[data-theme="dark"] .top .nav a[aria-current], :root[data-theme="dark"] .top .toc a[aria-current], :root[data-theme="dark"] .top .nav a:hover, :root[data-theme="dark"] .top .toc a:hover { color: #fff; }
-:root[data-theme="dark"] .act-statement { background-color: var(--paper); color: #fff; border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw; }
-:root[data-theme="dark"] p.act-statement .act-statement__text span + span { color: #a8a8a8; }
-:root[data-theme="dark"] p.act-statement a:hover .act-statement__text span + span { color: #fff; }
 :root[data-theme="dark"] .chat__prompt, :root[data-theme="dark"] .chat__prompt:nth-child(3n + 2), :root[data-theme="dark"] .chat__prompt:nth-child(3n + 3) { --on: #fff; background: var(--tile); color: #fff; }
 :root[data-theme="dark"] .chat__prompt:is(:hover, :focus-visible):not(:disabled) { background: var(--y); color: #000; }
 :root[data-theme="dark"] .plates .plate:nth-child(4n + 4) { background: var(--tile); color: #fff; }
@@ -2080,9 +2073,6 @@ main.wrap > form.signup { padding-bottom: 84px; }
 }
 :root:not([data-theme="light"]) .top .nav a, :root:not([data-theme="light"]) .top .toc a { color: #a8a8a8; }
 :root:not([data-theme="light"]) .top .nav a[aria-current], :root:not([data-theme="light"]) .top .toc a[aria-current], :root:not([data-theme="light"]) .top .nav a:hover, :root:not([data-theme="light"]) .top .toc a:hover { color: #fff; }
-:root:not([data-theme="light"]) .act-statement { background-color: var(--paper); color: #fff; border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw; }
-:root:not([data-theme="light"]) p.act-statement .act-statement__text span + span { color: #a8a8a8; }
-:root:not([data-theme="light"]) p.act-statement a:hover .act-statement__text span + span { color: #fff; }
 :root:not([data-theme="light"]) .chat__prompt, :root:not([data-theme="light"]) .chat__prompt:nth-child(3n + 2), :root:not([data-theme="light"]) .chat__prompt:nth-child(3n + 3) { --on: #fff; background: var(--tile); color: #fff; }
 :root:not([data-theme="light"]) .chat__prompt:is(:hover, :focus-visible):not(:disabled) { background: var(--y); color: #000; }
 :root:not([data-theme="light"]) .plates .plate:nth-child(4n + 4) { background: var(--tile); color: #fff; }
@@ -2093,11 +2083,9 @@ main.wrap > form.signup { padding-bottom: 84px; }
 
 :root[data-theme="dark"] .top .brand { color: #fff; }
 :root[data-theme="dark"] .plates--hero .plates__track .plate:nth-child(n) { color: #fff; }
-:root[data-theme="dark"] .act-statement a { color: #fff; }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) .top .brand { color: #fff; }
 :root:not([data-theme="light"]) .plates--hero .plates__track .plate:nth-child(n) { color: #fff; }
-:root:not([data-theme="light"]) .act-statement a { color: #fff; }
 }
 
 .band .band__why {
@@ -2157,31 +2145,4 @@ main.wrap > .title.title--lede .lede-col {
   }
 }
 
-main.wrap > p.act-statement { padding-block: calc((var(--s09) + var(--s07)) * 1.4 - var(--s07)) var(--s07); font-size: 24px; line-height: 1.2; letter-spacing: normal; white-space: normal; }
-main.wrap > p.act-statement::before { content: ""; display: block; margin-bottom: var(--s07); border-top: 1px solid var(--edge); }
-main.wrap > p.act-statement a { align-items: baseline; justify-content: space-between; gap: var(--s05); }
-main.wrap > p.act-statement .act-statement__text > span:first-child { font-weight: 500; font-variation-settings: "slnt" 0, "wght" 500; }
-:root main.wrap > p.act-statement .act-statement__text > span + span,
-:root[data-theme] main.wrap > p.act-statement .act-statement__text > span + span {
-  color: var(--callout); font-weight: 400; font-variation-settings: "slnt" 0, "wght" 400;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
-}
-:root main.wrap > p.act-statement a::after, :root[data-theme] main.wrap > p.act-statement a::after { align-self: center; background: var(--callout); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) main.wrap > p.act-statement .act-statement__text > span + span { color: var(--callout); }
-}
-@media (hover: hover) {
-  :root main.wrap > p.act-statement a:hover .act-statement__text > span + span,
-  :root[data-theme] main.wrap > p.act-statement a:hover .act-statement__text > span + span { color: var(--ink); }
-  :root main.wrap > p.act-statement a:hover::after, :root[data-theme] main.wrap > p.act-statement a:hover::after { background: var(--ink); }
-}
-main.wrap > p.act-statement a:focus-visible .act-statement__text > span + span { color: var(--ink); }
-@media (max-width: 671px) {
-  main.wrap > p.act-statement { padding-block: calc((var(--s07) + var(--s05)) * 1.4 - var(--s05)) var(--s05); font-size: 16px; }
-  main.wrap > p.act-statement::before { margin-bottom: var(--s05); }
-  main.wrap > p.act-statement a::after { width: 20px; height: 20px; }
-}
-@media (forced-colors: active) {
-  main.wrap > p.act-statement::before { border-top-color: CanvasText; }
-  main.wrap > p.act-statement a::after { background: LinkText; forced-color-adjust: none; }
-}
+main.wrap > form.signup ~ .plates:not(.plates--hero) { margin-top: var(--s09); }
