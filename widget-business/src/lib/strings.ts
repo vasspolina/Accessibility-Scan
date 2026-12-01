@@ -1063,6 +1063,7 @@ export const CHROME_KEYS: string[] = [
   "The writing step is down.",
   "Try again",
   "Reply stopped.",
+  "Your message will be sent when the scan finishes.",
   "Type an answer, or pick one.",
   "Type or paste the address.",
   "Type what to change, or send the report.",

@@ -1010,6 +1010,7 @@ export const STRINGS_DE: Record<string, string> = {
   "The writing step is down.": "Der Schreibschritt ist ausgefallen.",
   "Try again": "Erneut versuchen",
   "Reply stopped.": "Antwort angehalten.",
+  "Your message will be sent when the scan finishes.": "Ihre Nachricht wird gesendet, sobald der Scan fertig ist.",
   "Type an answer, or pick one.": "Tippen Sie eine Antwort, oder wählen Sie eine.",
   "Type or paste the address.": "Tippen oder fügen Sie die Adresse ein.",
   "Type what to change, or send the report.": "Tippen Sie, was sich ändern soll, oder senden Sie den Bericht.",

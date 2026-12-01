@@ -697,6 +697,11 @@ export function ScanChat({
   const history = useRef<ChatMessage[]>([]);
   /** Stop: aborts the reply streaming in. */
   const stopRef = useRef<AbortController | null>(null);
+  /** A message sent while the assistant was still thinking or a scan was
+   *  running (user's report, 1 Dec 2026, "it doesnt let me send while its
+   *  thinking"): a reply in progress is stopped, a scan is let finish, and
+   *  the message goes as soon as the chat is free. */
+  const queued = useRef<{ text: string; images: ChatImage[] } | null>(null);
   /** The last question sent, for Try again under a reply that failed. */
   const lastAsk = useRef<{ text: string; images: ChatImage[]; source?: ChatSource } | null>(null);
   /** Whether the reader is at the foot of the page: a streaming reply is
@@ -1330,12 +1335,30 @@ export function ScanChat({
     e.preventDefault();
     const text = draft.trim();
     const images = attached;
-    if ((!text && !images.length) || busy || loading) return;
+    if (!text && !images.length) return;
     setDraft("");
     setAttached([]);
     setAttachNote("");
     const box = rootRef.current?.querySelector<HTMLTextAreaElement>("#a11y-chat-input");
     if (box) box.style.height = "";
+    if (busy || loading) {
+      queued.current = { text, images };
+      if (stopRef.current) stopRef.current.abort();
+      else setAnnouncement(t("Your message will be sent when the scan finishes."));
+      return;
+    }
+    await dispatch(text, images);
+  }
+
+  // The queued message goes once the reply has stopped or the scan is done.
+  useEffect(() => {
+    if (busy || loading || !queued.current) return;
+    const next = queued.current;
+    queued.current = null;
+    void dispatch(next.text, next.images);
+  }, [busy, loading]);
+
+  async function dispatch(text: string, images: ChatImage[]) {
     // One box for both (user's instruction, 22 Nov 2026, "merge inputs"):
     // on the opening screen a message that is only an address scans
     // straight away, as the separate address field did; anything else, or
@@ -1711,7 +1734,7 @@ export function ScanChat({
                 appears once there is something to send; Enter still submits
                 the form without it. */}
             {canSend && (
-              <button type="submit" className="g-send" aria-label={t("Send")} data-tip={t("Send")} disabled={busy || loading}>
+              <button type="submit" className="g-send" aria-label={t("Send")} data-tip={t("Send")}>
                 <Icon name="arrow--up" size={18} />
               </button>
             )}
@@ -2610,13 +2633,15 @@ export function ScanChat({
               )}
               {/* While a reply streams in, Send is Stop
                   (Escape in the box does the same). */}
-              {replying ? (
+              {/* With words typed, Send stays Send: it stops the reply
+                  and sends them. */}
+              {replying && !draft.trim() && !attached.length ? (
                 <Button type="button" variant="primary" onClick={stopReply}>
                   <span className="a11y-chat-send-word">{t("Stop")}</span>
                   <Icon name="stop--filled--alt" size={22} className="a11y-chat-send-icon" />
                 </Button>
               ) : (
-                <Button type="submit" variant="primary" disabled={busy || loading || (!draft.trim() && !attached.length)}>
+                <Button type="submit" variant="primary" disabled={!draft.trim() && !attached.length}>
                   {/* On a phone the word is clipped and the arrow drawn: the
                       button keeps "Send" as its name. */}
                   <span className="a11y-chat-send-word">{t("Send")}</span>

@@ -1013,6 +1013,7 @@ export const STRINGS_ES: Record<string, string> = {
   "The writing step is down.": "El paso de redacción no funciona.",
   "Try again": "Inténtelo de nuevo",
   "Reply stopped.": "Respuesta detenida.",
+  "Your message will be sent when the scan finishes.": "Tu mensaje se enviará cuando termine el escaneo.",
   "Type an answer, or pick one.": "Escriba una respuesta o elija una.",
   "Type or paste the address.": "Escriba o pegue la dirección.",
   "Type what to change, or send the report.": "Escriba qué cambiar o envíe el informe.",
