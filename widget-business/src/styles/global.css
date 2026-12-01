@@ -19698,7 +19698,7 @@ from {
     padding-top: calc(var(--cds-spacing-05) + 5.6px);
   }
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section:has(> .a11y-findings-table) > :first-child) {
-    padding-top: calc(var(--cds-spacing-05) + 7px);
+    padding-top: calc(var(--cds-spacing-05) + 9.2px);
   }
 }
 
@@ -19922,7 +19922,7 @@ from {
     grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   }
   :where(.a11y-widget-biz .a11y-chat-blockbody .a11y-settings > .a11y-settings-heading + .a11y-settings-row) {
-    margin-top: calc(-1 * (var(--cds-spacing-04) + 1px + var(--ledger-cap-drop) + var(--settings-first-row-drop)));
+    margin-top: 0;
   }
 }
 
