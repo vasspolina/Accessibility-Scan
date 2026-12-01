@@ -2,6 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "widget-bg",
+      "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
+      "runtimeArgs": [
+        "/Users/polinavasilyeva/a11y-checker/.claude/worktrees/beautiful-gates-17bf9a/widget-business/node_modules/vite/bin/vite.js",
+        "/Users/polinavasilyeva/a11y-checker/.claude/worktrees/beautiful-gates-17bf9a/widget-business"
+      ],
+      "port": 5196,
+      "autoPort": true
+    },
+    {
       "name": "backend",
       "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
       "runtimeArgs": [
@@ -130,7 +140,7 @@
       "port": 4940
     },
     {
-      "name": "chess-irl-poster",
+      "name": "chess-irl-mesmarize",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-m",
