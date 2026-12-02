@@ -1,12 +1,10 @@
-import { ScoreDial } from "./ScoreDial";
 import { t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { SeverityTag } from "./SeverityTag";
 import type { AccessibilityFinding } from "../api/scanClient";
 import { groupFindings } from "./FindingsList";
 import { plainForRule } from "../lib/wcagPlain";
-import { Card } from "./Card";
 import { openFinding } from "../lib/openFinding";
 import { useReportView } from "./ReportViewContext";
 
@@ -17,12 +15,6 @@ import { useReportView } from "./ReportViewContext";
    above button"). */
 export const ScoreHandChecks = createContext<(() => void) | null>(null);
 
-/* The stat tiles ARE the Card component's anatomy — layer-01 fill, subtle
-   hairline, 2px corner, 16px padding — so they use it rather than a div
-   whose CSS restated the same inline styles. Card takes no className, so
-   the flex layout rides in `style`. One quiet win: Card reads --layer-01, already bridged and
-   scheme-aware, which retires the hardcoded #262626 dark overrides these
-   tiles used to need. */
 const SEVERITY_LABEL: Record<AccessibilityFinding["severity"], string> = {
   critical: "Fix first",
   serious: "Fix soon",
@@ -182,17 +174,77 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-/* The score as a C (user's instruction, 30 Nov 2026, "delet diagram,
-   actually make it back to letter c", on the sunburst): one thick ink
-   stroke with round ends and no track, the arc the score centred on nine
-   o'clock, so the opening on the right is the missing points. r=42 in the
-   100-unit box; an SVG circle's stroke starts at three o'clock and runs
-   clockwise, so starting the dash (0.5 − s/2)·C along it centres an arc of
-   s·C on nine o'clock (a dash offset, not a rotation: a rotated circle's
-   box measured wider than the screen at 320px). The score stands in the bowl. */
-const C_R = 42;
-const C_LEN = 2 * Math.PI * C_R;
-const C_W = 12;
+// Ten geometric numerals drawn on the same 100-unit square.
+const SCORE_GLYPHS: Record<string, ReactNode> = {
+  "0": (
+    <>
+      <circle cx="50" cy="50" r="39" />
+      <circle cx="50" cy="50" r="25" />
+      <path d="M50 4V38 M50 62V96 M4 50H38 M62 50H96 M20 81L42 59 M58 41L80 19" />
+      <circle cx="50" cy="50" r="12" />
+    </>
+  ),
+  "1": (
+    <>
+      <rect x="7" y="29" width="86" height="42" />
+      <ellipse cx="50" cy="50" rx="43" ry="21" />
+      <path d="M50 5V95" />
+      <circle cx="50" cy="50" r="16" fill="currentColor" />
+    </>
+  ),
+  "2": (
+    <>
+      {Array.from({ length: 16 }, (_, ray) => (
+        <path key={ray} d="M50 8V35" transform={`rotate(${ray * 22.5} 50 50)`} />
+      ))}
+      <circle cx="50" cy="50" r="2" fill="currentColor" />
+    </>
+  ),
+  "3": (
+    <>
+      <ellipse cx="35" cy="50" rx="26" ry="32" />
+      <ellipse cx="46" cy="50" rx="24" ry="32" />
+      <circle cx="65" cy="50" r="32" />
+      <path d="M2 50H99 M36 9V91" opacity=".55" />
+    </>
+  ),
+  "4": (
+    <>
+      <rect x="15" y="30" width="70" height="40" />
+      <ellipse cx="50" cy="50" rx="35" ry="14" />
+      <path d="M5 50H95 M38 6L65 94 M63 6L40 94" />
+    </>
+  ),
+  "5": (
+    <>
+      <path d="M19 81a42 42 0 1 1 58 3 M24 75a34 34 0 1 1 47 3 M50 50L83 11" />
+      <circle cx="50" cy="50" r="12" />
+    </>
+  ),
+  "6": (
+    <>
+      <circle cx="50" cy="50" r="41" />
+      <path d="M9 50H91" />
+    </>
+  ),
+  "7": (
+    <>
+      <ellipse cx="50" cy="50" rx="41" ry="17" />
+      <path d="M50 5V95 M4 40L96 60 M4 60L96 40" />
+      <path d="M50 50L88 42a41 17 0 0 1 0 16Z" fill="currentColor" />
+    </>
+  ),
+  "8": (
+    <>
+      <rect x="11" y="29" width="78" height="42" />
+      <rect x="25" y="36" width="50" height="28" />
+      <rect x="35" y="42" width="30" height="16" />
+      <path d="M2 50H98" opacity=".55" />
+      <circle cx="50" cy="50" r="4" />
+    </>
+  ),
+  "9": <path d="M13 46a37 42 0 0 1 74-1h4 M87 54a37 42 0 0 1-74 1H9" />,
+};
 
 export function ScoreGauge({
   score,
@@ -232,33 +284,10 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const cShare = Math.max(0, Math.min(100, score)) / 100;
+  const digits = String(score).split("");
+  const glyphSize = Math.min(50, 94 / digits.length);
   const openHandChecks = useContext(ScoreHandChecks);
   const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
-  /* The sticks are drawn in when the panel comes into view, not on render
-     (user's instruction, 29 Nov 2026, "animate this as well"): the score
-     often renders below the fold, and the entrance had finished before
-     anyone saw it. Without IntersectionObserver it is shown at once. */
-  const posterRef = useRef<HTMLDivElement>(null);
-  const [posterSeen, setPosterSeen] = useState(false);
-  useEffect(() => {
-    const el = posterRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setPosterSeen(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setPosterSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -314,13 +343,6 @@ export function ScoreGauge({
         {t("Your score")}
       </h2>
 
-      {/* The score, centred throughout (user's instruction, 25 Nov
-          2026): the title as a small caption with Copy
-          summary as the small pill under it, the C dial on three guide
-          lines that run the full width, what the range means under it as
-          one line, then each issue set the same way, a
-          small caption (criterion, severity, places) over the title. How
-          the score works and the warning follow as yellow cards. */}
       <div className="a11y-sum-grid a11y-sum-specimen">
         {/* Plain text, not the report's own HTML: the point is to leave the
             widget entirely, an email or a message to whoever owns the fix. */}
@@ -342,10 +364,9 @@ export function ScoreGauge({
               part inside it is hidden: the mark and the corner type repeat
               what the label says. */}
           <div
-            ref={posterRef}
             className="a11y-sum-poster"
-            data-band="c"
-            data-seen={posterSeen || undefined}
+            data-band="geometry"
+            style={{ maxWidth: 320 }}
             role="img"
             aria-label={
               tookSeconds != null
@@ -362,22 +383,35 @@ export function ScoreGauge({
                   })
             }
           >
-            <svg className="a11y-sum-poster-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              <circle
-                className="a11y-sum-c"
-                cx="50"
-                cy="50"
-                r={C_R}
-                fill="none"
-                strokeWidth={C_W}
-                strokeLinecap="round"
-                strokeDasharray={`${(cShare * C_LEN).toFixed(2)} ${C_LEN.toFixed(2)}`}
-                strokeDashoffset={(-(0.5 - cShare / 2) * C_LEN).toFixed(2)}
-              />
+            <svg
+              className="a11y-sum-poster-art"
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+              focusable="false"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            >
+              {digits.map((digit, index) => {
+                const x = (100 - digits.length * glyphSize) / 2 + index * glyphSize;
+                const y = 40 - glyphSize / 2;
+                return (
+                  <g key={index} transform={`translate(${x} ${y}) scale(${glyphSize / 100})`}>
+                    {SCORE_GLYPHS[digit]}
+                  </g>
+                );
+              })}
             </svg>
-            <span className="a11y-sum-poster-head" aria-hidden="true">
-              <span className="a11y-sum-poster-title">{t("Your score")}</span>
-              <span className="a11y-sum-poster-num">{score}</span>
+            <span
+              className="a11y-sum-poster-head"
+              style={{ inset: "auto 0 8%", alignItems: "center", textAlign: "center" }}
+              aria-hidden="true"
+            >
+              <span className="a11y-sum-poster-title" style={{ width: "auto", fontSize: "max(14px, 5.5cqi)" }}>
+                {t("Your score")}
+              </span>
+              <span className="a11y-sum-poster-num" style={{ fontSize: "max(22px, 8cqi)" }}>{score}</span>
             </span>
           </div>
 
