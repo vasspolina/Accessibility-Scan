@@ -20131,6 +20131,10 @@ from {
   font-variation-settings: normal;
 }
 
+:where(.a11y-widget-biz .a11y-stmt > .a11y-section-head > .a11y-section-desc) {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+}
+
 /* ── Scan form and settings, continued ── */
 @media (min-width: 1440px) {
   :where(.a11y-widget-biz .a11y-chat-blockbody .a11y-settings) {
