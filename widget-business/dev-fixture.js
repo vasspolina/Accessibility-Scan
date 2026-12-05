@@ -320,7 +320,7 @@
       conformance: conformance,
       wcag22: {
         standard: "WCAG 2.2",
-        expectedFrom: "October 2026",
+        expectedFrom: "early 2027",
         alreadyFailing: 1,
         needsReview: 4,
         total: 6,
