@@ -39,9 +39,9 @@ export interface NavSection extends NavTarget {
 const GROUP_ORDER = ["Score", "What to fix", "What the law asks", "For your team", "Documents and other views", "Report"] as const;
 const GROUP_OF: Array<[RegExp, (typeof GROUP_ORDER)[number]]> = [
   [/^a11y-(score|hist|audit-head)/, "Score"],
-  [/^a11y-(pro-findings|trust|accessibility|audit-pages)/, "What to fix"],
+  [/^a11y-(pro-findings|trust|accessibility|audit-pages|audit-consistency|audit-siteWide)/, "What to fix"],
   [/^a11y-(conf|w22)-/, "What the law asks"],
-  [/^a11y-(undecided|dn|notes|sr|manual)-/, "For your team"],
+  [/^a11y-(undecided|hand|dn|notes|sr|manual)-/, "For your team"],
   [/^a11y-(stmt|acr|sim)-/, "Documents and other views"],
 ];
 function groupSections(sections: NavSection[]): Array<{ label: (typeof GROUP_ORDER)[number]; items: NavSection[] }> {
