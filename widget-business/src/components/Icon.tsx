@@ -100,7 +100,7 @@ export type IconName = keyof typeof PATHS;
    as the icon set's arrow (user's instruction, 5 Dec 2026, "use arrows
    instead of carets"). A build-time constant, so the product bundle keeps
    its own. */
-const SHEET = import.meta.env.MODE === "sheet";
+const SHEET = import.meta.env.MODE === "sheet" || import.meta.env.MODE === "studio";
 const AS_ARROW: Partial<Record<IconName, IconName>> = {
   "caret--right": "arrow--right",
   "caret--down": "arrow--down",
