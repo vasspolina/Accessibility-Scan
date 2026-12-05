@@ -17,6 +17,8 @@ RUN cd widget-business && npm run build
 # with its own stylesheet and view. Its mode keeps dist/ as it is, so the
 # product bundle above stays beside it.
 RUN cd widget-business && npx vite build --mode chat-app
+# The sheet demo's bundle (demo-sheet.html), built the same way.
+RUN cd widget-business && npx vite build --mode sheet
 
 # --- The scanner. ---
 FROM mcr.microsoft.com/playwright:v1.61.1-jammy
@@ -43,6 +45,7 @@ COPY backend/public ./public
 # no tests or CI and rarely changes.
 COPY --from=widget /repo/widget-business/dist/widget-business.js ./public/widget-business.js
 COPY --from=widget /repo/widget-business/dist/widget-business-chat-app.js ./public/widget-business-chat-app.js
+COPY --from=widget /repo/widget-business/dist/widget-business-sheet.js ./public/widget-business-sheet.js
 
 RUN npm run build
 

@@ -15,6 +15,7 @@ const PATHS = {
   "arrow--up": ["M16 4 6 14 7.41 15.41 15 7.83 15 28 17 28 17 7.83 24.59 15.41 26 14 16 4z"],
   "arrow--left": ["M14 26 15.41 24.59 7.83 17 28 17 28 15 7.83 15 15.41 7.41 14 6 4 16 14 26z"],
   "arrow--right": ["M18 6 16.57 7.393 24.15 15 4 15 4 17 24.15 17 16.57 24.573 18 26 28 16 18 6z"],
+  "arrow--down": ["M24.59 16.59 17 24.17 17 4 15 4 15 24.17 7.41 16.59 6 18 16 28 26 18 24.59 16.59z"],
   "caret--right": ["M12 8 22 16 12 24z"],
   "caret--down": ["M24 12 16 22 8 12z"],
   "chevron--down": ["M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z"],
@@ -95,6 +96,18 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
+/* The sheet demo (`vite build --mode sheet`) draws every caret and chevron
+   as the icon set's arrow (user's instruction, 5 Dec 2026, "use arrows
+   instead of carets"). A build-time constant, so the product bundle keeps
+   its own. */
+const SHEET = import.meta.env.MODE === "sheet";
+const AS_ARROW: Partial<Record<IconName, IconName>> = {
+  "caret--right": "arrow--right",
+  "caret--down": "arrow--down",
+  "chevron--down": "arrow--down",
+  "chevron--right": "arrow--right",
+};
+
 export function Icon({
   name,
   size = "1em",
@@ -116,7 +129,7 @@ export function Icon({
       className={className ? `a11y-icon ${className}` : "a11y-icon"}
       {...rest}
     >
-      {PATHS[name].map((d) => (
+      {PATHS[(SHEET && AS_ARROW[name]) || name].map((d) => (
         <path key={d} d={d} />
       ))}
     </svg>

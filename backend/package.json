@@ -24,6 +24,7 @@
     "build:widget": "mkdir -p public && cd ../widget && npm run build && cp dist/widget.js ../backend/public/widget.js",
     "build:widget-business": "mkdir -p public && cd ../widget-business && npm run build && cp dist/widget-business.js ../backend/public/widget-business.js",
     "build:widget-chat-app": "mkdir -p public && cd ../widget-business && npx tsc -b && npx vite build --mode chat-app && cp dist/widget-business-chat-app.js ../backend/public/widget-business-chat-app.js",
+    "build:widget-sheet": "mkdir -p public && cd ../widget-business && npx tsc -b && npx vite build --mode sheet && cp dist/widget-business-sheet.js ../backend/public/widget-business-sheet.js",
     "build:widgets":"npm run build:widget && npm run build:widget-business",
     "start": "node dist/server.js",
     "test": "vitest run",
