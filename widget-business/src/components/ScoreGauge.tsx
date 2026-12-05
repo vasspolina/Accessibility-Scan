@@ -174,77 +174,17 @@ function criterionOf(rep: AccessibilityFinding): string | null {
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
-// Ten geometric numerals drawn on the same 100-unit square.
-const SCORE_GLYPHS: Record<string, ReactNode> = {
-  "0": (
-    <>
-      <circle cx="50" cy="50" r="39" />
-      <circle cx="50" cy="50" r="25" />
-      <path d="M50 4V38 M50 62V96 M4 50H38 M62 50H96 M20 81L42 59 M58 41L80 19" />
-      <circle cx="50" cy="50" r="12" />
-    </>
-  ),
-  "1": (
-    <>
-      <rect x="7" y="29" width="86" height="42" />
-      <ellipse cx="50" cy="50" rx="43" ry="21" />
-      <path d="M50 5V95" />
-      <circle cx="50" cy="50" r="16" fill="currentColor" />
-    </>
-  ),
-  "2": (
-    <>
-      {Array.from({ length: 16 }, (_, ray) => (
-        <path key={ray} d="M50 8V35" transform={`rotate(${ray * 22.5} 50 50)`} />
-      ))}
-      <circle cx="50" cy="50" r="2" fill="currentColor" />
-    </>
-  ),
-  "3": (
-    <>
-      <ellipse cx="35" cy="50" rx="26" ry="32" />
-      <ellipse cx="46" cy="50" rx="24" ry="32" />
-      <circle cx="65" cy="50" r="32" />
-      <path d="M2 50H99 M36 9V91" opacity=".55" />
-    </>
-  ),
-  "4": (
-    <>
-      <rect x="15" y="30" width="70" height="40" />
-      <ellipse cx="50" cy="50" rx="35" ry="14" />
-      <path d="M5 50H95 M38 6L65 94 M63 6L40 94" />
-    </>
-  ),
-  "5": (
-    <>
-      <path d="M19 81a42 42 0 1 1 58 3 M24 75a34 34 0 1 1 47 3 M50 50L83 11" />
-      <circle cx="50" cy="50" r="12" />
-    </>
-  ),
-  "6": (
-    <>
-      <circle cx="50" cy="50" r="41" />
-      <path d="M9 50H91" />
-    </>
-  ),
-  "7": (
-    <>
-      <ellipse cx="50" cy="50" rx="41" ry="17" />
-      <path d="M50 5V95 M4 40L96 60 M4 60L96 40" />
-      <path d="M50 50L88 42a41 17 0 0 1 0 16Z" fill="currentColor" />
-    </>
-  ),
-  "8": (
-    <>
-      <rect x="11" y="29" width="78" height="42" />
-      <rect x="25" y="36" width="50" height="28" />
-      <rect x="35" y="42" width="30" height="16" />
-      <path d="M2 50H98" opacity=".55" />
-      <circle cx="50" cy="50" r="4" />
-    </>
-  ),
-  "9": <path d="M13 46a37 42 0 0 1 74-1h4 M87 54a37 42 0 0 1-74 1H9" />,
-};
+/* The score's figure: a disc in perspective on its axis, crossed by two
+   lines, one sector filled (user's instruction, 4 Dec 2026, "make score
+   here look like this", with the drawing). One figure for every score,
+   in place of a numeral per digit; the number itself is set under it. */
+const SCORE_FIGURE: ReactNode = (
+  <>
+    <ellipse cx="50" cy="50" rx="41" ry="17" />
+    <path d="M50 5V95 M4 40L96 60 M4 60L96 40" />
+    <path d="M50 50L88 42a41 17 0 0 1 0 16Z" fill="currentColor" />
+  </>
+);
 
 export function ScoreGauge({
   score,
@@ -284,8 +224,6 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const digits = String(score).split("");
-  const glyphSize = Math.min(50, 94 / digits.length);
   const openHandChecks = useContext(ScoreHandChecks);
   const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   const preview = grouped.slice(0, PREVIEW_LIMIT);
@@ -393,15 +331,7 @@ export function ScoreGauge({
               strokeWidth="1.5"
               strokeLinejoin="round"
             >
-              {digits.map((digit, index) => {
-                const x = (100 - digits.length * glyphSize) / 2 + index * glyphSize;
-                const y = 40 - glyphSize / 2;
-                return (
-                  <g key={index} transform={`translate(${x} ${y}) scale(${glyphSize / 100})`}>
-                    {SCORE_GLYPHS[digit]}
-                  </g>
-                );
-              })}
+              <g transform="translate(10 0) scale(0.8)">{SCORE_FIGURE}</g>
             </svg>
             <span
               className="a11y-sum-poster-head"
