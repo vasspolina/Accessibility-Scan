@@ -109,7 +109,7 @@ export function waitingMessage(mode: ScanMode, aiRequested: boolean, elapsed: nu
   }
   if (elapsed >= 25) {
     return aiRequested
-      ? t("Still running. The AI review is the slow part.")
+      ? t("Still running. The AI review takes the longest.")
       : t("Still running. Heavier pages take longer.");
   }
   return aiRequested

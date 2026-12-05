@@ -93,7 +93,7 @@ export function evaluateInteraction(
     rows.push({
       ruleId: "interaction-title-tooltip",
       count: status.titleTooltips,
-      help: "Tooltips only a mouse can see",
+      help: "Tooltips that appear only on mouse hover",
       helpUrl: HOVER_FOCUS_URL,
     });
   }

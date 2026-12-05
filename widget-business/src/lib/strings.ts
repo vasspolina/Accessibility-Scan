@@ -544,7 +544,7 @@ export const CHROME_KEYS: string[] = [
   "Best practice",
   "Site audit under way. Each page in turn, so this takes {duration}…",
   "Still running. A page of large images can take a while to load and measure.",
-  "Still running. The AI review is the slow part.",
+  "Still running. The AI review takes the longest.",
   "Still running. Heavier pages take longer.",
   "Checking your site, AI review included. This usually takes about a minute…",
   "Checking your site. Most pages take {duration}…",

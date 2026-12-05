@@ -238,7 +238,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "image-alt": {
     research:
-      "Images with no description are among the most common failures in WebAIM's yearly check of a million homepages. They are also among the simplest to fix.",
+      "Images with no description are among the most common failures in WebAIM's yearly check of a million homepages.",
     plain: "Images have no description",
     found: (n) =>
       `${n} ${n === 1 ? "image has" : "images have"} no alt text, not even an empty one to mark ${n === 1 ? "it" : "them"} decorative.`,
@@ -657,17 +657,17 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dark-confirmshaming": {
     plain: "\"No thanks\" worded to shame",
     impact:
-      "\"No thanks, I don't want to save money\" reads as manipulation.",
+      "Wording such as \"No thanks, I don't want to save money\" pressures people to accept.",
   },
   "dark-fake-scarcity": {
     plain: "Low-stock claims used as pressure",
     impact:
-      "Regulators pursue fake scarcity, and shoppers distrust it.",
+      "Regulators treat invented scarcity as a deceptive practice.",
   },
   "dark-fake-urgency": {
     plain: "Deadlines used as pressure",
     impact:
-      "Countdowns that reset on reload are a deceptive practice. A visitor who notices stops trusting the site's other claims.",
+      "Countdowns that reset on reload are a deceptive practice.",
   },
 
   // Modal / pop-up dialogs — ARIA dialog pattern.

@@ -120,7 +120,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Dieser Text ist schwer zu lesen bei hellem Licht, auf einem billigen Bildschirm oder mit nicht perfekten Augen.",
   },
   "image-alt": {
-    research: "Bilder ohne Beschreibung gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Sie sind auch am leichtesten zu beheben.",
+    research: "Bilder ohne Beschreibung gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Bilder ohne Beschreibung",
     found: (n) =>
       `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} gar keinen Alt-Text. Nicht einmal einen leeren, der ${n === 1 ? "es" : "sie"} als Schmuck kennzeichnet.`,
@@ -491,17 +491,17 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dark-confirmshaming": {
     found: (n) => (n === 1 ? "Ein Knopf zum Ablehnen ist in der Ich-Form formuliert und klingt wie ein Eingeständnis." : "{n} Knöpfe zum Ablehnen sind in der Ich-Form formuliert und klingen wie ein Eingeständnis.".replace("{n}", String(n))),
     plain: "„Nein danke“ ist beschämend formuliert",
-    impact: "„Nein danke, ich möchte kein Geld sparen“ liest sich als Manipulation.",
+    impact: "Eine Formulierung wie „Nein danke, ich möchte kein Geld sparen“ drängt zum Zustimmen.",
   },
   "dark-fake-scarcity": {
     found: (n) => (n === 1 ? "Eine Angabe auf dieser Seite meldet knappen Bestand oder große Nachfrage. Wer sie liest, kann nicht prüfen, ob sie stimmt." : "{n} Angaben auf dieser Seite melden knappen Bestand oder große Nachfrage. Wer sie liest, kann nicht prüfen, ob sie stimmen.".replace("{n}", String(n))),
     plain: "Knappheitsangaben als Druckmittel",
-    impact: "Behörden gehen gegen erfundene Knappheit vor, und die Kundschaft misstraut ihr.",
+    impact: "Behörden werten erfundene Knappheit als irreführende Praxis.",
   },
   "dark-fake-urgency": {
     found: (n) => (n === 1 ? "Ein Hinweis auf dieser Seite macht Zeitdruck, nennt aber kein Datum. Wer ihn liest, kann nicht prüfen, ob die Frist echt ist." : "{n} Hinweise auf dieser Seite machen Zeitdruck, nennen aber kein Datum. Wer sie liest, kann nicht prüfen, ob die Fristen echt sind.".replace("{n}", String(n))),
     plain: "Fristen als Druckmittel",
-    impact: "Countdowns, die beim Neuladen wieder von vorn beginnen, sind eine irreführende Praxis. Ist das einmal aufgefallen, glaubt niemand mehr, was Sie sonst behaupten.",
+    impact: "Countdowns, die beim Neuladen wieder von vorn beginnen, sind eine irreführende Praxis.",
   },
 
   "dialog-close-unlabeled": {

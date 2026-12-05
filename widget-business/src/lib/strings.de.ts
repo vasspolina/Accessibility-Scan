@@ -560,7 +560,7 @@ export const STRINGS_DE: Record<string, string> = {
   "Best practice": "Bewährte Praxis",
   "Site audit under way. Each page in turn, so this takes {duration}…": "Die Website-Prüfung läuft. Seite für Seite, daher dauert das {duration} …",
   "Still running. A page of large images can take a while to load and measure.": "Läuft noch. Eine Seite mit großen Bildern braucht eine Weile zum Laden und Messen.",
-  "Still running. The AI review is the slow part.": "Läuft noch. Die KI-Prüfung ist der langsame Teil.",
+  "Still running. The AI review takes the longest.": "Läuft noch. Die KI-Prüfung dauert am längsten.",
   "Still running. Heavier pages take longer.": "Läuft noch. Umfangreichere Seiten brauchen länger.",
   "Checking your site, AI review included. This usually takes about a minute…": "Wir prüfen Ihre Website, samt KI-Prüfung. Das dauert meist etwa eine Minute …",
   "Checking your site. Most pages take {duration}…": "Wir prüfen Ihre Website. Die meisten Seiten brauchen {duration} …",
