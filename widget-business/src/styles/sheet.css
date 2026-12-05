@@ -780,3 +780,23 @@
   .a11y-widget-biz .a11y-chat-box-start,
   .a11y-widget-biz .a11y-voice { display: contents; }
 }
+
+/* The error and blocked messages, and the barrier report's summary and draft. */
+.a11y-widget-biz :is(.a11y-error, .a11y-blocked) { margin-top: 1lh; }
+.a11y-widget-biz .a11y-blocked > * + * { margin-top: 1lh; }
+.a11y-widget-biz .a11y-blocked-list { list-style: none; margin-bottom: 0; padding: 0; }
+.a11y-widget-biz .a11y-blocked-list > li + li { margin-top: 0.5lh; }
+.a11y-widget-biz .a11y-blocked-list strong { font-weight: inherit; font-variation-settings: "wght" 400, "slnt" -16; }
+.a11y-widget-biz .a11y-barrier-check { margin: 0 0 1lh; }
+.a11y-widget-biz .a11y-barrier-check > div + div { margin-top: 0.5lh; }
+.a11y-widget-biz .a11y-barrier-check dt { font-size: var(--small); }
+.a11y-widget-biz .a11y-barrier-check dd { margin: 0; }
+.a11y-widget-biz :is(.a11y-barrier-lead, .a11y-barrier-doc :is(h4, h5)) { margin: 0; font-size: inherit; font-weight: inherit; }
+.a11y-widget-biz .a11y-barrier-doc h5 { margin-top: 1lh; font-size: var(--small); }
+.a11y-widget-biz .a11y-barrier-doc :is(p, ol) { margin: 0; }
+.a11y-widget-biz .a11y-barrier-doc ol { padding-left: 1.5em; list-style: decimal; }
+.a11y-widget-biz .a11y-barrier-doc p.a11y-barrier-doc-note { margin-top: 1lh; }
+.a11y-widget-biz .a11y-barrier-doc p.a11y-barrier-doc-note + .a11y-barrier-doc-note { margin-top: 0; }
+.a11y-widget-biz :is(.a11y-barrier-small, .a11y-barrier-close, .a11y-barrier-actions) { margin-top: 0.5lh; }
+.a11y-widget-biz .a11y-barrier-note { display: block; margin-top: 0.25lh; }
+.a11y-widget-biz .a11y-chat-text .a11y-barrier-lead { margin-top: 0; font-variation-settings: "wght" 400, "slnt" 0; }
