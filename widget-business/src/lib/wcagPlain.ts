@@ -642,7 +642,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dark-consent-no-reject": {
     plain: "Cookie banner without a refuse option",
     impact:
-      "Under GDPR, refusing has to be as easy as accepting. Consent collected this way can be invalid. Visitors read a missing \"Reject\" button as a trick.",
+      "Under GDPR, refusing has to be as easy as accepting. Consent collected this way can be invalid.",
   },
   "dark-consent-asymmetry": {
     plain: "Cookie banner plays down \"reject\"",
@@ -652,7 +652,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dark-preselected-optin": {
     plain: "Marketing opt-in ticked in advance",
     impact:
-      "GDPR says a pre-ticked box isn't consent. People who miss it feel signed up without agreeing.",
+      "GDPR says a pre-ticked box isn't consent. People who miss it are signed up without agreeing.",
   },
   "dark-confirmshaming": {
     plain: "\"No thanks\" worded to shame",

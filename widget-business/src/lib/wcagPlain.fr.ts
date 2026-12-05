@@ -533,7 +533,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "La bannière cookies a un bouton pour accepter. Aucun de ses boutons ne propose de refuser, pas même « Nécessaires seulement »." : "{n} bannières cookies ont un bouton pour accepter. Aucun de leurs boutons ne propose de refuser, pas même « Nécessaires seulement ».".replace("{n}", String(n))),
     plain: "Bannière cookies sans option de refus",
     impact:
-      "Le RGPD exige que refuser soit aussi simple qu’accepter. Un consentement recueilli ainsi peut être invalide. Le public lit l’absence de bouton « Refuser » comme une ruse.",
+      "Le RGPD exige que refuser soit aussi simple qu’accepter. Un consentement recueilli ainsi peut être invalide.",
   },
   "dark-consent-asymmetry": {
     found: (n) => (n === 1 ? "Sur la bannière cookies, le bouton pour accepter a un fond. Celui pour refuser n’en a pas." : "Sur {n} bannières cookies, le bouton pour accepter a un fond. Celui pour refuser n’en a pas.".replace("{n}", String(n))),

@@ -67,7 +67,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "accessibility",
           r.selector,
           `${what} gives you no way out with the keyboard: pressing Escape did not close it, and fifteen Tab presses never moved focus back out to the page.`,
-          "Two changes. First, listen for the Escape key and close the dialog. Second, when it closes, put focus back on the page. Use the control that opened the dialog, or the main heading if it opened by itself. Holding focus inside an open dialog is correct and should stay. The fault is only that there is no way out. If a third party supplies this consent or newsletter banner, the bug is in their code. Send them this finding.",
+          "Make two changes. First, listen for the Escape key and close the dialog. Second, when it closes, put focus back on the page. Use the control that opened the dialog, or the main heading if it opened by itself. Holding focus inside an open dialog is correct and should stay. If a third party supplies this consent or newsletter banner, the bug is in their code. Send them this finding.",
           { criterion: "2.1.2", level: "A" }
         )
       );
@@ -86,8 +86,8 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "accessibility",
           r.selector,
           r.keyboardExit
-            ? `${what} does not close when you press Escape. Its own "${r.keyboardExit}" button closes it from the keyboard, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`
-            : `${what} does not close when you press Escape. You can still move focus away with Tab, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`,
+            ? `${what} does not close when you press Escape. Its own "${r.keyboardExit}" button closes it from the keyboard, so nobody is stuck, but people expect Escape to close a dialog.`
+            : `${what} does not close when you press Escape. You can still move focus away with Tab, so nobody is stuck, but people expect Escape to close a dialog.`,
           "Listen for the Escape key on the dialog and close it, as the ARIA Authoring Practices dialog pattern describes."
         )
       );
@@ -101,7 +101,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "accessibility",
           r.selector,
           `${what} appeared, but focus did not move into it. A screen reader user hears nothing about it. A keyboard user must tab through the whole page behind it to reach the thing now covering their screen.`,
-          "When the dialog opens, move focus to it. The dialog container itself, or the first control inside it. Remember where focus was, so you can put it back when the dialog closes."
+          "When the dialog opens, move focus to it: the dialog container itself, or the first control inside it. Remember where focus was, so you can put it back when the dialog closes."
         )
       );
     }
@@ -113,7 +113,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "serious",
           "accessibility",
           r.selector,
-          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}, but focus ended up nowhere. It fell back to the top of the document. The next Tab press starts again from the beginning of the page. Anyone who had worked their way down loses their place entirely.`,
+          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}, but focus went back to the top of the document. The next Tab press starts from the beginning of the page, so a keyboard user loses their place.`,
           "On close, put focus back on the control that opened the dialog. Where the dialog was open from the start and has no trigger, move focus to the main content instead. Its heading or first control is a sensible spot for tabbing to carry on from."
         )
       );
@@ -187,7 +187,7 @@ export function evaluateDialogOpeners(
           "moderate",
           "accessibility",
           r.dialogSelector,
-          `${opened} does not close when you press Escape. Its own "${r.closedBy}" button closes it from the keyboard, so nobody is stuck. But Escape is the key people reach for first, and it does nothing here.`,
+          `${opened} does not close when you press Escape. Its own "${r.closedBy}" button closes it from the keyboard, so nobody is stuck, but people expect Escape to close a dialog.`,
           "Listen for the Escape key on the dialog and close it, as the ARIA Authoring Practices dialog pattern describes."
         )
       );
@@ -241,7 +241,7 @@ export function evaluateDialogs(
         "serious",
         "accessibility",
         pick(unlabelledClose),
-        `A pop-up's close button has no readable label. It's just an "×" or icon (${unlabelledClose.length} pop-up${unlabelledClose.length === 1 ? "" : "s"}). People using a screen reader hear only "button" and can't tell how to dismiss the pop-up, so it traps them.${unseen(unlabelledClose)}`,
+        `A pop-up's close button has no readable label. It is only an "×" or icon (${unlabelledClose.length} pop-up${unlabelledClose.length === 1 ? "" : "s"}). People using a screen reader hear only "button" and can't tell that it closes the pop-up.${unseen(unlabelledClose)}`,
         'Give the close control a label a screen reader can read out: aria-label="Close" on the button. A bare "×" glyph reads out as "multiplication sign", not "close".',
         { criterion: "4.1.2", level: "A" }
       )

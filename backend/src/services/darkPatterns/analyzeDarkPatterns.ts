@@ -644,9 +644,9 @@ export function evaluateDarkPatterns(signals: DarkPatternSignals): Accessibility
           banner.selector,
           banner.snippet,
           viaManage
-            ? "Your cookie banner lets people accept in one click. Refusing means going into a settings screen first. Making refusal slower than acceptance is the most-cited consent dark pattern. Regulators in the EU and UK treat it as invalid consent."
-            : "Your cookie banner offers a way to accept, but no visible way to refuse. Consent that can't be declined as easily as it's given isn't valid under GDPR or the UK's cookie rules. To visitors, it reads as a trick.",
-          'Put a "Reject all" (or "Only necessary") control directly on the banner. Give it the same level and visual weight as "Accept all". One click each way.',
+            ? "Your cookie banner lets people accept in one click. Refusing means going into a settings screen first. Regulators in the EU and UK treat consent as invalid when refusing takes more steps than accepting."
+            : "Your cookie banner offers a way to accept, but no visible way to refuse. Consent that can't be declined as easily as it's given isn't valid under GDPR or the UK's cookie rules.",
+          'Put a "Reject all" (or "Only necessary") control directly on the banner. Give it the same level and visual weight as "Accept all", so each choice takes one click.',
           HELP.consent
         )
       );
@@ -661,7 +661,7 @@ export function evaluateDarkPatterns(signals: DarkPatternSignals): Accessibility
             "moderate",
             banner.rejectControls[0].selector,
             banner.snippet,
-            `Your cookie banner styles "accept" as a solid button while the refuse option (“${banner.rejectControls[0].text}”) stays plain text. Weighting one choice visually is a recognised nudge. People click the prominent option without making a choice.`,
+            `Your cookie banner styles "accept" as a solid button while the refuse option (“${banner.rejectControls[0].text}”) stays plain text. Styling one choice more prominently steers people towards it.`,
             "Give the accept and reject controls equal visual weight, the same size and button style, sitting side by side.",
             HELP.consent
           )
@@ -679,8 +679,8 @@ export function evaluateDarkPatterns(signals: DarkPatternSignals): Accessibility
           "serious",
           optIn.selector,
           optIn.snippet,
-          `This page ticks a marketing opt-in for the visitor before they choose (“${optIn.label.slice(0, 80)}”). Pre-ticked consent boxes are explicitly invalid under GDPR, and people who miss them feel signed up without agreeing.${n > 1 ? ` This page has ${n} pre-ticked opt-ins.` : ""}`,
-          "Ship these checkboxes unticked and let people opt in deliberately. Consent has to be an active choice, not the default.",
+          `This page ticks a marketing opt-in for the visitor before they choose (“${optIn.label.slice(0, 80)}”). Pre-ticked consent boxes are explicitly invalid under GDPR, and people who miss them are signed up without agreeing.${n > 1 ? ` This page has ${n} pre-ticked opt-ins.` : ""}`,
+          "Ship these checkboxes unticked and let people opt in deliberately. Consent has to be an active choice.",
           HELP.preselection
         )
       );
@@ -694,8 +694,8 @@ export function evaluateDarkPatterns(signals: DarkPatternSignals): Accessibility
         "moderate",
         shame.selector,
         shame.snippet,
-        `This page words its decline option to make the visitor feel bad for choosing it: “${shame.text.slice(0, 100)}”. This is confirmshaming. The decline reads as an admission rather than a neutral choice.`,
-        'Word the decline neutrally ("No thanks", "Not now") with the same tone as the accept option. Let people say no without the page making them feel foolish.',
+        `This page words its decline option to make the visitor feel bad for choosing it: “${shame.text.slice(0, 100)}”. This is called confirmshaming.`,
+        'Word the decline neutrally ("No thanks", "Not now") with the same tone as the accept option.',
         HELP.confirmshaming
       )
     );
@@ -710,8 +710,8 @@ export function evaluateDarkPatterns(signals: DarkPatternSignals): Accessibility
         claim.selector,
         claim.snippet,
         isScarcity
-          ? `This page shows a scarcity claim: “${claim.text.slice(0, 100)}”. Worth checking it reflects real stock or real activity. Invented scarcity is a deceptive practice regulators in the US and EU pursue. Shoppers increasingly distrust it.`
-          : `This page applies time pressure: “${claim.text.slice(0, 100)}”. Worth checking the deadline is real. Countdowns that reset on reload, or offers that never expire, are a deceptive practice. They erode trust when noticed.`,
+          ? `This page shows a scarcity claim: “${claim.text.slice(0, 100)}”. Check that it reflects real stock or real activity. Regulators in the US and EU treat invented scarcity as a deceptive practice.`
+          : `This page applies time pressure: “${claim.text.slice(0, 100)}”. Check that the deadline is real. A countdown that resets on reload, or an offer that never ends, is a deceptive practice.`,
         isScarcity
           ? "Only show stock or activity counts that come from real data, and drop them where they don't. If the number is real, say where it comes from."
           : "Only show a real deadline, and end the offer when it says. Remove countdowns that restart on every visit.",

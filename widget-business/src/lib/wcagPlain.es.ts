@@ -531,7 +531,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "El aviso de cookies tiene un botón para aceptar. Ninguno de sus botones rechaza directamente, ni siquiera como «Solo necesarias»." : "{n} avisos de cookies tienen un botón para aceptar. Ninguno de sus botones rechaza directamente, ni siquiera como «Solo necesarias».".replace("{n}", String(n))),
     plain: "Aviso de cookies sin opción de rechazar",
     impact:
-      "Con el RGPD, rechazar tiene que ser tan fácil como aceptar. El consentimiento recogido así puede ser inválido. Los visitantes leen la falta de un botón «Rechazar» como una trampa.",
+      "Con el RGPD, rechazar tiene que ser tan fácil como aceptar. El consentimiento recogido así puede ser inválido.",
   },
   "dark-consent-asymmetry": {
     found: (n) => (n === 1 ? "En el aviso de cookies, el botón de aceptar tiene un fondo. El de rechazar no tiene fondo." : "En {n} avisos de cookies, el botón de aceptar tiene un fondo. El de rechazar no tiene fondo.".replace("{n}", String(n))),

@@ -476,7 +476,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dark-consent-no-reject": {
     found: (n) => (n === 1 ? "Das Cookie-Banner hat einen Knopf zum Zustimmen. Keiner seiner Knöpfe bietet Ablehnen an, auch nicht als „Nur notwendige“." : "{n} Cookie-Banner haben einen Knopf zum Zustimmen. Keiner ihrer Knöpfe bietet Ablehnen an, auch nicht als „Nur notwendige“.".replace("{n}", String(n))),
     plain: "Cookie-Banner ohne Ablehnen",
-    impact: "Nach der DSGVO muss Ablehnen so leicht sein wie Zustimmen. So eingeholte Einwilligungen können ungültig sein. Ein fehlender „Ablehnen“-Knopf wirkt wie ein Trick.",
+    impact: "Nach der DSGVO muss Ablehnen so leicht sein wie Zustimmen. So eingeholte Einwilligungen können ungültig sein.",
   },
   "dark-consent-asymmetry": {
     found: (n) => (n === 1 ? "Auf dem Cookie-Banner hat der Knopf zum Zustimmen eine Hintergrundfarbe. Ablehnen steht ohne Hintergrund da." : "Auf {n} Cookie-Bannern hat der Knopf zum Zustimmen eine Hintergrundfarbe. Ablehnen steht jeweils ohne Hintergrund da.".replace("{n}", String(n))),
@@ -486,7 +486,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dark-preselected-optin": {
     found: (n) => (n === 1 ? "Ein Kästchen für Werbung, Newsletter oder Weitergabe von Daten ist schon angehakt, bevor jemand etwas wählt." : "{n} Kästchen für Werbung, Newsletter oder Weitergabe von Daten sind schon angehakt, bevor jemand etwas wählt.".replace("{n}", String(n))),
     plain: "Werbe-Häkchen ist schon gesetzt",
-    impact: "Nach der DSGVO ist ein vorangehaktes Kästchen keine Einwilligung. Wer es übersieht, fühlt sich angemeldet, ohne zugestimmt zu haben.",
+    impact: "Nach der DSGVO ist ein vorangehaktes Kästchen keine Einwilligung. Wer es übersieht, ist angemeldet, ohne zugestimmt zu haben.",
   },
   "dark-confirmshaming": {
     found: (n) => (n === 1 ? "Ein Knopf zum Ablehnen ist in der Ich-Form formuliert und klingt wie ein Eingeständnis." : "{n} Knöpfe zum Ablehnen sind in der Ich-Form formuliert und klingen wie ein Eingeständnis.".replace("{n}", String(n))),
