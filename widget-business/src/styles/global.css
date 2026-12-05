@@ -200,28 +200,28 @@ from {
   }
 }
 :where(.a11y-widget-biz) {
-  --fs-16: 14px;
+  --fs-16: 16px;
   --fs-22: 19px;
   --fs-26: 22px;
 }
 @media (min-width: 1584px) {
   :where(.a11y-widget-biz) {
-    --fs-16: 15px;
+    --fs-16: 16px;
     --fs-22: 21px;
     --fs-26: 25px;
   }
 }
 @media (max-width: 1055px) {
   :where(.a11y-widget-biz) {
-    --fs-16: 14px;
+    --fs-16: 16px;
     --fs-22: 17px;
     --fs-26: 20px;
   }
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz) {
-    --fs-16: 14px;
-    --fs-22: 15px;
+    --fs-16: 16px;
+    --fs-22: 16px;
     --fs-26: 17px;
   }
 }
@@ -17251,7 +17251,7 @@ from {
 @media (max-width: 671px) {
   :where(.a11y-widget-biz) {
     font-family: "Jokker", "DejaVu Sans", sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 400;
     font-variation-settings: "wght" 400;
     line-height: 1.35;
@@ -17291,7 +17291,7 @@ from {
 @media (max-width: 671px) {
   :where(.a11y-widget-biz :not(svg, svg *, thead, thead *, .a11y-sum-poster, .a11y-sum-poster *)) {
     font-family: "Jokker", "DejaVu Sans", sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 400;
     font-variation-settings: "wght" 400;
     line-height: 1.35;
@@ -17515,13 +17515,13 @@ from {
     border-radius: 0;
     background: transparent;
     color: var(--ink);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.35;
     letter-spacing: 0;
   }
   :where(.a11y-widget-biz .a11y-chats > .a11y-chats-toggle) {
     overflow: hidden;
-    font-size: 14px;
+    font-size: 16px;
     text-indent: 100%;
     white-space: nowrap;
   }
