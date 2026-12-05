@@ -52,6 +52,20 @@
       "autoPort": true
     },
     {
+      "name": "widget-business-sheet",
+      "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
+      "runtimeArgs": [
+        "/Users/polinavasilyeva/a11y-checker/widget-business/node_modules/vite/bin/vite.js",
+        "/Users/polinavasilyeva/a11y-checker/widget-business",
+        "--mode",
+        "sheet",
+        "--port",
+        "5198"
+      ],
+      "port": 5198,
+      "autoPort": true
+    },
+    {
       "name": "accessible-web-design",
       "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
       "runtimeArgs": [

@@ -16,19 +16,28 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // for backend/public/demo-chat-app.html (user's instruction, 26 Nov 2026: copy
 // the demo, strip all CSS, design it as a chat app). The product bundle
 // and global.css are untouched by it.
-const chatAppStyles = path.resolve(__dirname, "src/styles/chat-app.css");
-function chatAppTheme(): Plugin {
+//
+// `--mode sheet` does the same with styles/sheet.css and writes
+// widget-business-sheet.js, for backend/public/demo-sheet.html (user's
+// instruction, 5 Dec 2026: copy the scanner, strip the CSS, set it as a plain
+// sheet of type). It keeps the product's markup.
+const THEMES: Record<string, { styles: string; file: string }> = {
+  "chat-app": { styles: "src/styles/chat-app.css", file: "widget-business-chat-app.js" },
+  sheet: { styles: "src/styles/sheet.css", file: "widget-business-sheet.js" },
+};
+function swapStyles(file: string): Plugin {
+  const styles = path.resolve(__dirname, file);
   return {
-    name: "chat-app-theme",
+    name: "swap-styles",
     enforce: "pre",
     resolveId(source) {
-      return /styles\/global\.css\?inline$/.test(source) ? `${chatAppStyles}?inline` : null;
+      return /styles\/global\.css\?inline$/.test(source) ? `${styles}?inline` : null;
     },
   };
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: mode === "chat-app" ? [chatAppTheme(), react()] : [react()],
+  plugins: THEMES[mode] ? [swapStyles(THEMES[mode].styles), react()] : [react()],
   server: {
     // widget/ already claims 5173 — distinct port so both dev servers can
     // run side by side.
@@ -47,11 +56,11 @@ export default defineConfig(({ mode }) => ({
       entry: path.resolve(__dirname, "src/index.tsx"),
       name: "A11yWidgetBusiness",
       formats: ["iife"],
-      fileName: () => (mode === "chat-app" ? "widget-business-chat-app.js" : "widget-business.js"),
+      fileName: () => THEMES[mode]?.file ?? "widget-business.js",
     },
     // The demo build runs after the product build in the Docker image and
     // must not wipe dist/widget-business.js on its way.
-    emptyOutDir: mode !== "chat-app",
+    emptyOutDir: !THEMES[mode],
     rollupOptions: {
       output: {
         extend: true,
