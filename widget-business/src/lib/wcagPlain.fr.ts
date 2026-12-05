@@ -131,7 +131,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "image-alt": {
     research:
-      "Les images sans description comptent parmi les défauts les plus fréquents du relevé annuel de WebAIM sur un million de pages d’accueil. Elles sont aussi parmi les plus simples à régler.",
+      "Les images sans description comptent parmi les défauts les plus fréquents du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Les images n’ont pas de description",
     found: (n) =>
       `${n} ${n === 1 ? "image n’a" : "images n’ont"} aucun texte alternatif. Pas même un texte vide pour ${n === 1 ? "la marquer décorative" : "les marquer décoratives"}.`,
@@ -551,19 +551,19 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un bouton de refus est formulé à la première personne et sonne comme un aveu." : "{n} boutons de refus sont formulés à la première personne et sonnent comme un aveu.".replace("{n}", String(n))),
     plain: "Un « non merci » qui culpabilise",
     impact:
-      "« Non merci, je ne veux pas économiser » se lit comme de la manipulation.",
+      "« Non merci, je ne veux pas économiser » pousse à accepter.",
   },
   "dark-fake-scarcity": {
     found: (n) => (n === 1 ? "Une mention sur cette page annonce un stock limité ou une forte demande. Qui la lit ne peut pas vérifier si elle est vraie." : "{n} mentions sur cette page annoncent un stock limité ou une forte demande. Qui les lit ne peut pas vérifier si elles sont vraies.".replace("{n}", String(n))),
     plain: "Annonces de stock limité comme pression",
     impact:
-      "Les autorités poursuivent la fausse rareté, et la clientèle s’en méfie.",
+      "Les autorités considèrent la fausse rareté comme une pratique trompeuse.",
   },
   "dark-fake-urgency": {
     found: (n) => (n === 1 ? "Une mention sur cette page presse le public, sans donner de date. Qui la lit ne peut pas vérifier si le délai est réel." : "{n} mentions sur cette page pressent le public, sans donner de date. Qui les lit ne peut pas vérifier si les délais sont réels.".replace("{n}", String(n))),
     plain: "Délais utilisés comme pression",
     impact:
-      "Un compte à rebours qui repart au rechargement est une pratique trompeuse. Une fois repéré, plus rien de ce que vous annoncez n’est cru.",
+      "Un compte à rebours qui repart au rechargement est une pratique trompeuse.",
   },
 
   "dialog-close-unlabeled": {

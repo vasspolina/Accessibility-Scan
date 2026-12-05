@@ -130,7 +130,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "image-alt": {
     research:
-      "Las imágenes sin descripción están entre los fallos más comunes de la revisión anual de WebAIM de un millón de páginas de inicio. También están entre los más sencillos de resolver.",
+      "Las imágenes sin descripción están entre los fallos más comunes de la revisión anual de WebAIM de un millón de páginas de inicio.",
     plain: "Las imágenes no tienen descripción",
     found: (n) =>
       `${n} ${n === 1 ? "imagen no tiene" : "imágenes no tienen"} ningún texto alternativo, ni siquiera uno vacío que ${n === 1 ? "la marque" : "las marque"} como decorativa.`,
@@ -549,19 +549,19 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un botón para rechazar está redactado en primera persona. Así, rechazar puede sonar a confesión." : "{n} botones para rechazar están redactados en primera persona. Así, rechazar puede sonar a confesión.".replace("{n}", String(n))),
     plain: "El «no, gracias» redactado para avergonzar",
     impact:
-      "«No, gracias, no quiero ahorrar dinero» se lee como manipulación.",
+      "«No, gracias, no quiero ahorrar dinero» presiona para aceptar.",
   },
   "dark-fake-scarcity": {
     found: (n) => (n === 1 ? "Un aviso de esta página anuncia pocas existencias o mucha demanda. Quien lo lee no puede comprobar si es cierto." : "{n} avisos de esta página anuncian pocas existencias o mucha demanda. Quien los lee no puede comprobar si son ciertos.".replace("{n}", String(n))),
     plain: "Avisos de pocas existencias como presión",
     impact:
-      "Los reguladores persiguen la escasez falsa, y la clientela desconfía de ella.",
+      "Los reguladores consideran la escasez falsa una práctica engañosa.",
   },
   "dark-fake-urgency": {
     found: (n) => (n === 1 ? "Un mensaje de esta página mete prisa, pero no da ninguna fecha. Quien lo lee no puede comprobar si el plazo es real." : "{n} mensajes de esta página meten prisa, pero no dan ninguna fecha. Quien los lee no puede comprobar si los plazos son reales.".replace("{n}", String(n))),
     plain: "Plazos usados como presión",
     impact:
-      "Las cuentas atrás que se reinician al recargar son una práctica engañosa. En cuanto se nota, ya no se cree nada de lo que diga el sitio.",
+      "Las cuentas atrás que se reinician al recargar son una práctica engañosa.",
   },
 
   "dialog-close-unlabeled": {

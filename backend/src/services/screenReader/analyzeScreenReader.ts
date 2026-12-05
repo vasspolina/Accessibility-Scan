@@ -288,7 +288,7 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
           : `heading level ${headingLevel}, empty`,
         kind: "heading",
         selector,
-        issue: name ? undefined : "Announced, but says nothing.",
+        issue: name ? undefined : "It is announced as a heading with no words.",
         issueKind: name ? undefined : "missing",
       });
       continue;
@@ -342,7 +342,7 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
         kind: "image",
         selector,
         issue: !name
-          ? "Its content is lost entirely to screen-reader users."
+          ? "Screen-reader users get none of its content."
           : looksLikeFilename(name)
             ? "A filename read aloud describes nothing."
             : undefined,
