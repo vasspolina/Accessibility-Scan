@@ -21,9 +21,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // widget-business-sheet.js, for backend/public/demo-sheet.html (user's
 // instruction, 5 Dec 2026: copy the scanner, strip the CSS, set it as a plain
 // sheet of type). It keeps the product's markup.
+//
+// `--mode studio` does the same with styles/studio.css and writes
+// widget-business-studio.js, for backend/public/demo-studio.html (user's
+// instruction, 5 Dec 2026: strip all CSS and layout and design it like the
+// studio site, barrierfreeweb-scan-full-bleed). It keeps the product's markup.
 const THEMES: Record<string, { styles: string; file: string }> = {
   "chat-app": { styles: "src/styles/chat-app.css", file: "widget-business-chat-app.js" },
   sheet: { styles: "src/styles/sheet.css", file: "widget-business-sheet.js" },
+  studio: { styles: "src/styles/studio.css", file: "widget-business-studio.js" },
 };
 function swapStyles(file: string): Plugin {
   const styles = path.resolve(__dirname, file);

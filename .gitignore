@@ -16,6 +16,8 @@ backend/public/widget-business.js
 backend/public/widget-business-chat-app.js
 # The sheet demo's bundle: npm run build:widget-sheet
 backend/public/widget-business-sheet.js
+# The studio demo's bundle: npm run build:widget-studio
+backend/public/widget-business-studio.js
 
 .tmp-upload/
 # Playwright CLI output (may contain credentials)

@@ -19,6 +19,8 @@ RUN cd widget-business && npm run build
 RUN cd widget-business && npx vite build --mode chat-app
 # The sheet demo's bundle (demo-sheet.html), built the same way.
 RUN cd widget-business && npx vite build --mode sheet
+# The studio demo's bundle (demo-studio.html), built the same way.
+RUN cd widget-business && npx vite build --mode studio
 
 # --- The scanner. ---
 FROM mcr.microsoft.com/playwright:v1.61.1-jammy
@@ -46,6 +48,7 @@ COPY backend/public ./public
 COPY --from=widget /repo/widget-business/dist/widget-business.js ./public/widget-business.js
 COPY --from=widget /repo/widget-business/dist/widget-business-chat-app.js ./public/widget-business-chat-app.js
 COPY --from=widget /repo/widget-business/dist/widget-business-sheet.js ./public/widget-business-sheet.js
+COPY --from=widget /repo/widget-business/dist/widget-business-studio.js ./public/widget-business-studio.js
 
 RUN npm run build
 
