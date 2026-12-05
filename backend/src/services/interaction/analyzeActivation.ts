@@ -32,12 +32,12 @@ export function evaluateActivation(
     {
       state: "aria-expanded",
       noun: "disclosure",
-      fix: 'Update aria-expanded in the same handler that opens and closes the panel: "true" while it is open, "false" while it is not. The attribute is the announcement; the panel alone is invisible to a listener.',
+      fix: 'Update aria-expanded in the same handler that opens and closes the panel: "true" while it is open, "false" while it is not. A screen reader reads the state from this attribute.',
     },
     {
       state: "aria-pressed",
       noun: "toggle button",
-      fix: 'Update aria-pressed in the handler that changes the button\'s state: "true" while it is on, "false" while it is off. The styling shows the state to people who can see it; the attribute is the only thing a listener gets.',
+      fix: 'Update aria-pressed in the handler that changes the button\'s state: "true" while it is on, "false" while it is off. A screen reader reads the state from this attribute.',
     },
     {
       state: "aria-checked",
@@ -60,7 +60,7 @@ export function evaluateActivation(
       wcagLevel: "A",
       ruleId: "activation-stale-state",
       selector: worst.selector,
-      description: `${group.length === 1 ? `A ${family.noun} was` : `${group.length} ${family.noun}s were`} activated by the scan and visibly changed. But ${family.state} stayed "${worst.before}". A screen reader keeps announcing the old state, so the listener is told the opposite of what is on screen.`,
+      description: `${group.length === 1 ? `A ${family.noun} was` : `${group.length} ${family.noun}s were`} activated by the scan and visibly changed, but ${family.state} stayed "${worst.before}". A screen reader keeps announcing the old state, so the listener is told the opposite of what is on screen.`,
       suggestedFix: family.fix,
       helpUrl: "https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html",
     });

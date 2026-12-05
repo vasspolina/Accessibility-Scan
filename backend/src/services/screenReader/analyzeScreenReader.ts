@@ -529,7 +529,7 @@ export function evaluateScreenReaderScript(
     "2.4.4",
     "A",
     (n, ex) =>
-      `${n === 1 ? "A link is announced" : `${n} links are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "says" : "say"} nothing about where ${n === 1 ? "it goes" : "they go"}. For example, ${ex.text}. Screen-reader users often pull up all links as a list, where these names say nothing.`,
+      `${n === 1 ? "A link is announced" : `${n} links are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "says" : "say"} nothing about where ${n === 1 ? "it goes" : "they go"}. For example, ${ex.text}. Screen-reader users often pull up all links as a list and choose from the names alone.`,
     "Name each link for its destination. \"View pricing\" rather than \"click here\", the document's title rather than a raw address. The name can come from visible text or an aria-label.",
     "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html"
   );
@@ -561,7 +561,7 @@ export function evaluateScreenReaderScript(
     "2.4.6",
     "AA",
     (n, ex) =>
-      `${n === 1 ? "A button is announced" : `${n} buttons are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "doesn't" : "don't"} say what ${n === 1 ? "it does" : "they do"}. For example, ${ex.text}. A listener hears the label with no icon and no position to lean on, so "×" or ">" carries nothing.`,
+      `${n === 1 ? "A button is announced" : `${n} buttons are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "doesn't" : "don't"} say what ${n === 1 ? "it does" : "they do"}. For example, ${ex.text}. A listener does not see the icon or where the button sits, so "×" or ">" tells them nothing.`,
     "Label each button with its action: \"Close\", \"Next slide\", \"Search\", \"Play\". If the visible design wants only an icon, put the words in an aria-label.",
     "https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html"
   );

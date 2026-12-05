@@ -408,7 +408,7 @@ export function evaluateTypography(blocks: TypographyBlock[]): AccessibilityFind
         "typo-underline-nonlink",
         "minor",
         longest(underlinedNonLink).selector,
-        `Text that isn't a link is underlined (${underlinedNonLink.length} place${underlinedNonLink.length === 1 ? "" : "s"}). Underlines read as links, confusing for everyone, and the line cutting through letters' descenders slows dyslexic readers.`,
+        `Text that isn't a link is underlined (${underlinedNonLink.length} place${underlinedNonLink.length === 1 ? "" : "s"}). People take underlined text for a link, and the line cutting through letters' descenders slows dyslexic readers.`,
         "Reserve underlines for links. Use bold or colour to emphasise other text."
       )
     );

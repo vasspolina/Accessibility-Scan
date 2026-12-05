@@ -77,7 +77,7 @@ export function evaluateConsentA11y(signals: DarkPatternSignals): AccessibilityF
       elementSnippet: banner.snippet || undefined,
       description:
         `While the cookie banner is up, ${a.bgHiddenPct}% of the page's text is marked hidden for assistive technology, ` +
-        `and keyboard focus never lands inside the banner. A screen reader user hears silence where the page should be, ` +
+        `and keyboard focus never lands inside the banner. A screen reader user hears none of the page, ` +
         `and can't find the banner to clear it.`,
       suggestedFix:
         'Move focus into the banner when it opens and keep it there until a choice is made, then the hiding is a correct modal. ' +
@@ -136,7 +136,7 @@ export function consentA11yUndecided(signals: DarkPatternSignals): UndecidedRow[
     rows.push({
       ruleId: "consent-trap-unnamed",
       count: 1,
-      help: "Keyboard focus stays inside the cookie layer, but the layer never says what it is. No dialog role, no accessible name.",
+      help: "Keyboard focus stays inside the cookie layer, but the layer has no dialog role and no accessible name.",
       helpUrl: DIALOG_PATTERN_URL,
     });
   }

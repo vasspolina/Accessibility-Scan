@@ -227,7 +227,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         // exact element is named in the technical version and shown in the
         // picture; whoever fixes it will not be short of detail.
         c.focusable
-          ? `${c.label ? `"${c.label}"` : "A control on this page"} responds when you click it, and the Tab key does reach it. But pressing Enter or Space there does nothing. For anyone working by keyboard it is a button that ignores the press.`
+          ? `${c.label ? `"${c.label}"` : "A control on this page"} responds when you click it, and the Tab key does reach it. But pressing Enter or Space there does nothing.`
           : `${c.label ? `"${c.label}"` : "A control on this page"} responds when you click it, but pressing Tab never reaches it. It is an ordinary piece of the page, not a button or a link, and the keyboard only reaches those.`,
         // Plain instruction first, because that is the one the owner can act
         // on — brief their developer, or check it was done. The specifics
@@ -259,7 +259,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
         first.selector,
         `${obscuredStops.length === 1 ? "One control is" : `${obscuredStops.length} controls are`} hidden behind ${first.obscured!.coveredBy} when ${obscuredStops.length === 1 ? "it receives" : "they receive"} keyboard focus. The keyboard user can't see which control is active.`,
-        "Give the page's scroll position room under the pinned bar. Scroll-padding on the page, or a smaller bar. The element the keyboard lands on has to be at least partly visible while it has focus."
+        "Leave room under the pinned bar: set scroll-padding on the page, or make the bar smaller. The element the keyboard lands on has to be at least partly visible while it has focus."
       )
     );
   }
@@ -279,7 +279,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         "https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html",
         first.selector,
         `${anomalies.positiveTabindex.length === 1 ? "A control uses" : `${anomalies.positiveTabindex.length} controls use`} a positive tabindex (${first.tabindex}), which takes ${anomalies.positiveTabindex.length === 1 ? "it" : "them"} out of the page's normal tab order${anomalies.domInversions.length > 0 ? ` – the walk measured ${anomalies.domInversions.length} place${anomalies.domInversions.length === 1 ? "" : "s"} where focus jumps backwards through the page` : ""}. Everything without a number then comes after everything with one.`,
-        "Remove the positive tabindex values and let the DOM order carry the tab order. If the visual order is the problem, reorder the markup. A tabindex number is a patch that breaks somewhere else."
+        "Remove the positive tabindex values and let the DOM order carry the tab order. If the visual order is the problem, reorder the markup."
       )
     );
   } else if (anomalies && anomalies.positiveTabindex.length > 0) {
@@ -298,7 +298,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
       ruleId: "keyboard-positive-tabindex-advisory",
       description: `${anomalies.positiveTabindex.length === 1 ? "A control uses" : `${anomalies.positiveTabindex.length} controls use`} a positive tabindex (${first.tabindex}). The walk measured no broken order this time, but every new focusable element added to the page will land after the numbered ones, in an order nobody chose.`,
       suggestedFix:
-        "Remove the positive tabindex values and let the page order carry the tab order. The number is a patch that breaks the moment the page changes.",
+        "Remove the positive tabindex values and let the page order carry the tab order.",
       helpUrl: "https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html",
     });
   } else if (anomalies && anomalies.domInversions.length > 0) {
@@ -437,7 +437,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         // and saying it twice in consecutive paragraphs was the exact fault
         // this report gets criticised for elsewhere.
         `At ${faint.length} of the ${comparable.length} keyboard stops, the focus ring measures roughly ${ratio.toFixed(1)}:1 against what sits behind it. Three to one is the minimum for an indicator to count as visible.`,
-        "Two changes: a stronger colour and more weight. Pick a focus colour at least three times as light or dark as whatever sits behind it, which in practice means a firm dark tone or your brand colour, not a pale grey.\n\nDraw it at 2px or more, and add `outline-offset: 2px` so the ring sits just off the control rather than merging into its own border."
+        "Make two changes: a stronger colour and a thicker line. Pick a focus colour at least three times as light or dark as whatever sits behind it, which in practice means a firm dark tone or your brand colour, not a pale grey.\n\nDraw it at 2px or more, and add `outline-offset: 2px` so the ring sits just off the control rather than merging into its own border."
       )
     );
   }

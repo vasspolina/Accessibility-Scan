@@ -151,7 +151,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
       makeFinding(
         "component-table-no-headers",
         t.selector,
-        `A table of ${t.rows} rows and ${t.cols} columns has no header cells. A screen reader reads each cell as a bare value with no column or row name attached, so the numbers and words lose their meaning.`,
+        `A table of ${t.rows} rows and ${t.cols} columns has no header cells. A screen reader reads each cell as a bare value with no column or row name attached.`,
         `Mark the header row's cells as <th scope="col">, and the first column's cells as <th scope="row"> if the rows have names. If the table is only used for layout, give it role="presentation".`,
         "https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html",
         "accessibility",
@@ -283,7 +283,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
         makeFinding(
           "component-submit-clarity",
           firstForm.selector,
-          "This form doesn't appear to have a clearly-labelled submit button. A button that just says \"Go\" or shows only an icon leaves people unsure how to complete the form. So does a form you can only submit by pressing Enter, with no visible button.",
+          "This form doesn't appear to have a clearly labelled submit button. A button that says only \"Go\" or shows only an icon leaves people unsure how to complete the form. So does a form you can only submit by pressing Enter, with no visible button.",
           'Give the form a real <button type="submit"> with text that names the action: "Create account", "Send message". Avoid a generic "Submit" or an icon alone.',
           "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
         )
@@ -342,7 +342,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
       makeFinding(
         "component-skip-link-dead",
         l.selector,
-        `The skip link "${l.text}" points at "${l.href}", and nothing on the page has that id. Activating it does nothing, so the one shortcut keyboard users are offered fails.`,
+        `The skip link "${l.text}" points at "${l.href}", and nothing on the page has that id. Activating it does nothing.`,
         `Give the main content an id and point the skip link at it, for example href="#main-content" on a link and id="main-content" on the main area. Make the target focusable if it is not a landmark.`,
         "https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html",
         "accessibility",
@@ -369,15 +369,15 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
         ? makeFinding(
             "component-skip-link",
             navs[0].selector,
-            "There's no \"skip to main content\" link. The page marks where its main content starts, and screen readers can jump there, so this meets the letter of the law. A sighted keyboard user has no shortcut, and still tabs through the menu on every page.",
-            'Add a skip link as the very first thing the Tab key reaches. Point it at #main-content and keep it visually hidden until the Tab key lands on it. It\'s a small addition that saves keyboard users dozens of key presses per page.',
+            "There's no \"skip to main content\" link. The page marks where its main content starts, and screen readers can jump there, so this passes WCAG 2.4.1 (Bypass Blocks). A sighted keyboard user has no shortcut and tabs through the menu on every page.",
+            'Add a skip link as the first thing the Tab key reaches. Point it at #main-content and keep it visually hidden until the Tab key lands on it.',
             "https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html"
           )
         : makeFinding(
             "component-skip-link",
             navs[0].selector,
-            "There's no \"skip to main content\" link, and nothing in the code marks where the main content starts. Keyboard and screen-reader users have to tab through the entire navigation menu before they reach the content. That happens on every page.",
-            'Add a skip link as the very first thing the Tab key reaches. Point it at #main-content and keep it visually hidden until the Tab key lands on it. It\'s a small addition that saves keyboard users dozens of key presses per page.',
+            "There's no \"skip to main content\" link, and nothing in the code marks where the main content starts. Keyboard and screen-reader users have to tab through the whole navigation menu on every page before they reach the content.",
+            'Add a skip link as the first thing the Tab key reaches. Point it at #main-content and keep it visually hidden until the Tab key lands on it.',
             "https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html",
             "accessibility",
             "2.4.1",
