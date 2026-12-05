@@ -1374,7 +1374,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
     ask: "Ask your developer to mark the banner as a dialog and name it, such as ‘Cookie settings’.",
   },
   "interaction-motion-actuation": {
-    what: "The page responds to the phone being tilted or shaken. Somebody who keeps their phone in a stand, or whose hands shake, can't do that.",
+    what: "The page responds to the phone being tilted or shaken. A person who keeps their phone in a stand, or whose hands shake, can't do that.",
     ask: "Ask your developer whether every tilt or shake action can also be done by tapping something on screen. Then ask whether the motion response can be switched off, so a shaking hand can't fire it by accident.",
   },
   "interaction-gesture-listeners": {

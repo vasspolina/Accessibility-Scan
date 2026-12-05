@@ -48,7 +48,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "élément porte" : "éléments portent"} un libellé que le code n’autorise pas sur ce type de balise.`,
     impact:
-      "L’élément a l’air nommé dans votre source, donc personne ne remarque le problème. Les lecteurs d’écran ignorent le libellé et annoncent le texte qui se trouve dedans. Souvent rien.",
+      "L’élément a l’air nommé dans votre source, donc personne ne remarque le problème. Les lecteurs d’écran ignorent le libellé et annoncent le texte qui se trouve dedans, souvent rien.",
   },
   "aria-required-children": {
     plain: "Des menus ou des listes sans leurs entrées",
@@ -105,14 +105,14 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "lien d’évitement pointe" : "liens d’évitement pointent"} vers quelque chose qui n’est pas sur la page.`,
     impact:
-      "Les personnes qui naviguent au clavier l’activent et restent exactement où elles étaient, puis parcourent tout le menu quand même.",
+      "Les personnes qui naviguent au clavier l’activent et restent où elles étaient, puis parcourent tout le menu quand même.",
   },
   "component-skip-link-dead": {
     plain: "Le lien d’évitement ne mène nulle part",
     found: (n) =>
       `${n} ${n === 1 ? "lien d’évitement pointe" : "liens d’évitement pointent"} vers quelque chose qui n’est pas sur la page.`,
     impact:
-      "Les personnes qui naviguent au clavier l’activent et restent exactement où elles étaient, puis parcourent tout le menu quand même.",
+      "Les personnes qui naviguent au clavier l’activent et restent où elles étaient, puis parcourent tout le menu quand même.",
   },
   "image-redundant-alt": {
     plain: "La description d’image répète le texte voisin",
@@ -134,7 +134,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Les images sans description comptent parmi les défauts les plus fréquents du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Les images n’ont pas de description",
     found: (n) =>
-      `${n} ${n === 1 ? "image n’a" : "images n’ont"} aucun texte alternatif. Pas même un texte vide pour ${n === 1 ? "la marquer décorative" : "les marquer décoratives"}.`,
+      `${n} ${n === 1 ? "image n’a" : "images n’ont"} aucun texte alternatif, pas même un texte vide pour ${n === 1 ? "la marquer décorative" : "les marquer décoratives"}.`,
     impact:
       "Les utilisateurs de lecteurs d’écran n’entendent rien pour ces images, et les moteurs de recherche ne savent pas ce qu’elles montrent.",
   },
@@ -148,7 +148,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "input-image-alt": {
     plain: "Le bouton-image n’a pas de description",
     found: (n) =>
-      `${n} ${n === 1 ? "image utilisée comme bouton n’a" : "images utilisées comme boutons n’ont"} pas de texte alternatif : il n’y a rien à annoncer et rien à lire.`,
+      `${n} ${n === 1 ? "image utilisée comme bouton n’a" : "images utilisées comme boutons n’ont"} pas de texte alternatif : il n’y a rien à annoncer.`,
     impact: "Les utilisateurs de lecteurs d’écran ne savent pas ce que fait le bouton, donc ils ne finissent pas.",
   },
   "link-name": {
@@ -203,7 +203,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "La langue du document absente est l’un des rares défauts que WebAIM trouve sur la majorité du web. Il reste fréquent parce que la page a l’air correcte. Seul quelqu’un qui l’entend dans la mauvaise voix remarque le problème.",
+      "La langue du document absente est l’un des rares défauts que WebAIM trouve sur la majorité du web. Il reste fréquent parce que la page a l’air correcte. Seules les personnes qui l’entendent dans la mauvaise voix remarquent le problème.",
     plain: "La page ne déclare aucune langue",
     found: () => `La page ne déclare pas dans quelle langue elle est écrite.`,
     impact: "Les gens entendent votre contenu avec le mauvais accent, ce qui est difficile à suivre.",
@@ -317,10 +317,10 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     plain: "Rien ne marque le contenu principal",
     found: () =>
       `La page n’a pas de région principale indiquant où commence le contenu : il n’y a nulle part où sauter.`,
-    impact: "Les utilisateurs de lecteurs d’écran subissent tout le menu sur chaque page.",
+    impact: "Les utilisateurs de lecteurs d’écran écoutent tout le menu sur chaque page.",
   },
   tabindex: {
-    plain: "L’ordre de tabulation part dans tous les sens",
+    plain: "L’ordre de tabulation saute d’un endroit à l’autre",
     found: (n) =>
       `${n} ${n === 1 ? "élément utilise" : "éléments utilisent"} un tabindex positif. Cela ${n === 1 ? "le force" : "les force"} en tête de l’ordre de tabulation, où qu'${n === 1 ? "il se trouve" : "ils se trouvent"} sur la page.`,
     impact: "Les gens qui ne peuvent pas se servir d’une souris parcourent la page dans le désordre.",
@@ -375,7 +375,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un contrôle sans texte n’est qu’une image de fond. En mode contraste élevé de Windows, l’image disparaît et il reste une case vide." : "{n} contrôles sans texte ne sont qu’une image de fond. En mode contraste élevé de Windows, l’image disparaît et il reste des cases vides.".replace("{n}", String(n))),
     plain: "Le bouton-icône disparaît en contraste élevé",
     impact:
-      "L’icône est dessinée en image de fond, et ce mode retire les images de fond. Le bouton marche toujours, mais s’affiche comme une case vide : pas d’image, pas de libellé, rien qui indique un bouton.",
+      "L’icône est dessinée en image de fond, et ce mode retire les images de fond. Le bouton marche toujours, mais s’affiche comme une case vide.",
   },
   "keyboard-faint-focus": {
     found: (n) => (n === 1 ? "Sur au moins un contrôle, le contour qui marque le focus clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG." : "Sur {n} contrôles, le contour qui marque le focus clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG.".replace("{n}", String(n))),
@@ -385,7 +385,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "keyboard-focus-order": {
     plain: "L’ordre de tabulation revient en arrière",
-    impact: "Qui navigue au clavier perd le fil à chaque saut, et peut passer à côté d’une partie de la page sans le savoir.",
+    impact: "Qui navigue au clavier perd sa place à chaque saut, et peut passer à côté d’une partie de la page sans le savoir.",
     found: () => "En parcourant la page avec Tab, le focus revient en arrière. Il arrive sur un élément placé plus haut dans la page que le précédent.",
   },
   "keyboard-focus-trap": {
@@ -414,7 +414,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Au moins un bouton n’a pour nom qu’un symbole comme « × » ou « > », sans aucun mot." : "{n} boutons n’ont pour nom qu’un symbole comme « × » ou « > », sans aucun mot.".replace("{n}", String(n))),
     plain: "Des boutons nommés par un seul symbole",
     impact:
-      "Un lecteur d’écran annonce le symbole, ou rien du tout. La personne qui écoute ne peut pas savoir ce que fait le bouton.",
+      "Un lecteur d’écran annonce le symbole, ou rien. La personne qui écoute ne peut pas savoir ce que fait le bouton.",
   },
   "sr-vague-button-name": {
     found: (n) => (n === 1 ? "Au moins un bouton ne porte qu’un nom générique comme « More » ou « Go ». Ce nom ne dit pas ce que fait le bouton." : "{n} boutons ne portent que des noms génériques comme « More » ou « Go ». Ces noms ne disent pas ce que font les boutons.".replace("{n}", String(n))),
@@ -539,7 +539,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Sur la bannière cookies, le bouton pour accepter a un fond. Celui pour refuser n’en a pas." : "Sur {n} bannières cookies, le bouton pour accepter a un fond. Celui pour refuser n’en a pas.".replace("{n}", String(n))),
     plain: "La bannière cookies minimise le refus",
     impact:
-      "Une option en bouton et l’autre en simple texte pousse les gens à accepter. Les autorités cherchent exactement cela.",
+      "Une option en bouton et l’autre en simple texte pousse les gens à accepter. Les autorités vérifient ce point.",
   },
   "dark-preselected-optin": {
     found: (n) => (n === 1 ? "Une case de marketing, de newsletter ou de partage de données est déjà cochée quand la page s’ouvre." : "{n} cases de marketing, de newsletter ou de partage de données sont déjà cochées quand la page s’ouvre.".replace("{n}", String(n))),
@@ -548,7 +548,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Le RGPD dit qu’une case pré-cochée n’est pas un consentement. Les personnes qui ne la voient pas se retrouvent inscrites sans avoir accepté.",
   },
   "dark-confirmshaming": {
-    found: (n) => (n === 1 ? "Un bouton de refus est formulé à la première personne et sonne comme un aveu." : "{n} boutons de refus sont formulés à la première personne et sonnent comme un aveu.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Un bouton de refus est formulé à la première personne et présente le refus comme une faute." : "{n} boutons de refus sont formulés à la première personne et présentent le refus comme une faute.".replace("{n}", String(n))),
     plain: "Un « non merci » qui culpabilise",
     impact:
       "« Non merci, je ne veux pas économiser » pousse à accepter.",
@@ -576,7 +576,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Une fenêtre surgissante ne laisse pas sortir le clavier. Échap ne la ferme pas, et après quinze appuis sur Tab, le focus est toujours dedans." : "{n} fenêtres surgissantes ne laissent pas sortir le clavier. Échap ne les ferme pas, et après quinze appuis sur Tab, le focus est toujours dedans.".replace("{n}", String(n))),
     plain: "Une fenêtre qui piège le clavier",
     impact:
-      "Une personne qui n’a que le clavier arrive à cette fenêtre et s’arrête. Échap ne la ferme pas, et Tab ne fait que tourner dedans. Fermer l’onglet est la seule issue. Sur une bannière cookies, cela arrive avant qu’elle n’ait rien vu du tout.",
+      "Une personne qui n’a que le clavier arrive à cette fenêtre et s’arrête. Échap ne la ferme pas, et Tab ne fait que tourner dedans. Fermer l’onglet est la seule issue. Sur une bannière cookies, cela arrive avant qu’elle ait vu quoi que ce soit.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Une fenêtre est restée ouverte quand nous avons appuyé sur Échap. On peut quand même en sortir avec Tab." : "{n} fenêtres sont restées ouvertes quand nous avons appuyé sur Échap. On peut quand même en sortir avec Tab.".replace("{n}", String(n))),
@@ -588,7 +588,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Une fenêtre est apparue, mais le focus clavier n’y est pas entré. Il est resté dehors, sur la page." : "{n} fenêtres sont apparues, mais le focus clavier n’est entré dans aucune. Il est resté dehors, sur la page.".replace("{n}", String(n))),
     plain: "La fenêtre s’ouvre sans prendre le focus",
     impact:
-      "Quelqu’un qui se sert d’un lecteur d’écran n’apprend jamais qu’elle s’est ouverte. Un utilisateur au clavier doit parcourir toute la page en dessous avant de l’atteindre.",
+      "Un utilisateur de lecteur d’écran n’apprend jamais qu’elle s’est ouverte. Un utilisateur au clavier doit parcourir toute la page en dessous avant de l’atteindre.",
   },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Une fenêtre s’est fermée avec Échap, mais ensuite le focus n’était plus sur aucun élément. Il est retombé sur la page entière." : "{n} fenêtres se sont fermées avec Échap, mais ensuite le focus n’était plus sur aucun élément. Il est retombé sur la page entière.".replace("{n}", String(n))),
@@ -1143,7 +1143,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "consent-layer-in-frame": {
     what: "Le bandeau cookies se charge depuis le site d’une autre entreprise, dans un cadre : l’analyse ne peut donc pas vérifier ce qu’un lecteur d’écran y entend.",
-    ask: "Demandez à quelqu’un d’ouvrir la page avec un lecteur d’écran, comme VoiceOver sur Mac ou NVDA sous Windows. Le bandeau doit être lu en premier et la touche Tab doit atteindre ses boutons. Refuser doit prendre autant d’étapes qu’accepter.",
+    ask: "Demandez à un testeur d’ouvrir la page avec un lecteur d’écran, comme VoiceOver sur Mac ou NVDA sous Windows. Le bandeau doit être lu en premier et la touche Tab doit atteindre ses boutons. Refuser doit prendre autant d’étapes qu’accepter.",
   },
   "consent-layer-unheralded": {
     what: "Un bandeau cookies dont le lecteur d’écran n’est jamais averti. Il n’a ni rôle de dialogue ni nom, et la touche Tab ne l’atteint jamais.",
@@ -1154,7 +1154,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
     ask: "Demandez à votre équipe de développement de marquer le bandeau comme dialogue et de lui donner un nom, comme « Réglages des cookies ».",
   },
   "interaction-motion-actuation": {
-    what: "La page réagit au téléphone qu’on penche ou qu’on secoue. Quelqu’un qui garde son téléphone sur un support, ou dont les mains tremblent, ne peut pas faire cela.",
+    what: "La page réagit au téléphone qu’on penche ou qu’on secoue. Une personne qui garde son téléphone sur un support, ou dont les mains tremblent, ne peut pas faire cela.",
     ask: "Demandez à votre équipe de développement si chaque action par inclinaison ou secousse peut aussi se faire en touchant quelque chose à l’écran. Demandez ensuite si la réaction au mouvement peut être désactivée, pour qu’une main qui tremble ne la déclenche pas par accident.",
   },
   "interaction-gesture-listeners": {
