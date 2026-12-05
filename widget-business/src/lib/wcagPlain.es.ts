@@ -186,7 +186,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "campo del formulario no está unido" : "campos del formulario no están unidos"} a una etiqueta en el código. Las palabras pueden estar justo al lado del campo en pantalla, pero nada une las dos cosas.`,
     impact:
-      "Quien usa un lector de pantalla no sabe qué va en cada casilla, así que abandona el formulario, y la compra con él.",
+      "Quien usa un lector de pantalla no sabe qué va en cada casilla. Abandona el formulario, también el de compra.",
   },
   "select-name": {
     plain: "Un desplegable sin etiqueta",
@@ -315,7 +315,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "Nada marca el contenido principal",
     found: () =>
       `La página no tiene una región principal que marque dónde empieza el contenido, así que no hay adonde saltar.`,
-    impact: "Quien usa un lector de pantalla se traga el menú entero en cada página.",
+    impact: "Quien usa un lector de pantalla tiene que escuchar el menú entero en cada página.",
   },
   tabindex: {
     plain: "El orden de tabulación da saltos",
@@ -333,7 +333,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "keyboard-mouse-only": {
     found: (n) => (n === 1 ? "Un control responde a un clic, pero no al teclado. El tabulador no llega hasta él, o Intro y la barra espaciadora no hacen nada." : "{n} controles responden a un clic, pero no al teclado. El tabulador no llega hasta ellos, o Intro y la barra espaciadora no hacen nada.".replace("{n}", String(n))),
     research:
-      "La investigación sobre usabilidad, buena parte del Nielsen Norman Group, concluye que el acceso por teclado sirve tanto a quien domina el sistema como a quien no puede sostener un ratón.",
+      "Según Nielsen Norman Group, el acceso por teclado sirve a usuarios expertos y a quien no puede sostener un ratón.",
     plain: "Un control que el teclado no alcanza",
     impact:
       "No hay alternativa. Quien no puede usar el ratón no puede hacer lo que hace este control. Si es un botón de compra o un paso del formulario, no puede terminar.",
@@ -373,7 +373,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un control sin texto es solo una imagen de fondo. En el modo de alto contraste de Windows la imagen desaparece y queda una caja vacía." : "{n} controles sin texto son solo una imagen de fondo. En el modo de alto contraste de Windows la imagen desaparece y quedan cajas vacías.".replace("{n}", String(n))),
     plain: "El botón de icono desaparece en Alto contraste",
     impact:
-      "El icono está dibujado como imagen de fondo, y ese modo quita las imágenes de fondo. El botón sigue funcionando, pero se dibuja como una caja vacía: sin dibujo, sin etiqueta, sin nada que indique que es un botón.",
+      "El icono está dibujado como imagen de fondo, y ese modo quita las imágenes de fondo. El botón sigue funcionando, pero se dibuja como una caja vacía.",
   },
   "keyboard-faint-focus": {
     found: (n) => (n === 1 ? "En al menos un control, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG." : "En {n} controles, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG.".replace("{n}", String(n))),
@@ -412,7 +412,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un botón tiene por nombre solo un símbolo como «×» o «>», sin ninguna palabra." : "{n} botones tienen por nombre solo un símbolo como «×» o «>», sin ninguna palabra.".replace("{n}", String(n))),
     plain: "Botones con solo un símbolo por nombre",
     impact:
-      "El lector de pantalla anuncia el símbolo o nada en absoluto. Quien escucha no puede saber qué hace el botón al pulsarlo.",
+      "El lector de pantalla anuncia el símbolo o nada. Quien escucha no puede saber qué hace el botón al pulsarlo.",
   },
   "sr-vague-button-name": {
     found: (n) => (n === 1 ? "Al menos un botón solo tiene un nombre genérico como «Más» o «Ir». Ese nombre no dice qué hace." : "{n} botones solo tienen nombres genéricos como «Más» o «Ir». Esos nombres no dicen qué hacen.".replace("{n}", String(n))),
@@ -424,7 +424,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un campo del formulario solo tiene como etiqueta su texto de ejemplo. No hay otra etiqueta ni al lado ni en el código." : "{n} campos del formulario solo tienen como etiqueta su texto de ejemplo. No hay otra etiqueta ni al lado ni en el código.".replace("{n}", String(n))),
     plain: "Campos etiquetados solo con texto de ejemplo",
     impact:
-      "La pista desaparece en cuanto alguien escribe. Quien se para a medio formulario vuelve a unas casillas llenas sin poder comprobar qué va en cada una.",
+      "La pista desaparece en cuanto se empieza a escribir. Quien se para a medio formulario vuelve a unas casillas llenas sin poder comprobar qué va en cada una.",
   },
   "component-form-autocomplete": {
     found: (n) => (n === 1 ? "Al menos un campo de datos personales, como el nombre o el correo, no indica al navegador qué pide. Navegadores y gestores de contraseñas tienen que adivinarlo." : "{n} campos de datos personales, como el nombre o el correo, no indican al navegador qué piden. Navegadores y gestores de contraseñas tienen que adivinarlo.".replace("{n}", String(n))),
@@ -483,7 +483,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Quien usa un lector de pantalla no oye nada de la página y no encuentra el aviso para quitarlo.",
   },
   "mobile-sticky-coverage": {
-    plain: "Las barras fijas ahogan la pantalla del móvil",
+    plain: "Las barras fijas ocupan demasiada pantalla del móvil",
     found: () =>
       `Las cabeceras, avisos o barras de herramientas fijas ocupan más de un tercio de la pantalla en ancho de móvil.`,
     impact:
@@ -537,7 +537,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "En el aviso de cookies, el botón de aceptar tiene un fondo. El de rechazar no tiene fondo." : "En {n} avisos de cookies, el botón de aceptar tiene un fondo. El de rechazar no tiene fondo.".replace("{n}", String(n))),
     plain: "El aviso de cookies resta peso a «Rechazar»",
     impact:
-      "Una opción como botón y la otra como texto suelto empuja a la gente a aceptar. Los reguladores buscan justo esto.",
+      "Una opción como botón y la otra como texto suelto empuja a la gente a aceptar. Los reguladores buscan esto.",
   },
   "dark-preselected-optin": {
     found: (n) => (n === 1 ? "Una casilla de publicidad, boletín o cesión de datos ya viene marcada antes de que la persona elija." : "{n} casillas de publicidad, boletín o cesión de datos ya vienen marcadas antes de que la persona elija.".replace("{n}", String(n))),
@@ -546,7 +546,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "El RGPD dice que una casilla premarcada no es consentimiento. Quien no se dé cuenta acaba en una lista sin haberlo aceptado.",
   },
   "dark-confirmshaming": {
-    found: (n) => (n === 1 ? "Un botón para rechazar está redactado en primera persona. Así, rechazar puede sonar a confesión." : "{n} botones para rechazar están redactados en primera persona. Así, rechazar puede sonar a confesión.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Un botón para rechazar está redactado en primera persona. Presenta el rechazo como un error." : "{n} botones para rechazar están redactados en primera persona. Presentan el rechazo como un error.".replace("{n}", String(n))),
     plain: "El «no, gracias» redactado para avergonzar",
     impact:
       "«No, gracias, no quiero ahorrar dinero» presiona para aceptar.",
@@ -633,7 +633,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Nadie puede pararlo. Desorienta, y suena por encima del lector de pantalla.",
   },
   "motion-infinite-no-reduced-motion": {
-    found: (n) => (n === 1 ? "Al menos una animación se repite sin fin. El diseño de la página no la detiene cuando alguien activa el ajuste de movimiento reducido." : "{n} animaciones se repiten sin fin. El diseño de la página no las detiene cuando alguien activa el ajuste de movimiento reducido.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Al menos una animación se repite sin fin. El diseño de la página no la detiene cuando se activa el ajuste de movimiento reducido." : "{n} animaciones se repiten sin fin. El diseño de la página no las detiene cuando se activa el ajuste de movimiento reducido.".replace("{n}", String(n))),
     plain: "La animación ignora el ajuste de movimiento reducido",
     impact:
       "El movimiento constante aparta la atención de su contenido. A quien tiene trastornos del equilibrio puede provocarle mareo o náuseas.",
@@ -730,17 +730,17 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "keyboard-positive-tabindex-advisory": {
     plain: "Orden de tabulación fijado con números",
-    impact: "Cada control que se añada después a la página se pone detrás de los numerados. Quien usa el teclado acaba saltando por la página en un orden que nadie eligió.",
+    impact: "Cada control que se añada después a la página se pone detrás de los numerados. Quien usa el teclado acaba saltando por la página en un orden sin sentido.",
     found: (n) => (n === 1 ? "Al menos un control tiene su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el foco no saltó hacia atrás." : "{n} controles tienen su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el foco no saltó hacia atrás.".replace("{n}", String(n))),
   },
   "activation-stale-state": {
     plain: "Un control anuncia el estado anterior",
     impact: "Quien usa un lector de pantalla oye «contraído» con el panel abierto, o «desactivado» con el interruptor encendido.",
-    found: (n) => (n === 1 ? "Al menos un control reaccionó a la vista cuando el análisis lo activó. Pero el lector de pantalla sigue anunciando el estado anterior." : "{n} controles reaccionaron a la vista cuando el análisis los activó. Pero el lector de pantalla sigue anunciando el estado anterior.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Al menos un control reaccionó a la vista cuando el análisis lo activó. El lector de pantalla sigue anunciando el estado anterior." : "{n} controles reaccionaron a la vista cuando el análisis los activó. El lector de pantalla sigue anunciando el estado anterior.".replace("{n}", String(n))),
   },
   "control-faint-boundary": {
     plain: "Bordes de los controles demasiado tenues",
-    impact: "Con poca vista, o a pleno sol, los bordes de las casillas desaparecen. Con ellos se pierde dónde hay que pulsar y escribir.",
+    impact: "Con poca vista, o a pleno sol, no se ve dónde empiezan y acaban los campos. No queda claro dónde pulsar y escribir.",
     found: (n) => (n === 1 ? "Al menos un control tiene un borde demasiado tenue frente a lo que lo rodea. El análisis midió un contraste por debajo del mínimo de 3:1." : "Los bordes de {n} controles son demasiado tenues frente a lo que los rodea. El análisis midió un contraste por debajo del mínimo de 3:1.".replace("{n}", String(n))),
   },
 };
@@ -876,7 +876,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Quite los anchos fijos y los ajustes que impiden el salto de línea en el texto.",
   ],
   "mobile-tap-target":
-    "Haga los botones y los enlaces al menos tan grandes como la yema de un dedo, y déjeles aire alrededor.",
+    "Haga los botones y los enlaces al menos tan grandes como la yema de un dedo, y déjeles espacio alrededor.",
   "text-spacing-clipped": [
     "Deje que las cajas crezcan con el texto que llevan dentro.",
     "Lo que suele cortar las palabras es una altura fija.",
@@ -1124,7 +1124,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "consent-layer-in-frame": {
     what: "El banner de cookies se carga desde el sitio de otra empresa dentro de un marco, así que el análisis no puede comprobar qué oye en él un lector de pantalla.",
-    ask: "Pida a alguien que abra la página con un lector de pantalla, como VoiceOver en Mac o NVDA en Windows. El banner debe leerse primero y la tecla Tab debe llegar a sus botones. Rechazar debe costar los mismos pasos que aceptar.",
+    ask: "Pida a un tester que abra la página con un lector de pantalla: VoiceOver en Mac o NVDA en Windows. El banner debe leerse primero y la tecla Tab debe llegar a sus botones. Rechazar debe costar los mismos pasos que aceptar.",
   },
   "consent-layer-unheralded": {
     what: "Un banner de cookies del que nunca se avisa al lector de pantalla. No tiene rol de diálogo ni nombre, y la tecla Tab nunca llega a él.",

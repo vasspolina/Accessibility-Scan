@@ -5,7 +5,7 @@ import type { PlainRule } from "./wcagPlain";
 export const PLAIN_DE: Record<string, PlainRule> = {
   "reflow-height-unreachable": {
     plain: "Fixiertes Fenster versteckt seine Knöpfe",
-    impact: "Wer zum Lesen heranzoomt, erreicht diese Knöpfe gar nicht. Scrollen hilft nicht, weil das Fenster sich nicht bewegt.",
+    impact: "Wer zum Lesen heranzoomt, erreicht diese Knöpfe nicht. Scrollen hilft nicht, weil das Fenster sich nicht bewegt.",
   },
   "reflow-height-pinned": {
     plain: "Fixierte Leisten lassen keinen Leseplatz",
@@ -44,7 +44,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Eine Beschriftung, die Screenreader ignorieren müssen",
     found: (n) =>
       `${n} ${n === 1 ? "Element trägt" : "Elemente tragen"} eine Beschriftung, die der Code bei dieser Art von Tag nicht zulässt.`,
-    impact: "Im Quelltext sieht das Element benannt aus, also fällt niemandem etwas auf. Screenreader ignorieren die Beschriftung und lesen vor, was im Element steht. Oft nichts.",
+    impact: "Im Quelltext sieht das Element benannt aus, also fällt niemandem etwas auf. Screenreader ignorieren die Beschriftung und lesen vor, was im Element steht, oft nichts.",
   },
   "aria-required-children": {
     plain: "Menüs oder Listen ohne Einträge",
@@ -56,7 +56,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Listeneintrag außerhalb seiner Liste",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist als Teil eines größeren Bedienelements ausgezeichnet: ein Reiter, ein Menüpunkt, eine Listenoption. Es steht nicht in dem Bedienelement, zu dem es gehört." : "Elemente sind als Teile eines größeren Bedienelements ausgezeichnet: Reiter, Menüpunkte, Listenoptionen. Keines steht in dem Bedienelement, zu dem es gehört."}`,
-    impact: "Ein Reiter außerhalb seiner Reiterleiste gehört zu keiner Gruppe. Screenreader können nicht sagen, der wievielte von wie vielen er ist. Und die Pfeiltasten, mit denen man durch solche Elemente geht, haben nichts, wodurch sie gehen könnten.",
+    impact: "Ein Reiter außerhalb seiner Reiterleiste gehört zu keiner Gruppe. Screenreader können nicht sagen, der wievielte von wie vielen er ist. Die Pfeiltasten, mit denen man durch solche Elemente geht, haben nichts, wodurch sie gehen könnten.",
   },
   "landmark-unique": {
     plain: "Zwei Seitenbereiche heißen gleich",
@@ -98,13 +98,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Der Sprunglink führt ins Leere",
     found: (n) =>
       `${n} ${n === 1 ? "Sprunglink zeigt" : "Sprunglinks zeigen"} auf etwas, das es auf der Seite nicht gibt.`,
-    impact: "An der Tastatur drückt man ihn und bleibt genau da, wo man war. Und tabbt dann doch durch das ganze Menü.",
+    impact: "An der Tastatur drückt man ihn und bleibt, wo man war. Danach tabbt man doch durch das ganze Menü.",
   },
   "component-skip-link-dead": {
     plain: "Der Sprunglink führt ins Leere",
     found: (n) =>
       `${n} ${n === 1 ? "Sprunglink zeigt" : "Sprunglinks zeigen"} auf etwas, das es auf der Seite nicht gibt.`,
-    impact: "An der Tastatur drückt man ihn und bleibt genau da, wo man war. Und tabbt dann doch durch das ganze Menü.",
+    impact: "An der Tastatur drückt man ihn und bleibt, wo man war. Danach tabbt man doch durch das ganze Menü.",
   },
   "image-redundant-alt": {
     plain: "Bildbeschreibung wiederholt den Text daneben",
@@ -123,7 +123,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     research: "Bilder ohne Beschreibung gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Bilder ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} gar keinen Alt-Text. Nicht einmal einen leeren, der ${n === 1 ? "es" : "sie"} als Schmuck kennzeichnet.`,
+      `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} keinen Alt-Text, auch keinen leeren, der ${n === 1 ? "es" : "sie"} als Schmuck kennzeichnet.`,
     impact: "Wer einen Screenreader nutzt, hört zu diesen Bildern nichts, und Suchmaschinen wissen nicht, was darauf zu sehen ist.",
   },
   "svg-img-alt": {
@@ -135,7 +135,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "input-image-alt": {
     plain: "Bild-Schaltfläche ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild, das als Schaltfläche dient, hat" : "Bilder, die als Schaltflächen dienen, haben"} keinen Alt-Text. Es gibt nichts anzusagen und nichts zu lesen.`,
+      `${n} ${n === 1 ? "Bild, das als Schaltfläche dient, hat" : "Bilder, die als Schaltflächen dienen, haben"} keinen Alt-Text. Es gibt nichts anzusagen.`,
     impact: "Wer einen Screenreader nutzt, erfährt nicht, was die Schaltfläche tut, und kommt nicht ans Ziel.",
   },
   "link-name": {
@@ -148,7 +148,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "link-text-vague": {
     found: (n) => (n === 1 ? "Ein Link sagt nur etwas wie „Mehr erfahren“ oder „Hier“. Für sich gelesen verrät er nicht, wohin er führt." : "{n} Links sagen nur etwas wie „Mehr erfahren“ oder „Hier“. Für sich gelesen verrät keiner, wohin er führt.".replace("{n}", String(n))),
     plain: "Links heißen nur „Mehr erfahren“",
-    impact: "Wer einen Screenreader nutzt, kann sich eine Liste aller Links geben lassen. Wenn alle gleich heißen, hilft diese Liste überhaupt nicht.",
+    impact: "Wer einen Screenreader nutzt, kann sich eine Liste aller Links geben lassen. Wenn alle gleich heißen, hilft diese Liste nicht.",
   },
   "label-content-name-mismatch": {
     plain: "Angesagter Name weicht von Beschriftung ab",
@@ -168,7 +168,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Formularfelder ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Formularfeld ist" : "Formularfelder sind"} im Code nicht mit einer Beschriftung verbunden. Auf dem Bildschirm stehen die Wörter vielleicht direkt daneben, aber nichts verknüpft beides.`,
-    impact: "Wer einen Screenreader nutzt, weiß nicht, was in welches Feld gehört. Formulare bleiben liegen, die Kasse eingeschlossen.",
+    impact: "Wer einen Screenreader nutzt, weiß nicht, was in welches Feld gehört. Deshalb werden Formulare abgebrochen, auch an der Kasse.",
   },
   "select-name": {
     plain: "Ein Auswahlfeld ohne Beschriftung",
@@ -292,7 +292,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Nichts kennzeichnet den Hauptinhalt",
     found: () =>
       `Die Seite hat keinen Hauptbereich, der markiert, wo der Inhalt beginnt. Es gibt also nichts, wohin man springen könnte.`,
-    impact: "Wer einen Screenreader nutzt, hört auf jeder einzelnen Seite das ganze Menü ab.",
+    impact: "Wer einen Screenreader nutzt, hört auf jeder Seite das ganze Menü ab.",
   },
   tabindex: {
     plain: "Die Tab-Reihenfolge springt",
@@ -309,7 +309,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
 
   "keyboard-mouse-only": {
     found: (n) => (n === 1 ? "Ein Bedienelement reagiert auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht es nicht, oder Enter und Leertaste bewirken dort nichts." : "{n} Bedienelemente reagieren auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht sie nicht, oder Enter und Leertaste bewirken dort nichts.".replace("{n}", String(n))),
-    research: "Usability-Forschung, vieles davon von der Nielsen Norman Group, zeigt: Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
+    research: "Forschung der Nielsen Norman Group zeigt: Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
     plain: "Ein Bedienelement, das die Tastatur nicht erreicht",
     impact: "Hier gibt es keinen Umweg. Wer keine Maus benutzen kann, kann nicht tun, was dieses Element tut. Ist es der Kaufen-Knopf oder ein Formularschritt, kommt man nicht weiter.",
   },
@@ -342,7 +342,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "forced-colors-icon-lost": {
     found: (n) => (n === 1 ? "Ein Bedienelement ohne Text besteht nur aus einem Hintergrundbild. Im Modus für hohen Kontrast unter Windows verschwindet das Bild, und ein leerer Kasten bleibt." : "{n} Bedienelemente ohne Text bestehen nur aus einem Hintergrundbild. Im Modus für hohen Kontrast unter Windows verschwindet das Bild, und leere Kästen bleiben.".replace("{n}", String(n))),
     plain: "Symbol-Schaltfläche verschwindet im hohen Kontrast",
-    impact: "Das Symbol ist ein Hintergrundbild, und dieser Modus entfernt Hintergrundbilder. Die Schaltfläche funktioniert weiter, erscheint aber als leerer Kasten: kein Bild, keine Beschriftung, kein Hinweis, dass es eine Schaltfläche ist.",
+    impact: "Das Symbol ist ein Hintergrundbild, und dieser Modus entfernt Hintergrundbilder. Die Schaltfläche funktioniert weiter, erscheint aber als leerer Kasten.",
   },
   "keyboard-faint-focus": {
     found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung." : "Bei {n} Bedienelementen ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung.".replace("{n}", String(n))),
@@ -385,7 +385,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "form-field-placeholder-label": {
     found: (n) => (n === 1 ? "Mindestens ein Formularfeld ist nur mit seinem Platzhaltertext beschriftet. Weder daneben noch im Code steht eine andere Beschriftung." : "{n} Formularfelder sind nur mit ihrem Platzhaltertext beschriftet. Weder daneben noch im Code steht eine andere Beschriftung.".replace("{n}", String(n))),
     plain: "Felder nur mit Platzhalter beschriftet",
-    impact: "Der Hinweis verschwindet, sobald jemand tippt. Wer mitten im Formular innehält, sieht danach gefüllte Felder und kann nicht prüfen, was wohin gehört.",
+    impact: "Der Hinweis verschwindet, sobald man tippt. Wer mitten im Formular innehält, sieht danach gefüllte Felder und kann nicht prüfen, was wohin gehört.",
   },
   "component-form-autocomplete": {
     found: (n) => (n === 1 ? "Mindestens ein Feld für persönliche Angaben wie Name oder E-Mail sagt dem Browser nicht, was es erfasst. Browser und Passwortmanager müssen raten." : "{n} Felder für persönliche Angaben wie Name oder E-Mail sagen dem Browser nicht, was sie erfassen. Browser und Passwortmanager müssen raten.".replace("{n}", String(n))),
@@ -481,7 +481,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dark-consent-asymmetry": {
     found: (n) => (n === 1 ? "Auf dem Cookie-Banner hat der Knopf zum Zustimmen eine Hintergrundfarbe. Ablehnen steht ohne Hintergrund da." : "Auf {n} Cookie-Bannern hat der Knopf zum Zustimmen eine Hintergrundfarbe. Ablehnen steht jeweils ohne Hintergrund da.".replace("{n}", String(n))),
     plain: "Cookie-Banner drängt „Ablehnen“ zurück",
-    impact: "Eine Option als Knopf, die andere als bloßer Text. Das drängt zum Zustimmen. Aufsichtsbehörden achten darauf.",
+    impact: "Eine Option als Knopf und die andere als bloßer Text drängt zum Zustimmen. Aufsichtsbehörden achten darauf.",
   },
   "dark-preselected-optin": {
     found: (n) => (n === 1 ? "Ein Kästchen für Werbung, Newsletter oder Weitergabe von Daten ist schon angehakt, bevor jemand etwas wählt." : "{n} Kästchen für Werbung, Newsletter oder Weitergabe von Daten sind schon angehakt, bevor jemand etwas wählt.".replace("{n}", String(n))),
@@ -489,7 +489,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Nach der DSGVO ist ein vorangehaktes Kästchen keine Einwilligung. Wer es übersieht, ist angemeldet, ohne zugestimmt zu haben.",
   },
   "dark-confirmshaming": {
-    found: (n) => (n === 1 ? "Ein Knopf zum Ablehnen ist in der Ich-Form formuliert und klingt wie ein Eingeständnis." : "{n} Knöpfe zum Ablehnen sind in der Ich-Form formuliert und klingen wie ein Eingeständnis.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Ein Knopf zum Ablehnen ist in der Ich-Form formuliert und wertet das Ablehnen ab." : "{n} Knöpfe zum Ablehnen sind in der Ich-Form formuliert und werten das Ablehnen ab.".replace("{n}", String(n))),
     plain: "„Nein danke“ ist beschämend formuliert",
     impact: "Eine Formulierung wie „Nein danke, ich möchte kein Geld sparen“ drängt zum Zustimmen.",
   },
@@ -512,7 +512,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dialog-keyboard-trap": {
     found: (n) => (n === 1 ? "Ein Pop-up lässt sich mit der Tastatur nicht verlassen. Escape schließt es nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin." : "{n} Pop-ups lassen sich mit der Tastatur nicht verlassen. Escape schließt sie nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin.".replace("{n}", String(n))),
     plain: "Ein Pop-up hält die Tastatur fest",
-    impact: "Wer nur die Tastatur nutzt, kommt an diesem Pop-up nicht vorbei. Escape schließt es nicht, und Tab dreht sich nur darin im Kreis. Nur das Schließen des Tabs führt hinaus. Bei einem Cookie-Banner passiert das, bevor man überhaupt etwas gesehen hat.",
+    impact: "Wer nur die Tastatur nutzt, kommt an diesem Pop-up nicht vorbei. Escape schließt es nicht, und Tab dreht sich nur darin im Kreis. Nur das Schließen des Tabs führt hinaus. Bei einem Cookie-Banner passiert das, bevor man etwas gesehen hat.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Ein Pop-up blieb offen, als wir Escape drückten. Mit Tab kommt man trotzdem heraus." : "{n} Pop-ups blieben offen, als wir Escape drückten. Mit Tab kommt man trotzdem heraus.".replace("{n}", String(n))),
@@ -797,7 +797,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Meist ist eine feste Höhe das, was die Wörter abschneidet.",
   ],
   "text-zoom-clipped": [
-    "Lassen Sie Container wachsen, wenn jemand den Text vergrößert.",
+    "Lassen Sie Container wachsen, wenn der Text vergrößert wird.",
     "Prüfen Sie die Seite bei doppelter Schriftgröße.",
   ],
   "text-zoom-horizontal-scroll": "Lassen Sie die Seite umbrechen, wenn der Text größer wird, statt seitlich hinauszulaufen.",
@@ -955,7 +955,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "aria-hidden-focus": "Machen Sie es entweder sichtbar oder nehmen Sie es zusätzlich aus der Tab-Reihenfolge.",
   region: [
     "Setzen Sie jeden Teil der Seite in einen benannten Bereich: Kopf, Navigation, Hauptinhalt, Fuß.",
-    "Inhalt außerhalb davon wird übersprungen, wenn jemand zwischen Abschnitten springt.",
+    "Wer mit dem Screenreader zwischen Abschnitten springt, überspringt Inhalt außerhalb davon.",
   ],
   "landmark-one-main": "Kennzeichnen Sie den Hauptinhalt der Seite als Hauptbereich, und nutzen Sie nur einen pro Seite.",
   tabindex: 'Entfernen Sie positive tabindex-Werte (tabindex="1" oder höher) und lassen Sie die natürliche Reihenfolge der Seite den Fokus bestimmen.',
