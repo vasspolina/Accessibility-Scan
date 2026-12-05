@@ -264,7 +264,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         probed.length > 0
           ? `The scan sent ${plural(probed.length, "form", "forms")} on this page empty, with the network blocked, and read what appeared.`
           : `The scan found ${plural(withErrors.length, "form", "forms")} on this page that can be filled in wrongly and did not send ${withErrors.length === 1 ? "it" : "them"}.`,
-      why: "The scan sends a form empty, once. It does not type a wrong value, and it cannot tell whether an error message helps.",
+      why: "The scan sends a form empty and does not type a wrong value. It cannot tell whether an error message helps.",
       needs: "A mouse and a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
       ...firstTargets(errTargets),
       steps: [
@@ -294,7 +294,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
       (actsOnChange > 0
         ? ` ${plural(actsOnChange, "control looks", "controls look")} built to act as soon as the value changes.`
         : ""),
-    why: "Typing into a form on a live site can send it, so a scan does not. Whether every field takes an answer from the keyboard is measured by doing it.",
+    why: "Typing into a form on a live site can send it, so the scan does not type. A tester has to fill in each field to find out whether it takes an answer from the keyboard.",
     needs: "A keyboard only. Use made-up answers, and do not send a form that places an order or a booking.",
     ...firstTargets(targets),
     steps: [
@@ -384,8 +384,8 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
       id: "media-audio-description",
       title: "Listen to each video without watching",
       criteria: criteria("1.2.3", "1.2.5"),
-      found: `The same ${plural(total, "video", "videos")}. The scan cannot tell what a video shows that its soundtrack does not say.`,
-      why: "Whether the picture adds information to the sound is known only by comparing the two.",
+      found: `This check is for the same ${plural(total, "video", "videos")}.`,
+      why: "The scan cannot tell what a video shows that its soundtrack does not say.",
       needs: "Sound on, and a way to cover the screen.",
       ...firstTargets(targets.map((t) => ({ selector: t.selector, label: t.label }))),
       steps: [
@@ -416,8 +416,8 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
       id: "media-transcript",
       title: "Find the transcript of each audio recording",
       criteria: criteria("1.2.1"),
-      found: `The scan found ${plural(total, "audio player", "audio players")} on this page. A transcript is ordinary text, so the scan cannot tell whether one is there.`,
-      why: "Nothing in the code marks a text as the transcript of a recording.",
+      found: `The scan found ${plural(total, "audio player", "audio players")} on this page.`,
+      why: "A transcript is ordinary text. Nothing in the code marks it as the transcript of a recording, so the scan cannot tell whether one is there.",
       needs: "Sound on.",
       ...firstTargets(targets),
       steps: [
@@ -463,7 +463,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
       found:
         `${plural(described.length, "image on this page has", "images on this page have")} a description. The scan read each one and reports a file name or a placeholder as a finding.` +
         (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
-      why: "Whether a description says what its image shows, on this page, is a judgment about meaning.",
+      why: "The scan does not judge whether a description says what its image shows on this page.",
       needs: "The page open beside this list.",
       ...firstTargets(targets),
       steps: [
@@ -495,7 +495,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
       found:
         `${plural(empty.length, "image on this page has", "images on this page have")} an empty description, which tells a screen reader to skip the image.` +
         (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
-      why: "An empty description is correct for decoration and wrong for information. The scan cannot tell the two apart.",
+      why: "An empty description is correct only for decoration. The scan cannot tell decoration from an image that gives information.",
       needs: "The page open beside this list.",
       ...firstTargets(targets),
       steps: [
@@ -583,7 +583,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Open each menu by keyboard",
       criteria: criteria("2.1.1", "4.1.2", "1.4.13"),
       found: `The scan found ${plural(menus.length, "control that opens a menu", "controls that open a menu")} on this page.`,
-      why: "The scan presses a few controls and reads their state. Whether every item in an opened menu can be reached and chosen is tested by using it.",
+      why: "The scan presses a few controls and reads their state. It does not try to reach and choose every item in an opened menu.",
       needs: "A keyboard, then a mouse for the last step.",
       ...firstTargets(targets),
       steps: [
@@ -607,7 +607,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Switch each set of tabs by keyboard",
       criteria: criteria("2.1.1", "4.1.2"),
       found: `The scan found ${plural(tabs.length, "set of tabs", "sets of tabs")} on this page and ran its rules inside the panels it could open.`,
-      why: "Which keys move between tabs, and whether the panel shown belongs to the chosen tab, is tested by pressing them.",
+      why: "The scan does not test which keys move between tabs, or whether the panel shown belongs to the chosen tab.",
       needs: "A keyboard only.",
       ...firstTargets(targets),
       steps: [
@@ -677,7 +677,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Move each slider by keyboard",
       criteria: criteria("2.1.1", "4.1.2", "2.5.7"),
       found: `The scan found ${plural(sliders.length, "slider", "sliders")} built from the page's own code on this page.`,
-      why: "A slider built by hand takes keys only if its author wrote that, and the scan does not drag or press on it.",
+      why: "A slider built from the page's own code works with the keyboard only if that code handles the keys. The scan does not drag it or press keys on it.",
       needs: "A keyboard only.",
       ...firstTargets(targets),
       steps: [
@@ -702,7 +702,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       found:
         `The scan found ${plural(disclosures.length, "control that shows or hides a section", "controls that show or hide a section")} on this page.` +
         (pressed > 0 ? ` It pressed ${pressed} and compared the state each one reports with what happened.` : ""),
-      why: "The scan presses a few of these and reads their state. Whether the section that opens is the next thing the keyboard reaches is a matter of order.",
+      why: "The scan presses a few of these and reads their state. It does not check that the opened section is the next thing Tab reaches.",
       needs: "A keyboard only.",
       ...firstTargets(targets),
       steps: [
@@ -763,7 +763,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Tab through the page in order",
       criteria: criteria("2.1.1", "2.4.3", "2.1.2", ...(skip ? ["2.4.1"] : [])),
       found: walkWords + (skip ? ` It found a skip link, ${q(skip.text, 40)}.` : ""),
-      why: "The scan compares the Tab order with the order of the code. Whether that order makes sense to a reader is a judgment.",
+      why: "The scan compares the Tab order with the order of the code. It cannot tell whether that order makes sense to a reader.",
       needs: "A keyboard only. In Safari, first turn on Press Tab to highlight each item on a webpage, in Settings under Advanced.",
       targets: stopTargets.slice(0, 5),
       targetCount: stops.length,
@@ -787,7 +787,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       found: walked
         ? `The scan measured the colours of the focus indicator at each of the ${plural(stops.length, "stop", "stops")} it recorded.`
         : "The scan's Tab walk did not finish on this page, so no focus indicator was measured.",
-      why: "An outline with enough contrast by measurement can still be lost on a photo, or sit under a bar that stays fixed to the window.",
+      why: "An outline that measures enough contrast can still be hard to see on a photo, or be covered by a bar that stays fixed to the window.",
       needs: "A keyboard only.",
       targets: [],
       targetCount: 0,
@@ -847,7 +847,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
     found:
       `The scan read this page's code and found ${plural(headings.length, "heading", "headings")} and ${plural(s.dom.landmarks.length, "landmark", "landmarks")}.` +
       " The report's screen reader simulation is built from the same code, not from a screen reader.",
-    why: "A real screen reader in a real browser can read the code differently, and only a listener can say whether what is read makes sense.",
+    why: "A screen reader can read the code differently from the simulation, and only a listener can say whether what is read makes sense.",
     needs: "A screen reader: VoiceOver on a Mac (Cmd and F5) or an iPhone, NVDA on Windows, TalkBack on Android.",
     targets: headings.slice(0, 5).map((h) => ({ selector: h.selector, label: `heading level ${h.level}, ${q(h.text, 60)}` })),
     targetCount: headings.length,
@@ -856,7 +856,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
         ? `Turn the screen reader on and load the page. It should read the page's title, ${q(title, 80)}.`
         : "Turn the screen reader on and load the page. The scan found no page title, so note what is read first.",
       headings.length > 0
-        ? `Open the list of headings (VoiceOver: Ctrl, Option and U; NVDA: Insert and F7). It should hold ${plural(headings.length, "heading", "headings")}${h1 ? `, with ${q(h1.text, 60)} as the main one` : ""}, and read like the page's contents.`
+        ? `Open the list of headings (VoiceOver: Ctrl, Option and U; NVDA: Insert and F7). It should hold ${plural(headings.length, "heading", "headings")}${h1 ? `, with ${q(h1.text, 60)} as the main one` : ""}, and read like a table of contents for the page.`
         : "Open the list of headings (VoiceOver: Ctrl, Option and U; NVDA: Insert and F7). The scan found none, so check how a listener would find the main content.",
       ...(landmarkRoles.length > 0
         ? [`In the same list, look at the landmarks. The scan found these: ${listNames(landmarkRoles, 6)}.`]

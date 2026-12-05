@@ -81,7 +81,7 @@ export function manualChecksMarkdown(reports: AccessibilityReport[]): string {
   }
   if (any) {
     lines.push(
-      "Record each result with the page, the browser and the assistive technology used. A scan and these checks together still describe the pages tested, on the day they were tested."
+      "Record each result with the page, the browser and the assistive technology used. The scan and these checks describe only the pages tested, on the day they were tested."
     );
   }
   return lines.join("\n") + "\n";
