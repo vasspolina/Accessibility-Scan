@@ -938,8 +938,8 @@ export function FindingDetails({
       {/* Developer hand-off — the rule reference, shown once. Redundant
           in professional mode, where the block above is already open. */}
       {!professional && (rep.ruleId || rep.wcagCriterion) && (
-        <details className="a11y-tech-details" open>
-          <summary>{t("The technical version")}</summary>
+        <div className="a11y-tech-details">
+          <div className="a11y-tech-title">{t("The technical version")}</div>
           {/* Only when it was not already shown in the open part of the
               card above. It nearly always is now. */}
           {/* Not when it only repeats the row's title, and no WCAG line:
@@ -967,7 +967,7 @@ export function FindingDetails({
               </li>
             ))}
           </ul>
-        </details>
+        </div>
       )}
       {/* Learn more stands last, under the technical version (or the
           professional block), as a prompt pill like the opening
