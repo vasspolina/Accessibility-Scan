@@ -646,3 +646,137 @@
   .a11y-widget-biz .a11y-chats { gap: 4px 20px; }
 }
 .a11y-widget-biz .a11y-stmt > .a11y-conf-caveat { margin-top: 1lh; }
+
+/* ---------- Nothing kept from the product's design ----------
+   (user's instruction, 5 Dec 2026, "do not use any referenses of previous
+   design"). The score's drawing is gone: the score is words, a caption over
+   the number. Every icon is gone but the arrows; a button is its word. The
+   bin beside a past conversation is a cross. */
+
+.a11y-widget-biz .a11y-icon,
+.a11y-widget-biz .a11y-sum-poster > svg,
+.a11y-widget-biz .a11y-note > svg,
+.a11y-widget-biz .a11y-note-badge { display: none; }
+.a11y-widget-biz :is(.a11y-dt-toggle, .a11y-undecided-q, .a11y-accordion-head, .a11y-lang-chevron, .a11y-chat-fold-closed, .a11y-chat-fold-open, .a11y-next-chevron, .a11y-learn-more) > .a11y-icon,
+.a11y-widget-biz .a11y-chat-box-row > button[type="submit"] > .a11y-icon { display: inline; }
+
+.a11y-widget-biz .a11y-sum-poster { aspect-ratio: auto; container-type: normal; max-width: none !important; }
+.a11y-widget-biz .a11y-sum-poster-head { position: static; inset: auto !important; align-items: flex-start !important; text-align: start !important; line-height: var(--line); }
+.a11y-widget-biz .a11y-sum-poster-title { font-size: var(--small) !important; margin-bottom: 2px; }
+.a11y-widget-biz .a11y-sum-poster-num { font-size: var(--text) !important; }
+.a11y-widget-biz .a11y-sum-poster-num::after { content: " / 100" / ""; }
+.a11y-widget-biz .a11y-sum-verdict { margin-top: 1lh; font-size: var(--text); }
+
+.a11y-widget-biz .a11y-chats-delete { min-width: 24px; text-align: center; }
+.a11y-widget-biz .a11y-chats-delete::before { content: "×" / ""; }
+
+/* ---------- Nor its layout ----------
+   (user's instruction, the same day, "and layout"). Nothing is set as the
+   product sets it: no row with a severity and an arrow at its far end, no
+   two-track score, no bordered chat box with the sections under it, no
+   rule between rows. Everything is a left-hung stack, as the reference:
+   the bar is a grid of words with the report's sections as a second line
+   under it; a row that opens starts with its arrow; a small caption stands
+   over its words; short facts stand in columns; rules only open sections. */
+
+/* The bar: four columns of words, the sections as its second line. */
+.a11y-widget-biz .a11y-chats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 4px var(--gap);
+}
+.a11y-widget-biz .a11y-chats::before { margin: 0; }
+.a11y-widget-biz .a11y-chats-list { grid-column: 1 / -1; }
+.a11y-widget-biz .a11y-chats button { justify-self: start; }
+@media (max-width: 899px) {
+  .a11y-widget-biz .a11y-chats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 900px) {
+  .a11y-widget-biz .a11y-chat-suggest {
+    position: fixed; top: 46px; left: 0; right: 0; z-index: 5;
+    margin: 0; padding: 6px var(--gap) 7px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    font-size: var(--text);
+  }
+  .a11y-widget-biz .a11y-chat:has(.a11y-chat-suggest) { padding-top: calc(32px + 2lh); }
+  .a11y-widget-biz .a11y-chat:has(.a11y-chat-suggest) :is(.a11y-chat-turn, .a11y-section, .a11y-score) { scroll-margin-top: 96px; }
+}
+
+/* The line you write on: a rule over it, no box. */
+.a11y-widget-biz .a11y-chat-dock { padding-top: 0; }
+.a11y-widget-biz .a11y-chat-box { padding: 8px 0 0; border: 0; border-top: 1px solid var(--ink); }
+.a11y-widget-biz .a11y-chat-box:focus-within { outline: 0; border-top-width: 3px; padding-top: 6px; }
+.a11y-widget-biz .a11y-chat-box-row { justify-content: flex-start; }
+.a11y-widget-biz .a11y-chat-box-start { margin-inline-end: 0; order: 2; }
+.a11y-widget-biz .a11y-chat-box-row > button[type="submit"] { order: 1; margin-inline-start: 0; }
+
+/* The opening questions: a caption over each, the criterion after it. */
+.a11y-widget-biz .a11y-prompt-grid,
+.a11y-widget-biz .a11y-prompts > ul { border: 0; }
+.a11y-widget-biz .a11y-prompt { display: block; padding: 0; border: 0; margin-bottom: 1lh; }
+.a11y-widget-biz .a11y-prompt-wcag { margin-inline-start: 0.6em; }
+
+/* The score: words, then the issues as a plain list. */
+.a11y-widget-biz .a11y-sum-grid { display: block; }
+.a11y-widget-biz .a11y-sum-grid > * + * { margin-top: 1lh; }
+.a11y-widget-biz .a11y-sum-spec { padding: 0; border: 0; }
+.a11y-widget-biz .a11y-sum-spec + .a11y-sum-spec { margin-top: 4px; }
+.a11y-widget-biz .a11y-sum-spec-body { display: block; }
+.a11y-widget-biz .a11y-sum-spec-title { display: inline; }
+.a11y-widget-biz .a11y-sum-spec-cap { display: inline-flex; margin-inline-start: 0.6em; }
+.a11y-widget-biz .a11y-sum-grid > .a11y-sum-plains { margin-top: 2lh; }
+.a11y-widget-biz .a11y-sum-plain { padding: 0; border: 0; }
+
+/* A row that opens: the arrow first, then the words; no rule between rows. */
+.a11y-widget-biz :is(.a11y-legal-caret, .a11y-w22-row, .a11y-undecided-cell, .a11y-dn-caret, .a11y-sr-list > li, .a11y-conf-row, .a11y-pro-rows > li, .a11y-settings-row),
+.a11y-widget-biz :is(.a11y-legal-carets, .a11y-w22-list, .a11y-undecided-table, .a11y-dn-carets, .a11y-sr-list, .a11y-datatable-schedule) { border: 0; }
+.a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-undecided-q, .a11y-dn-bar) { padding: 2px 0; justify-content: flex-start; gap: 0 8px; }
+.a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-dn-bar, .a11y-stmt-toggle, .a11y-w22-head, .a11y-tech-details > summary)::after { order: -1; margin: 0; align-self: flex-start; margin-top: 0.1em; }
+.a11y-widget-biz :is(.a11y-undecided-q, .a11y-dt-toggle, .a11y-accordion-head) > svg { order: -1; margin: 0; align-self: flex-start; margin-top: 0.1em; }
+.a11y-widget-biz .a11y-accordion-head { justify-content: flex-start; gap: 0 8px; }
+.a11y-widget-biz .a11y-w22-toggle > .a11y-w22-q,
+.a11y-widget-biz .a11y-undecided-what,
+.a11y-widget-biz .a11y-legal-col-result,
+.a11y-widget-biz .a11y-dn-bar-title { flex: 0 1 auto; }
+.a11y-widget-biz .a11y-legal-row-desc { padding-inline-start: calc(1em + 8px); }
+.a11y-widget-biz :is(.a11y-legal-group, .a11y-w22-detail, .a11y-undecided-answer, .a11y-dn-detail, .a11y-w22-count) { padding-inline-start: calc(1em + 8px); }
+.a11y-widget-biz .a11y-legal-caret + .a11y-legal-caret,
+.a11y-widget-biz .a11y-w22-row + .a11y-w22-row,
+.a11y-widget-biz .a11y-undecided-cell + .a11y-undecided-cell,
+.a11y-widget-biz .a11y-dn-caret + .a11y-dn-caret { margin-top: 4px; }
+
+.a11y-widget-biz .a11y-conf-row { display: block; padding: 0; margin-top: 1lh; }
+.a11y-widget-biz .a11y-conf-id { display: block; margin-bottom: 2px; }
+.a11y-widget-biz .a11y-conf-name { display: inline; margin-inline-start: 0.6em; }
+.a11y-widget-biz .a11y-conf-status { margin-inline-start: 0.6em; }
+
+/* The findings: the severity a caption, the arrow before the title. */
+.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) {
+  display: grid; grid-template-columns: 1em minmax(0, 1fr); gap: 0 8px;
+  padding: 0; border: 0; margin-top: 1lh;
+}
+.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td { grid-column: 2; grid-row: 2; }
+.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] { grid-row: 1; margin-bottom: 2px; }
+.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td.a11y-dt-toggle-cell { grid-column: 1; }
+.a11y-widget-biz .a11y-dt-toggle { min-width: 0; justify-content: flex-start; }
+.a11y-widget-biz .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row > td { padding: 4px 0 1lh calc(1em + 8px); }
+
+/* An opened finding: its short parts in two columns, the long ones full. */
+.a11y-widget-biz .a11y-fd-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.a11y-widget-biz .a11y-fd-col > :is(.a11y-finding-steps, .a11y-affected, .a11y-finding-research) { grid-column: 1 / -1; }
+.a11y-widget-biz :is(.a11y-fd-body, .a11y-fd-points) { font-size: var(--text); }
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-fd-col { display: block; }
+}
+
+.a11y-widget-biz .a11y-sr-row { padding: 2px 0; }
+.a11y-widget-biz .a11y-settings-row { display: block; padding: 0; margin-top: 1lh; }
+.a11y-widget-biz .a11y-findings-head { display: block; }
+.a11y-widget-biz .a11y-tech-field-head,
+.a11y-widget-biz .a11y-alt-card-head { justify-content: flex-start; }
+.a11y-widget-biz .a11y-pro-row { justify-content: flex-start; }
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-box-start,
+  .a11y-widget-biz .a11y-voice { display: contents; }
+}
