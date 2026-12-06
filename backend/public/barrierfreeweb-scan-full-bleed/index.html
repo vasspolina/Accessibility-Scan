@@ -15,6 +15,17 @@ main.wrap > form.signup { margin-bottom: 0; }
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<svg class="helper-sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="h-plane" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/><path d="m10 13 4-4"/></symbol>
+<symbol id="h-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="h-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19l-4 1Z"/><path d="m14 7 3 3"/></symbol>
+<symbol id="h-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16v4M17 18h4"/></symbol>
+<symbol id="h-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="h-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7V3Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+<symbol id="h-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+<symbol id="h-next" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="h-prev" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+</defs></svg>
 <header class="wrap">
   <div class="top">
     <a class="brand" href="index.html">BarrierFreeWeb</a>
@@ -37,8 +48,38 @@ main.wrap > form.signup { margin-bottom: 0; }
     <button class="signup__btn" type="submit">Send request<span class="signup__arrow" aria-hidden="true"> &rarr;</span></button>
   </form>
   <section class="request" data-request aria-label="Your request" hidden></section>
+  <div class="helper helper--send" aria-hidden="true">
+    <span class="helper__item helper__field">Email<span></span></span>
+    <span class="helper__item helper__field">Your request<span></span><span></span></span>
+    <span class="helper__item helper__pill helper__pill--main">Send request<svg viewBox="0 0 24 24" focusable="false"><use href="#h-plane"/></svg></span>
+    <span class="helper__item helper__round"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-pencil"/></svg></span>
+    <span class="helper__item helper__chip"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-plane"/></svg></span>
+    <span class="helper__item helper__item--wide helper__lines"><span></span><span></span><span></span></span>
+    <svg class="helper__item helper__item--wide helper__scribble" viewBox="0 0 132 48" focusable="false"><path d="M4 34c18-30 34 14 52-6s28-18 46-4l18 12"/><path d="m108 38 13-2-4-12"/></svg>
+    <span class="helper__item helper__item--wide helper__blob"></span>
+  </div>
   <section class="plates" data-plates aria-roledescription="carousel" aria-label="Statements"><div class="plates__track" role="group" tabindex="0" aria-label="Statements, 4 slides. Use the arrow keys to move."><div class="plate" data-topic="Access" role="group" aria-roledescription="slide" aria-label="1 of 4"><p>If everyone can’t use the door, <em>is it truly an entrance?</em></p></div><div class="plate" data-topic="Law" role="group" aria-roledescription="slide" aria-label="2 of 4"><p>The European Accessibility Act <em>is here.</em></p></div><div class="plate" data-topic="Human rights" role="group" aria-roledescription="slide" aria-label="3 of 4"><p>Accessibility is <em>a human right.</em></p></div><div class="plate" data-topic="Design" role="group" aria-roledescription="slide" aria-label="4 of 4"><p>Good design <em>works for everyone.</em></p></div></div><div class="plates__bar"><button type="button" class="plates__btn" data-prev aria-label="Previous">&larr;</button><span class="plates__count" aria-hidden="true">1/4</span><button type="button" class="plates__btn" data-next aria-label="Next">&rarr;</button></div><p class="plates__status sr-only" role="status"></p></section>
+  <div class="helper helper--plates" aria-hidden="true">
+    <svg class="helper__item helper__door" viewBox="0 0 96 136" focusable="false"><rect class="d-frame" x="8" y="4" width="80" height="120" rx="8"/><rect class="d-gap" x="18" y="14" width="60" height="110"/><path class="d-leaf" d="M18 14 58 26v110L18 124Z"/><circle class="d-knob" cx="49" cy="78" r="4"/><rect class="d-step" x="0" y="124" width="96" height="12" rx="4"/></svg>
+    <span class="helper__item helper__pill helper__pill--main"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-prev"/></svg>1/4<svg viewBox="0 0 24 24" focusable="false"><use href="#h-next"/></svg></span>
+    <span class="helper__item helper__tag">Access</span>
+    <span class="helper__item helper__tag">Law</span>
+    <span class="helper__item helper__tag">Human rights</span>
+    <span class="helper__item helper__tag">Design</span>
+    <span class="helper__item helper__item--wide helper__blob helper__blob--round"></span>
+    <span class="helper__item helper__item--wide helper__lines"><span></span><span></span><span></span></span>
+  </div>
   <div class="content"><h2 class="eaa-title" id="the-european-accessibility-act-is-here">The European Accessibility Act is here.</h2><section class="cols cols--eaa" aria-labelledby="the-european-accessibility-act-is-here"><div class="text"><p><span>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements.</span> <span>Non-compliance can result in fines.</span></p></div> <div class="card"><p>Not sure if your site is compliant? We can help.</p> <p class="action"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit"><span class="row-link">Request accessibility audit</span></a></p></div></section></div>
+  <div class="helper helper--eaa" aria-hidden="true">
+    <span class="helper__item helper__pill helper__pill--main">Request accessibility audit<svg viewBox="0 0 24 24" focusable="false"><use href="#h-tick"/></svg></span>
+    <span class="helper__item helper__pill"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-cal"/></svg>28 June 2025</span>
+    <span class="helper__item helper__tag">EAA</span>
+    <span class="helper__item helper__tag">EU</span>
+    <span class="helper__item helper__chip"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-doc"/></svg></span>
+    <span class="helper__item helper__item--wide helper__lines"><span></span><span></span><span></span></span>
+    <svg class="helper__item helper__item--wide helper__scribble" viewBox="0 0 132 48" focusable="false"><path d="M4 34c18-30 34 14 52-6s28-18 46-4l18 12"/><path d="m108 38 13-2-4-12"/></svg>
+    <span class="helper__item helper__item--wide helper__blob"></span>
+  </div>
   <section class="chat" aria-labelledby="chat-label" data-chat data-api-base="https://a11y-checker-v2-production.up.railway.app">
     <h2 class="chat__label" id="chat-label">Use our <a href="https://a11y-checker-v2-production.up.railway.app/demo.html">accessibility scanner</a> to check if you need to make your website accessible</h2>
     <div class="chat__prompts" role="group" aria-label="Questions to start with">
@@ -58,7 +99,27 @@ main.wrap > form.signup { margin-bottom: 0; }
     </form>
     <p class="sr-only" role="status" data-chat-status></p>
   </section>
+  <div class="helper helper--scan" aria-hidden="true">
+    <span class="helper__item helper__round"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-search"/></svg></span>
+    <span class="helper__item helper__pill helper__pill--main">Send</span>
+    <span class="helper__item helper__item--wide helper__bubble">Does the European Accessibility Act apply to my business?</span>
+    <span class="helper__item helper__bubble">What does WCAG 2.1 Level AA ask for?</span>
+    <span class="helper__item helper__item--wide helper__bubble">Can’t AI check my site for me?</span>
+    <span class="helper__item helper__pill">WCAG 2.1 Level AA<svg viewBox="0 0 24 24" focusable="false"><use href="#h-tick"/></svg></span>
+    <span class="helper__item helper__item--wide helper__chip"><svg viewBox="0 0 24 24" focusable="false"><use href="#h-spark"/></svg></span>
+    <span class="helper__item helper__item--wide helper__blob helper__blob--round"></span>
+  </div>
   <section class="related offers" aria-labelledby="related-label" data-offers><h2 class="related__label" id="related-label">What we offer</h2><div class="acc"><div class="acc__row"><h3 class="acc__head"><button type="button" class="acc__btn" id="offer-row-0" aria-expanded="false" aria-controls="offer-panel-0">Design and typography</button></h3><div class="acc__panel" id="offer-panel-0" role="region" aria-labelledby="offer-row-0" hidden><p class="acc__lede">We make sure your content works everywhere, for everyone.</p><div class="acc__body"><dl class="terms"><div><dt>Text reflow</dt><dd>Content resizes smoothly across all screen sizes</dd></div><div><dt>Fluid design</dt><dd>Flexible layouts that adapt without breaking losing meaning</dd></div><div><dt>Semantic markup</dt><dd>Content organized so screen readers can understand it</dd></div><div><dt>Alt text</dt><dd>Written descriptions of images and videos for people using screen readers</dd></div></dl></div></div></div><div class="acc__row"><h3 class="acc__head"><button type="button" class="acc__btn" id="offer-row-1" aria-expanded="false" aria-controls="offer-panel-1">UX/UI design</button></h3><div class="acc__panel" id="offer-panel-1" role="region" aria-labelledby="offer-row-1" hidden><p class="acc__lede">We build interfaces that actually work.</p><div class="acc__body"><dl class="terms"><div><dt>Accessible components</dt><dd>User interface elements with clear names, roles, and states</dd></div><div><dt>Robust code</dt><dd>Compatible with all browsers and assistive technologies</dd></div><div><dt>Status messages</dt><dd>Updates and alerts that don’t interfere with assistive technologies</dd></div><div><dt>Color customization</dt><dd>Works with any color settings users choose</dd></div></dl></div></div></div><div class="acc__row"><h3 class="acc__head"><button type="button" class="acc__btn" id="offer-row-2" aria-expanded="false" aria-controls="offer-panel-2">Brand development</button></h3><div class="acc__panel" id="offer-panel-2" role="region" aria-labelledby="offer-row-2" hidden><p class="acc__lede">Brand identities that are clear, memorable, and work for everyone.</p><div class="acc__body"><dl class="terms"><div><dt>Logo and visual identity</dt><dd>Key elements that are memorable and convey your core values</dd></div><div><dt>Brand voice</dt><dd>Tone and language that’s authentic to your company and resonates with your audience</dd></div><div><dt>Brand guidelines</dt><dd>Comprehensive instructions for maintaining consistency across all touchpoints</dd></div><div><dt>Optimized typography</dt><dd>Readable fonts with strategic spacing and hierarchy</dd></div><div><dt>Contrast optimization</dt><dd>Visual elements that standout and accessibility standards</dd></div><div><dt>Strategic use of color</dt><dd>Colors that ensure clarity</dd></div><div><dt>Art direction</dt><dd>Cohesive visual aesthetics aligned with your values</dd></div></dl></div></div></div><div class="acc__row"><h3 class="acc__head"><button type="button" class="acc__btn" id="offer-row-3" aria-expanded="false" aria-controls="offer-panel-3">Content strategy</button></h3><div class="acc__panel" id="offer-panel-3" role="region" aria-labelledby="offer-row-3" hidden><p class="acc__lede">Structure and strategy that makes your content work better with assistive technologies.</p><div class="acc__body"><dl class="terms"><div><dt>Clear, logical structure</dt><dd>Content organized with descriptive headings and intuitive flow</dd></div><div><dt>Consistent navigation</dt><dd>Predictable, easy-to-understand paths through your site</dd></div><div><dt>Input assistance</dt><dd>Clear instructions, error recognition, and helpful correction suggestions</dd></div><div><dt>Inclusive language</dt><dd>Respectful, non-discriminatory content that addresses diverse audiences</dd></div><div><dt>Screen reader optimization</dt><dd>Logical content order that reads naturally with assistive technology</dd></div><div><dt>Meaningful descriptions</dt><dd>Alt text and descriptive links that explain an image’s purpose, not just presence</dd></div></dl></div></div></div><div class="acc__row"><h3 class="acc__head"><button type="button" class="acc__btn" id="offer-row-4" aria-expanded="false" aria-controls="offer-panel-4">Copywriting</button></h3><div class="acc__panel" id="offer-panel-4" role="region" aria-labelledby="offer-row-4" hidden><p class="acc__lede">We believe in simplicity.</p><div class="acc__body"><p>Good copy should be:</p><dl class="terms"><div><dt>Clear</dt><dd>Concise language without jargon</dd></div><div><dt>Accessible</dt><dd>Easy to grasp for a broad audience</dd></div><div><dt>Scannable</dt><dd>Short paragraphs with logical breaks and clear bullet points</dd></div><div><dt>Inclusive</dt><dd>Respectful and resonant with diverse readers</dd></div><div><dt>Descriptive</dt><dd>Links and alt text that explain purpose, not just "click here"</dd></div><div><dt>Screen reader-friendly</dt><dd>Logical flow without visual cues like "see below"</dd></div></dl></div></div></div><div class="acc__row"><h3 class="acc__head"><button type="button" class="acc__btn" id="offer-row-5" aria-expanded="false" aria-controls="offer-panel-5">Accessibility testing</button></h3><div class="acc__panel" id="offer-panel-5" role="region" aria-labelledby="offer-row-5" hidden><p class="acc__lede">But can’t I just use AI?</p><div class="acc__body"><p>No. AI’s great for breakup texts or visa forms — not accessibility compliance.</p><p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p><p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p></div></div></div></div></section>
+  <div class="helper helper--offers" aria-hidden="true">
+    <span class="helper__item helper__pill helper__pill--main">What we offer</span>
+    <span class="helper__item helper__label"><span class="helper__shape"></span>Design and typography</span>
+    <span class="helper__item helper__label"><span class="helper__shape"></span>UX/UI design</span>
+    <span class="helper__item helper__label"><span class="helper__shape"></span>Brand development</span>
+    <span class="helper__item helper__label"><span class="helper__shape"></span>Content strategy</span>
+    <span class="helper__item helper__label"><span class="helper__shape"></span>Copywriting</span>
+    <span class="helper__item helper__label"><span class="helper__shape"></span>Accessibility testing</span>
+    <svg class="helper__item helper__item--wide helper__scribble" viewBox="0 0 132 48" focusable="false"><path d="M4 34c18-30 34 14 52-6s28-18 46-4l18 12"/><path d="m108 38 13-2-4-12"/></svg>
+  </div>
 </main>
 <footer class="wrap">
   <section class="news" aria-labelledby="news-title">
@@ -85,6 +146,7 @@ main.wrap > form.signup { margin-bottom: 0; }
       <p>We’re a design studio in Berlin building websites that everyone can use.</p>
     </div>
     <div class="foot__base">
+      <button type="button" class="theme" data-motion-toggle aria-pressed="false" hidden>Pause motion</button>
       <button type="button" class="theme" data-theme-toggle hidden>Dark mode</button>
     </div>
   </div>
