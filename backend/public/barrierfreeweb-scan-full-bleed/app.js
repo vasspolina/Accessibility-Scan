@@ -424,6 +424,24 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   label();
 })();
 
+// The helpers come in when their chapter does. Each layer is marked seen once
+// a fifth of its chapter is on screen; the stylesheet holds its items back
+// until then, only where motion is allowed and this script ran.
+(() => {
+  const layers = [...document.querySelectorAll(".helper")];
+  if (!layers.length) return;
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.dataset.helpers = "watch";
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.dataset.seen = "";
+      seen.unobserve(entry.target);
+    }
+  }, { threshold: 0.2 });
+  layers.forEach((layer) => seen.observe(layer));
+})();
+
 // Pause motion. The floating illustrations drift for as long as the page is
 // open, so WCAG 2.2.2 asks for a way to stop them. The button is shown only
 // where there is something to stop (a .helper panel, and the reader has not

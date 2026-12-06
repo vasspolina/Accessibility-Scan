@@ -2194,7 +2194,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .helper__item--round { width: 28px; height: 28px; border-radius: 50%; }
 .helper--send > :nth-child(1) { --x: 62%; --y: 12%; --r: -4deg; }
 .helper--send > :nth-child(2) { --x: 84%; --y: 84%; --r: 3deg; }
-.helper--send > :nth-child(3) { --x: 93%; --y: 15%; --r: 14deg; }
+.helper--send > :nth-child(3) { --x: 93%; --y: 9%; --r: 14deg; }
 .helper--send > :nth-child(4) { --x: 66%; --y: 91%; }
 
 .helper--plates > :nth-child(1) { --x: 20%; --y: 93%; --r: -3deg; }
@@ -2203,14 +2203,14 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .helper--plates > :nth-child(4) { --x: 62%; --y: 91%; }
 
 .helper--eaa > :nth-child(1) { --x: 54%; --y: 80%; --r: -3deg; }
-.helper--eaa > :nth-child(2) { --x: 84%; --y: 84%; --r: 4deg; }
+.helper--eaa > :nth-child(2) { --x: 81%; --y: 84%; --r: 4deg; }
 .helper--eaa > :nth-child(3) { --x: 33%; --y: 82%; --r: -12deg; }
 .helper--eaa > :nth-child(4) { --x: 97.5%; --y: 79%; }
 
-.helper--scan > :nth-child(1) { --x: 20%; --y: 91%; --r: -3deg; }
-.helper--scan > :nth-child(2) { --x: 44%; --y: 85%; --r: 5deg; }
-.helper--scan > :nth-child(3) { --x: 36%; --y: 77%; --r: 10deg; }
-.helper--scan > :nth-child(4) { --x: 2%; --y: 82%; }
+.helper--scan > :nth-child(1) { --x: 16%; --y: 94%; --r: -3deg; }
+.helper--scan > :nth-child(2) { --x: 46%; --y: 88%; --r: 5deg; }
+.helper--scan > :nth-child(3) { --x: 35%; --y: 71%; --r: 10deg; }
+.helper--scan > :nth-child(4) { --x: 4%; --y: 112%; }
 
 .helper--offers > :nth-child(1) { --x: 46%; --y: 25.6%; --r: -4deg; }
 .helper--offers > :nth-child(2) { --x: 72%; --y: 25.6%; --r: 3deg; }
@@ -2236,15 +2236,34 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 }
 @media (max-width: 359px) { main.wrap > .helper--send { display: none; } }
 
-@keyframes helper-drift { to { translate: var(--dx, 5px) var(--dy, -7px); rotate: var(--dr, 2deg); } }
+@keyframes helper-drift { to { translate: calc(var(--dx, 12px) * var(--k, 1)) calc(var(--dy, -16px) * var(--k, 1)); rotate: calc(var(--dr, 5deg) * var(--k, 1)); } }
+@keyframes helper-in {
+  from { opacity: 0; scale: 0.5; }
+  60% { opacity: 1; scale: 1.08; }
+  to { opacity: 1; scale: 1; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .helper__item { animation: helper-drift var(--t, 11s) ease-in-out infinite alternate; }
-  .helper__item:nth-child(4n + 2) { --t: 14s; --dx: -6px; --dy: 6px; --dr: -3deg; }
-  .helper__item:nth-child(4n + 3) { --t: 17s; --dx: 7px; --dy: 5px; --dr: 2.5deg; }
-  .helper__item:nth-child(4n + 4) { --t: 13s; --dx: -5px; --dy: -6px; --dr: -2deg; }
-  .helper__item:nth-child(3n) { animation-delay: -5s; }
-  .helper__item:nth-child(5n) { animation-delay: -9s; }
-  :root[data-motion="paused"] .helper__item { animation-play-state: paused; }
+  .helper__item {
+    animation: helper-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards, helper-drift var(--t, 5s) ease-in-out infinite alternate;
+    animation-delay: calc(0.15s + var(--i, 0) * 120ms), var(--d, 0s);
+  }
+  .helper__item:nth-child(2) { --i: 1; }
+  .helper__item:nth-child(3) { --i: 2; }
+  .helper__item:nth-child(4) { --i: 3; }
+  .helper__item:nth-child(5) { --i: 4; }
+  .helper__item:nth-child(6) { --i: 5; }
+  .helper__item:nth-child(4n + 2) { --t: 6.5s; --dx: -14px; --dy: 13px; --dr: -6deg; }
+  .helper__item:nth-child(4n + 3) { --t: 7.5s; --dx: 15px; --dy: 11px; --dr: 5deg; }
+  .helper__item:nth-child(4n + 4) { --t: 5.8s; --dx: -11px; --dy: -14px; --dr: -4deg; }
+  .helper__item:nth-child(3n) { --d: -2.5s; }
+  .helper__item:nth-child(5n) { --d: -4s; }
+  .helper__item--blob { --dr: 70deg; --dy: -22px; }
+  .helper__item--round { --dx: 4px; --dy: 18px; }
+  .helper--offers > .helper__item { --k: 0.4; }
+  @media (max-width: 1439px) { .helper__item { --k: 0.45; } }
+  @media (max-width: 1055px) { .helper__item { --k: 0.3; } }
+  :root[data-helpers="watch"]:not([data-motion="paused"]) .helper:not([data-seen]) > .helper__item { animation: none; opacity: 0; }
+  :root[data-motion="paused"] .helper__item { animation-name: none, helper-drift; animation-play-state: paused; }
 }
 @media (forced-colors: active) { .helper { display: none; } }
 @media print { .helper { display: none; } }
