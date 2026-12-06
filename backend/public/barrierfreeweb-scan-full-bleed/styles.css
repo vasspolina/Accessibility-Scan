@@ -2147,7 +2147,6 @@ main.wrap > .title.title--lede .lede-col {
 
 main.wrap > form.signup ~ .plates:not(.plates--hero) { margin-top: var(--s09); }
 
-.helper-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; }
 .helper {
   position: absolute; inset: 0; z-index: 1; pointer-events: none; user-select: none;
@@ -2169,55 +2168,42 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 }
 .helper__item--solid { border-color: var(--solid); background: var(--solid); color: var(--solid-ink); }
 .helper__item--note { border-color: #fff5c2; background: #fff5c2; color: #000; }
-.helper__item--icon { width: 34px; padding: 0; }
-.helper svg { display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme="dark"] .helper__item--note { border-color: #2b2810; background: #2b2810; color: #fff; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .helper__item--note { border-color: #2b2810; background: #2b2810; color: #fff; }
 }
 
-.helper--send > :nth-child(1) { --x: 68%; --y: 11%; --r: -5deg; }
-.helper--send > :nth-child(2) { --x: 86%; --y: 15%; --r: 4deg; }
-.helper--send > :nth-child(3) { --x: 87%; --y: 82%; --r: -3deg; }
-.helper--send > :nth-child(4) { --x: 72%; --y: 90%; --r: 8deg; }
+.helper--send > :nth-child(1) { --x: 62%; --y: 12%; --r: -4deg; }
+.helper--send > :nth-child(2) { --x: 84%; --y: 84%; --r: 3deg; }
 
-.helper--plates > :nth-child(1) { --x: 7%; --y: 93%; --r: -5deg; }
-.helper--plates > :nth-child(2) { --x: 19%; --y: 91%; --r: 4deg; }
-.helper--plates > :nth-child(3) { --x: 33%; --y: 94%; --r: -8deg; }
-.helper--plates > :nth-child(4) { --x: 76%; --y: 92%; --r: -3deg; }
-.helper--plates > :nth-child(5) { --x: 92%; --y: 93%; --r: 5deg; }
+.helper--plates > :nth-child(1) { --x: 21%; --y: 93%; --r: -3deg; }
+.helper--plates > :nth-child(2) { --x: 80%; --y: 92%; --r: 4deg; }
 
-.helper--eaa > :nth-child(1) { --x: 50%; --y: 80%; --r: -4deg; }
-.helper--eaa > :nth-child(2) { --x: 65%; --y: 83%; --r: 5deg; }
-.helper--eaa > :nth-child(3) { --x: 74%; --y: 79%; --r: -6deg; }
-.helper--eaa > :nth-child(4) { --x: 88%; --y: 82%; --r: 3deg; }
+.helper--eaa > :nth-child(1) { --x: 54%; --y: 80%; --r: -3deg; }
+.helper--eaa > :nth-child(2) { --x: 84%; --y: 84%; --r: 4deg; }
 
-.helper--scan > :nth-child(1) { --x: 9%; --y: 90%; --r: -4deg; }
-.helper--scan > :nth-child(2) { --x: 22%; --y: 86%; --r: 5deg; }
-.helper--scan > :nth-child(3) { --x: 36%; --y: 91%; --r: -2deg; }
-.helper--scan > :nth-child(4) { --x: 2%; --y: 78%; --r: 9deg; }
+.helper--scan > :nth-child(1) { --x: 19%; --y: 91%; --r: -3deg; }
+.helper--scan > :nth-child(2) { --x: 44%; --y: 85%; --r: 5deg; }
 
-.helper--offers > :nth-child(1) { --x: 46%; --y: 25.6%; --r: -4deg; }
-.helper--offers > :nth-child(2) { --x: 72%; --y: 25.6%; --r: 3deg; }
-.helper--offers > :nth-child(3) { --x: 60%; --y: 39.1%; --r: 4deg; }
-.helper--offers > :nth-child(4) { --x: 50%; --y: 52.6%; --r: -3deg; }
-.helper--offers > :nth-child(5) { --x: 76%; --y: 66.1%; --r: 5deg; }
-.helper--offers > :nth-child(6) { --x: 42%; --y: 79.6%; --r: -5deg; }
+.helper--offers > :nth-child(1) { --x: 64%; --y: 25.6%; --r: -2deg; }
+.helper--offers > :nth-child(2) { --x: 50%; --y: 79.6%; --r: 4deg; }
+.helper--offers > :nth-child(3) { --x: 66%; --y: 93.1%; --r: -3deg; }
 
 @media (max-width: 1055px) {
   .helper .helper__item { display: none; }
   .helper .helper__item--gap { display: inline-flex; top: calc(100% + var(--s07)); }
   .helper--send .helper__item--gap { top: calc(100% - 26px); }
-  .helper .helper__item--gap { --x: 27%; }
-  .helper .helper__item--gap ~ .helper__item--gap { --x: 72%; }
+  .helper .helper__item--gap { --x: 50%; }
 }
 @media (max-width: 671px) {
   main.wrap > .helper--send { inset-inline: var(--s05); height: 50svh; }
   .helper { font-size: 14px; }
   .helper__item { min-height: 30px; padding: var(--s02) var(--s03); }
-  .helper__item--icon { width: 30px; }
 }
 
+@media (min-width: 1056px) and (max-width: 1279px) {
+  .helper--eaa > :nth-child(1), .helper--scan > :nth-child(1) { display: none; }
+}
 @media (max-width: 359px) { main.wrap > .helper--send { display: none; } }
 
 @keyframes helper-drift { to { translate: var(--dx, 5px) var(--dy, -7px); rotate: var(--dr, 2deg); } }
