@@ -3394,3 +3394,697 @@
 .a11y-widget-biz .a11y-chat-layout {
   overflow-x: clip;
 }
+
+/* Copy, in every card to copy from, is a quiet button (user, 7 Dec 2026,
+   "can you do buttons differently", on the sky pills with their shadow):
+   no fill and no shadow, a 1px grey line, 8px squircle corners, the icon
+   set's copy mark before the word, ink words at the small size; on hover the
+   words, mark and line turn dark green, as Learn more does, never a fill.
+   The technical version's cards, the suggested alt text and the AI fix. */
+.a11y-widget-biz .a11y-chat {
+  --sp-copy-line: #b9bdb9;
+  --sp-copy-hover: #0e6027;
+  --sp-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z'/%3E%3Cpath d='M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat {
+    --sp-copy-line: #5a6b5b;
+    --sp-copy-hover: #6fdc8c;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat {
+  --sp-copy-line: #5a6b5b;
+  --sp-copy-hover: #6fdc8c;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy),
+.a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--sp-copy-line);
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: transparent;
+  color: var(--sp-ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: var(--sp-small);
+  line-height: 1;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy)::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--sp-icon-copy) center / contain no-repeat;
+  mask: var(--sp-icon-copy) center / contain no-repeat;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn svg {
+  width: 14px;
+  height: 14px;
+  order: 0;
+}
+@media (hover: hover) {
+  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled),
+  .a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn:hover:not(:disabled) {
+    border-color: var(--sp-copy-hover);
+    background: transparent;
+    color: var(--sp-copy-hover);
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy)::before {
+    background: ButtonText;
+  }
+}
+
+/* Learn more about this issue has no underline (user, 7 Dec 2026, "do not
+   do underline"): the outlined button says it is one; the product's
+   underline on the link and its words is off, at rest and on hover. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-fd-learn a.a11y-learn-more,
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-fd-learn a.a11y-learn-more * {
+  text-decoration: none;
+}
+
+/* ---------- Every drawer in the chat set as the findings' drawer ---------- */
+
+/* (user, 7 Dec 2026, "check so all possible dravers in app were designed
+   same way", on the designer-and-developer drawer.) Measured against the
+   findings drawer in ?fixture=chat with every section open:
+   - the legal results' head was a subgrid in a grid with no tracks once
+     the list became a flex column, so it took 605 of 855px; the row, its
+     head and its panel are blocks again, the head the drawer's full width;
+   - WCAG 2.2's call (Would fail today and the rest) was a small red word
+     under the title; it is the findings' sticker on the drawer's top edge,
+     and "2 findings in this report" no longer tucks under the head;
+   - the designer-and-developer fix kind was a coloured word; it is the
+     findings' grey note badge;
+   - every Learn more in a drawer is the same quiet outlined button, no
+     underline;
+   - a drawer's body opens 20px under its head, with no extra margin on its
+     first part. */
+.a11y-widget-biz .a11y-chat .a11y-legal-carets:not(.a11y-dt-expand-row *) > .a11y-legal-caret {
+  display: block;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-carets:not(.a11y-dt-expand-row *) > .a11y-legal-caret > .a11y-legal-row {
+  display: flex;
+  grid-column: auto;
+  width: 100%;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-carets:not(.a11y-dt-expand-row *) > .a11y-legal-caret > .a11y-legal-row > * {
+  grid-column: auto;
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-carets:not(.a11y-dt-expand-row *) > .a11y-legal-caret > .a11y-legal-row > .a11y-legal-col-result {
+  display: block;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-carets:not(.a11y-dt-expand-row *) > .a11y-legal-caret > .a11y-conf-panel {
+  display: block;
+  grid-column: auto;
+}
+
+.a11y-widget-biz .a11y-chat .a11y-w22-list:not(.a11y-dt-expand-row *) {
+  padding-top: 14px;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-toggle > .a11y-w22-call {
+  position: absolute;
+  top: 0;
+  right: 60px;
+  z-index: 1;
+  display: inline-block;
+  margin: 0;
+  padding: 7px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-sky);
+  color: var(--sp-sky-ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow: var(--sp-pill-shadow);
+  transform: translateY(-50%) rotate(-5deg);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-toggle > .a11y-w22-call * {
+  color: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-toggle > .a11y-w22-call svg {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row[data-fails]:not(.a11y-dt-expand-row *) > .a11y-w22-toggle > .a11y-w22-call {
+  background: var(--sp-badge);
+  color: var(--sp-on-badge);
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-count {
+  margin: 0;
+  padding: 0 72px 18px 20px;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-toggle[aria-expanded="true"] + .a11y-w22-count {
+  border-radius: 0;
+  background: var(--sp-aqua-2);
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-toggle > .a11y-w22-call {
+    right: 40px;
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+}
+
+.a11y-widget-biz .a11y-chat .a11y-undecided-cell:not(.a11y-dt-expand-row *) > .a11y-undecided-q > .a11y-undecided-kind {
+  --sp-fix-fill: #e6e6e6;
+  flex: none;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid #8e8e93;
+  border-radius: 6px;
+  background: var(--sp-fix-fill);
+  color: #000;
+  font-family: "Serrif", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  transform: rotate(-1.5deg);
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat .a11y-undecided-cell:not(.a11y-dt-expand-row *) > .a11y-undecided-q > .a11y-undecided-kind {
+    --sp-fix-fill: #2c2c2e;
+    color: #fff;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat .a11y-undecided-cell:not(.a11y-dt-expand-row *) > .a11y-undecided-q > .a11y-undecided-kind {
+  --sp-fix-fill: #2c2c2e;
+  color: #fff;
+}
+
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more {
+  --sp-learn-line: #d1d1d6;
+  --sp-learn-hover: #0e6027;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: var(--sp-gap);
+  padding: 9px 17px;
+  border: 1px solid var(--sp-learn-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sp-ink);
+  font-family: "Serrif", Georgia, serif;
+  font-size: calc(18px * 0.85);
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more * {
+  text-decoration: none;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more::before,
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn a.a11y-learn-more {
+  margin-top: 0;
+}
+@media (hover: hover) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more:hover {
+    border-color: var(--sp-learn-hover);
+    background: transparent;
+    color: var(--sp-learn-hover);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more {
+    --sp-learn-line: #636366;
+    --sp-learn-hover: #6fdc8c;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret, .a11y-dt-expand-row) a.a11y-learn-more {
+  --sp-learn-line: #636366;
+  --sp-learn-hover: #6fdc8c;
+}
+
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) > :is(.a11y-finding-details, .a11y-conf-panel, .a11y-undecided-answer, .a11y-w22-detail, .a11y-dn-detail):not([hidden]) > :first-child,
+.a11y-widget-biz .a11y-chat .a11y-dn-caret:not(.a11y-dt-expand-row *) > .a11y-dn-detail:not([hidden]) > :first-child > :first-child {
+  margin-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-dn-caret:not(.a11y-dt-expand-row *) > .a11y-dn-detail > .a11y-fd {
+  padding-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-dn-caret:not(.a11y-dt-expand-row *) > .a11y-dn-detail > .a11y-fd > .a11y-fd-col:first-child > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Keyboard focus is one ink line round the whole drawer, not round its head
+   alone, which on an open drawer drew a black box across the green outline
+   (user, 7 Dec 2026, on the open designer-and-developer drawer). */
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *):focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *):has(> :focus-visible, > .a11y-dn-caret-head > :focus-visible) {
+  outline: 2px solid var(--sp-line);
+  outline-offset: 2px;
+}
+
+/* ---------- Phone layout, the chat box row, the site audit's lists ---------- */
+
+/* (user, 7 Dec 2026, "check dark mode and mobile too", "allso mobile layout
+   is off", "fix this chat", "this needs to be designed".)
+   On a phone a report block no longer takes the reply's 40px avatar
+   indent: blocks run the column's width, so drawers are not one or two
+   words a line. A drawer's head keeps 16px at the left and 52px for the
+   arrow. */
+@media (max-width: 760px) {
+  .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-block:not(.a11y-chat-you) {
+    padding-left: 0;
+  }
+  .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
+    padding: 20px 52px 16px 16px;
+  }
+  .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)::before {
+    top: 21px;
+    right: 16px;
+  }
+  .a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) > :is(.a11y-finding-details, .a11y-conf-panel, .a11y-undecided-answer, .a11y-w22-detail, .a11y-dn-detail):not([hidden]) {
+    padding: 16px 16px 20px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-count {
+    padding: 0 52px 16px 16px;
+  }
+}
+/* On a phone a findings row's two badges (Content fix or Keyboard test
+   beside the severity) are too wide to hang from the arrow's side: they
+   start at the drawer's left edge instead, so neither leaves the drawer. */
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)) {
+    left: 12px;
+    right: auto;
+  }
+}
+
+/* The chat box: Send stays at the right end of the tools' row and never
+   drops to a line of its own; only the tools wrap, on the left. */
+.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row {
+  flex-wrap: nowrap;
+  align-items: flex-end;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row > .a11y-chat-box-start {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-chat-box-row > .a11y-btn-primary {
+  flex: none;
+  margin-left: auto;
+}
+
+/* The site audit's lists (differences between pages, problems on every
+   page, page by page) set as shut drawers that do not open: grey rounded
+   rows 12px apart, the title in the serif at the text's size, what it
+   means under it, the count a small line under that, the severity the
+   drawers' tilted sticker on the top edge. No rules between rows. */
+.a11y-widget-biz .a11y-chat .a11y-audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 20px 20px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row::marker {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-audit-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-audit-body > strong {
+  margin: 0;
+  color: var(--sp-ink);
+  font-family: "Serrif", Georgia, serif;
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-audit-body > :is(.a11y-conf-plain, .a11y-audit-err) {
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.4;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-audit-count {
+  display: block;
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+  text-align: left;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-audit-count > em {
+  display: inline;
+  margin: 0 0 0 0.3em;
+  color: inherit;
+  font-size: inherit;
+  font-style: normal;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-audit-score {
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-sev {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  z-index: 1;
+  display: inline-block;
+  margin: 0;
+  padding: 7px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-sky);
+  color: var(--sp-sky-ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow: var(--sp-pill-shadow);
+  transform: translateY(-50%) rotate(-5deg);
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-sev.a11y-sev-critical {
+  background: var(--sp-badge);
+  color: var(--sp-on-badge);
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row:nth-child(2n) > .a11y-sev {
+  transform: translateY(-50%) rotate(3deg);
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-row:has(> .a11y-sev) > .a11y-audit-body {
+  padding-top: 4px;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row {
+    padding: 20px 16px 16px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-sev {
+    right: 16px;
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+}
+
+/* Show all and Export the list under a drawer list stand on one line, 8px
+   apart, both on the drawers' left edge (user, 7 Dec 2026, "fix": they
+   stacked and Export stood 18px in). */
+.a11y-widget-biz .a11y-chat .a11y-section :is(.a11y-show-all, .a11y-undecided-export):not(.a11y-sr *) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  margin: 16px 8px 0 0;
+}
+
+/* Phone type from 15px (user, 7 Dec 2026, "font size can go smaller like
+   starting 15px"): the phone drew the widget at 120%, so 16px small print
+   showed at 19px and the reading text at 22px. Under 672px the zoom is 1
+   and the sizes are set as they show: 15px small print, labels, badges and
+   facts; 17px reading text; 22px titles. Nothing under 15px: the field
+   labels, the open conversation's pill and the fix badge beside a severity,
+   written at 13 or 14px for the zoom, are 15px here. The chat box's typing
+   line stays 16px, the size under which iPhone Safari zooms into a field. */
+@media (max-width: 671px) {
+  .a11y-widget-biz {
+    --sp-vh: 100dvh;
+    zoom: 1;
+  }
+  .a11y-widget-biz .a11y-chat-layout {
+    --sp-text: 17px;
+    --sp-small: 15px;
+    --sp-title: 22px;
+  }
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat-box textarea {
+    font-size: 16px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method),
+  .a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-w22-row) .a11y-sev,
+  .a11y-widget-biz .a11y-chat .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call,
+  .a11y-widget-biz .a11y-chat .a11y-audit-row > .a11y-sev,
+  .a11y-widget-biz .a11y-chat .a11y-undecided-cell > .a11y-undecided-q > .a11y-undecided-kind,
+  .a11y-widget-biz :is(.a11y-input-label, .a11y-textarea-label, .a11y-select2-label),
+  .a11y-widget-biz .a11y-chat .a11y-ra-field > .a11y-ra-field-label,
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-open {
+    font-size: 15px;
+  }
+  .a11y-widget-biz .a11y-chats > .a11y-chats-body {
+    width: min(var(--sp-drawer), 85vw);
+  }
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-layout code {
+    font-size: max(15px, 0.85em);
+  }
+}
+
+/* No cursor line after the score (user, 7 Dec 2026, "dont do dash"): the
+   "/100" keeps its place, without the blue line or its blink. */
+.a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
+  border-right: 0;
+  padding-right: 0;
+  animation: none;
+}
+
+/* No left indent on a phone (user, 7 Dec 2026, "no need to do indent on
+   left on mobile"): an assistant turn runs the column's width, the yellow
+   circle on its own line above the words instead of in a 48px gutter. */
+@media (max-width: 760px) {
+  .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you) {
+    padding-left: 0;
+  }
+  .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-cont)::before {
+    position: static;
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 0 0 10px;
+  }
+}
+
+/* The statement's and the conformance report's form (user, 7 Dec 2026,
+   "design this", on the white boxes flush to a thin frame over ruled fact
+   rows): no frame round it; the two fields are the chat's yellow fields
+   with the name small inside, 12px apart; the facts one grey rounded card
+   like a shut drawer, each fact a small label over its value, no rules;
+   Take the statement and Copy a row under it. */
+.a11y-widget-biz .a11y-chat .a11y-stmt-form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-stmt-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form .a11y-stmt-field.a11y-field-box {
+  display: grid;
+  gap: 2px;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px 16px 10px;
+  border: 1px solid var(--sp-field-edge);
+  border-radius: 12px;
+  background: var(--sp-field);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form .a11y-stmt-field.a11y-field-box:focus-within {
+  box-shadow: inset 0 0 0 1px var(--sp-field-edge);
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form .a11y-stmt-field > .a11y-field-name {
+  margin: 0;
+  color: var(--sp-field-label);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form .a11y-stmt-field > input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sp-ink);
+  font-size: max(16px, var(--sp-text));
+  line-height: 1.3;
+  outline: 2px solid transparent;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px 24px;
+  margin: 12px 0 0;
+  padding: 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sp-panel);
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card > .a11y-spec-label:not(.a11y-sr-only) {
+  margin: 0;
+  color: var(--sp-ink-2);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card > .a11y-spec-value {
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card > .a11y-spec-value * {
+  font-size: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card > .a11y-spec-value :is(small, .a11y-spec-gloss) {
+  display: block;
+  margin-top: 2px;
+  color: var(--sp-ink-2);
+  font-size: var(--sp-small);
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-stmt-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-stmt-step > .a11y-stmt-step-head {
+  flex: 1 1 auto;
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-stmt-step > .a11y-stmt-copy {
+  flex: none;
+  margin: 0;
+}
+
+/* Badges inside the drawer, not on its edge or corner (user, 7 Dec 2026,
+   "do not put on corners", on Keyboard test and Fix soon over a drawer's
+   top edge): the severity, Content fix and Keyboard test stand on a line
+   under the title, 10px under it, keeping their colours and a slight tilt.
+   The same for the design notes', WCAG 2.2's and the site audit's badges.
+   The room the drawer lists kept above their first row for the stickers
+   is gone. */
+.a11y-widget-biz .a11y-chat :is(.a11y-datatable-schedule > tbody, .a11y-findings-list, .a11y-w22-list, .a11y-audit-list):not(.a11y-dt-expand-row *) {
+  padding-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] {
+  grid-column: 1;
+  grid-row: 2;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word,
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)) {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  white-space: normal;
+  transform: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > * {
+  --sp-nudge-x: 0px;
+  --sp-nudge-y: 0px;
+  transform: rotate(calc(var(--sp-tilt, -4deg) / 2));
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) {
+  padding-top: 18px;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+  position: static;
+  order: 1;
+  align-self: flex-start;
+  margin: 4px 0 0;
+  transform: rotate(-2deg);
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row > .a11y-sev {
+  position: static;
+  order: 2;
+  margin: 4px 0 2px;
+  transform: rotate(-2deg);
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row:nth-child(2n) > .a11y-sev {
+  transform: rotate(2deg);
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row > .a11y-audit-body {
+  order: 1;
+  padding-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-audit-list > .a11y-audit-row > :is(.a11y-audit-count, .a11y-audit-score) {
+  order: 3;
+}
+
+/* The score notes' blue titles at 18px (user, 7 Dec 2026, "title can be
+   18", on How the score works): How the score works, the warning's title,
+   Checks by hand and "8 issues found". */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-sum-plain-title, .a11y-sum-label) {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-toggle > .a11y-w22-call {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: max-content;
+  margin-inline: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid,
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card,
+.a11y-widget-biz .a11y-chat .a11y-stmt-form > .a11y-spec-grid > .a11y-spec-card > * {
+  align-items: flex-start;
+  justify-items: start;
+  text-align: left;
+}
