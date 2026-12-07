@@ -18,17 +18,17 @@
    - the language as a pill at the top of the page.
 
    The look, from the references the user gave the same day: one column at
-   every width (columns only for a data table); the opening a hairline, the
-   caption, New scan in regular ink, two tilted badges, then the questions
-   as white rows in a lavender panel, then the box, the order Tab takes. The
-   box is white over a blurred rainbow; in a conversation it is pinned to
+   every width (columns only for a data table); the opening a hairline, New
+   scan, then the questions as separate flat grey chips, then the box, the
+   order Tab takes; no words the product does not have. The box is the
+   chips' light grey with no frame, over a blurred rainbow; in a conversation it is pinned to
    the foot of the window with the report's sections in one full-width row
    under it. Findings are pale aqua drawers with the severity badge beside
    the arrow; fields are soft yellow boxes with the label inside; one sans,
    regular, large and tight. The colours are a later palette the user
    pointed to (white, greys, black, flat sky, cyan, mint, yellow, lime and
    red); the token names keep the first pass's roles. The box's buttons are
-   plain and upright; the assistant's mark is a glowing yellow sphere. */
+   plain and upright; the assistant's mark is a flat yellow circle. */
 
 @import "./global.css";
 
@@ -54,11 +54,15 @@
   --sp-lime: #ddf94e;
   --sp-lime-ink: #1e361f;
   --sp-forest: #1e361f;
-  --sp-glow-a: rgb(162 227 255 / 0.6);
-  --sp-glow-b: rgb(190 255 189 / 0.55);
-  --sp-glow-c: rgb(255 160 255 / 0.32);
-  --sp-rainbow: linear-gradient(90deg, #a2e3ff, #ffa0ff 28%, #beffbd 52%, #ddf94e 76%, #ffff3c);
-  --sp-rainbow-opacity: 0.8;
+  /* The glow behind the opening and under the box in one pale mint,
+     #e0f8e9, the colour the user pointed to (7 Dec 2026, "use this color
+     on the chat background effect"; before it sky and mint, no yellow or
+     pink). */
+  --sp-glow-a: rgb(224 248 233);
+  --sp-glow-b: rgb(224 248 233);
+  --sp-glow-c: rgb(224 248 233 / 0.8);
+  --sp-rainbow: linear-gradient(90deg, #e0f8e9, #e0f8e9);
+  --sp-rainbow-opacity: 1;
   --sp-soft: 0 6px 18px rgb(0 0 0 / 0.06);
   --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.08);
   /* Everything 20% larger (user, 7 Dec 2026, "now lets make everything 20%
@@ -74,11 +78,12 @@
   --sp-column: 760px;
   --sp-hero: 1200px;
   /* The statement's size, and where its line ends below the head's top
-     edge (8px padding, the 19px caption and its 32px gap, then the line). */
+     edge (8px padding, then the line). */
   --sp-head-size: clamp(40px, 6vw, 96px);
-  --sp-head-end: calc(59px + 1.1 * var(--sp-head-size));
+  --sp-head-end: calc(8px + 1.1 * var(--sp-head-size));
   --sp-ease: cubic-bezier(0.2, 0, 0, 1);
   --sp-icon-add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 15V7h-2v8H7v2h8v8h2v-8h8v-2z'/%3E%3C/svg%3E");
+  --sp-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 10h24v2H4zm0 10h24v2H4z'/%3E%3C/svg%3E");
   --sp-icon-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 30H4V2h24l-5.8 9L28 20H6Zm0-12h18.33l-4.5-7 4.5-7H6Z'/%3E%3C/svg%3E");
 
   /* The palette the user pointed to (7 Dec 2026, "use colors from this
@@ -98,16 +103,33 @@
   --sp-lav: #e3e3e3;
   --sp-ring: #000;
   --sp-row: #fff;
+  /* The questions' chips and the box: one flat light grey. */
+  --sp-chip: #f0f0ee;
   --sp-sky: #a2e3ff;
   --sp-sky-ink: #000;
   --sp-aqua: #e3e3e3;
-  --sp-aqua-2: #b8fbff;
+  /* A drawer's head on hover and open: the pale mint #e0f8e9 the user
+     pointed to (7 Dec 2026, "use this color on the chat background
+     effect"), in place of the cyan. */
+  --sp-aqua-2: #e9faf0;
   --sp-panel: #e3e3e3;
   --sp-teal: #000;
   --sp-line: #000;
-  /* The open drawer's outline, yellow (user, 7 Dec 2026, "make outline
-     blue", then "actually yellow"), 2px so it shows on white. */
-  --sp-drawer-line: #ffcc00;
+  /* The open drawer's outline, green with its mint head (user, 7 Dec 2026,
+     "this outline need to go green too"; before it blue, then yellow): a
+     mint a little deeper than the head's, 2px, so it shows on white. Both
+     30% lighter since the same day ("30% lighter"): mixed 30% with white,
+     the head #e0f8e9 to #e9faf0 and the line #a6e8b8 to #c1efcd. */
+  --sp-drawer-line: #c1efcd;
+  /* The score's blue (user, 7 Dec 2026, "this blue", on an ultramarine
+     specimen): #0a2aff, 7.5:1 on white; on black a lighter #7088ff, 6.5:1. */
+  --sp-score-blue: #0a2aff;
+  /* The report's section chips under the box: a sand 40% lighter than the
+     #dad3c6 the user pointed to (7 Dec 2026, "turn this grey into this but
+     40% lighter"), that sand itself on hover; a deep warm grey in the
+     dark. */
+  --sp-sand: #e9e5dd;
+  --sp-sand-2: #dad3c6;
   --sp-box: #fff;
   --sp-box-edge: #c9cac9;
   --sp-badge: #000;
@@ -149,15 +171,16 @@
     --sp-menu: #2c2c2e;
     --sp-card-pill: #000;
     --sp-head: #fff;
-    --sp-glow-a: rgb(162 227 255 / 0.22);
-    --sp-glow-b: rgb(190 255 189 / 0.18);
-    --sp-glow-c: rgb(255 160 255 / 0.14);
-    --sp-rainbow-opacity: 0.35;
+    --sp-glow-a: rgb(224 248 233 / 0.14);
+    --sp-glow-b: rgb(224 248 233 / 0.12);
+    --sp-glow-c: rgb(224 248 233 / 0.1);
+    --sp-rainbow-opacity: 0.2;
     --sp-soft: 0 6px 18px rgb(0 0 0 / 0.4);
     --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.5);
     --sp-lav: #1c1c1e;
     --sp-ring: #fff;
     --sp-row: #2c2c2e;
+    --sp-chip: #2c2c2e;
     --sp-sky: #a2e3ff;
     --sp-sky-ink: #000;
     --sp-aqua: #1c1c1e;
@@ -165,7 +188,10 @@
     --sp-panel: #1c1c1e;
     --sp-teal: #fff;
     --sp-line: #fff;
-    --sp-drawer-line: #ffd60a;
+    --sp-drawer-line: #a6e8b8;
+    --sp-score-blue: #7088ff;
+    --sp-sand: #2e2b26;
+    --sp-sand-2: #3b372f;
     --sp-card-green: #1e3320;
     --sp-box: #1c1c1e;
     --sp-box-edge: #4a4a4a;
@@ -197,15 +223,16 @@
   --sp-menu: #2c2c2e;
   --sp-card-pill: #000;
   --sp-head: #fff;
-  --sp-glow-a: rgb(162 227 255 / 0.22);
-  --sp-glow-b: rgb(190 255 189 / 0.18);
-  --sp-glow-c: rgb(255 160 255 / 0.14);
-  --sp-rainbow-opacity: 0.35;
+  --sp-glow-a: rgb(224 248 233 / 0.14);
+  --sp-glow-b: rgb(224 248 233 / 0.12);
+  --sp-glow-c: rgb(224 248 233 / 0.1);
+  --sp-rainbow-opacity: 0.2;
   --sp-soft: 0 6px 18px rgb(0 0 0 / 0.4);
   --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.5);
   --sp-lav: #1c1c1e;
   --sp-ring: #fff;
   --sp-row: #2c2c2e;
+  --sp-chip: #2c2c2e;
   --sp-sky: #a2e3ff;
   --sp-sky-ink: #000;
   --sp-aqua: #1c1c1e;
@@ -213,7 +240,10 @@
   --sp-panel: #1c1c1e;
   --sp-teal: #fff;
   --sp-line: #fff;
-  --sp-drawer-line: #ffd60a;
+  --sp-drawer-line: #a6e8b8;
+  --sp-score-blue: #7088ff;
+  --sp-sand: #2e2b26;
+  --sp-sand-2: #3b372f;
   --sp-card-green: #1e3320;
   --sp-box: #1c1c1e;
   --sp-box-edge: #4a4a4a;
@@ -341,7 +371,8 @@
 }
 
 /* The menu button: the icon only; the word "Conversations" stays its name,
-   pushed past the button's edge. */
+   pushed past the button's edge. The icon is two lines (user, 7 Dec 2026,
+   "the menu just need two lines"), drawn in place of the product's. */
 .a11y-widget-biz .a11y-chats > .a11y-chats-toggle {
   position: relative;
   display: block;
@@ -356,16 +387,23 @@
   white-space: nowrap;
 }
 .a11y-widget-biz .a11y-chats > .a11y-chats-toggle > .a11y-icon {
-  display: block;
+  display: none;
+}
+.a11y-widget-biz .a11y-chats > .a11y-chats-toggle::after {
+  content: "";
   position: absolute;
   top: 14px;
   left: 14px;
   width: 20px;
   height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--sp-icon-menu) center / contain no-repeat;
+  mask: var(--sp-icon-menu) center / contain no-repeat;
 }
 
-/* New chat and Report a barrier: a round icon in the rail, the icon and the
-   words in the drawer. The words are clipped by the rail's width, so they
+/* New chat and Report a barrier: the icon alone in the rail, no circle
+   behind it (user, 7 Dec 2026, "just icons"), the icon and the words in
+   the drawer; the grey shows on hover only. The words are clipped by the rail's width, so they
    come into view as the drawer opens. */
 .a11y-widget-biz .a11y-chats-body {
   flex: 1 1 auto;
@@ -413,9 +451,6 @@
 .a11y-widget-biz .a11y-chats .a11y-chats-new.a11y-chats-barrier::before {
   -webkit-mask-image: var(--sp-icon-flag);
   mask-image: var(--sp-icon-flag);
-}
-.a11y-widget-biz .a11y-chats .a11y-chats-new:not(.a11y-chats-barrier) {
-  background: var(--sp-hover);
 }
 /* Border-box cannot shrink below its padding, so the rail's buttons drop
    the end padding to be 48px round. */
@@ -651,16 +686,9 @@
   letter-spacing: -0.01em;
   color: var(--sp-ink);
 }
-.a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::before {
-  content: "Accessibility scanner" / "";
-  display: block;
-  margin: 0 0 32px;
-  color: var(--sp-ink);
-  font-size: var(--fs-16);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0;
-}
+/* No words the product does not have (user, 7 Dec 2026, "do not add
+   sloppy repeated text"): no caption over New scan, no notes under it. */
+.a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::before,
 .a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::after {
   content: none;
 }
@@ -674,54 +702,51 @@
     var(--paper);
 }
 
-/* The opening questions as white rows in a lavender panel, a ring at the
-   left of each (user, 7 Dec 2026, "design this like this"). The panel sits
-   above the box, as the markup does, so the order on screen is the order Tab
-   takes. The group label is not drawn and not read: each button's name is
-   the words on it. Report a barrier is the sky-blue row. */
+/* The opening questions as separate flat grey chips, each as wide as its
+   words, stacked at the left, no ring and no panel round them (user, 7
+   Dec 2026, "make these like this"). The panel sits above the box, as the
+   markup does, so the order on screen is the order Tab takes. The group
+   label is not drawn and not read: each button's name is the words on
+   it. */
 .a11y-widget-biz .a11y-chat > .a11y-prompts {
   box-sizing: border-box;
   margin-top: 40px;
-  margin-bottom: 16px;
-  padding: 12px;
-  border-radius: 28px;
-  background: var(--sp-lav);
+  margin-bottom: 32px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
 }
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 8px;
   margin: 0;
   padding: 0;
   border: 0;
   overflow: visible;
 }
-.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt {
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt,
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt.a11y-prompt-barrier {
   position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
-  width: auto;
-  max-width: none;
+  width: fit-content;
+  max-width: 100%;
   min-height: 48px;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 24px;
-  background: var(--sp-row);
+  border-radius: 6px;
+  background: var(--sp-chip);
   color: var(--sp-ink);
-  box-shadow: none;
-  transition: box-shadow 0.15s ease;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  transition: background-color 0.15s ease;
 }
-.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:is(:hover, :focus-within) {
-  background: var(--sp-row);
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:hover {
+  background: var(--sp-surface);
   color: var(--sp-ink);
-  box-shadow: inset 0 0 0 2px var(--sp-ring);
-}
-.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt.a11y-prompt-barrier {
-  background: var(--sp-yellow);
-  color: #000;
 }
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt::before,
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt::after {
@@ -734,33 +759,21 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 0;
   flex: 1 1 auto;
   min-width: 0;
   min-height: 48px;
   margin: 0;
-  padding: 10px 20px 10px 14px;
+  padding: 10px 20px;
   border: 0;
-  border-radius: 24px;
+  border-radius: 6px;
   background: transparent;
   color: inherit;
   text-align: start;
   cursor: pointer;
 }
-/* The ring: drawn, not read. */
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-q::before {
-  content: "";
-  display: block;
-  flex: none;
-  box-sizing: border-box;
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--sp-ring);
-  border-radius: 50%;
-}
-.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-barrier .a11y-prompt-q::before {
-  border-color: currentColor;
-  opacity: 0.4;
+  content: none;
 }
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-q::after {
   content: none;
@@ -788,81 +801,39 @@
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt > .a11y-prompt-wcag {
   display: none;
 }
-/* Other questions: a quiet pill at the foot of the panel. */
+/* Other questions as a button with an outline (user, 7 Dec 2026, "into
+   button with outline i mean"): no fill, one ink line, the questions'
+   corners and size; the chips' grey on hover. */
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-more {
   display: flex;
   justify-content: flex-start;
   margin: 8px 0 0;
   padding: 0;
 }
-.a11y-widget-biz .a11y-prompt-more .a11y-btn {
-  min-height: 40px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 999px;
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-more .a11y-btn {
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--sp-ink);
+  border-radius: 6px;
   background: transparent;
   color: var(--sp-ink);
+  font-size: 18px;
+  line-height: 1.3;
+  box-shadow: none;
 }
-.a11y-widget-biz .a11y-prompt-more .a11y-btn:hover {
-  background: rgb(255 255 255 / 0.5);
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-more .a11y-btn:hover:not(:disabled) {
+  background: var(--sp-chip);
+  color: var(--sp-ink);
 }
 
 /* One column at every width (user, 7 Dec 2026, "dont use any two
    columns"): the statement, its badges under it, the questions, then the
    box, the order of the markup and of Tab. */
 
-/* The two notes as tilted badges (user, 7 Dec 2026, "badges can look like
-   this"): the verdict a near-black label, We can help. a large grey pill,
-   under the statement from 672px. Decorative: their words are CSS content
-   with empty alternative text. */
 .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before,
 .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
+  content: none;
   display: none;
-}
-@media (min-width: 672px) {
-  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head {
-    padding-bottom: 136px;
-  }
-  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before,
-  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
-    position: absolute;
-    z-index: 1;
-    display: block;
-    box-sizing: border-box;
-    max-width: 60%;
-    border: 1px solid transparent;
-    box-shadow: 0 8px 20px rgb(0 0 0 / 0.14);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: 0;
-    white-space: normal;
-    text-wrap: balance;
-    overflow-wrap: normal;
-    hyphens: none;
-    pointer-events: none;
-  }
-  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
-    content: "Their verdict depends on how it feels to use." / "";
-    bottom: 20px;
-    left: 2%;
-    padding: 8px 16px;
-    border-radius: 6px;
-    background: var(--sp-badge);
-    color: var(--sp-on-badge);
-    font-size: 18px;
-    transform: rotate(-6deg);
-  }
-  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before {
-    content: "We can help." / "";
-    bottom: 64px;
-    left: 50%;
-    padding: 12px 32px;
-    border-radius: 999px;
-    background: var(--sp-badge-2);
-    color: var(--sp-on-badge-2);
-    font-size: 28px;
-    transform: rotate(-2deg);
-  }
 }
 
 /* ---------- The thread ---------- */
@@ -1885,29 +1856,51 @@
   font-size: var(--sp-small);
   line-height: 1.35;
 }
+/* Learn more about this issue: a button with an outline, as Other
+   questions (user, 7 Dec 2026, "design this link button properly and add
+   space underneath"): no underline, one ink line, 6px corners, the arrow
+   beside the words; the light grey on hover. A blank line above it and
+   room under it before the drawer's edge. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn {
-  margin-top: var(--sp-gap);
+  margin: var(--sp-gap) 0 12px;
+  padding: 0;
 }
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
-  display: inline;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--sp-ink);
+  border-radius: 6px;
+  background: transparent;
   color: var(--sp-ink);
-  font-size: var(--sp-text);
-  line-height: var(--sp-lead);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  font-size: 18px;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more:hover {
+  background: var(--sp-chip);
+  color: var(--sp-ink);
+  text-decoration: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more:focus-visible {
+  outline: 2px solid var(--sp-line);
+  outline-offset: 2px;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more::before,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more::after {
+  content: none;
 }
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more svg {
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  margin-left: 0.2em;
-  vertical-align: -0.05em;
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
 }
 
 /* The affected elements read at the text's size; code a little smaller, in
@@ -1999,21 +1992,24 @@
 
 /* ---------- The box, as the drawers' controls ---------- */
 
-/* The box (user, 7 Dec 2026, "make the box look like these too"): a white
-   card in a grey frame with a soft shadow. Focus draws one ink line round
-   the frame. */
+/* The box with the questions' small corner and a soft shadow, no frame
+   round it (user, 7 Dec 2026, "make these like this", "dont do this grey
+   border"), white ("chat can be white"). Focus draws one ink line round
+   it. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
-  border: 1px solid transparent;
-  border-radius: 28px;
-  background: var(--sp-row);
-  box-shadow: 0 0 0 6px var(--sp-aqua), var(--sp-pill-shadow);
+  border: 0;
+  border-radius: 6px;
+  background: var(--sp-box);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.06);
 }
 /* One line for focus, not two (user, 7 Dec 2026, "dont do double line"):
-   the product's own outline inside the box is dropped, the blue line round
-   the frame stays; focus is that blue across the chat. */
+   the product's own outline inside the box is dropped. While the cursor is
+   in the box the line round it is thin and grey, not black ("whats this
+   focus line?", "fix it"); the quiet grey is 4.6:1 on white, so it still
+   shows. The box's buttons keep their own ink line on keyboard focus. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box:focus-within {
   outline: none;
-  box-shadow: 0 0 0 6px var(--sp-aqua), 0 0 0 8px var(--sp-line), var(--sp-pill-shadow);
+  box-shadow: 0 0 0 1px var(--sp-ink-2), 0 12px 32px rgb(0 0 0 / 0.06);
 }
 .a11y-widget-biz .a11y-chat-layout {
   --focus: var(--sp-line);
@@ -2031,8 +2027,8 @@
 }
 /* The box's buttons are not coloured and not tilted (user, 7 Dec 2026, "do
    not color these buttons and do not put on angle"): its tools plain words
-   and icons that take the grey on hover; Send a black pill once there is
-   something to send, a quiet outline before. */
+   and icons that take the grey on hover; Send a black block once there is
+   something to send, a dashed outline before. */
 .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
   min-height: 40px;
   padding: 0 14px 0 12px;
@@ -2056,7 +2052,7 @@
   min-height: 44px;
   padding: 0 24px;
   border: 1px solid var(--sp-send);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--sp-send);
   color: var(--sp-on-send);
   font-size: 17px;
@@ -2070,9 +2066,9 @@
   box-shadow: var(--sp-soft);
 }
 .a11y-widget-biz .a11y-chat-box .a11y-btn-primary:disabled {
-  border: 1px solid var(--sp-box-edge);
+  border: 1px dashed var(--sp-ink-2);
   background: transparent;
-  color: var(--sp-ink-2);
+  color: var(--sp-ink);
   box-shadow: none;
   opacity: 1;
 }
@@ -2313,6 +2309,11 @@
     grid-column: auto;
   }
 }
+/* The score as a type specimen line, "Your score 62/100" in one line
+   across the column (user, 7 Dec 2026, "design it like this"), brought back
+   after a turn as a blue block ("bring back previous score"), then in an
+   ultramarine and regular again ("this blue an back to thin"), with a thin
+   blue cursor after it. */
 .a11y-widget-biz .a11y-chat .a11y-sum-poster {
   position: static;
   display: block;
@@ -2326,7 +2327,7 @@
   border: 0;
   border-radius: 0;
   background: none;
-  color: var(--sp-ink);
+  color: var(--sp-score-blue);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-weight: 400;
   line-height: 1;
@@ -2348,12 +2349,13 @@
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--sp-ink);
+  color: var(--sp-score-blue);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: 10.4cqi !important;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.005em;
+  text-align: left;
   transform: none;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-title {
@@ -2363,9 +2365,10 @@
   content: "/100" / "";
   display: inline-block;
   padding-right: 0.06em;
-  border-right: 1px solid var(--sp-ink);
-  color: var(--sp-ink);
+  border-right: 1px solid var(--sp-score-blue);
+  color: var(--sp-score-blue);
   font-size: 10.4cqi;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.005em;
   vertical-align: baseline;
@@ -2381,6 +2384,28 @@
 }
 @keyframes a11y-sp-cursor {
   50% { border-right-color: transparent; }
+}
+
+/* The titles under the score in the score's blue (user, 7 Dec 2026, "these
+   titles can go same blue", on "Warning"): the issue count and the notes'
+   titles (How the score works, Warning, Checks by hand). */
+.a11y-widget-biz .a11y-chat :is(.a11y-sum-label, .a11y-sum-plain-title) {
+  color: var(--sp-score-blue);
+}
+/* A blank line under each of these titles, as between the paragraphs
+   (user, 7 Dec 2026, "add paragraph break after titles"). */
+.a11y-widget-biz .a11y-chat .a11y-sum-plain-title,
+.a11y-widget-biz .a11y-chat .a11y-sum-label {
+  margin-bottom: var(--sp-gap);
+}
+/* Two blank lines before each of these parts (user, 7 Dec 2026, "then two
+   paragraph breaks after each section"): the issues, the notes block, and
+   each note after the first. */
+.a11y-widget-biz .a11y-chat .a11y-sum-specimen > :is(.a11y-sum-issues, .a11y-sum-plains) {
+  margin-top: calc(2 * var(--sp-gap));
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-plains {
+  row-gap: calc(2 * var(--sp-gap));
 }
 
 /* The AI fix in an open drawer spaced as the rest of the text (user, 7 Dec
@@ -2427,13 +2452,10 @@
 
 /* Every title in the serif (user, 7 Dec 2026, "make all titles serif"):
    New scan, a section's title, every heading in the conversation, the
-   drawers' finding titles and the score's pill. Running text, labels and
-   the caption over New scan stay in the sans. */
+   drawers' finding titles and the score's pill. Running text and labels
+   stay in the sans. */
 .a11y-widget-biz .a11y-chat-layout :is(h1, h2, h3, h4, h5, h6, .a11y-section-title, .a11y-newscan-title, .a11y-finding-title, .a11y-sum-poster-title, .a11y-sum-plain-title, .a11y-note-title, .a11y-ra-head) {
   font-family: "Serrif", Georgia, serif;
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-newscan-head .a11y-newscan-title::before {
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
 }
 /* Not the groups' titles over the drawers ("these titles do not need to go
    serif", on "Can people use it?"). */
@@ -2589,4 +2611,447 @@
   .a11y-widget-biz .a11y-chats > .a11y-chats-foot {
     transition: none;
   }
+}
+
+/* The section chips under the box (and in the phone's Sections drawer) in
+   the sand, their words in the serif in the score's blue (user, 7 Dec 2026,
+   "make text blue serif"): #0a2aff on #e9e5dd is 6:1, #7088ff on #2e2b26
+   5:1. Placed last, after the rule that sets every control in the sans. */
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip,
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip * {
+  font-family: "Serrif", Georgia, serif;
+}
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip {
+  border-color: transparent;
+  background: var(--sp-sand);
+  color: var(--sp-score-blue);
+  font-size: 18px;
+}
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip:hover:not(:disabled) {
+  background: var(--sp-sand-2);
+  color: var(--sp-score-blue);
+}
+
+/* The outlined buttons, Other questions and Learn more about this issue, as
+   the section chips (user, 7 Dec 2026, "make button outline and text on
+   hover also blue serif"): a blue line, blue words in the serif, the sand
+   on hover. */
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-prompt-more .a11y-btn, .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more),
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-prompt-more .a11y-btn, .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more) * {
+  font-family: "Serrif", Georgia, serif;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-more .a11y-btn,
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+  border-color: var(--sp-score-blue);
+  color: var(--sp-score-blue);
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-more .a11y-btn:hover:not(:disabled),
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more:hover {
+  border-color: var(--sp-score-blue);
+  background: var(--sp-sand);
+  color: var(--sp-score-blue);
+}
+
+/* Every card with a Copy button has one form (user, 7 Dec 2026, "all copy
+   forms need to look the same", then "different type can be different
+   color"): the technical version's card, a small label at the top left,
+   Copy at the top right, the value under them, 18px corners. The suggested
+   alt text is that card in the sand, its edge on the text's left edge like
+   the technical cards (the list has no indent since the same day); the
+   technical version and the AI fix's markup stay green. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-occurrence .a11y-alt-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  width: auto;
+  max-width: none;
+  margin: 8px 0 0;
+  padding: 10px 10px 14px 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--sp-sand);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card > .a11y-alt-card-head {
+  display: contents;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-label {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-label strong {
+  font-weight: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-value {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--sp-ink);
+  overflow-wrap: anywhere;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-value code {
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--sp-text);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-copy {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+/* The AI fix's markup cards in the same form: 18px corners and the same
+   inset. */
+.a11y-widget-biz .a11y-chat .a11y-code-fix-col {
+  padding: 10px 18px 14px;
+  border-radius: 18px;
+}
+
+/* ---------- Every other drawer list, as the findings' drawers ---------- */
+
+/* Every list of rows that open in the chat takes the findings' drawer
+   (user, 7 Dec 2026, "make all drawers designed same way i still see the
+   old design"): the design notes' and pinned findings (.a11y-finding), the
+   legal standard's results (.a11y-legal-caret), the checks by hand and the
+   designer-and-developer list (.a11y-undecided-cell), WCAG 2.2
+   (.a11y-w22-row) and the design notes' summary bars (.a11y-dn-caret, its
+   button inside a heading). A grey rounded row 20px from the next, the title in the
+   serif at the text's size, the facts small under it, an ink arrow at the
+   top right; mint on hover; open, the head mint and the body white inside
+   the green line. No rules between rows or parts. */
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list, .a11y-legal-carets, .a11y-undecided-table, .a11y-w22-list, .a11y-dn-carets):not(.a11y-dt-expand-row *, .a11y-print-cards) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *) {
+  --row-arrow: var(--sp-ink);
+  --row-hover-ground: var(--sp-aqua-2);
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  list-style: none;
+  box-shadow: none;
+  clip-path: none;
+  transition: background-color 0.15s ease;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *)::marker {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *):hover {
+  background: var(--sp-aqua-2);
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *):has(> [aria-expanded="true"], > .a11y-dn-caret-head > [aria-expanded="true"]) {
+  background: var(--sp-row);
+  outline: 2px solid var(--sp-drawer-line);
+  outline-offset: -2px;
+}
+/* The head: the whole row is the button. */
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 22px 72px 18px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: none;
+  clip-path: none;
+  cursor: pointer;
+}
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *):hover {
+  background: transparent;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)[aria-expanded="true"] {
+  border-radius: 20px 20px 0 0;
+  background: var(--sp-aqua-2);
+}
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *):focus-visible {
+  outline: 2px solid var(--sp-line);
+  outline-offset: 2px;
+}
+/* The design notes' bar sits in a heading: the heading adds nothing. */
+.a11y-widget-biz .a11y-chat .a11y-dn-caret:not(.a11y-dt-expand-row *) > .a11y-dn-caret-head {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+}
+/* The arrow, as the findings' drawers': ink, 24px, at the top right. */
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)::before {
+  top: 23px;
+  right: 22px;
+  width: 24px;
+  height: 24px;
+  background: var(--sp-ink);
+}
+/* The title first, in the serif at the text's size; the rest small under
+   it. */
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title) {
+  order: -1;
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--sp-ink);
+  font-family: "Serrif", Georgia, serif;
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title) * {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-finding:not(.a11y-dt-expand-row *) > .a11y-finding-header > .a11y-shot,
+.a11y-widget-biz .a11y-chat .a11y-undecided-cell:not(.a11y-dt-expand-row *) > .a11y-undecided-q > svg {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row:not(.a11y-dt-expand-row *) > .a11y-w22-count {
+  display: block;
+  margin: -12px 0 0;
+  padding: 0 72px 18px 20px;
+  font-size: var(--sp-small);
+}
+/* The body: the text's inset, no rules. */
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) > :is(.a11y-finding-details, .a11y-conf-panel, .a11y-undecided-answer, .a11y-w22-detail, .a11y-dn-detail):not([hidden]) {
+  margin: 0;
+  padding: 20px 20px 24px;
+  border: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) > :is(.a11y-finding-details, .a11y-conf-panel, .a11y-undecided-answer, .a11y-w22-detail, .a11y-dn-detail) :not(button, a, input, textarea, select, .a11y-btn, .a11y-btn *) {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+/* The design notes' and pinned findings' severity as the drawers' sticker:
+   across the row's top edge near the arrow, tilted, sky with black words,
+   Fix first black with white; it takes no clicks. The fix kind a small
+   white pill with a thin ink edge under the title. */
+.a11y-widget-biz .a11y-chat .a11y-findings-list:not(.a11y-dt-expand-row *) {
+  padding-top: 14px;
+}
+.a11y-widget-biz .a11y-chat .a11y-finding:not(.a11y-dt-expand-row *) > .a11y-finding-header > .a11y-sev {
+  position: absolute;
+  top: 0;
+  right: 60px;
+  z-index: 1;
+  display: inline-block;
+  margin: 0;
+  padding: 7px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-sky);
+  color: var(--sp-sky-ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow: var(--sp-pill-shadow);
+  transform: translateY(-50%) rotate(-5deg);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-finding:not(.a11y-dt-expand-row *) > .a11y-finding-header > .a11y-sev.a11y-sev-critical {
+  background: var(--sp-badge);
+  color: var(--sp-on-badge);
+}
+.a11y-widget-biz .a11y-chat .a11y-finding:not(.a11y-dt-expand-row *) > .a11y-finding-header .a11y-finding-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+}
+.a11y-widget-biz .a11y-chat .a11y-finding:not(.a11y-dt-expand-row *) > .a11y-finding-header .a11y-method-badge {
+  margin: 0;
+  padding: 3px 11px;
+  border: 1px solid var(--sp-ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.2;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-finding:not(.a11y-dt-expand-row *) > .a11y-finding-header > .a11y-sev {
+    right: 40px;
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- The open left panel, a plain list ---------- */
+
+/* The open panel as a plain list of words (user, 7 Dec 2026, "the left
+   panel need to look like this"): white paper with a hairline at its
+   edge; the language as its first row; New chat and Report a barrier as
+   words with no icons; the recent conversations as quiet grey lines, one
+   under another with no fills; the open one in ink with a yellow "Open"
+   pill and its delete icon. From 761px; a phone keeps its top bar and
+   drawer. The pill keeps the product's word as written, no capitals set by
+   style ("dont use all caps"). */
+@media (min-width: 761px) {
+  /* The rail, open or shut, on white paper with a hairline at its edge, not
+     grey ("no need for grey background"). */
+  .a11y-widget-biz .a11y-chats {
+    background: var(--paper);
+    box-shadow: inset -1px 0 0 var(--sp-hover);
+  }
+  .a11y-widget-biz .a11y-chats[data-open] {
+    padding: 12px 16px 16px;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] > .a11y-chats-toggle[aria-expanded="true"]:not(:hover) {
+    background: transparent;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] > .a11y-chats-foot {
+    position: static;
+    margin: 20px 0 4px;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-lang-toggle {
+    padding: 0 4px;
+    font-size: 18px;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-lang-toggle .a11y-lang-current {
+    color: var(--sp-ink);
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-body {
+    gap: 0;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-new {
+    min-height: 34px;
+    height: auto;
+    padding: 0 4px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sp-ink);
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-new::before {
+    display: none;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-list {
+    gap: 0;
+    margin: 20px 0 0;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row,
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row:hover,
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row[data-current] {
+    border-radius: 6px;
+    background: transparent;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-item {
+    gap: 10px;
+    min-height: 34px;
+    padding: 0 4px;
+    border-radius: 6px;
+    color: var(--sp-ink-2);
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row:hover .a11y-chats-item,
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row[data-current] .a11y-chats-item {
+    color: var(--sp-ink);
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-title {
+    flex: 0 1 auto;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-open {
+    display: inline-block;
+    flex: none;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--sp-yellow);
+    color: #000;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-delete {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--sp-ink);
+  }
+}
+
+/* The findings once, not twice (user, 7 Dec 2026, "why there is
+   repetition"): the printed cards (.a11y-print-cards) repeat every finding
+   for paper and stay hidden on screen, as in the product. The list rule
+   above named .a11y-findings-list and showed them under the table. */
+
+/* No band at the top (user, 7 Dec 2026, "do not cut screen on top"): the
+   strip of paper the thread scrolled under is gone; the thread runs to the
+   window's top edge, the language pill floating over it on its own fill. */
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
+  position: static;
+}
+
+/* Margins round the chat 15% smaller (user, 7 Dec 2026): the column takes
+   15% of the room beside it, so the space at each side is 0.85 of what it
+   was at every width, and the chat's own side padding is 0.85 x 24px. */
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat {
+  padding-inline: 20px;
+}
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
+  margin-inline: -20px;
+}
+.a11y-widget-biz .a11y-chat > :is(.a11y-newscan-head, .a11y-prompts, .a11y-chat-thread, .a11y-chat-dock, .a11y-barrier) {
+  max-width: calc(0.85 * var(--sp-column) + 15%);
+}
+
+/* Every drawer's parts set alike (user, 7 Dec 2026, "typeset this all the
+   same as other dravers", on Link text says nothing): the affected
+   elements stand on the parts' left edge, label over words, with no dash
+   and no indent, so the AI fix under an element lines up with Who fixes
+   this and What to do. */
+.a11y-widget-biz .a11y-chat .a11y-fd .a11y-occurrence-list,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-fd .a11y-occurrence-list > li::marker,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li::marker {
+  content: none;
+}
+
+/* With no band at the top, the language pill stands on its own fill so
+   the thread never shows through its words. */
+.a11y-widget-biz .a11y-chats-foot .a11y-lang-toggle {
+  background: var(--paper);
+  border-radius: 999px;
+}
+
+/* Affected elements stand 16px apart (user, 7 Dec 2026, "fix", on a second
+   "Image" touching the suggested alt text card above it). */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li + li {
+  margin-top: 16px;
 }

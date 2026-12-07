@@ -26,10 +26,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // widget-business-studio.js, for backend/public/demo-studio.html (user's
 // instruction, 5 Dec 2026: strip all CSS and layout and design it like the
 // studio site, barrierfreeweb-scan-full-bleed). It keeps the product's markup.
+//
+// `--mode spark` writes widget-business-spark.js, for
+// backend/public/demo-spark.html (user's instruction, 7 Dec 2026: copy the
+// demo, keep its content and typography but not its layout, and make it look
+// and work like an AI assistant's chat app). styles/spark.css takes
+// global.css whole, for the type and the report's blocks, and lays the shell
+// out again over it. It keeps the product's markup.
 const THEMES: Record<string, { styles: string; file: string }> = {
   "chat-app": { styles: "src/styles/chat-app.css", file: "widget-business-chat-app.js" },
   sheet: { styles: "src/styles/sheet.css", file: "widget-business-sheet.js" },
   studio: { styles: "src/styles/studio.css", file: "widget-business-studio.js" },
+  spark: { styles: "src/styles/spark.css", file: "widget-business-spark.js" },
 };
 function swapStyles(file: string): Plugin {
   const styles = path.resolve(__dirname, file);
