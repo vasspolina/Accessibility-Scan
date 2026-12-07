@@ -2152,26 +2152,35 @@ main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; 
   position: absolute; inset: 0; z-index: 1; pointer-events: none; user-select: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400;
   font-variation-settings: "wght" 400, "slnt" 0; font-size: 16px; line-height: 1.2; letter-spacing: 0.025em;
-  --h-soft: #fffef0; --h-mid: #e6e04a; --h-strong: #6b6a14; --h-ink: #2b2a00; --h-on: #fff;
-  --h-shadow: rgb(107 106 20 / 0.3);
-  color: var(--h-ink);
+  --h-mid: #a2e3ff; --h-shadow: rgb(70 170 230 / 0.42);
 }
-.helper--plates { --h-soft: #fde4dc; --h-mid: #f59a7e; --h-strong: #c9330a; --h-ink: #5a1604; --h-shadow: rgb(224 58 12 / 0.22); }
-.helper--eaa { --h-soft: #e3f1e3; --h-mid: #8fb08f; --h-strong: #425a42; --h-ink: #1e361f; --h-shadow: rgb(66 90 66 / 0.26); }
-.helper--scan { --h-soft: #e3e9fb; --h-mid: #8fa3ea; --h-strong: #2848c8; --h-ink: #14246a; --h-shadow: rgb(40 72 200 / 0.22); }
-.helper--offers { --h-soft: #ebe5fd; --h-mid: #a48ef2; --h-strong: #5226e6; --h-ink: #26107a; --h-shadow: rgb(82 38 230 / 0.2); }
-:root[data-theme="dark"] .helper { --h-soft: #3a3814; --h-mid: #7a771f; --h-strong: #fcfb9e; --h-ink: #fcfb9e; --h-on: #23220c; --h-shadow: rgb(0 0 0 / 0.5); }
-:root[data-theme="dark"] .helper--plates { --h-soft: #4a2014; --h-mid: #9a3f22; --h-strong: #ff8a6b; --h-ink: #ffd9cd; --h-on: #2a120b; }
-:root[data-theme="dark"] .helper--eaa { --h-soft: #2f472f; --h-mid: #5d7a5d; --h-strong: #cdeccd; --h-ink: #e6f5e6; --h-on: #1e361f; }
-:root[data-theme="dark"] .helper--scan { --h-soft: #1c2760; --h-mid: #3e56b8; --h-strong: #9db0ff; --h-ink: #dfe6ff; --h-on: #10173a; }
-:root[data-theme="dark"] .helper--offers { --h-soft: #28166b; --h-mid: #5a3ad0; --h-strong: #bcaaf7; --h-ink: #e6defe; --h-on: #170c40; }
+/* the palette's colours (a reference site): sky, pink, mint, lime and yellow. Every tag is shaded like the lime
+   "We can help." (user, 7 Dec 2026, "this looks good as shading, can othes look like this?"): a gradient in
+   its hue, light at the top left and deeper at the bottom right, an inner highlight, words in the hue's dark
+   shade. The shades are worked out on each tag, so a tag can carry its own hue. */
+.helper__item {
+  --h-light: color-mix(in oklab, var(--h-mid), #fff 70%); --h-deep: color-mix(in oklab, var(--h-mid), #000 40%);
+  --h-dark: color-mix(in oklab, var(--h-mid), #000 72%);
+  --h-fill: linear-gradient(145deg, var(--h-light), var(--h-mid) 50%, var(--h-deep) 118%);
+}
+/* The title's two keep their first colours (user, 7 Dec 2026, "use these colors for first two", on the cream
+   and olive tags), shaded the same way: cream with dark olive words, olive with white words; in the dark,
+   dark olive with pale yellow words, pale yellow with dark words. */
+.helper--send > .helper__item { --h-fill: linear-gradient(145deg, #fff, #fffef0 50%, #dcd9a4 118%); --h-dark: #2b2a00; --h-shadow: rgb(107 106 20 / 0.3); }
+.helper--send > .helper__item--solid { --h-fill: linear-gradient(145deg, #77761e, #6b6a14 50%, #3c3b04 118%); --h-dark: #fff; }
+:root[data-theme="dark"] .helper--send > .helper__item { --h-fill: linear-gradient(145deg, #55532a, #3a3814 50%, #1c1a04 118%); --h-dark: #fcfb9e; --h-shadow: rgb(0 0 0 / 0.5); }
+:root[data-theme="dark"] .helper--send > .helper__item--solid { --h-fill: linear-gradient(145deg, #fefde0, #fcfb9e 50%, #cfcc58 118%); --h-dark: #23220c; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .helper { --h-soft: #3a3814; --h-mid: #7a771f; --h-strong: #fcfb9e; --h-ink: #fcfb9e; --h-on: #23220c; --h-shadow: rgb(0 0 0 / 0.5); }
-  :root:not([data-theme="light"]) .helper--plates { --h-soft: #4a2014; --h-mid: #9a3f22; --h-strong: #ff8a6b; --h-ink: #ffd9cd; --h-on: #2a120b; }
-  :root:not([data-theme="light"]) .helper--eaa { --h-soft: #2f472f; --h-mid: #5d7a5d; --h-strong: #cdeccd; --h-ink: #e6f5e6; --h-on: #1e361f; }
-  :root:not([data-theme="light"]) .helper--scan { --h-soft: #1c2760; --h-mid: #3e56b8; --h-strong: #9db0ff; --h-ink: #dfe6ff; --h-on: #10173a; }
-  :root:not([data-theme="light"]) .helper--offers { --h-soft: #28166b; --h-mid: #5a3ad0; --h-strong: #bcaaf7; --h-ink: #e6defe; --h-on: #170c40; }
+  :root:not([data-theme="light"]) .helper--send > .helper__item { --h-fill: linear-gradient(145deg, #55532a, #3a3814 50%, #1c1a04 118%); --h-dark: #fcfb9e; --h-shadow: rgb(0 0 0 / 0.5); }
+  :root:not([data-theme="light"]) .helper--send > .helper__item--solid { --h-fill: linear-gradient(145deg, #fefde0, #fcfb9e 50%, #cfcc58 118%); --h-dark: #23220c; }
 }
+/* The statements' two in other colours than pink (user, 7 Dec 2026, "use other colors"): sky, and a pale
+   stone from the palette's grey (#76756f), so neither repeats the mint of the section below. */
+.helper--plates > :nth-child(1) { --h-mid: #a2e3ff; --h-shadow: rgb(70 170 230 / 0.3); }
+.helper--plates > :nth-child(2) { --h-mid: color-mix(in oklab, #76756f, #fff 72%); --h-shadow: rgb(70 68 60 / 0.25); }
+.helper--eaa { --h-mid: #beffbd; --h-shadow: rgb(80 200 80 / 0.38); }
+.helper--scan { --h-mid: #ddf94e; --h-shadow: rgb(170 200 20 / 0.42); }
+.helper--offers { --h-mid: #ffff3c; --h-shadow: rgb(200 200 0 / 0.4); }
 main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .chat > .helper { grid-column: 1 / -1; grid-row: 1 / span 4; }
 .offers:has(.acc__btn[aria-expanded="true"]) > .helper,
@@ -2182,35 +2191,31 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   transform: translate(-50%, -50%) rotate(var(--r, 0deg));
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s03);
   min-height: 40px; padding: var(--s03) var(--s06); white-space: nowrap;
-  border-radius: 999px; background: var(--h-soft); color: var(--h-ink);
-  box-shadow: 0 8px 22px var(--h-shadow);
+  border-radius: 999px; background: var(--h-fill); color: var(--h-dark);
+  box-shadow: 0 12px 28px var(--h-shadow), inset 0 2px 0 rgb(255 255 255 / 0.55);
 }
-.helper__item--solid, .helper__item--note { background: var(--h-strong); color: var(--h-on); box-shadow: 0 12px 28px var(--h-shadow); }
-.helper__item--blob {
-  width: 40px; min-height: 0; height: 40px; padding: 0; border-radius: 13px;
-  background: linear-gradient(145deg, var(--h-soft), var(--h-mid) 55%, var(--h-strong) 130%);
-  box-shadow: 0 10px 20px var(--h-shadow), inset 0 2px 0 rgb(255 255 255 / 0.4);
-}
-.helper__item--round { width: 28px; height: 28px; border-radius: 50%; }
-.helper--send > :nth-child(1) { --x: 62%; --y: 12%; --r: -4deg; }
-.helper--send > :nth-child(2) { --x: 84%; --y: 84%; --r: 3deg; }
-.helper--send > :nth-child(3) { --x: 93%; --y: 9%; --r: 14deg; }
-.helper--send > :nth-child(4) { --x: 66%; --y: 91%; }
-
-.helper--plates > :nth-child(1) { --x: 20%; --y: 93%; --r: -3deg; }
-.helper--plates > :nth-child(2) { --x: 80%; --y: 92%; --r: 4deg; }
-.helper--plates > :nth-child(3) { --x: 39.5%; --y: 93%; --r: 12deg; }
-.helper--plates > :nth-child(4) { --x: 62%; --y: 91%; }
+/* The tags (user, 7 Dec 2026, "make them look like these", on two tilted select bars, Yes and No):
+   12px corners, the words at the left. No caret: a caret only marks a drop-down of questions and links
+   (user, the same day, "no carrets unless its a drop down with qwestions and linnks"). No square shapes
+   (user, the same day, "dont do sqware obnes"). */
+.helper__item { justify-content: flex-start; padding: var(--s03) 18px; border-radius: 12px; }
+/* Placed where app.js's 24px guard (#134) finds room for them from 1056 to 1920px (user, 7 Dec 2026,
+   "Re-place the tags", when the guard hid most of them): the title's pair above the title and between
+   it and the form; the statements' pair either side of the arrows, under the slide's words. Both pairs
+   tilt 2 degrees and drift at 0.3, and the title's pair have a tighter shadow, so the room each needs is
+   small (the band over the title at 1300 by 800 is 134px). Where the band is too short for
+   Real people with real disabilities test your site. (under 1300px) the guard leaves it out. */
+.helper--send > :nth-child(1) { --x: 40%; --y: 14%; --r: -2deg; }
+.helper--send > :nth-child(2) { --x: 70%; --y: 84%; --r: 2deg; }
+.helper--send > .helper__item { box-shadow: 0 8px 20px var(--h-shadow), inset 0 2px 0 rgb(255 255 255 / 0.55); }
+.helper--plates > :nth-child(1) { --x: 22%; --y: 107%; --r: -2deg; }
+.helper--plates > :nth-child(2) { --x: 80%; --y: 105%; --r: 2deg; }
 
 .helper--eaa > :nth-child(1) { --x: 54%; --y: 80%; --r: -3deg; }
 .helper--eaa > :nth-child(2) { --x: 81%; --y: 84%; --r: 4deg; }
-.helper--eaa > :nth-child(3) { --x: 33%; --y: 82%; --r: -12deg; }
-.helper--eaa > :nth-child(4) { --x: 97.5%; --y: 79%; }
 
-.helper--scan > :nth-child(1) { --x: 16%; --y: 94%; --r: -3deg; }
-.helper--scan > :nth-child(2) { --x: 46%; --y: 88%; --r: 5deg; }
-.helper--scan > :nth-child(3) { --x: 35%; --y: 71%; --r: 10deg; }
-.helper--scan > :nth-child(4) { --x: 4%; --y: 112%; }
+.helper--scan > :nth-child(1) { --x: 16%; --y: 111%; --r: -3deg; }
+.helper--scan > :nth-child(2) { --x: 90%; --y: 94%; --r: 5deg; }
 
 .helper--offers > :nth-child(1) { --x: 46%; --y: 25.6%; --r: -4deg; }
 .helper--offers > :nth-child(2) { --x: 72%; --y: 25.6%; --r: 3deg; }
@@ -2228,11 +2233,11 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 @media (max-width: 671px) {
   main.wrap > .helper--send { inset-inline: var(--s05); height: 50svh; }
   .helper { font-size: 14px; }
-  .helper__item { min-height: 34px; padding: var(--s02) var(--s05); }
+  .helper__item { min-height: 36px; padding: var(--s02) var(--s05); border-radius: 10px; }
 }
 
 @media (min-width: 1056px) and (max-width: 1439px) {
-  .helper--eaa > :nth-child(1), .helper--scan > :nth-child(1), .helper .helper__item--blob { display: none; }
+  .helper--eaa > :nth-child(1), .helper--scan > :nth-child(1) { display: none; }
 }
 @media (max-width: 359px) { main.wrap > .helper--send { display: none; } }
 
@@ -2257,9 +2262,8 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   .helper__item:nth-child(4n + 4) { --t: 5.8s; --dx: -11px; --dy: -14px; --dr: -4deg; }
   .helper__item:nth-child(3n) { --d: -2.5s; }
   .helper__item:nth-child(5n) { --d: -4s; }
-  .helper__item--blob { --dr: 70deg; --dy: -22px; }
-  .helper__item--round { --dx: 4px; --dy: 18px; }
   .helper--offers > .helper__item { --k: 0.4; }
+  .helper--send > .helper__item:nth-child(n), .helper--plates > .helper__item:nth-child(n) { --k: 0.3; }
   @media (max-width: 1439px) { .helper__item { --k: 0.45; } }
   @media (max-width: 1055px) { .helper__item { --k: 0.3; } }
   :root[data-helpers="watch"]:not([data-motion="paused"]) .helper:not([data-seen]) > .helper__item { animation: none; opacity: 0; }
@@ -2272,4 +2276,76 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 @media (max-width: 671px) { .plates__btn { font-size: 0; } }
 .cols > .text > .terms dt, .acc__panel .terms dt { overflow-wrap: normal; word-break: normal; }
 .cols > .text > .terms { grid-template-columns: minmax(min-content, 35%) minmax(0, 1fr); }
+
+/* The chat as a start page (user, 7 Dec 2026, "design this more like this", on a a chat app start page):
+   a soft glow in the palette's colours behind, one rounded box with a shadow, and the questions
+   under it, one to a line, each after a small square of colour. */
+.chat { isolation: isolate; --chat-box: #f2f2f0; --chat-hint: #5f5e58; --chat-glow: 1; }
+:root[data-theme="dark"] .chat { --chat-box: #1c1c1e; --chat-hint: #a1a1a6; --chat-glow: 0.35; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat { --chat-box: #1c1c1e; --chat-hint: #a1a1a6; --chat-glow: 0.35; } }
+.chat::before {
+  content: ""; position: absolute; z-index: -1; inset: 18% 0 -14% 24%; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 38% 58%, rgb(162 227 255 / 0.6), transparent 70%),
+    radial-gradient(30% 40% at 72% 72%, rgb(190 255 189 / 0.55), transparent 70%),
+    radial-gradient(26% 34% at 64% 28%, rgb(255 160 255 / 0.32), transparent 70%);
+  filter: blur(48px); opacity: var(--chat-glow);
+}
+.chat .chat__box {
+  position: relative; gap: var(--s04); padding: 22px 14px 14px 28px;
+  border: 1px solid rgb(255 255 255 / 0.7); border-radius: var(--r-card); background: var(--chat-box);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.05);
+}
+/* Its shadow is a blurred band of the palette's five colours (user, 7 Dec 2026, "use palette colors for chat gradient shadow"). */
+.chat .chat__box::before {
+  content: ""; position: absolute; z-index: -1; inset: 14px 10px -10px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, #a2e3ff, #ffa0ff 28%, #beffbd 52%, #ddf94e 76%, #ffff3c);
+  filter: blur(26px); opacity: calc(0.8 * var(--chat-glow));
+}
+:root[data-theme="dark"] .chat .chat__box { border-color: #2c2c2e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__box { border-color: #2c2c2e; } }
+.chat .chat__box textarea::placeholder { color: var(--chat-hint); }
+.chat .chat__box:has(textarea:focus-visible) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+/* Every corner in the chat is the request form's 6px (user, 7 Dec 2026, "keep these corners for chat"). */
+.chat .chat__send { min-height: 44px; padding: 0 var(--s06); border-radius: var(--r-card); }
+.chat .chat__send:enabled { border-color: #a2e3ff; background: #a2e3ff; color: #000; }
+.chat .chat__send:enabled:hover { border-color: #000; background: #000; color: #fff; }
+.chat .chat__send:disabled { border-color: var(--chat-hint); }
+
+/* The questions are buttons again, set like the chat's own bubbles (user, 7 Dec 2026, "bring buttons back
+   but make them look like chat more"): one to a line, as wide as their words, the box's fill, 18px corners,
+   the chat's 16px type; on hover each takes one of the palette's colours. */
+.chat .chat__prompts:not([hidden]) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s03); margin: var(--s06) 0 0; padding: 0; }
+:root .chat .chat__prompts > .chat__prompt:nth-child(n) {
+  flex-direction: row; align-items: center; justify-content: flex-start;
+  width: auto; max-width: 100%; min-height: 44px; padding: var(--s03) var(--s05);
+  border: 1px solid rgb(255 255 255 / 0.7); border-radius: var(--r-card); background: var(--chat-box); color: var(--ink);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+  font-size: 16px; line-height: 1.3; letter-spacing: 0.01em; text-align: left; text-wrap: pretty;
+}
+:root[data-theme="dark"] .chat .chat__prompts > .chat__prompt:nth-child(n) { border-color: #2c2c2e; box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__prompts > .chat__prompt:nth-child(n) { border-color: #2c2c2e; box-shadow: none; } }
+.chat .chat__prompt::after { display: none; }
+/* The conversation and the box in small type (user, 7 Dec 2026, "use small font here", on an answer at 24px). */
+.chat .chat__thread .chat__turn .chat__text, .chat .chat__thinking { font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
+.chat .chat__thread { gap: var(--s07); }
+.chat .chat__turn:nth-child(odd) .chat__text { padding: var(--s04) var(--s05); border-radius: var(--r-card); }
+.chat .chat__box textarea { min-height: 2.9em; font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
+:root .chat .chat__prompts > .chat__prompt:nth-child(n):is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--sw, #a2e3ff); background: var(--sw, #a2e3ff); color: #000;
+}
+.chat .chat__prompts > .chat__prompt:nth-child(2) { --sw: #ffa0ff; }
+.chat .chat__prompts > .chat__prompt:nth-child(3) { --sw: #beffbd; }
+.chat .chat__prompt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 671px) {
+  .chat .chat__box { padding: 16px 10px 10px 20px; }
+}
+@media (forced-colors: active) { .chat::before { display: none; } }
+/* Side by side, the chat starts level with the title, not with the caption over it (user, 7 Dec 2026,
+   "allign chat with title on the left"): pushed down by the caption's line and its 24px gap. */
+@media (min-width: 1056px) {
+  .chat > .chat__thread:not([hidden]), .chat > .chat__thread[hidden] + .chat__composer { margin-top: var(--chat-title-drop); }
+  .chat { --chat-title-drop: calc(16px * 1.2 + var(--s06)); }
+}
 :root:not([data-helper-guard]) .helper, .helper__item[data-off] { display: none; }
