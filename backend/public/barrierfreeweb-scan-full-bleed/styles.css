@@ -2177,7 +2177,12 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   border-radius: 999px; background: var(--h-soft); color: var(--h-ink);
   box-shadow: 0 8px 22px var(--h-shadow);
 }
-.helper__item--solid, .helper__item--note { background: var(--h-strong); color: var(--h-on); box-shadow: 0 12px 28px var(--h-shadow); }
+/* The notes are light and shaded like the square (user, 7 Dec 2026, "treat the notes more like these", on the
+   shaded square and the sky tag): the square's gradient and highlight, words in the hue's dark shade. */
+.helper__item--solid, .helper__item--note {
+  background: linear-gradient(145deg, var(--h-light), var(--h-mid) 55%, var(--h-deep) 130%); color: var(--h-dark);
+  box-shadow: 0 12px 28px var(--h-shadow), inset 0 2px 0 rgb(255 255 255 / 0.55);
+}
 /* The tags (user, 7 Dec 2026, "make them look like these", on two tilted select bars, Yes and No):
    12px corners, the words at the left. No caret: a caret only marks a drop-down of questions and links
    (user, the same day, "no carrets unless its a drop down with qwestions and linnks"). */
