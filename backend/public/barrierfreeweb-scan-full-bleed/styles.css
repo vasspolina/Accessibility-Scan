@@ -2224,8 +2224,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .helper--eaa > :nth-child(1) { --x: 54%; --y: 80%; --r: -3deg; }
 .helper--eaa > :nth-child(2) { --x: 81%; --y: 84%; --r: 4deg; }
 
-.helper--scan > :nth-child(1) { --x: 16%; --y: 111%; --r: -3deg; }
-.helper--scan > :nth-child(2) { --x: 90%; --y: 94%; --r: 5deg; }
+.helper--scan > :nth-child(1) { --x: 90%; --y: 94%; --r: 5deg; }
 
 /* What we offer's six float on the rows, right of the row titles (user, 7 Dec 2026, "make these float on
    top of this section like it was"). The guard in app.js lets this layer cross the rows' hairlines and
@@ -2250,7 +2249,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 }
 
 @media (min-width: 1056px) and (max-width: 1439px) {
-  .helper--eaa > :nth-child(1), .helper--scan > :nth-child(1) { display: none; }
+  .helper--eaa > :nth-child(1) { display: none; }
 }
 @media (max-width: 359px) { main.wrap > .helper--send { display: none; } }
 
@@ -2426,3 +2425,4 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not(.helpers-type) .helper > .helper__item:nth-child(n) { --h-fill: #28166b; --h-ink: #e6defe; --h-shadow: rgb(0 0 0 / 0.5); } }
 @media (max-width: 671px) { :root:not(.helpers-type) .helper > .helper__item:nth-child(n) { padding: var(--s02) var(--s05); } }
 .helper--plates > .helper__item:nth-child(n) { --t: 6.5s; --dx: -14px; --dy: 13px; --dr: -6deg; }
+.helper--scan > .helper__item:nth-child(n) { --t: 6.5s; --dx: -14px; --dy: 13px; --dr: -6deg; }
