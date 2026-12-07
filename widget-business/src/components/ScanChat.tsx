@@ -2159,6 +2159,32 @@ export function ScanChat({
         </div>
       </div>
       {barrier}
+      {/* The opening questions as round pills over the box (user's
+          instructions, 7 Dec 2026, "make chat on start look like this with
+          no text repeated", then "put prompt in round pills and above
+          chat"): one pill per question, its own words and nothing else. The group's name stays first in the
+          button's name for screen readers; the criterion number, Report a
+          barrier (already in the conversations panel) and Other questions
+          left the opening. They go once the conversation starts. */}
+      {!barrier && turns.length === 0 && (
+        <section className="a11y-prompts" aria-label={t("Questions to start with")}>
+          <div className="a11y-prompt-grid">
+          {picks.map((p) => (
+            <div key={p.group} className="a11y-prompt">
+              <button
+                type="button"
+                className="a11y-prompt-q"
+                disabled={busy || loading}
+                onClick={() => void ask(t(p.prompt))}
+              >
+                <span className="a11y-sr-only">{t(p.group)}: </span>
+                <span className="a11y-prompt-ask">{smarten(t(p.prompt), getLang())}</span>
+              </button>
+            </div>
+          ))}
+          </div>
+        </section>
+      )}
       {!barrier && turns.length > 0 && (
         // role="list" said out loud: WebKit drops the list role from a list
         // drawn without markers, and the label with it.
@@ -2574,33 +2600,6 @@ export function ScanChat({
         </form>
       </div>
       )}
-      {/* The opening questions under the box (user's instruction, 7 Dec
-          2026, "make chat on start look like this with no text repeated"):
-          the box first, then one grey chip per question, the question's own
-          words and nothing else. The group's name stays first in the
-          button's name for screen readers; the criterion number, Report a
-          barrier (already in the conversations panel) and Other questions
-          left the opening. They go once the conversation starts. */}
-      {!barrier && turns.length === 0 && (
-        <section className="a11y-prompts" aria-label={t("Questions to start with")}>
-          <div className="a11y-prompt-grid">
-          {picks.map((p) => (
-            <div key={p.group} className="a11y-prompt">
-              <button
-                type="button"
-                className="a11y-prompt-q"
-                disabled={busy || loading}
-                onClick={() => void ask(t(p.prompt))}
-              >
-                <span className="a11y-sr-only">{t(p.group)}: </span>
-                <span className="a11y-prompt-ask">{smarten(t(p.prompt), getLang())}</span>
-              </button>
-            </div>
-          ))}
-          </div>
-        </section>
-      )}
-
       {/* The one place the assistant is announced from: the finished reply,
           once, or "Thinking…" while it works. Mounted from the start, so
           the first change is heard. */}

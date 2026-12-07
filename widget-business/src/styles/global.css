@@ -19987,11 +19987,11 @@
 
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat > .a11y-prompts) {
-  margin: var(--cds-spacing-09) 0 var(--cds-spacing-12);
+  margin: var(--cds-spacing-12) 0 0;
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat > .a11y-prompts) {
-    margin: var(--cds-spacing-06) 0 var(--cds-spacing-09);
+    margin: var(--cds-spacing-09) 0 0;
   }
 }
 
@@ -20461,7 +20461,6 @@
 }
 :where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-chat-dock) {
   position: static;
-  margin-top: var(--cds-spacing-12);
   padding-block: 0;
   background: none;
 }
@@ -20502,17 +20501,13 @@
 }
 :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt-grid) {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  gap: var(--cds-spacing-05);
   margin: 0;
   padding: 0;
   border: 0;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt-grid) {
-    gap: var(--cds-spacing-03);
-  }
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--cds-spacing-03);
 }
 :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt) {
   display: block;
@@ -20532,26 +20527,19 @@
   max-width: 100%;
   min-height: 0;
   margin: 0;
-  padding: 22px var(--cds-spacing-07);
   border: 1px solid rgb(0 0 0 / 0.04);
-  border-radius: 8px;
   background: var(--open-field);
   color: var(--open-ink);
   box-shadow: 0 4px 18px var(--open-lift);
   text-align: left;
   cursor: pointer;
 }
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
-    padding: var(--cds-spacing-04) var(--cds-spacing-05);
-  }
-}
 :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt-ask) {
   margin: 0;
   color: inherit;
-  font-size: var(--fs-26);
-  line-height: 1.15;
   letter-spacing: 0;
+  font-size: var(--fs-22);
+  line-height: 1.2;
 }
 @media (hover: hover) {
   :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt > .a11y-prompt-q:hover:not(:disabled)) {
@@ -20569,8 +20557,20 @@
   box-shadow: none;
   cursor: default;
 }
+:where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-chat-dock) {
+  margin-top: var(--cds-spacing-06);
+}
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-chat-dock) {
-    margin-top: var(--cds-spacing-09);
+    margin-top: var(--cds-spacing-05);
+  }
+}
+:where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
+  padding: var(--cds-spacing-04) var(--cds-spacing-06);
+  border-radius: 999px;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
+    padding: var(--cds-spacing-03) var(--cds-spacing-05);
   }
 }
