@@ -50,7 +50,7 @@ function holdEnds(text: string): string {
 
 /**
  * French spaces before ; ! ? and inside « » are the narrow no-break space,
- * U+202F (Hochuli fig. 41), which Jokker does not have: Chromium measured it
+ * U+202F, which Jokker does not have: Chromium measured it
  * at 0.095em, drawn from whatever fallback font the reader's system holds.
  * Jokker's own thin space (U+2009, 0.122em measured) is drawn in the face,
  * and a word joiner either side (U+2060, zero width, never drawn, so it needs
@@ -111,22 +111,22 @@ export function typesetText(root: Node): () => void {
 
 /**
  * Punctuation the keyboard cannot type, applied to the chat's prose
- * (Hochuli, Detail in typography, "The line", p.36–40, figs 46–53). The
+ * (the usual typesetting rules for dashes, quotes and spaces). The
  * model and the person both write straight quotes, a hyphen for a dash and
  * three full points; these become the typographic signs in the language of
  * the conversation. Code spans, code blocks and links are never passed
  * through here: their characters are data.
  *
- * The dash. Hochuli allows two forms, the em dash set close (English and
- * American practice) or the en dash with a space either side (the book's
- * own, Continental), never a hyphen and never a spaced em dash. Every
+ * The dash. Typesetting allows two forms, the em dash set close (English and
+ * American practice) or the en dash with a space either side (Continental
+ * practice), never a hyphen and never a spaced em dash. Every
  * language takes the book's spaced en dash, with a no-break space before it
  * so a line never opens with a dash. English took the close em dash from
  * 18 Oct 2026 because PP Telegraf's hyphen (0.47em) and en dash (0.57em)
  * were too close to tell apart when spaced. Jokker VF, the face since
  * 19 Oct, has a 0.36em hyphen and a 0.557em en dash, half as wide again, so
  * the reason went with the font and English joined the others (user's
- * instruction, 4 Nov 2026; docs/hochuli-typography-study.html). An em dash,
+ * instruction, 4 Nov 2026; docs/typography-study.html). An em dash,
  * spaced or close, becomes the spaced en dash. A span of figures or words
  * (10:00–18:00, Mon–Fri, 1465–80) is a closed en dash in every language
  * (fig. 49); a date written 2026-10-18 keeps its hyphens.
@@ -242,8 +242,8 @@ export function smarten(text: string, lang: string): string {
   return out;
 }
 
-/** Runs of capitals in prose (WCAG, ARIA, AA, URL) as Hochuli sets
- *  abbreviations (p.39–40, fig. 54): a size smaller and evenly spaced, so
+/** Runs of capitals in prose (WCAG, ARIA, AA, URL) set as abbreviations
+ *  are in good typesetting: a size smaller and evenly spaced, so
  *  they stop shouting in the line. The regex finds two or more capitals
  *  (figures allowed after the first) standing as a word; MoMA, iOS and a
  *  word's first capital are not runs. Used to wrap them in markup. */

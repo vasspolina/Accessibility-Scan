@@ -4,7 +4,7 @@ import { __test, CAPS_RUN, setMarks } from "../src/lib/typography";
 const N = "\u00A0";
 const { smarten } = __test;
 
-describe("smarten: the chat's punctuation (Hochuli, p.36–40)", () => {
+describe("smarten: the chat's punctuation", () => {
   const DASH = `${N}– `;
   it("sets single marks first, the apostrophe, the spaced en dash and the ellipsis in English", () => {
     expect(smarten(`It is announced as "Cookie settings, dialog" - and then nothing... Don't wait.`, "en")).toBe(

@@ -188,7 +188,7 @@ describe("evaluateTypography", () => {
   });
 });
 
-// Hochuli, "Detail in typography": the longer the line, the more linespacing
+// The longer the line, the more linespacing
 // it needs. The two existing rules cannot express that between them — one is
 // an absolute floor on leading, the other an absolute ceiling on line length,
 // and a paragraph can clear both while still being under-led for its measure.
