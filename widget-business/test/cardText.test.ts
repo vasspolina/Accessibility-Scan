@@ -3,7 +3,7 @@ import { toPoints } from "../src/lib/cardText";
 
 describe("toPoints", () => {
   it("keeps a short text as one sentence", () => {
-    expect(toPoints("Whoever builds your site. Send them this card.")).toBeNull();
+    expect(toPoints("Your developer. Send them this card.")).toBeNull();
   });
 
   it("splits a long text into one point per sentence", () => {
