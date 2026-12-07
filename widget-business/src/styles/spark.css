@@ -1,0 +1,2592 @@
+/* The spark demo's stylesheet, used only by `vite build --mode spark`
+   (backend/public/demo-spark.html). The user's instruction, 7 Dec 2026:
+   copy the demo, keep its content and its typography but not its layout, and
+   make it look and work like an AI assistant's chat app.
+
+   So global.css comes in whole, first: the faces (Jokker, Serrif on the
+   buttons), the sizes, the report's blocks and every behaviour rule. Every
+   product rule is wrapped in :where(), so each rule below wins on a single
+   class without !important; the one exception is the score's two type
+   sizes, which the product sets in inline styles. The product bundle and
+   global.css are untouched.
+
+   The shell, laid out again over the product's own markup:
+   - a rail down the left: a round menu button, New chat and Report a barrier
+     as round icon buttons; the menu button opens it into a drawer with the
+     words beside the icons and the recent conversations as rounded rows
+     (an overlay drawer under a top bar on a phone);
+   - the language as a pill at the top of the page.
+
+   The look, from the references the user gave the same day: one column at
+   every width (columns only for a data table); the opening a hairline, the
+   caption, New scan in regular ink, two tilted badges, then the questions
+   as white rows in a lavender panel, then the box, the order Tab takes. The
+   box is white over a blurred rainbow; in a conversation it is pinned to
+   the foot of the window with the report's sections in one full-width row
+   under it. Findings are pale aqua drawers with the severity badge beside
+   the arrow; fields are soft yellow boxes with the label inside; one sans,
+   regular, large and tight. The colours are a later palette the user
+   pointed to (white, greys, black, flat sky, cyan, mint, yellow, lime and
+   red); the token names keep the first pass's roles. The box's buttons are
+   plain and upright; the assistant's mark is a glowing yellow sphere. */
+
+@import "./global.css";
+
+/* ---------- Tokens ---------- */
+
+.a11y-widget-biz {
+  --sp-ink: #000;
+  --sp-ink-2: #76756f;
+  --sp-surface: #e3e3e3;
+  --sp-edge: rgb(255 255 255 / 0.7);
+  --sp-bubble: #e3e3e3;
+  --sp-hover: #c9cac9;
+  --sp-current: #ddf94e;
+  --sp-current-ink: #000;
+  --sp-primary: #000;
+  --sp-on-primary: #fff;
+  --sp-send: #000;
+  --sp-on-send: #fff;
+  --sp-outline: #76756f;
+  --sp-menu: #fff;
+  --sp-card-pill: #fff;
+  --sp-head: #000;
+  --sp-lime: #ddf94e;
+  --sp-lime-ink: #1e361f;
+  --sp-forest: #1e361f;
+  --sp-glow-a: rgb(162 227 255 / 0.6);
+  --sp-glow-b: rgb(190 255 189 / 0.55);
+  --sp-glow-c: rgb(255 160 255 / 0.32);
+  --sp-rainbow: linear-gradient(90deg, #a2e3ff, #ffa0ff 28%, #beffbd 52%, #ddf94e 76%, #ffff3c);
+  --sp-rainbow-opacity: 0.8;
+  --sp-soft: 0 6px 18px rgb(0 0 0 / 0.06);
+  --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.08);
+  /* Everything 20% larger (user, 7 Dec 2026, "now lets make everything 20%
+     larger"): the product draws the widget at zoom 0.95 above 671px and 1
+     below; here 1.14 (0.95 x 1.2) and 1.2, so every size, gap and corner
+     grows alike. A viewport unit shrinks with the zoom: this is a full
+     window inside it. */
+  zoom: 1.14;
+  --sp-vh: calc(100dvh / 1.14);
+  --sp-rail: 72px;
+  --sp-drawer: 288px;
+  --sp-top: 64px;
+  --sp-column: 760px;
+  --sp-hero: 1200px;
+  /* The statement's size, and where its line ends below the head's top
+     edge (8px padding, the 19px caption and its 32px gap, then the line). */
+  --sp-head-size: clamp(40px, 6vw, 96px);
+  --sp-head-end: calc(59px + 1.1 * var(--sp-head-size));
+  --sp-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sp-icon-add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 15V7h-2v8H7v2h8v8h2v-8h8v-2z'/%3E%3C/svg%3E");
+  --sp-icon-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 30H4V2h24l-5.8 9L28 20H6Zm0-12h18.33l-4.5-7 4.5-7H6Z'/%3E%3C/svg%3E");
+
+  /* The palette the user pointed to (7 Dec 2026, "use colors from this
+     web"): white paper, the greys #e3e3e3 and #c9cac9, the warm grey
+     #76756f for quiet words, black ink, lines and pills, and its flat
+     accents with black words: sky #a2e3ff, cyan #b8fbff, mint #beffbd,
+     yellow #ffff3c, lime #ddf94e and red #fc3930. The names below are
+     the roles of the first pass (lavender panel, aqua drawers, teal words,
+     blue line); the values are the new palette's. */
+  --sp-cyan: #b8fbff;
+  --sp-mint: #beffbd;
+  /* The technical version's and the AI fix's cards, light green (user, 7
+     Dec 2026, "make forms light green"); a deep green in the dark. */
+  --sp-card-green: #beffbd;
+  --sp-yellow: #ffff3c;
+  --sp-red: #fc3930;
+  --sp-lav: #e3e3e3;
+  --sp-ring: #000;
+  --sp-row: #fff;
+  --sp-sky: #a2e3ff;
+  --sp-sky-ink: #000;
+  --sp-aqua: #e3e3e3;
+  --sp-aqua-2: #b8fbff;
+  --sp-panel: #e3e3e3;
+  --sp-teal: #000;
+  --sp-line: #000;
+  /* The open drawer's outline, yellow (user, 7 Dec 2026, "make outline
+     blue", then "actually yellow"), 2px so it shows on white. */
+  --sp-drawer-line: #ffcc00;
+  --sp-box: #fff;
+  --sp-box-edge: #c9cac9;
+  --sp-badge: #000;
+  --sp-on-badge: #fff;
+  --sp-badge-2: #fc3930;
+  --sp-on-badge-2: #000;
+  --sp-pill-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+  --sp-field: #ffffd6;
+  --sp-field-edge: #000;
+  --sp-field-label: #76756f;
+
+  /* The product's own tokens, set to the same palette so the report's
+     blocks sit on the same paper. */
+  --ink: var(--sp-ink);
+  --paper: #fff;
+  --focus: var(--sp-primary);
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz {
+    --sp-vh: calc(100dvh / 1.2);
+    zoom: 1.2;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) {
+    --sp-ink: #fff;
+    --sp-ink-2: #b5b4ad;
+    --sp-surface: #1c1c1e;
+    --sp-edge: rgb(255 255 255 / 0.08);
+    --sp-bubble: #2c2c2e;
+    --sp-hover: #2c2c2e;
+    --sp-current: #ddf94e;
+    --sp-current-ink: #000;
+    --sp-primary: #fff;
+    --sp-on-primary: #000;
+    --sp-send: #fff;
+    --sp-on-send: #000;
+    --sp-outline: #a8a79f;
+    --sp-menu: #2c2c2e;
+    --sp-card-pill: #000;
+    --sp-head: #fff;
+    --sp-glow-a: rgb(162 227 255 / 0.22);
+    --sp-glow-b: rgb(190 255 189 / 0.18);
+    --sp-glow-c: rgb(255 160 255 / 0.14);
+    --sp-rainbow-opacity: 0.35;
+    --sp-soft: 0 6px 18px rgb(0 0 0 / 0.4);
+    --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.5);
+    --sp-lav: #1c1c1e;
+    --sp-ring: #fff;
+    --sp-row: #2c2c2e;
+    --sp-sky: #a2e3ff;
+    --sp-sky-ink: #000;
+    --sp-aqua: #1c1c1e;
+    --sp-aqua-2: #2c2c2e;
+    --sp-panel: #1c1c1e;
+    --sp-teal: #fff;
+    --sp-line: #fff;
+    --sp-drawer-line: #ffd60a;
+    --sp-card-green: #1e3320;
+    --sp-box: #1c1c1e;
+    --sp-box-edge: #4a4a4a;
+    --sp-badge: #fff;
+    --sp-on-badge: #000;
+    --sp-badge-2: #fc3930;
+    --sp-on-badge-2: #000;
+    --sp-pill-shadow: 0 6px 16px rgb(0 0 0 / 0.5);
+    --sp-field: #26261a;
+    --sp-field-edge: #fff;
+    --sp-field-label: #b5b4ad;
+    --paper: #000;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] {
+  --sp-ink: #fff;
+  --sp-ink-2: #b5b4ad;
+  --sp-surface: #1c1c1e;
+  --sp-edge: rgb(255 255 255 / 0.08);
+  --sp-bubble: #2c2c2e;
+  --sp-hover: #2c2c2e;
+  --sp-current: #ddf94e;
+  --sp-current-ink: #000;
+  --sp-primary: #fff;
+  --sp-on-primary: #000;
+  --sp-send: #fff;
+  --sp-on-send: #000;
+  --sp-outline: #a8a79f;
+  --sp-menu: #2c2c2e;
+  --sp-card-pill: #000;
+  --sp-head: #fff;
+  --sp-glow-a: rgb(162 227 255 / 0.22);
+  --sp-glow-b: rgb(190 255 189 / 0.18);
+  --sp-glow-c: rgb(255 160 255 / 0.14);
+  --sp-rainbow-opacity: 0.35;
+  --sp-soft: 0 6px 18px rgb(0 0 0 / 0.4);
+  --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.5);
+  --sp-lav: #1c1c1e;
+  --sp-ring: #fff;
+  --sp-row: #2c2c2e;
+  --sp-sky: #a2e3ff;
+  --sp-sky-ink: #000;
+  --sp-aqua: #1c1c1e;
+  --sp-aqua-2: #2c2c2e;
+  --sp-panel: #1c1c1e;
+  --sp-teal: #fff;
+  --sp-line: #fff;
+  --sp-drawer-line: #ffd60a;
+  --sp-card-green: #1e3320;
+  --sp-box: #1c1c1e;
+  --sp-box-edge: #4a4a4a;
+  --sp-badge: #fff;
+  --sp-on-badge: #000;
+  --sp-badge-2: #fc3930;
+  --sp-on-badge-2: #000;
+  --sp-pill-shadow: 0 6px 16px rgb(0 0 0 / 0.5);
+  --sp-field: #26261a;
+  --sp-field-edge: #fff;
+  --sp-field-label: #b5b4ad;
+  --paper: #000;
+}
+
+/* ---------- The frame: edge to edge, nothing round it ---------- */
+
+.a11y-widget-biz:has(.a11y-chat-layout) {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  background: var(--paper);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz:has(.a11y-chat-layout) :is(.a11y-widget-inner, .a11y-shell-main, .a11y-shell-content) {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.a11y-widget-biz .a11y-chat-layout {
+  display: grid;
+  grid-template-columns: var(--sp-rail) minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  min-height: var(--sp-vh);
+  margin: 0;
+  padding: 0;
+  transition: grid-template-columns 0.25s var(--sp-ease);
+}
+.a11y-widget-biz .a11y-chat-layout:has(> .a11y-chats[data-open]) {
+  grid-template-columns: var(--sp-drawer) minmax(0, 1fr);
+}
+
+/* One look for every round control the shell draws. */
+.a11y-widget-biz :is(
+  .a11y-chats-toggle,
+  .a11y-chats-new,
+  .a11y-chats-item,
+  .a11y-chats-delete,
+  .a11y-lang-toggle,
+  .a11y-lang-option,
+  .a11y-chat-chip,
+  .a11y-chat-box .a11y-btn,
+  .a11y-prompt-more .a11y-btn,
+  .a11y-chat-actions .a11y-btn,
+  .a11y-chat-confirm .a11y-btn
+) {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sp-ink);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.a11y-widget-biz :is(
+  .a11y-chats-toggle,
+  .a11y-chats-new,
+  .a11y-chats-item,
+  .a11y-chats-delete,
+  .a11y-lang-toggle,
+  .a11y-lang-option,
+  .a11y-chat-chip,
+  .a11y-chat-box .a11y-btn-ghost,
+  .a11y-prompt-more .a11y-btn,
+  .a11y-chat-actions .a11y-btn,
+  .a11y-chat-confirm .a11y-btn
+):is(:hover, [aria-expanded="true"]):not(:disabled) {
+  background: var(--sp-hover);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz :is(
+  .a11y-chats-toggle,
+  .a11y-chats-new,
+  .a11y-chats-item,
+  .a11y-chats-delete,
+  .a11y-lang-toggle,
+  .a11y-lang-option,
+  .a11y-chat-chip,
+  .a11y-chat-box .a11y-btn,
+  .a11y-prompt-more .a11y-btn,
+  .a11y-chat-actions .a11y-btn,
+  .a11y-chat-confirm .a11y-btn,
+  .a11y-prompt-q,
+  .a11y-prompt-wcag
+):focus-visible {
+  outline: 2px solid var(--sp-primary);
+  outline-offset: 2px;
+}
+.a11y-widget-biz :is(.a11y-chats-toggle, .a11y-chats-new, .a11y-chats-item, .a11y-chats-delete)::before,
+.a11y-widget-biz :is(.a11y-chats-toggle, .a11y-chats-new, .a11y-chats-item)::after {
+  content: none;
+}
+
+/* ---------- The rail ---------- */
+
+.a11y-widget-biz .a11y-chats {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  height: var(--sp-vh);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  background: var(--sp-surface);
+  overflow: hidden;
+}
+
+/* The menu button: the icon only; the word "Conversations" stays its name,
+   pushed past the button's edge. */
+.a11y-widget-biz .a11y-chats > .a11y-chats-toggle {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 48px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.a11y-widget-biz .a11y-chats > .a11y-chats-toggle > .a11y-icon {
+  display: block;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+}
+
+/* New chat and Report a barrier: a round icon in the rail, the icon and the
+   words in the drawer. The words are clipped by the rail's width, so they
+   come into view as the drawer opens. */
+.a11y-widget-biz .a11y-chats-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin: 12px -12px 0;
+  padding: 0 12px;
+  border: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.a11y-widget-biz .a11y-chats-body > * {
+  flex: none;
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-new {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 48px;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 16px 0 52px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: start;
+  font-size: var(--fs-16);
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-new::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--sp-icon-add) center / contain no-repeat;
+  mask: var(--sp-icon-add) center / contain no-repeat;
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-new.a11y-chats-barrier::before {
+  -webkit-mask-image: var(--sp-icon-flag);
+  mask-image: var(--sp-icon-flag);
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-new:not(.a11y-chats-barrier) {
+  background: var(--sp-hover);
+}
+/* Border-box cannot shrink below its padding, so the rail's buttons drop
+   the end padding to be 48px round. */
+.a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-new {
+  width: 48px;
+  padding: 0 0 0 48px;
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-new:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+/* The recent conversations, in the drawer only. */
+.a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-list {
+  display: none;
+}
+.a11y-widget-biz .a11y-chats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chats-list::before {
+  content: none;
+}
+.a11y-widget-biz .a11y-chats-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chats-row::before,
+.a11y-widget-biz .a11y-chats-row::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chats-row:hover {
+  background: var(--sp-hover);
+}
+.a11y-widget-biz .a11y-chats-row[data-current] {
+  background: var(--sp-current);
+}
+.a11y-widget-biz .a11y-chats-row[data-current] :is(.a11y-chats-item, .a11y-chats-delete) {
+  color: var(--sp-current-ink);
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-item {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px 0 16px;
+  background: transparent;
+  text-align: start;
+  font-size: var(--fs-16);
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-item:hover {
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chats-title {
+  display: block;
+  color: inherit;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* aria-current already says which is open; the row's fill shows it. */
+.a11y-widget-biz .a11y-chats-open {
+  display: none;
+}
+/* Delete shows on the row under the pointer, the open row, and whenever
+   the keyboard is in the row. */
+.a11y-widget-biz .a11y-chats .a11y-chats-delete {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  margin: 0 2px 0 0;
+  padding: 0;
+  opacity: 0;
+}
+.a11y-widget-biz .a11y-chats-row:is(:hover, :focus-within, [data-current]) .a11y-chats-delete {
+  opacity: 1;
+}
+.a11y-widget-biz .a11y-chats .a11y-chats-delete:hover:not(:disabled) {
+  background: var(--sp-surface);
+}
+
+/* The report's sections as a drawer exist for a phone only, as in the
+   product; at the desk they sit under the box. */
+.a11y-widget-biz .a11y-chats-sections {
+  display: none;
+}
+
+/* ---------- The language, a pill at the top of the page ---------- */
+
+.a11y-widget-biz .a11y-chats > .a11y-chats-foot {
+  position: fixed;
+  top: 12px;
+  left: calc(var(--sp-rail) + 16px);
+  z-index: 6;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transition: left 0.25s var(--sp-ease);
+}
+.a11y-widget-biz .a11y-chats[data-open] > .a11y-chats-foot {
+  left: calc(var(--sp-drawer) + 16px);
+}
+.a11y-widget-biz .a11y-lang-menu {
+  position: relative;
+}
+.a11y-widget-biz .a11y-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 12px 0 16px;
+  white-space: nowrap;
+}
+.a11y-widget-biz .a11y-lang-toggle .a11y-lang-current {
+  color: var(--sp-ink-2);
+}
+.a11y-widget-biz .a11y-lang-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 7;
+  min-width: 200px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sp-menu);
+  box-shadow: var(--sp-shadow);
+}
+.a11y-widget-biz .a11y-lang-list > li {
+  margin: 0;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-lang-list > li::before {
+  content: none;
+}
+.a11y-widget-biz .a11y-lang-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 20px;
+  border-radius: 0;
+  text-align: start;
+}
+.a11y-widget-biz .a11y-lang-option[aria-pressed="true"] {
+  background: var(--sp-current);
+  color: var(--sp-current-ink);
+}
+
+/* ---------- The conversation column ---------- */
+
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: var(--sp-vh);
+  margin: 0;
+  padding: 0 24px;
+  background: var(--paper);
+}
+/* The top bar: a band of paper the thread scrolls under, behind the
+   language pill. */
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: block;
+  flex: none;
+  height: var(--sp-top);
+  margin: 0 -24px;
+  background: var(--paper);
+}
+.a11y-widget-biz .a11y-chat > :is(.a11y-newscan-head, .a11y-prompts, .a11y-chat-thread, .a11y-chat-dock, .a11y-barrier) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--sp-column);
+  margin-inline: auto;
+}
+
+/* ---------- An empty conversation: the scanner's opening ---------- */
+
+/* Set as the site's scanner section: a hairline, the caption "Accessibility
+   scanner", New scan as a thin green statement, a pale glow behind; the
+   opening questions as soft pills; three tilted notes beside the statement
+   (decorative: their words are CSS content with empty alternative text). */
+.a11y-widget-biz .a11y-chat .a11y-newscan-head {
+  position: relative;
+  display: block;
+  margin-block: 0;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head {
+  margin-top: max(16px, 6vh);
+  padding-top: 8px;
+  border-top: 1px solid var(--sp-ink-2);
+}
+.a11y-widget-biz .a11y-newscan-head .a11y-newscan-title {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  font-size: var(--sp-head-size);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::before {
+  content: "Accessibility scanner" / "";
+  display: block;
+  margin: 0 0 32px;
+  color: var(--sp-ink);
+  font-size: var(--fs-16);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::after {
+  content: none;
+}
+
+/* The glow: three soft lights behind the opening. */
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat:has(> .a11y-prompts) {
+  background:
+    radial-gradient(30% 34% at 56% 62%, var(--sp-glow-a), transparent 70%),
+    radial-gradient(24% 30% at 84% 76%, var(--sp-glow-b), transparent 70%),
+    radial-gradient(22% 26% at 76% 34%, var(--sp-glow-c), transparent 70%),
+    var(--paper);
+}
+
+/* The opening questions as white rows in a lavender panel, a ring at the
+   left of each (user, 7 Dec 2026, "design this like this"). The panel sits
+   above the box, as the markup does, so the order on screen is the order Tab
+   takes. The group label is not drawn and not read: each button's name is
+   the words on it. Report a barrier is the sky-blue row. */
+.a11y-widget-biz .a11y-chat > .a11y-prompts {
+  box-sizing: border-box;
+  margin-top: 40px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 28px;
+  background: var(--sp-lav);
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  max-width: none;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--sp-row);
+  color: var(--sp-ink);
+  box-shadow: none;
+  transition: box-shadow 0.15s ease;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:is(:hover, :focus-within) {
+  background: var(--sp-row);
+  color: var(--sp-ink);
+  box-shadow: inset 0 0 0 2px var(--sp-ring);
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt.a11y-prompt-barrier {
+  background: var(--sp-yellow);
+  color: #000;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt::before,
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-q {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 20px 10px 14px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* The ring: drawn, not read. */
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-q::before {
+  content: "";
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--sp-ring);
+  border-radius: 50%;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-barrier .a11y-prompt-q::before {
+  border-color: currentColor;
+  opacity: 0.4;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-q::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-q:disabled {
+  cursor: default;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-label {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-ask {
+  display: block;
+  flex: 1 1 auto;
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: start;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-ask::before,
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-ask::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-go,
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt > .a11y-prompt-wcag {
+  display: none;
+}
+/* Other questions: a quiet pill at the foot of the panel. */
+.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-more {
+  display: flex;
+  justify-content: flex-start;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-prompt-more .a11y-btn {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-prompt-more .a11y-btn:hover {
+  background: rgb(255 255 255 / 0.5);
+}
+
+/* One column at every width (user, 7 Dec 2026, "dont use any two
+   columns"): the statement, its badges under it, the questions, then the
+   box, the order of the markup and of Tab. */
+
+/* The two notes as tilted badges (user, 7 Dec 2026, "badges can look like
+   this"): the verdict a near-black label, We can help. a large grey pill,
+   under the statement from 672px. Decorative: their words are CSS content
+   with empty alternative text. */
+.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before,
+.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
+  display: none;
+}
+@media (min-width: 672px) {
+  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head {
+    padding-bottom: 136px;
+  }
+  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before,
+  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    box-sizing: border-box;
+    max-width: 60%;
+    border: 1px solid transparent;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.14);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    hyphens: none;
+    pointer-events: none;
+  }
+  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
+    content: "Their verdict depends on how it feels to use." / "";
+    bottom: 20px;
+    left: 2%;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--sp-badge);
+    color: var(--sp-on-badge);
+    font-size: 18px;
+    transform: rotate(-6deg);
+  }
+  .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before {
+    content: "We can help." / "";
+    bottom: 64px;
+    left: 50%;
+    padding: 12px 32px;
+    border-radius: 999px;
+    background: var(--sp-badge-2);
+    color: var(--sp-on-badge-2);
+    font-size: 28px;
+    transform: rotate(-2deg);
+  }
+}
+
+/* ---------- The thread ---------- */
+
+.a11y-widget-biz .a11y-chat > .a11y-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-block: 8px 24px;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-cont {
+  margin-top: -16px;
+}
+
+/* No name over a message: the bubble and the spark say who. The name stays
+   for screen readers. */
+.a11y-widget-biz .a11y-chat-thread .a11y-chat-who {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Your words, in a bubble on the right. */
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-you {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-you::before,
+.a11y-widget-biz .a11y-chat-you .a11y-chat-text::after,
+.a11y-widget-biz .a11y-chat-you .a11y-chat-text::before {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat-you .a11y-chat-text {
+  position: static;
+  box-sizing: border-box;
+  max-width: min(75%, 560px);
+  margin: 0;
+  padding: 12px 20px;
+  border: 1px solid var(--sp-edge);
+  border-radius: 18px 18px 4px 18px;
+  background: var(--sp-bubble);
+  box-shadow: var(--sp-soft);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chat-you .a11y-chat-text > p {
+  margin: 0;
+  color: inherit;
+}
+.a11y-widget-biz .a11y-chat-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat-images img {
+  display: block;
+  max-height: 160px;
+  border-radius: 12px;
+}
+.a11y-widget-biz .a11y-chat-when {
+  align-self: center;
+  margin: 0 0 16px;
+  color: var(--sp-ink-2);
+  font-size: var(--fs-16);
+}
+
+/* The assistant's words, beside a flat yellow circle the colour of the
+   current chat's pill (user, 7 Dec 2026, "make this circle into just yellow
+   circle like that button"; before that a glowing sphere): no gradient, no
+   glow; it only swells a little while it works. */
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you) {
+  padding-left: 48px;
+}
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-cont)::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sp-current);
+  box-shadow: none;
+  clip-path: none;
+  transform: none;
+}
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you)::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:is([aria-busy="true"], .a11y-chat-scan-running)::before {
+  animation: a11y-sp-glow 1.6s ease-in-out infinite alternate;
+}
+@keyframes a11y-sp-glow {
+  to {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:is([aria-busy="true"], .a11y-chat-scan-running)::before {
+    animation: none;
+  }
+}
+.a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you) .a11y-chat-text {
+  margin: 0;
+  padding: 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--sp-ink);
+}
+
+/* The scan's steps, folded once it is done, behind a plain "Details" (user,
+   7 Dec 2026, "fix", on the chip grey with a heavy edge and a green arrow):
+   ink words and arrow in every state, no fill, an underline on hover, one
+   ink line round it on keyboard focus; the steps open flush with it. */
+.a11y-widget-biz .a11y-chat-stepfold {
+  margin: 8px 0 0;
+}
+.a11y-widget-biz .a11y-chat-stepfold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--sp-ink);
+  box-shadow: none;
+  cursor: pointer;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat-stepfold > summary:is(:hover, :focus, :focus-visible),
+.a11y-widget-biz .a11y-chat-stepfold[open] > summary {
+  border: 0;
+  background: none;
+  color: var(--sp-ink);
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat-stepfold > summary :is(.a11y-chat-fold, .a11y-chat-fold *, svg) {
+  color: inherit;
+  fill: currentColor;
+}
+.a11y-widget-biz .a11y-chat-stepfold > summary:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.a11y-widget-biz .a11y-chat-stepfold > summary:focus {
+  outline: none;
+}
+.a11y-widget-biz .a11y-chat-stepfold > summary:focus-visible {
+  outline: 2px solid var(--sp-line);
+  outline-offset: 3px;
+}
+.a11y-widget-biz .a11y-chat-stepfold[open] > :not(summary) {
+  margin-inline-start: 0;
+}
+/* Its arrow (the product draws it as the summary's ::before, grey, set at
+   the line's top): ink, the words' height, centred on them ("fix"). */
+.a11y-widget-biz .a11y-chat-stepfold > summary::before {
+  align-self: center;
+  width: 0.9em;
+  height: 0.9em;
+  margin: 0;
+  background: currentColor;
+}
+.a11y-widget-biz .a11y-chat-thread .a11y-chat-steps {
+  margin: 8px 0 0;
+  padding: 0;
+  border-left: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat-thread .a11y-chat-steps > .a11y-chat-step {
+  margin: 0;
+  padding: 2px 0;
+  color: var(--sp-ink-2);
+}
+.a11y-widget-biz .a11y-chat-thread .a11y-chat-steps > .a11y-chat-step::before {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat-thread .a11y-chat-steps > .a11y-chat-step-now {
+  color: var(--sp-ink);
+}
+
+/* Under a finished reply: Copy and Try again, as quiet round-ended
+   buttons in a row. */
+.a11y-widget-biz .a11y-chat-actions,
+.a11y-widget-biz .a11y-chat-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 0 -12px;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-chat-confirm {
+  margin-left: 0;
+}
+.a11y-widget-biz :is(.a11y-chat-actions, .a11y-chat-confirm) .a11y-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--sp-ink-2);
+}
+.a11y-widget-biz .a11y-chat-confirm .a11y-btn {
+  border: 1px solid var(--sp-outline);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chat-sources {
+  margin: 12px 0 0;
+  color: var(--sp-ink-2);
+}
+
+/* The report's own buttons, inside the thread, round-ended as the rest. */
+.a11y-widget-biz .a11y-chat-thread .a11y-btn {
+  border-radius: 999px;
+}
+
+/* ---------- The box, pinned to the foot of the window ---------- */
+
+.a11y-widget-biz .a11y-chat > .a11y-chat-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin-top: auto;
+  padding: 24px 0 16px;
+  border: 0;
+  background: linear-gradient(to bottom, transparent, var(--paper) 24px);
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-composer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 22px 14px 14px 28px;
+  border: 1px solid var(--sp-box-edge);
+  border-radius: 32px;
+  background: var(--sp-box);
+  color: var(--sp-ink);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.05);
+  transition: box-shadow 0.15s ease;
+}
+/* The rainbow under the box, blurred to a glow. */
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box::before {
+  content: "";
+  position: absolute;
+  inset: 14px 10px -10px;
+  z-index: -1;
+  display: block;
+  border-radius: 32px;
+  background: var(--sp-rainbow);
+  filter: blur(26px);
+  opacity: var(--sp-rainbow-opacity);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box:focus-within {
+  box-shadow: 0 0 0 2px var(--sp-primary);
+}
+/* The label stays on screen, as in the product, as the box's quiet first
+   line. */
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-label {
+  position: static;
+  margin: 0;
+  padding: 0;
+  color: var(--sp-ink-2);
+  font-size: var(--fs-16);
+  font-weight: 200;
+  line-height: 1.45;
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-composer .a11y-chat-box textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1.5em;
+  max-height: 40dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--sp-ink);
+  resize: none;
+  overflow-y: auto;
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-composer .a11y-chat-box textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat-box-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0 -12px;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-chat-box-start {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 14px 0 12px;
+  white-space: nowrap;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost > .a11y-icon {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-chat-box-word {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost[aria-pressed="true"] {
+  background: var(--sp-current);
+  color: var(--sp-current-ink);
+}
+.a11y-widget-biz .a11y-chat-tabhint {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--sp-ink-2);
+}
+.a11y-widget-biz .a11y-chat-tabhint > kbd {
+  padding: 1px 8px;
+  border: 1px solid var(--sp-outline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sp-ink-2);
+  font: inherit;
+}
+
+/* Send: a pill with its word, as the site's: a dashed outline while there
+   is nothing to send, solid ink once there is. */
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: 0 24px;
+  border: 1px solid var(--sp-send);
+  background: var(--sp-send);
+  color: var(--sp-on-send);
+  letter-spacing: 0.025em;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary:hover:not(:disabled) {
+  background: var(--sp-send);
+  color: var(--sp-on-send);
+  box-shadow: var(--sp-soft);
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary:disabled {
+  border: 1px dashed var(--sp-outline);
+  background: transparent;
+  color: var(--sp-ink);
+  opacity: 1;
+  cursor: default;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary .a11y-chat-send-word {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary .a11y-chat-send-icon {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn::before,
+.a11y-widget-biz .a11y-chat-box .a11y-btn::after {
+  content: none;
+}
+
+.a11y-widget-biz .a11y-chat-attached {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat-attached > li {
+  position: relative;
+}
+.a11y-widget-biz .a11y-chat-attached img {
+  display: block;
+  height: 64px;
+  border-radius: 12px;
+}
+.a11y-widget-biz .a11y-chat-attached-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sp-ink);
+  color: var(--paper);
+}
+
+/* The report's sections, as helpers under the box: one line, edge to edge
+   of the conversation (user, 7 Dec 2026, "these helpers can be full bleed
+   in one line"), scrolling sideways. The row keeps room above and below for
+   the chips' shadows, so nothing is cut to a band (user, the same day, "do
+   not cut the background like this"). The conversation is a size container
+   for this; nothing in it is pinned to the window. */
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat {
+  --sp-gutter: 24px;
+  container-type: inline-size;
+}
+.a11y-widget-biz .a11y-chat-suggest {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 8px;
+  width: calc(100cqw + 2 * var(--sp-gutter));
+  margin: 0 calc((100% - 100cqw) / 2 - var(--sp-gutter)) -14px;
+  padding: 10px calc((100cqw - 100%) / 2 + var(--sp-gutter)) 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: calc((100cqw - 100%) / 2 + var(--sp-gutter));
+  scrollbar-width: none;
+}
+.a11y-widget-biz .a11y-chat-suggest::-webkit-scrollbar {
+  display: none;
+}
+.a11y-widget-biz :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip {
+  flex: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--sp-edge);
+  border-radius: 18px;
+  background: var(--sp-surface);
+  box-shadow: var(--sp-soft);
+  font-size: var(--fs-16);
+}
+
+/* ---------- The findings as drawers ---------- */
+
+/* Each finding a pale aqua drawer with dark teal words, the severity a
+   tilted sky-blue pill under the title; open, the drawer's head deepens and
+   its body is white inside a blue line (user, 7 Dec 2026, "redesign these
+   drawers including typography"). The title at the left, the severity badge
+   at the right beside the arrow; the details in one column (user, the same
+   day, "no columns unless its this type": a table of rows such as the
+   summary of issues keeps its columns). */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule,
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody {
+  display: block;
+  width: 100%;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > thead {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) {
+  --row-arrow: var(--sp-teal);
+  --row-hover-ground: var(--sp-aqua-2);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0 16px;
+  margin-top: 8px;
+  padding: 22px 72px 18px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sp-aqua);
+  color: var(--sp-teal);
+  transition: background-color 0.15s ease;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: inherit;
+}
+/* The severity at the right, beside the arrow (user, 7 Dec 2026, "fix
+   first badges can go next to arrows"), sitting across the drawer's top
+   edge as a sticker does ("badges can sit at the edge of drawer"). It takes
+   no clicks, so the whole drawer still opens it; the title has the width. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+}
+/* The cell stays put (it also draws the arrow); the badges inside it are
+   placed on the row's top edge. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word {
+  position: absolute;
+  top: 0;
+  right: 60px;
+  z-index: 1;
+  margin: 0;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody {
+  padding-top: 14px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) + tr:not(.a11y-dt-expand-row),
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row + tr {
+  margin-top: 20px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td.a11y-dt-toggle-cell {
+  position: absolute;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td:last-child {
+  position: static;
+}
+/* The arrow alone, navy, open or shut (the circle round it went, user, 7
+   Dec 2026, "circle not needed"). */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td:last-child::after {
+  top: 18px;
+  right: 22px;
+  bottom: auto;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  translate: none;
+  background: var(--sp-teal);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td:last-child::after {
+  top: 23px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover {
+  background: var(--sp-aqua-2);
+}
+/* Hover only colours the drawer (user, 7 Dec 2026, "it doesnt need to
+   expand on hover", "also it cuts the badge"): the product's hover draws the
+   ground out past both sides with a box-shadow and clips the row to its own
+   height, which cut the badge on the top edge. Neither here; keyboard focus
+   is one line round the drawer instead of the same bleed. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):not(:has(.a11y-dt-toggle[aria-expanded="true"])):is(:hover, :has(.a11y-dt-toggle:focus-visible)) {
+  clip-path: none;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):has(.a11y-dt-toggle:focus-visible) {
+  outline: 2px solid var(--sp-line);
+  outline-offset: 2px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover {
+  clip-path: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]) {
+  border-radius: 20px 20px 0 0;
+  background: var(--sp-aqua-2);
+  box-shadow: inset 2px 2px 0 var(--sp-drawer-line), inset -2px 0 0 var(--sp-drawer-line);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row {
+  display: block;
+  margin: 0;
+  padding: 8px 20px 20px;
+  border: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--sp-row);
+  color: var(--sp-ink);
+  box-shadow: inset 2px -2px 0 var(--sp-drawer-line), inset -2px 0 0 var(--sp-drawer-line);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row > td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* The details one under another. */
+.a11y-widget-biz .a11y-chat .a11y-fd {
+  display: block;
+}
+.a11y-widget-biz .a11y-chat .a11y-fd::before {
+  display: none;
+}
+/* A plain block, the parts spaced by margins: as a flex column it measured
+   a part with wrapping code taller than its content, leaving a gap under
+   the AI fix. */
+.a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col {
+  display: block;
+}
+.a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col > * + * {
+  margin-top: 12px;
+}
+.a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col > * {
+  flex-basis: auto;
+  width: auto;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-title {
+  color: var(--sp-teal);
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: var(--sp-lead);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-facts {
+  gap: 4px 12px;
+  color: var(--sp-teal);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-fact-tag {
+  padding: 2px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-mint);
+  color: #000;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word {
+  display: block;
+  color: var(--sp-teal);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > .a11y-finding-sev-method {
+  color: var(--sp-teal);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-label {
+  display: inline-block;
+  margin: 0;
+  padding: 7px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-sky);
+  color: var(--sp-sky-ink);
+  font-size: 17px;
+  line-height: 1.2;
+  box-shadow: var(--sp-pill-shadow);
+  transform: rotate(var(--sp-tilt, -4deg)) translate(var(--sp-nudge-x, 0px), var(--sp-nudge-y, 0px));
+}
+/* The badges are not set the same on every drawer (user, 7 Dec 2026, "does
+   not need to be arranged the same on each drawer"): each tilts its own way
+   and sits a little higher, lower or further from the arrow, as stickers
+   do, and each of three groups of findings starts the pattern at another
+   place. Only the drawing moves; the arrows stay put. The row sets the
+   tilt and the nudge; the pills before the sticker ("Keyboard test", the
+   kind of fix) move sideways with it, so a nudge never lays the sticker
+   over them. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
+  transform: translateX(var(--sp-nudge-x, 0px));
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+1 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: -5deg; --sp-nudge-x: 0px; --sp-nudge-y: 0px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+2 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: 4deg; --sp-nudge-x: -28px; --sp-nudge-y: 6px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+3 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: -2deg; --sp-nudge-x: -8px; --sp-nudge-y: -4px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: 7deg; --sp-nudge-x: -16px; --sp-nudge-y: 2px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n+2) .a11y-datatable-schedule > tbody > tr:nth-child(4n+1 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: -2deg; --sp-nudge-x: -8px; --sp-nudge-y: -4px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n+2) .a11y-datatable-schedule > tbody > tr:nth-child(4n+2 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: 7deg; --sp-nudge-x: -16px; --sp-nudge-y: 2px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n+2) .a11y-datatable-schedule > tbody > tr:nth-child(4n+3 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: -5deg; --sp-nudge-x: 0px; --sp-nudge-y: 0px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n+2) .a11y-datatable-schedule > tbody > tr:nth-child(4n of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: 4deg; --sp-nudge-x: -28px; --sp-nudge-y: 6px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n) .a11y-datatable-schedule > tbody > tr:nth-child(4n+1 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: 7deg; --sp-nudge-x: -16px; --sp-nudge-y: 2px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n) .a11y-datatable-schedule > tbody > tr:nth-child(4n+2 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: -5deg; --sp-nudge-x: 0px; --sp-nudge-y: 0px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n) .a11y-datatable-schedule > tbody > tr:nth-child(4n+3 of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: 4deg; --sp-nudge-x: -28px; --sp-nudge-y: 6px;
+}
+.a11y-widget-biz .a11y-chat .a11y-principle-group:nth-child(3n) .a11y-datatable-schedule > tbody > tr:nth-child(4n of :not(.a11y-dt-expand-row)) .a11y-finding-sev-word {
+  --sp-tilt: -2deg; --sp-nudge-x: -8px; --sp-nudge-y: -4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-label {
+    transition: none;
+  }
+}
+/* Fix first stands out: the near-black badge. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-critical > .a11y-finding-sev-label {
+  background: var(--sp-badge);
+  color: var(--sp-on-badge);
+}
+
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-title {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+/* On a phone the badge keeps to the top edge, nearer the arrow. */
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 56px 14px 16px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word {
+    right: 40px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word > .a11y-finding-sev-label {
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word > .a11y-finding-sev-fix {
+    padding: 4px 7px 4px 11px;
+    font-size: 13px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td:last-child::after {
+    right: 18px;
+  }
+}
+
+/* ---------- Fields ---------- */
+
+/* A field is one soft yellow box with its label small inside it, at the top
+   (user, 7 Dec 2026, "make forms look like this"). The edge is a darker gold
+   than the picture's, so the box shows at 3:1 against the page. */
+.a11y-widget-biz :is(.a11y-input, .a11y-textarea, .a11y-select2) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-width: 480px;
+}
+.a11y-widget-biz :is(.a11y-input, .a11y-textarea, .a11y-select2) > * {
+  grid-column: 1;
+}
+.a11y-widget-biz .a11y-select2 .a11y-select2-field {
+  width: 100%;
+}
+/* Settings and form rows: the label over its control, not beside it. */
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-settings-row, .a11y-form-row) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.a11y-widget-biz .a11y-chat-layout :is(.a11y-settings-row, .a11y-form-row) > * {
+  grid-column: 1;
+}
+.a11y-widget-biz :is(.a11y-input-label, .a11y-textarea-label, .a11y-select2-label) {
+  position: absolute;
+  top: 11px;
+  inset-inline: 17px 17px;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--sp-field-label);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-input .a11y-input-shell,
+.a11y-widget-biz .a11y-textarea > textarea,
+.a11y-widget-biz .a11y-select2 .a11y-select2-field {
+  box-sizing: border-box;
+  min-height: 64px;
+  margin: 0;
+  padding: 31px 16px 10px;
+  border: 1px solid var(--sp-field-edge);
+  border-radius: 16px;
+  background: var(--sp-field);
+  color: var(--sp-ink);
+  font-size: 20px;
+  line-height: 1.25;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-input .a11y-input-shell > input {
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1.25;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-input .a11y-input-shell:focus-within,
+.a11y-widget-biz .a11y-textarea > textarea:focus,
+.a11y-widget-biz .a11y-select2 .a11y-select2-field:focus {
+  border-color: var(--sp-line);
+  outline: 2px solid var(--sp-line);
+  outline-offset: 2px;
+}
+.a11y-widget-biz .a11y-input .a11y-input-shell > input:focus {
+  outline: none;
+}
+.a11y-widget-biz .a11y-input .a11y-input-invalid {
+  border-color: var(--sev-critical, #b3261e);
+}
+
+/* ---------- Type ---------- */
+
+/* One sans, regular, black, large and tight, set as running text (user, 7
+   Dec 2026, "make typography look like this", then "keep redesigning
+   typography", on a page of plain paragraphs): three sizes only, 20px on
+   26px for every word you read, 28px for a section's title, 16px for small
+   labels and code; parts of a text one blank line apart; no grey text, no
+   rules between parts; links with a 1px underline. The serif goes from the
+   buttons and headings here. */
+.a11y-widget-biz .a11y-chat-layout {
+  --sp-text: 20px;
+  --sp-lead: 1.3;
+  --sp-gap: calc(var(--sp-text) * var(--sp-lead));
+  --sp-title: 28px;
+  --sp-small: 16px;
+  --drawer-prompt: var(--sp-ink);
+  --prompt-line: var(--sp-ink);
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-layout {
+    --sp-text: 18px;
+    --sp-title: 24px;
+  }
+}
+.a11y-widget-biz .a11y-chat-layout :is(button, .a11y-btn, input, textarea, select, h1, h2, h3, h4, h5, h6, p, li, td, th, a, span, label, strong, code, .a11y-chat-chip) {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-synthesis: none;
+}
+.a11y-widget-biz .a11y-chat-layout :is(code, pre) {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat-thread {
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: var(--sp-lead);
+  letter-spacing: -0.005em;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat-thread :is(p, li, strong, b) {
+  font-weight: 400;
+}
+.a11y-widget-biz .a11y-chat-layout a:not(.a11y-btn) {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+/* A section's title: the one size up. */
+.a11y-widget-biz .a11y-chat-thread .a11y-section-title {
+  margin: 0 0 var(--sp-gap);
+  color: var(--sp-ink);
+  font-size: var(--sp-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.a11y-widget-biz .a11y-chat .a11y-pg-head :is(h2, h3, h4, p) {
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: var(--sp-lead);
+}
+
+/* An open drawer's text: one run of paragraphs. Each part's label is its
+   first line, in the same size and colour as its words; parts one blank
+   line apart; the lead sentence no bigger than the rest. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd {
+  display: block;
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: var(--sp-lead);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col + .a11y-fd-col {
+  margin-top: var(--sp-gap);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: var(--sp-lead);
+  letter-spacing: -0.005em;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * + * {
+  margin-top: var(--sp-gap);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * :where(strong, .a11y-fd-title, .a11y-fd-body, p, ul, ol, li, span) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--sp-ink);
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * > :is(strong, .a11y-fd-title),
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * > p > :is(strong, .a11y-fd-title) {
+  display: block;
+}
+/* The suggested alt text is words to paste, set as the text is. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-affected .a11y-alt-suggestion .a11y-alt-suggestion-value code {
+  font-family: inherit;
+  font-size: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * :is(strong, .a11y-fd-title)::before,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * :is(strong, .a11y-fd-title)::after,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > *::before,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > *::after {
+  content: none;
+}
+/* Lists keep a hanging dash, so their items still read as a list. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * :is(ul, ol) {
+  padding-left: 1em;
+  list-style: "– ";
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * li {
+  display: list-item;
+  list-style: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * li::marker {
+  color: var(--sp-ink);
+}
+/* The technical version and Learn more continue the run. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-details {
+  margin-top: var(--sp-gap);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-title {
+  padding: 0;
+  border: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: var(--sp-lead);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-field-label, .a11y-tech-field-value, .a11y-tech-field-value code) {
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  line-height: 1.35;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn {
+  margin-top: var(--sp-gap);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: var(--sp-lead);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more svg {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.2em;
+  vertical-align: -0.05em;
+}
+
+/* The affected elements read at the text's size; code a little smaller, in
+   a monospace face; Copy stays a small button. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-affected :where(p, span, strong, div, li, em) {
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: var(--sp-lead);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-affected, .a11y-fd-col, .a11y-tech-details) code,
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85em;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value {
+  font-size: var(--sp-small);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-affected, .a11y-tech-details) .a11y-btn {
+  font-size: var(--sp-small);
+}
+
+/* The thread on the same three sizes: the product's body and lead sizes
+   both become the text size (no bigger lead), its small size stays 16px for
+   labels such as Copy and the time; every word in the sans but code; the
+   scan's steps in ink, not grey. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat-thread {
+  --fs-22: var(--sp-text);
+  --fs-26: var(--sp-text);
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat-thread * {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat-thread :is(code, pre, kbd, samp) {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat-thread :is(.a11y-chat-step, .a11y-chat-step-result) {
+  color: var(--sp-ink);
+}
+
+/* The score's notes and the report's email panel one under another, set as
+   the rest of the text. */
+.a11y-widget-biz .a11y-chat-thread :is(.a11y-sum-plains, .a11y-ra-panel) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-gap);
+}
+.a11y-widget-biz .a11y-chat-thread :is(.a11y-sum-plains, .a11y-ra-panel) > * {
+  grid-column: 1;
+}
+.a11y-widget-biz .a11y-chat-thread :is(.a11y-sum-plain-title, .a11y-sum-plain-text, .a11y-ra-head) {
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: var(--sp-lead);
+}
+
+.a11y-widget-biz .a11y-chat-thread .a11y-sum-plains > * {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.a11y-widget-biz .a11y-chat-thread .a11y-sum-plain-text + .a11y-sum-plain-text {
+  margin-top: var(--sp-gap);
+}
+
+/* No capitals set by style (user, 7 Dec 2026, "dont use all caps"): every
+   label, note title and badge in the words' own case, without the spacing
+   the capitals had. */
+.a11y-widget-biz .a11y-chat-layout *,
+.a11y-widget-biz .a11y-chat-layout *::before,
+.a11y-widget-biz .a11y-chat-layout *::after {
+  text-transform: none;
+  font-variant-caps: normal;
+}
+/* The note's title is its first line, as a drawer part's label: no rule
+   under it (user, 7 Dec 2026, "Yes, remove it"). */
+.a11y-widget-biz .a11y-chat-thread .a11y-note-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: var(--sp-lead);
+  letter-spacing: -0.005em;
+}
+
+/* ---------- The box, as the drawers' controls ---------- */
+
+/* The box (user, 7 Dec 2026, "make the box look like these too"): a white
+   card in a grey frame with a soft shadow. Focus draws one ink line round
+   the frame. */
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background: var(--sp-row);
+  box-shadow: 0 0 0 6px var(--sp-aqua), var(--sp-pill-shadow);
+}
+/* One line for focus, not two (user, 7 Dec 2026, "dont do double line"):
+   the product's own outline inside the box is dropped, the blue line round
+   the frame stays; focus is that blue across the chat. */
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 6px var(--sp-aqua), 0 0 0 8px var(--sp-line), var(--sp-pill-shadow);
+}
+.a11y-widget-biz .a11y-chat-layout {
+  --focus: var(--sp-line);
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-label {
+  color: var(--sp-teal);
+  font-size: var(--sp-small);
+  font-weight: 400;
+}
+.a11y-widget-biz .a11y-chat-box-row {
+  margin: 8px 0 0 -8px;
+}
+.a11y-widget-biz .a11y-chat-box-start {
+  gap: 8px;
+}
+/* The box's buttons are not coloured and not tilted (user, 7 Dec 2026, "do
+   not color these buttons and do not put on angle"): its tools plain words
+   and icons that take the grey on hover; Send a black pill once there is
+   something to send, a quiet outline before. */
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sp-ink);
+  font-size: var(--sp-small);
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost:hover:not(:disabled) {
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-ghost[aria-pressed="true"] {
+  background: var(--sp-ink);
+  color: var(--paper);
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--sp-send);
+  border-radius: 999px;
+  background: var(--sp-send);
+  color: var(--sp-on-send);
+  font-size: 17px;
+  letter-spacing: 0;
+  box-shadow: none;
+  transform: none;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary:hover:not(:disabled) {
+  background: var(--sp-send);
+  color: var(--sp-on-send);
+  box-shadow: var(--sp-soft);
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary:disabled {
+  border: 1px solid var(--sp-box-edge);
+  background: transparent;
+  color: var(--sp-ink-2);
+  box-shadow: none;
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+/* ---------- The technical version ---------- */
+
+/* Each rule and affected element a pale aqua card: its name and a sky-blue
+   Copy pill on one line, the code under them (user, 7 Dec 2026, "design
+   these"). The suggested alt text's Copy is the same pill. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements > li {
+  margin: 0;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 8px 0 0;
+  padding: 10px 10px 14px 18px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: var(--sp-card-green);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements .a11y-tech-field {
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-head {
+  display: contents;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-label {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--sp-teal);
+  font-size: var(--sp-small);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--sp-teal);
+  overflow-wrap: anywhere;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value code {
+  color: inherit;
+  font-size: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-title {
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy) {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-sky);
+  color: var(--sp-sky-ink);
+  font-size: var(--sp-small);
+  box-shadow: 0 3px 8px rgb(61 140 200 / 0.18);
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled) {
+  background: var(--sp-sky);
+  color: var(--sp-sky-ink);
+  box-shadow: inset 0 0 0 1px var(--sp-sky-ink);
+}
+
+/* The facts below the drawer's head, at the top of its white body (user, 7
+   Dec 2026, "this can go below box"): the head keeps only the title, the
+   badge and the arrow; the body's own facts line (the same criterion, level,
+   fix and places, hidden by the product) is shown in its place, the
+   criterion a sky-blue tag. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-facts {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 4px 0 var(--sp-gap);
+  padding: 0;
+  border: 0;
+  color: var(--sp-teal);
+  font-size: var(--sp-small);
+  line-height: 1.35;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-cal > * {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-cal > .a11y-fd-cal-key {
+  padding: 2px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sp-mint);
+  color: #000;
+}
+
+/* The report's email field is a field like the others: the yellow box with
+   its label inside at the top. */
+.a11y-widget-biz .a11y-chat .a11y-ra-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 480px;
+}
+.a11y-widget-biz .a11y-chat .a11y-ra-field > .a11y-ra-field-label {
+  position: absolute;
+  top: 11px;
+  inset-inline: 17px 17px;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--sp-field-label);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-ra-field > .a11y-ra-email-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 31px 16px 10px;
+  border: 1px solid var(--sp-field-edge);
+  border-radius: 16px;
+  background: var(--sp-field);
+  color: var(--sp-ink);
+  font-size: 20px;
+  line-height: 1.25;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-ra-field > .a11y-ra-email-input::placeholder {
+  color: var(--sp-field-label);
+  opacity: 1;
+}
+.a11y-widget-biz .a11y-chat .a11y-ra-field > .a11y-ra-email-input:focus {
+  border-color: var(--sp-line);
+  outline: 2px solid var(--sp-line);
+  outline-offset: 2px;
+}
+
+/* The kind of fix as a badge too (user, 7 Dec 2026, "turn into badge
+   too"): a white pill with teal words beside the severity, not tilted. Its
+   words end in a comma for the reading order ("Content fix, Fix
+   eventually"); the pill's own colour covers the comma on screen, so a
+   screen reader still pauses there. "Keyboard test" is the same pill, with
+   no comma (user, 7 Dec 2026, "whats up with keyboard test": as loose words
+   on the row's top edge it ran under the tilted severity sticker and was
+   cut; then "delete comma"). */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
+  position: relative;
+  display: inline-block;
+  margin: 0 6px 0 0;
+  padding: 5px 8px 5px 14px;
+  border: 1px solid var(--sp-teal);
+  border-radius: 999px;
+  background: var(--sp-row);
+  color: var(--sp-teal);
+  font-size: 15px;
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-method-comma {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > .a11y-finding-sev-fix::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  right: 7px;
+  display: block;
+  width: 0.3em;
+  background: var(--sp-row);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > .a11y-finding-sev-label {
+  vertical-align: middle;
+}
+
+/* The score set as a type specimen (user, 7 Dec 2026, "design it like
+   this", on a type specimen page with "Your score 60/100" in one large
+   regular line across the page): "Your score 62/100" in Jokker Regular,
+   ink, on one line across the column's width, left-aligned, with room above
+   and below, and a thin line after it as a text cursor (decoration; it
+   blinks five times, then stays, see below). It replaces the red compressed line and, before it, the
+   halftone picture. The poster keeps its one spoken label (role="img");
+   /100 and the cursor are drawn inside it. The product sets the poster's
+   width, the head's place and both type sizes in inline styles: min-width
+   outruns the inline max-width, the head is display: contents so its
+   inline place does nothing, and the two sizes take !important, the only
+   way past an inline style. Sizes follow the column's width (cqi). */
+/* One column at every width (user, 7 Dec 2026, "dont do in two columns",
+   then "make the rest one column too"). From 1440px the shared layout sets
+   the chat's blocks in a 3/9 grid (the heading or the score on the left,
+   the rest on the right, the score's wrapper dissolved into the grid); from
+   1056px to 1439px it already sets them one under another. That narrower
+   treatment holds here at every width from 1056px: the score, its note, the
+   issues and the rest under each other, and each section's heading above
+   its content. Below 1056px the shared layout is one column already. */
+@media (min-width: 1056px) {
+  .a11y-widget-biz .a11y-chat .a11y-chat-blockbody :is(.a11y-sum-specimen, .a11y-sum-specimen > .a11y-sum-run, .a11y-section, .a11y-settings) {
+    display: block;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-chat-blockbody .a11y-sum-specimen > * + * {
+    margin-top: var(--cds-spacing-07);
+  }
+  .a11y-widget-biz .a11y-chat .a11y-chat-blockbody .a11y-section > :first-child {
+    margin-bottom: var(--cds-spacing-05);
+  }
+  .a11y-widget-biz .a11y-chat .a11y-chat-blockbody .a11y-settings > .a11y-settings-row {
+    grid-column: auto;
+  }
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster {
+  position: static;
+  display: block;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0 0 var(--sp-gap);
+  padding: 9cqi 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sp-ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: visible;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-art {
+  display: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-head {
+  display: contents;
+  animation: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num) {
+  position: static;
+  display: inline;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--sp-ink);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 10.4cqi !important;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  transform: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-title {
+  margin-right: 0.26em;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
+  content: "/100" / "";
+  display: inline-block;
+  padding-right: 0.06em;
+  border-right: 1px solid var(--sp-ink);
+  color: var(--sp-ink);
+  font-size: 10.4cqi;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  vertical-align: baseline;
+}
+/* The cursor blinks (user, 7 Dec 2026, "make the cursor line blink"), five
+   times over five seconds and then stays on: blinking that starts by itself
+   and runs past five seconds needs a way to stop it (WCAG 2.2.2). None
+   under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
+    animation: a11y-sp-cursor 1s step-end 5;
+  }
+}
+@keyframes a11y-sp-cursor {
+  50% { border-right-color: transparent; }
+}
+
+/* The AI fix in an open drawer spaced as the rest of the text (user, 7 Dec
+   2026, "make proper vertical spacing"): its label and the warning under it
+   are one part, the note the next, the two markup cards the next, each a
+   blank line apart; the cards 12px apart, Copy 12px under them; inside a
+   card the key 8px over its code. */
+.a11y-widget-biz .a11y-chat .a11y-code-fix {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-gap);
+  margin: var(--sp-gap) 0 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix > * {
+  margin: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-code-fix-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-code-fix-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix-col {
+  background: var(--sp-card-green);
+  color: var(--sp-teal);
+  gap: 8px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix-col > * {
+  margin: 0;
+  color: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn {
+  align-self: flex-start;
+  margin-top: calc(12px - var(--sp-gap));
+}
+
+/* Every title in the serif (user, 7 Dec 2026, "make all titles serif"):
+   New scan, a section's title, every heading in the conversation, the
+   drawers' finding titles and the score's pill. Running text, labels and
+   the caption over New scan stay in the sans. */
+.a11y-widget-biz .a11y-chat-layout :is(h1, h2, h3, h4, h5, h6, .a11y-section-title, .a11y-newscan-title, .a11y-finding-title, .a11y-sum-poster-title, .a11y-sum-plain-title, .a11y-note-title, .a11y-ra-head) {
+  font-family: "Serrif", Georgia, serif;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-newscan-head .a11y-newscan-title::before {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+}
+/* Not the groups' titles over the drawers ("these titles do not need to go
+   serif", on "Can people use it?"). */
+.a11y-widget-biz .a11y-chat-layout .a11y-principle-group .a11y-principle-title {
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+}
+
+/* The drawers flush with the title over them, not indented ("do not
+   indent", "do not indent drawer"): in the groups and in the design notes. */
+.a11y-widget-biz .a11y-chat .a11y-findings-table {
+  padding-inline: 0;
+}
+
+/* ---------- A phone: a top bar, and the drawer over the page ---------- */
+
+@media (max-width: 760px) {
+  .a11y-widget-biz .a11y-chat-layout,
+  .a11y-widget-biz .a11y-chat-layout:has(> .a11y-chats[data-open]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a11y-widget-biz .a11y-chats {
+    height: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    background: var(--paper);
+    overflow: visible;
+  }
+  .a11y-widget-biz .a11y-chats[data-open] {
+    overflow: visible;
+  }
+  .a11y-widget-biz .a11y-chats > .a11y-chats-foot,
+  .a11y-widget-biz .a11y-chats[data-open] > .a11y-chats-foot {
+    position: static;
+    order: 2;
+    margin-left: auto;
+  }
+  /* With everything 20% larger the bar is narrow: the word Language is
+     hidden on screen and still read, so the button's name stays
+     "Language, English"; the icon and the current language show. */
+  .a11y-widget-biz .a11y-chats-foot .a11y-lang-toggle {
+    white-space: nowrap;
+  }
+  .a11y-widget-biz .a11y-chats-foot .a11y-lang-toggle > .a11y-lang-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .a11y-widget-biz .a11y-chats-sections {
+    display: block;
+    order: 1;
+  }
+  .a11y-widget-biz .a11y-chats-sections-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 0 10px 0 12px;
+    white-space: nowrap;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sp-ink);
+  }
+  .a11y-widget-biz .a11y-chats-sections-body {
+    position: fixed;
+    top: 64px;
+    left: 8px;
+    right: 8px;
+    z-index: 7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--sp-menu);
+    box-shadow: var(--sp-shadow);
+  }
+  .a11y-widget-biz .a11y-chats-sections-body[hidden] {
+    display: none;
+  }
+  .a11y-widget-biz .a11y-chats > .a11y-chats-toggle {
+    order: 0;
+  }
+  .a11y-widget-biz .a11y-chats > .a11y-chats-body {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    z-index: 6;
+    box-sizing: border-box;
+    width: min(var(--sp-drawer), calc(85vw / 1.2));
+    margin: 0;
+    padding: 12px;
+    border-radius: 0 16px 16px 0;
+    background: var(--sp-surface);
+    box-shadow: var(--sp-shadow);
+    overflow-y: auto;
+  }
+  .a11y-widget-biz .a11y-chats:not([data-open]) > .a11y-chats-body {
+    display: none;
+  }
+  .a11y-widget-biz .a11y-chats .a11y-chats-new,
+  .a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-new {
+    width: 100%;
+  }
+  .a11y-widget-biz .a11y-chat-layout > .a11y-chat {
+    min-height: calc(var(--sp-vh) - 64px);
+    padding: 0 16px;
+  }
+  .a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
+    display: none;
+  }
+  .a11y-widget-biz .a11y-chat > .a11y-prompts {
+    margin-top: 32px;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt {
+    min-height: 44px;
+  }
+  .a11y-widget-biz .a11y-chat-suggest {
+    display: none;
+  }
+  .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you) {
+    padding-left: 40px;
+  }
+  .a11y-widget-biz .a11y-chat-you .a11y-chat-text {
+    max-width: 85%;
+  }
+  /* The box's buttons as icons alone, their words kept as their names. */
+  .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost .a11y-chat-box-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-widget-biz .a11y-chat-layout,
+  .a11y-widget-biz .a11y-chats > .a11y-chats-foot {
+    transition: none;
+  }
+}
