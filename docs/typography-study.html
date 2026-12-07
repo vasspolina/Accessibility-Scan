@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hochuli typography study</title>
+<title>Typography study</title>
 <!--
-  Jost Hochuli, Detail in typography (Hyphen Press, 2008), read against the
+  a typography handbook, read against the
   widget on 4 Nov 2026, after the font changed from PP Telegraf to Jokker VF
   (19 Oct 2026). Page and figure numbers are the book's, from the scan used
-  for the first pass (~/Downloads/hochuli-...-64-page.pdf). The font figures
+  for the first pass (a scan of the book). The font figures
   were measured from backend/public/fonts/JokkerVF-TRIAL.woff2 with fontTools:
   advance widths in em, and the GSUB/GPOS feature lists.
   The earlier study, docs/letterspacing-study.html, measured Telegraf; its
@@ -52,15 +52,15 @@ li::before{content:"–";position:absolute;left:-1em}
 </head>
 <body>
 <main>
-<h1>Detail in typography, set in Jokker</h1>
-<p class="dek">Jost Hochuli, <em>Detail in typography</em> (Hyphen Press, 2008). The widget’s typesetting rules came from this book on 18 Oct 2026, measured on PP Telegraf. The next day the font changed to Jokker VF. Several of those rules were reasons about Telegraf’s glyphs, so this study measures Jokker and asks which reasons still hold. Each section gives the book’s rule and page, what Jokker can do, and what the widget does now. Nothing in the code has been changed.</p>
+<h1>Typesetting rules, set in Jokker</h1>
+<p class="dek">a typography handbook. The widget’s typesetting rules came from this book on 18 Oct 2026, measured on PP Telegraf. The next day the font changed to Jokker VF. Several of those rules were reasons about Telegraf’s glyphs, so this study measures Jokker and asks which reasons still hold. Each section gives the book’s rule and page, what Jokker can do, and what the widget does now. Nothing in the code has been changed.</p>
 
 <section>
 <div>
 <h2>What the font can and cannot do</h2>
 <p class="small">Measured from <code>JokkerVF-TRIAL.woff2</code>: 1000 units to the em, x-height 534, cap height 700</p>
 <table>
-<tr><th>Hochuli asks for</th><th>Book</th><th>Jokker</th></tr>
+<tr><th>The book asks for</th><th>Book</th><th>Jokker</th></tr>
 <tr><td>Kerning</td><td>p.23–31</td><td>yes, <code>kern</code></td></tr>
 <tr><td>fi, fl ligatures</td><td>p.23–31</td><td>yes, <code>liga</code></td></tr>
 <tr><td>Non-lining figures in prose</td><td>p.41–44</td><td><mark>no</mark>, no <code>onum</code></td></tr>
@@ -79,7 +79,7 @@ li::before{content:"–";position:absolute;left:-1em}
 <div>
 <h2>The dash: the reason for the em dash is gone</h2>
 <p class="small">Book: p.36–40, figs 41–53 · Where: <code>lib/typography.ts</code> <code>smarten()</code></p>
-<p>Hochuli’s own dash is the spaced en dash. We set English with a close em dash instead, for one reason written into CLAUDE.md: in Telegraf the hyphen was 0.47em and the en dash 0.57em, so a spaced en dash read as a hyphen.</p>
+<p>The book’s own dash is the spaced en dash. We set English with a close em dash instead, for one reason written into CLAUDE.md: in Telegraf the hyphen was 0.47em and the en dash 0.57em, so a spaced en dash read as a hyphen.</p>
 <p class="label">Measured</p>
 <table>
 <tr><th>Glyph</th><th class="num">Telegraf</th><th class="num">Jokker</th></tr>
@@ -90,7 +90,7 @@ li::before{content:"–";position:absolute;left:-1em}
 </table>
 <p>In Jokker the en dash is half as wide again as the hyphen, so it no longer reads as one. The close em dash is now the wide one: at 27px it is 25px of rule touching both words.</p>
 <div class="spec"><span class="k">hyphen as dash (wrong everywhere)</span><span class="v">self-service page - the form is long</span></div>
-<div class="spec"><span class="k">spaced en dash, Hochuli’s form (no-break space before it)</span><span class="v">self-service page&nbsp;– the form is long</span></div>
+<div class="spec"><span class="k">spaced en dash, the book’s form (no-break space before it)</span><span class="v">self-service page&nbsp;– the form is long</span></div>
 <div class="spec"><span class="k">close em dash, our English form now</span><span class="v">self-service page—the form is long</span></div>
 <div class="spec"><span class="k">ranges, closed en dash</span><span class="v">10–12 · 10:00–18:00 · Wed–Fri</span></div>
 <p class="label">What would follow</p>
@@ -118,7 +118,7 @@ li::before{content:"–";position:absolute;left:-1em}
 <div>
 <h2>Figures: lining in prose, proportional in tables</h2>
 <p class="small">Book: p.41–44 · Where: <code>styles/global.css</code></p>
-<p>Hochuli wants non-lining figures in running text, so numbers sit in the line like lowercase, and tabular figures in tables, so columns align. Jokker has no non-lining figures, so prose stays lining, and that cannot be fixed in CSS. Jokker does have tabular figures, and the widget <mark>never asks for them</mark>: <code>font-variant-numeric</code> appears nowhere in the widget. Its default figures are proportional, a 1 being 0.306em and a 0 being 0.612em.</p>
+<p>The book wants non-lining figures in running text, so numbers sit in the line like lowercase, and tabular figures in tables, so columns align. Jokker has no non-lining figures, so prose stays lining, and that cannot be fixed in CSS. Jokker does have tabular figures, and the widget <mark>never asks for them</mark>: <code>font-variant-numeric</code> appears nowhere in the widget. Its default figures are proportional, a 1 being 0.306em and a 0 being 0.612em.</p>
 <div class="spec"><span class="k">proportional, the default: the columns drift</span><span class="v">111 issues<br>808 issues<br>101 issues</span></div>
 <div class="spec"><span class="k">tabular, <code>font-variant-numeric: tabular-nums</code></span><span class="v tnum">111 issues<br>808 issues<br>101 issues</span></div>
 <p class="label">What would follow</p>
@@ -132,7 +132,7 @@ li::before{content:"–";position:absolute;left:-1em}
 <div>
 <h2>Capitals in the line</h2>
 <p class="small">Book: p.39–40, fig.54; letterspacing p.23–31 · Where: <code>.a11y-caps</code>, <code>ScanChat</code></p>
-<p>Hochuli sets abbreviations in small capitals, or failing that in capitals a size smaller and spaced evenly, with no holes at O, C and G. Jokker has no small capitals, so the widget’s workaround is the right one: 25px at +0.06em inside 27px prose. That spacing was judged on Telegraf and has not been checked on Jokker.</p>
+<p>The book sets abbreviations in small capitals, or failing that in capitals a size smaller and spaced evenly, with no holes at O, C and G. Jokker has no small capitals, so the widget’s workaround is the right one: 25px at +0.06em inside 27px prose. That spacing was judged on Telegraf and has not been checked on Jokker.</p>
 <p>Jokker’s <code>case</code> feature raises hyphens, brackets and dashes to capital height. The widget never turns it on, so ‘WCAG-AA’ or ‘(ARIA)’ has its punctuation hung at lowercase height.</p>
 <div class="spec"><span class="k">capitals 25px +0.06em, without <code>case</code></span><span class="v"><span class="caps">(WCAG-AA) · ARIA · OCC</span></span></div>
 <div class="spec"><span class="k">the same, with <code>case</code></span><span class="v case"><span class="caps">(WCAG-AA) · ARIA · OCC</span></span></div>
@@ -178,14 +178,14 @@ li::before{content:"–";position:absolute;left:-1em}
 <li>List markers hung outside the text, en dash or figure.</li>
 <li>Code as an inserted passage at 18px on the text’s line (p.47–53, figs 68, 70).</li>
 </ul>
-<p>One knowing departure: Hochuli prefers a first-line indent to a line space between paragraphs. The chat uses half a line, on your instruction of 4 Nov 2026. It stays.</p>
+<p>One knowing departure: the book prefers a first-line indent to a line space between paragraphs. The chat uses half a line, on your instruction of 4 Nov 2026. It stays.</p>
 </div>
 </section>
 
 <section>
 <div>
 <h2>In short</h2>
-<p>Three changes are small and plainly right: tabular figures in tables and stat tiles, <code>case</code> on runs of capitals, and a thin space that Jokker has instead of the narrow space it lacks. One is a decision: with Jokker’s narrow hyphen, English can return to Hochuli’s spaced en dash. One is work: re-measure the letterspacing on Jokker.</p>
+<p>Three changes are small and plainly right: tabular figures in tables and stat tiles, <code>case</code> on runs of capitals, and a thin space that Jokker has instead of the narrow space it lacks. One is a decision: with Jokker’s narrow hyphen, English can return to the book’s spaced en dash. One is work: re-measure the letterspacing on Jokker.</p>
 </div>
 </section>
 </main>

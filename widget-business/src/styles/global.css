@@ -31,16 +31,6 @@
   from { opacity: 0; transform: translateY(2cqi); }
   to { opacity: 1; transform: none; }
 }
-@keyframes a11y-saab-needle {
-from {
-  transform:rotate(-135deg);
-}
-}
-@keyframes a11y-saab-light {
-from {
-  opacity:0;
-}
-}
 
 
 /* ═══ Tokens and base ═══════════════════════════════════════════════════════ */

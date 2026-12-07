@@ -26,7 +26,7 @@ const BY_LANG: Partial<Record<Lang, Record<string, string>>> = {
 export function t(key: string): string {
   const lang = getLang();
   // Straight marks still typed into the keys (won't, "Partially
-  // conformant") are set as the language's own (Hochuli fig. 53).
+  // conformant") are set as the language's own.
   if (lang === "en") return setMarks(key, lang);
   return setMarks(BY_LANG[lang]?.[key] ?? key, lang);
 }

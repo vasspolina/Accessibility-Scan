@@ -318,7 +318,7 @@ function settle(text: string, off: number): number | null {
 /** The words, with each chunk that is still arriving wrapped so it fades
  *  in. Prose is typeset (`lang`); code is not (null). */
 /** Runs of capitals in prose (WCAG, ARIA, AA) set a size smaller and
- *  evenly spaced, the way Hochuli sets an abbreviation (p.39–40, fig. 54):
+ *  evenly spaced, as abbreviations are set in good typesetting:
  *  they stop shouting in the line. Words stay whole; only the run is wrapped. */
 function capsWrap(text: string): ReactNode {
   const parts = text.split(CAPS_RUN);
@@ -397,7 +397,7 @@ function splitFences(text: string): Segment[] {
 // address. A bare address stops before trailing punctuation, so a
 // sentence's full stop is not swallowed into the link. Single-star
 // emphasis asks for an italic, which Jokker does not have (a sloped roman
-// is not one, Hochuli p.41–44), so its words are set plain and the stars
+// is not one), so its words are set plain and the stars
 // dropped: the statement's note showed them as "*Note: …*".
 const INLINE = /(\*\*[^*]+?\*\*|(?<![\p{L}\p{N}*])\*(?![\s*])[^*\n]+?(?<![\s*])\*(?![\p{L}\p{N}*])|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>()]*[^\s<>().,;:!?'"])/gu;
 

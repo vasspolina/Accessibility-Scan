@@ -736,8 +736,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Constant movement draws attention away from the content. For people with balance disorders it can bring on dizziness or nausea.",
   },
 
-  // Micro-typography checks, grounded in Jost Hochuli's "Detail in
-  // Typography" (Hyphen Press) — reported as design-clarity notes.
+  // Micro-typography checks, reported as design-clarity notes.
   "typo-caps-letterspacing": {
     plain: "Capitals set without letter spacing",
     impact:

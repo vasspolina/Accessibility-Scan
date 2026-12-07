@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
 import type { AccessibilityFinding } from "../../types/report.js";
 
-// Micro-typography checks grounded in Jost Hochuli's "Detail in Typography"
-// (Hyphen Press, ed. Robin Kinross) — the classic treatment of letterspacing,
-// wordspacing, leading, and line length. Each rule here is a mechanical,
+// Micro-typography checks on letterspacing, wordspacing, leading and line
+// length. Each rule here is a mechanical,
 // deterministic reading of one of the book's principles applied to computed
 // styles. Findings go into the "design-clarity" category: they're readability
 // craft, not WCAG violations, so they never move the accessibility score.
@@ -149,12 +148,12 @@ const HELP_URLS: Record<string, string> = {
 /**
  * The leading a block of text needs, as a multiple of its font size.
  *
- * Hochuli names two dependencies and this models both. A single ratio models
+ * Leading has two dependencies and this models both. A single ratio models
  * neither, which is why the first version of this rule flagged large type set
  * at 1.10 — a setting that is not merely acceptable there but conventional.
  *
- * Measure. The longer the line, the more linespacing it needs; Hochuli takes
- * this from Tinker, who measured it. The reason is in how reading works: the
+ * Measure. The longer the line, the more linespacing it needs; Tinker
+ * measured it. The reason is in how reading works: the
  * eye does not glide along a line, it lands in fixations and jumps between
  * them, and the hardest jump is the one back to the start of the next line.
  * The further left that return sweep travels, the more vertical separation it
@@ -177,7 +176,7 @@ const HELP_URLS: Record<string, string> = {
  * concern plainly applies. The bottom is the floor below which a body-sized
  * setting is dense at any width.
  *
- * x-height is the third dependency Hochuli names and this does not model it:
+ * x-height is a third dependency and this does not model it:
  * a large x-height needs more leading than a small one at the same size. It
  * is not readable from computed styles without measuring glyphs, so the rule
  * is silent about it rather than guessing.
@@ -243,8 +242,8 @@ function longest(blocks: TypographyBlock[]): TypographyBlock {
 export function evaluateTypography(blocks: TypographyBlock[]): AccessibilityFinding[] {
   const findings: AccessibilityFinding[] = [];
 
-  // Capitals need extra letterspacing (Hochuli: all-caps settings read as
-  // uniform rectangles without it).
+  // Capitals need extra letterspacing (all-caps settings read as uniform
+  // rectangles without it).
   const capsNoSpacing = blocks.filter(
     (b) => b.isUppercase && b.textLength >= 6 && b.letterSpacingPx < 0.5
   );
@@ -292,7 +291,7 @@ export function evaluateTypography(blocks: TypographyBlock[]): AccessibilityFind
   }
 
   // Measure: past ~75-90 characters the eye loses its place returning to
-  // the next line; Hochuli's comfortable range is roughly 50-70.
+  // the next line; the comfortable range is roughly 50-70.
   const bodyBlocks = blocks.filter((b) => BODY_TAGS.has(b.tag));
   const longLines = bodyBlocks.filter((b) => {
     const cpl = charsPerLine(b);
@@ -361,7 +360,7 @@ export function evaluateTypography(blocks: TypographyBlock[]): AccessibilityFind
   }
 
   // Justified text without hyphenation produces gappy word spacing and
-  // "rivers" — Hochuli treats hyphenation as a precondition for justifying.
+  // "rivers": hyphenation is a precondition for justifying.
   const justifiedNoHyphens = bodyBlocks.filter(
     (b) => b.textAlign === "justify" && b.hyphens !== "auto" && b.lineCount !== null && b.lineCount >= 3
   );
