@@ -2153,17 +2153,17 @@ main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; 
   font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400;
   font-variation-settings: "wght" 400, "slnt" 0; font-size: 16px; line-height: 1.2; letter-spacing: 0.025em;
   --h-mid: #a2e3ff; --h-shadow: rgb(70 170 230 / 0.42);
-  --h-soft: var(--h-mid); --h-ink: #000; --h-strong: #000; --h-on: #fff;
+  --h-dark: color-mix(in oklab, var(--h-mid), #000 72%);
+  --h-soft: var(--h-mid); --h-ink: var(--h-dark); --h-strong: var(--h-dark); --h-on: var(--h-mid);
   --h-light: color-mix(in oklab, var(--h-mid), #fff 70%); --h-deep: color-mix(in oklab, var(--h-mid), #000 18%);
   color: var(--h-ink);
 }
-/* the palette's colours (a reference site): sky, pink, mint, lime and yellow, black words; the solid pill is black. */
+/* the palette's colours (a reference site): sky, pink, mint, lime and yellow. A light tag is the hue with words in
+   its dark shade; the solid and note tags are that dark shade with words in the hue. */
 .helper--plates { --h-mid: #ffa0ff; --h-shadow: rgb(235 90 235 / 0.38); }
 .helper--eaa { --h-mid: #beffbd; --h-shadow: rgb(80 200 80 / 0.38); }
 .helper--scan { --h-mid: #ddf94e; --h-shadow: rgb(170 200 20 / 0.42); }
 .helper--offers { --h-mid: #ffff3c; --h-shadow: rgb(200 200 0 / 0.4); }
-:root[data-theme="dark"] .helper { --h-strong: #fff; --h-on: #000; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .helper { --h-strong: #fff; --h-on: #000; } }
 main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .chat > .helper { grid-column: 1 / -1; grid-row: 1 / span 4; }
 .offers:has(.acc__btn[aria-expanded="true"]) > .helper,
@@ -2178,6 +2178,12 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   box-shadow: 0 8px 22px var(--h-shadow);
 }
 .helper__item--solid, .helper__item--note { background: var(--h-strong); color: var(--h-on); box-shadow: 0 12px 28px var(--h-shadow); }
+/* The tags (user, 7 Dec 2026, "make them look like these", on two tilted select bars, Yes and No):
+   12px corners, the words at the left. No caret: a caret only marks a drop-down of questions and links
+   (user, the same day, "no carrets unless its a drop down with qwestions and linnks"). */
+.helper__item:not(.helper__item--blob) {
+  justify-content: flex-start; padding: var(--s03) 18px; border-radius: 12px;
+}
 .helper__item--blob {
   width: 136px; height: 136px; min-height: 0; padding: 16px 16px 16px 18px; border-radius: 32px;
   align-items: flex-start; justify-content: flex-start; white-space: normal; text-align: left;
@@ -2197,8 +2203,8 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .helper--eaa > :nth-child(2) { --x: 81%; --y: 84%; --r: 4deg; }
 .helper--eaa > :nth-child(3) { --x: 33%; --y: 90%; --r: -6deg; }
 
-.helper--scan > :nth-child(1) { --x: 16%; --y: 106%; --r: -3deg; }
-.helper--scan > :nth-child(2) { --x: 46%; --y: 88%; --r: 5deg; }
+.helper--scan > :nth-child(1) { --x: 16%; --y: 111%; --r: -3deg; }
+.helper--scan > :nth-child(2) { --x: 39%; --y: 90%; --r: 5deg; }
 .helper--scan > :nth-child(3) { --x: 93.5%; --y: 98%; --r: 6deg; }
 
 .helper--offers > :nth-child(1) { --x: 46%; --y: 25.6%; --r: -4deg; }
@@ -2218,6 +2224,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   main.wrap > .helper--send { inset-inline: var(--s05); height: 50svh; }
   .helper { font-size: 14px; }
   .helper__item { min-height: 34px; padding: var(--s02) var(--s05); }
+  .helper__item:not(.helper__item--blob) { min-height: 36px; padding: var(--s02) var(--s05); border-radius: 10px; }
 }
 
 @media (min-width: 1056px) and (max-width: 1439px) {
@@ -2278,25 +2285,39 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   filter: blur(48px); opacity: var(--chat-glow);
 }
 .chat .chat__box {
-  gap: var(--s04); padding: 22px 14px 14px 28px;
+  position: relative; gap: var(--s04); padding: 22px 14px 14px 28px;
   border: 1px solid rgb(255 255 255 / 0.7); border-radius: 32px; background: var(--chat-box);
-  box-shadow: 0 22px 60px rgb(70 140 200 / 0.2), 0 2px 6px rgb(0 0 0 / 0.05);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.05);
 }
-:root[data-theme="dark"] .chat .chat__box { border-color: #2c2c2e; box-shadow: 0 22px 60px rgb(0 0 0 / 0.5); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__box { border-color: #2c2c2e; box-shadow: 0 22px 60px rgb(0 0 0 / 0.5); } }
+/* Its shadow is a blurred band of the palette's five colours (user, 7 Dec 2026, "use palette colors for chat gradient shadow"). */
+.chat .chat__box::before {
+  content: ""; position: absolute; z-index: -1; inset: 14px 10px -10px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, #a2e3ff, #ffa0ff 28%, #beffbd 52%, #ddf94e 76%, #ffff3c);
+  filter: blur(26px); opacity: calc(0.8 * var(--chat-glow));
+}
+:root[data-theme="dark"] .chat .chat__box { border-color: #2c2c2e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__box { border-color: #2c2c2e; } }
 .chat .chat__box textarea::placeholder { color: var(--chat-hint); }
-.chat .chat__box:has(textarea:focus-visible) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), 0 22px 60px rgb(70 140 200 / 0.2); }
+.chat .chat__box:has(textarea:focus-visible) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
 .chat .chat__send { min-height: 44px; padding: 0 var(--s06); border-radius: 999px; }
 .chat .chat__send:enabled { border-color: #a2e3ff; background: #a2e3ff; color: #000; }
 .chat .chat__send:enabled:hover { border-color: #000; background: #000; color: #fff; }
 .chat .chat__send:disabled { border-color: var(--chat-hint); }
 
-.chat .chat__prompts { grid-template-columns: minmax(0, 1fr); gap: 0; margin: var(--s06) 0 0; padding-left: 28px; }
+/* The questions are buttons again, set like the chat's own bubbles (user, 7 Dec 2026, "bring buttons back
+   but make them look like chat more"): one to a line, as wide as their words, the box's fill, 18px corners,
+   the chat's 16px type; on hover each takes one of the palette's colours. */
+.chat .chat__prompts:not([hidden]) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s03); margin: var(--s06) 0 0; padding: 0; }
 :root .chat .chat__prompts > .chat__prompt:nth-child(n) {
-  flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px;
-  width: auto; min-height: 56px; padding: var(--s03) 0; border-radius: 0; background: transparent; color: var(--ink);
-  font-size: 22px; line-height: 1.2; letter-spacing: 0.01em; text-align: left; text-wrap: pretty;
+  flex-direction: row; align-items: center; justify-content: flex-start;
+  width: auto; max-width: 100%; min-height: 44px; padding: var(--s03) var(--s05);
+  border: 1px solid rgb(255 255 255 / 0.7); border-radius: 18px; background: var(--chat-box); color: var(--ink);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+  font-family: "Jokker", "DejaVu Sans", sans-serif; font-weight: 400; font-variation-settings: "wght" 400, "slnt" 0;
+  font-size: 16px; line-height: 1.3; letter-spacing: 0.01em; text-align: left; text-wrap: pretty;
 }
+:root[data-theme="dark"] .chat .chat__prompts > .chat__prompt:nth-child(n) { border-color: #2c2c2e; box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__prompts > .chat__prompt:nth-child(n) { border-color: #2c2c2e; box-shadow: none; } }
 .chat .chat__prompt::after { display: none; }
 /* The conversation and the box in small type (user, 7 Dec 2026, "use small font here", on an answer at 24px). */
 .chat .chat__thread .chat__turn .chat__text, .chat .chat__thinking { font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
@@ -2304,12 +2325,12 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .chat .chat__turn:nth-child(odd) .chat__text { padding: var(--s04) var(--s05); border-radius: 18px; }
 .chat .chat__box textarea { min-height: 2.9em; font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
 :root .chat .chat__prompts > .chat__prompt:nth-child(n):is(:hover, :focus-visible):not(:disabled) {
-  background: transparent; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+  border-color: var(--sw, #a2e3ff); background: var(--sw, #a2e3ff); color: #000;
 }
-.chat .chat__prompt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.chat .chat__prompts > .chat__prompt:nth-child(2) { --sw: #ffa0ff; }
+.chat .chat__prompts > .chat__prompt:nth-child(3) { --sw: #beffbd; }
+.chat .chat__prompt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 671px) {
   .chat .chat__box { padding: 16px 10px 10px 20px; border-radius: 24px; }
-  .chat .chat__prompts { padding-left: 20px; }
-  :root .chat .chat__prompts > .chat__prompt:nth-child(n) { min-height: 48px; font-size: 18px; }
 }
 @media (forced-colors: active) { .chat::before { display: none; } }
