@@ -112,8 +112,8 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
               rows, as the statement's (user's instruction, 29 Nov 2026). */}
           <div className="a11y-stmt-form">
           <div className="a11y-stmt-fields">
-            <label className="a11y-stmt-field">
-              {t("Product name")}
+            <label className="a11y-stmt-field a11y-field-box">
+              <span className="a11y-field-name">{t("Product name")}</span>
               <input
                 ref={firstField}
                 type="text"
@@ -122,8 +122,8 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
                 placeholder="Acme Shop"
               />
             </label>
-            <label className="a11y-stmt-field">
-              {t("Version")}
+            <label className="a11y-stmt-field a11y-field-box">
+              <span className="a11y-field-name">{t("Version")}</span>
               <input
                 type="text"
                 value={productVersion}
@@ -131,8 +131,8 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
                 placeholder="2026.1"
               />
             </label>
-            <label className="a11y-stmt-field">
-              {t("Contact for accessibility questions")}
+            <label className="a11y-stmt-field a11y-field-box">
+              <span className="a11y-field-name">{t("Contact for accessibility questions")}</span>
               <input
                 type="email"
                 autoComplete="email"

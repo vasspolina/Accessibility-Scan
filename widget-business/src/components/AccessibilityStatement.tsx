@@ -370,8 +370,8 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
       <div className="a11y-stmt-form">
 
       <div className="a11y-stmt-fields">
-        <label className="a11y-stmt-field">
-          {t("Organisation name")}
+        <label className="a11y-stmt-field a11y-field-box">
+          <span className="a11y-field-name">{t("Organisation name")}</span>
           <input
             type="text"
             autoComplete="organization"
@@ -380,8 +380,8 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
             placeholder={t("Acme Ltd")}
           />
         </label>
-        <label className="a11y-stmt-field">
-          {t("Contact email for accessibility issues")}
+        <label className="a11y-stmt-field a11y-field-box">
+          <span className="a11y-field-name">{t("Contact email for accessibility issues")}</span>
           <input
             type="email"
             autoComplete="email"

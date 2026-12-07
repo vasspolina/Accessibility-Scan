@@ -40,7 +40,8 @@ export function Textarea({
   const helpId = help ? `${id}-help` : undefined;
   return (
     <div className="a11y-textarea" style={style}>
-      <label className="a11y-textarea-label" htmlFor={id}>
+      <div className="a11y-field-box">
+      <label className="a11y-textarea-label a11y-field-name" htmlFor={id}>
         {label}
       </label>
       <textarea
@@ -55,6 +56,7 @@ export function Textarea({
         aria-invalid={invalid || undefined}
         aria-describedby={helpId}
       />
+      </div>
       {help && (
         <span id={helpId} className={"a11y-textarea-help" + (invalid ? " a11y-textarea-help-invalid" : "")}>
           {help}

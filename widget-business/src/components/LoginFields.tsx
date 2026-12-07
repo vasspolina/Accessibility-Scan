@@ -115,8 +115,8 @@ export function LoginFields({
           </p>
 
           <div className="a11y-stmt-fields">
-            <label className="a11y-stmt-field">
-              {t("Login page address")}
+            <label className="a11y-stmt-field a11y-field-box">
+              <span className="a11y-field-name">{t("Login page address")}</span>
               <input
                 type="text"
                 inputMode="url"
@@ -127,8 +127,8 @@ export function LoginFields({
                 disabled={disabled}
               />
             </label>
-            <label className="a11y-stmt-field">
-              {t("Username or email")}
+            <label className="a11y-stmt-field a11y-field-box">
+              <span className="a11y-field-name">{t("Username or email")}</span>
               <input
                 type="text"
                 autoComplete="off"
@@ -137,8 +137,8 @@ export function LoginFields({
                 disabled={disabled}
               />
             </label>
-            <label className="a11y-stmt-field">
-              {t("Password")}
+            <label className="a11y-stmt-field a11y-field-box">
+              <span className="a11y-field-name">{t("Password")}</span>
               <input
                 type="password"
                 // Off, so the browser doesn't offer to remember a test login the

@@ -74,7 +74,8 @@ export function Select({
 }) {
   return (
     <div className="a11y-select">
-      <label htmlFor={id}>{label}</label>
+      <div className="a11y-field-box">
+      <label className="a11y-field-name" htmlFor={id}>{label}</label>
       <select
         id={id}
         value={value}
@@ -91,6 +92,7 @@ export function Select({
           );
         })}
       </select>
+      </div>
       {helperText && <span className="a11y-select-help">{helperText}</span>}
     </div>
   );

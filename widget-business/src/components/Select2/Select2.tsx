@@ -42,7 +42,8 @@ export function Select({
   const helpId = helperText ? `${id}-help` : undefined;
   return (
     <div className="a11y-select2" style={style}>
-      <label className="a11y-select2-label" htmlFor={id}>
+      <div className="a11y-field-box">
+      <label className="a11y-select2-label a11y-field-name" htmlFor={id}>
         {label}
       </label>
       <select
@@ -65,6 +66,7 @@ export function Select({
           );
         })}
       </select>
+      </div>
       {helperText && (
         <span id={helpId} className="a11y-select2-help">
           {helperText}

@@ -76,8 +76,8 @@ export function ReportActions({
         <h3 className="a11y-ra-head">{t("Email me this report")}</h3>
         <div className="a11y-ra-body">
         <form className="a11y-ra-email-form" onSubmit={send}>
-          <div className="a11y-ra-field">
-            <label className="a11y-ra-field-label" htmlFor={emailId}>
+          <div className="a11y-ra-field a11y-field-box">
+            <label className="a11y-ra-field-label a11y-field-name" htmlFor={emailId}>
               {t("Your email address")}
             </label>
             <input
