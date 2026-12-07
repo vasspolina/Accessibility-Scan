@@ -1111,10 +1111,13 @@ export function findingRow(
           issueCell,
           <span key="sev" className={`a11y-finding-sev-word a11y-finding-sev-${rep.severity}`}>
             {/* The method beside the severity, at its size, a comma between
-                (user's instruction, 28 Nov 2026). */}
+                (user's instruction, 28 Nov 2026). The comma has its own span
+                so a look that sets the method as a badge can drop it (the
+                Spark look, user, 7 Dec 2026, "delete comma"). */}
             {keyboardCheck && (
               <span className="a11y-method-badge a11y-method-keyboard a11y-finding-sev-method">
-                {t("Keyboard test")},{" "}
+                {t("Keyboard test")}
+                <span className="a11y-finding-sev-method-comma">,</span>{" "}
               </span>
             )}
             {fixBesideSeverity(rep) && (
