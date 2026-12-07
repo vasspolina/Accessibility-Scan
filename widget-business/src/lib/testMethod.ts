@@ -165,13 +165,13 @@ export function fixKindForRule(ruleId: string | undefined): FixKind {
  * translated through t() at render time like the desk sentences.
  */
 const LINK_WORDS =
-  "Whoever writes the page. Each link says where it goes: ‘Opening hours’, not ‘Read more’.";
+  "Your content editor. Each link says where it goes: ‘Opening hours’, not ‘Read more’.";
 const VIDEO_CAPTIONS =
-  "Whoever runs the video account, such as YouTube or Vimeo. Captions go there, not in your site.";
+  "The video account's owner, such as on YouTube or Vimeo. Captions go there, not in your site.";
 const CONSENT_BANNER_SETTINGS =
-  "Whoever runs your cookie banner. Refusing should be as easy as accepting.";
+  "Your cookie banner's owner. Refusing should be as easy as accepting.";
 const PRESSURE_WARNING =
-  "Whoever runs your offers. Remove the stock or time warning, or make it true.";
+  "Your marketing team. Remove the stock or time warning, or make it true.";
 const FOCUS_OUTLINE =
   "Your designer draws the keyboard outline. Your developer adds it.";
 const TARGET_SIZE =
@@ -185,27 +185,27 @@ export const RULE_HINTS: Record<string, string> = {
   "link-text-vague": LINK_WORDS,
   "sr-vague-link-name": LINK_WORDS,
   "sr-vague-button-name":
-    "Whoever writes the page. The button says what it does, such as ‘Book a table’.",
+    "Your content editor. The button says what it does, such as ‘Book a table’.",
   "sr-filename-alt":
-    "Whoever adds images. Replace the file name in the alt text with what the picture shows.",
+    "Your content editor. Replace the file name in the alt text with what the picture shows.",
   "video-caption": VIDEO_CAPTIONS,
   "media-video-captions": VIDEO_CAPTIONS,
   "media-embedded-player": VIDEO_CAPTIONS,
   "media-audio-transcript":
-    "Whoever made the recording writes out what is said. Put that text beside the audio.",
+    "The recording's author. Write out what is said and put it beside the audio.",
   "media-video-descriptions":
-    "Whoever made the video. Add a spoken description, or a text version beside it.",
+    "The video's author. Add a spoken description, or a text version beside it.",
   "component-submit-clarity":
-    "Whoever writes the form. The button says what it does, such as ‘Send my booking’.",
+    "Your content editor. The button says what it does, such as ‘Send my booking’.",
   "readability-dense-prose":
-    "Whoever writes the page. Use shorter sentences and paragraphs. No code change is needed.",
+    "Your content editor. Use shorter sentences and paragraphs. No code change is needed.",
   "dark-consent-no-reject":
-    "Whoever runs your cookie banner. Add a ‘Reject all’ button as plain as ‘Accept all’.",
+    "Your cookie banner's owner. Add a ‘Reject all’ button as plain as ‘Accept all’.",
   "dark-consent-asymmetry": CONSENT_BANNER_SETTINGS,
   "dark-preselected-optin":
-    "Whoever owns the form. Untick the sign-up boxes so each visitor chooses.",
+    "The form's owner. Untick the sign-up boxes so each visitor chooses.",
   "dark-confirmshaming":
-    "Whoever writes your marketing. Let people decline plainly, such as ‘No thanks’.",
+    "Your marketing team. Let people decline plainly, such as ‘No thanks’.",
   "dark-fake-scarcity": PRESSURE_WARNING,
   "dark-fake-urgency": PRESSURE_WARNING,
   "color-contrast":
