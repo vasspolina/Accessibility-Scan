@@ -2,6 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "bfw-chatbox-static",
+      "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
+      "runtimeArgs": ["/private/tmp/claude-501/s/303204596427/scratchpad/serve.mjs", "/Users/polinavasilyeva/a11y-checker/.claude/worktrees/bfw-chat-chatbox/backend/public", "5243"],
+      "port": 5243,
+      "autoPort": false
+    },
+    {
       "name": "backend-public-static",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "5192", "--directory", "/Users/polinavasilyeva/a11y-checker/backend/public"],
@@ -83,6 +90,20 @@
         "5199"
       ],
       "port": 5199,
+      "autoPort": true
+    },
+    {
+      "name": "widget-business-spark",
+      "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
+      "runtimeArgs": [
+        "/Users/polinavasilyeva/a11y-checker/widget-business/node_modules/vite/bin/vite.js",
+        "/Users/polinavasilyeva/a11y-checker/widget-business",
+        "--mode",
+        "spark",
+        "--port",
+        "5196"
+      ],
+      "port": 5196,
       "autoPort": true
     },
     {

@@ -94,10 +94,14 @@
      the roles of the first pass (lavender panel, aqua drawers, teal words,
      blue line); the values are the new palette's. */
   --sp-cyan: #b8fbff;
-  --sp-mint: #beffbd;
+  /* The WCAG and fact tags, 30% lighter than the palette's mint #beffbd (user,
+     7 Dec 2026, "make wcag tag lighter too"). */
+  --sp-mint: #d2ffd1;
   /* The technical version's and the AI fix's cards, light green (user, 7
-     Dec 2026, "make forms light green"); a deep green in the dark. */
-  --sp-card-green: #beffbd;
+     Dec 2026, "make forms light green"); very light since the same day
+     ("make this background very light too", #beffbd mixed 70% with white);
+     a deep green in the dark. */
+  --sp-card-green: #ecffeb;
   --sp-yellow: #ffff3c;
   --sp-red: #fc3930;
   --sp-lav: #e3e3e3;
@@ -111,7 +115,7 @@
   /* A drawer's head on hover and open: the pale mint #e0f8e9 the user
      pointed to (7 Dec 2026, "use this color on the chat background
      effect"), in place of the cyan. */
-  --sp-aqua-2: #e9faf0;
+  --sp-aqua-2: #f0fcf5;
   --sp-panel: #e3e3e3;
   --sp-teal: #000;
   --sp-line: #000;
@@ -119,8 +123,10 @@
      "this outline need to go green too"; before it blue, then yellow): a
      mint a little deeper than the head's, 2px, so it shows on white. Both
      30% lighter since the same day ("30% lighter"): mixed 30% with white,
-     the head #e0f8e9 to #e9faf0 and the line #a6e8b8 to #c1efcd. */
-  --sp-drawer-line: #c1efcd;
+     the head #e0f8e9 to #e9faf0 and the line #a6e8b8 to #c1efcd.
+     30% lighter again ("make green and outline 30% lighter"): the head
+     #f0fcf5, the line #d4f4dc, 1px. */
+  --sp-drawer-line: #d4f4dc;
   /* The score's blue (user, 7 Dec 2026, "this blue", on an ultramarine
      specimen): #0a2aff, 7.5:1 on white; on black a lighter #7088ff, 6.5:1. */
   --sp-score-blue: #0a2aff;
@@ -3054,4 +3060,337 @@
    "Image" touching the suggested alt text card above it). */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li + li {
   margin-top: 16px;
+}
+
+/* The kind of fix set as the studio site's notes (user, 7 Dec 2026, "do
+   this style for content fix badge", on the grey "Accessibility is a human
+   right." note; "keyboard test badge same style too"): a light grey box with a 1px grey edge and 6px corners,
+   black words in Serrif Light, a slight tilt. The cover over its comma
+   takes the box's grey, so the comma stays hidden on screen and read.
+   Keyboard test, which has no comma, keeps even padding. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
+  --sp-fix-fill: #e6e6e6;
+  padding: 5px 9px 5px 13px;
+  border: 1px solid #8e8e93;
+  border-radius: 6px;
+  background: var(--sp-fix-fill);
+  color: #000;
+  font-family: "Serrif", Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  transform: translateX(var(--sp-nudge-x, 0px)) rotate(-1.5deg);
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > .a11y-finding-sev-fix::after {
+  background: var(--sp-fix-fill);
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > .a11y-finding-sev-method {
+  padding-inline: 11px;
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
+    --sp-fix-fill: #2c2c2e;
+    color: #fff;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
+  --sp-fix-fill: #2c2c2e;
+  color: #fff;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
+    padding: 4px 8px 4px 11px;
+    font-size: 15px;
+  }
+}
+
+/* The chat box in a chat app's shape (user, 7 Dec 2026, "make chat design more
+   like a chat app chat", "shape"): a large rounded rectangle, 32px corners
+   (24px on a phone), so one line of words reads as a capsule; Send a
+   round-ended pill, dashed while there is nothing to send. Fill, shadow
+   and the grey focus ring are unchanged; the ring follows the corners.
+   The margins evened ("finetune the chat, buttons margins"): the words
+   and the tools start on one edge, 20px in (16px on a phone), the tools
+   pulled out by their own padding; Send stands 12px from the right edge
+   and the foot alike; the tools are 4px apart, their words 28px. */
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
+  border-radius: 32px;
+  padding: 20px 12px 12px 20px;
+}
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary,
+.a11y-widget-biz .a11y-chat-box .a11y-btn-primary:disabled {
+  border-radius: 999px;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
+    border-radius: 24px;
+    padding: 16px 12px 12px 16px;
+  }
+}
+.a11y-widget-biz .a11y-chat-box-row {
+  margin: 8px 0 0 -12px;
+}
+.a11y-widget-biz .a11y-chat-box-start {
+  gap: 4px;
+}
+@media (min-width: 761px) {
+  .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
+    padding: 0 12px;
+  }
+}
+
+/* An affected element's parts at one step (user, 7 Dec 2026, "watch proper
+   spacing", "line height", on a picture touching its name and a name
+   touching its suggestion): picture, name and what to do with it stand
+   12px apart, and elements 32px apart, so each reads as one group. */
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li > * + * {
+  margin-top: 12px;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li + li {
+  margin-top: 32px;
+}
+
+/* The open drawer's edge drawn precisely (user, 7 Dec 2026,
+   "make outline and edges pixel perfect"): a 1px line, the same
+   thickness all round the curve. The head and the body of a findings
+   drawer are two table rows, so each draws its part of the line as a real
+   border on a layer over it (top and sides on the head, sides and foot on
+   the body); the inset shadows before were offset, which drew the curve
+   thicker than the sides. Borders snap to device pixels; shadows do not.
+   The other drawers keep one outline, now 1px. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]),
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row {
+  position: relative;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"])::before,
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--sp-drawer-line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"])::before {
+  border-bottom: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row::before {
+  border-top: 0;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *):has(> [aria-expanded="true"], > .a11y-dn-caret-head > [aria-expanded="true"]) {
+  outline-width: 1px;
+  outline-offset: -1px;
+}
+
+/* Learn more about this issue, quieter (user, 7 Dec 2026, "button can have
+   light grey outline black text 15% smaller and be green dark on hover, but
+   no fill"): a light grey 1px line, ink words in the serif at 85% of their
+   size (18px to 15.3px, the arrow 20px to 17px), and on hover the words,
+   arrow and line turn dark green (#0e6027, 7.6:1 on white; #6fdc8c on
+   black) with no fill. The line is #d1d1d6 (#3a3a3c in the dark); the words
+   carry the button. Keyboard focus keeps its ink line. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+  --sp-learn-line: #d1d1d6;
+  --sp-learn-hover: #0e6027;
+  gap: 8px;
+  padding: 9px 17px;
+  min-height: 44px;
+  border-color: var(--sp-learn-line);
+  background: transparent;
+  color: var(--sp-ink);
+  font-size: calc(18px * 0.85);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more svg {
+  width: 17px;
+  height: 17px;
+}
+@media (hover: hover) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more:hover {
+    border-color: var(--sp-learn-hover);
+    background: transparent;
+    color: var(--sp-learn-hover);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+    --sp-learn-line: #3a3a3c;
+    --sp-learn-hover: #6fdc8c;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+  --sp-learn-line: #3a3a3c;
+  --sp-learn-hover: #6fdc8c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+    transition: none;
+  }
+}
+
+/* No divider lines in the report (user, 7 Dec 2026, "delete lines
+   dividers", on the hairline over "Can people use it?"): the hairlines over
+   a section, a principle group, the score and a findings table, and the one
+   under the score's caption, are gone; space parts them. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-section, .a11y-section-concern, .a11y-principle-group, .a11y-score, .a11y-datatable-schedule) {
+  border-top: 0;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-sum-label {
+  border-bottom: 0;
+}
+
+/* The chat box's edge as a chat app draws it (user, 7 Dec 2026, "do outline
+   like a chat app not this black one"): a light grey 1px hairline round the box
+   at rest, a little darker while the cursor is in it, in place of the dark
+   grey ring that showed only on focus. The caret and the darker edge mark
+   focus; the box's buttons keep their own ink line on keyboard focus. */
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
+  --sp-box-edge: #e3e3e3;
+  --sp-box-edge-focus: #c4c7c5;
+  box-shadow: 0 0 0 1px var(--sp-box-edge), 0 2px 6px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.06);
+}
+.a11y-widget-biz .a11y-chat-dock .a11y-chat-box:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--sp-box-edge-focus), 0 2px 6px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-dock .a11y-chat-box {
+    --sp-box-edge: #3a3a3c;
+    --sp-box-edge-focus: #636366;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat-dock .a11y-chat-box {
+  --sp-box-edge: #3a3a3c;
+  --sp-box-edge-focus: #636366;
+}
+
+/* Email me this report as one field (user, 7 Dec 2026, "design this", on
+   a grey box drawn round the yellow field): the product's field box round
+   the input is taken away, so the yellow field with its label inside is
+   the only shape; it is 56px tall, Send this report beside it at the same
+   height, Download in PDF under them, 8px apart. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body {
+  align-items: center;
+  gap: 8px;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field.a11y-field-box {
+  flex: 1 1 320px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-field-label {
+  top: 8px;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-email-input {
+  min-height: 56px;
+  padding: 27px 16px 7px;
+  font-size: 18px;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-send,
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-pdf {
+  min-height: 56px;
+  padding: 0 20px;
+}
+
+/* The email field, one line and more room (user, 7 Dec 2026, "again
+   outline plus focus and form is too tight", on the black edge with a
+   second ring round it on focus): a grey edge at rest (#8e8e93, 3.3:1 on
+   the yellow); on focus the edge turns ink and 2px, drawn inside, never a
+   second ring outside (the transparent outline stays for forced colours).
+   The field is 64px tall with the label 10px from its top, 20px in, and
+   it, Send and Download stand 12px apart, the rows 16px. */
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body {
+  gap: 16px 12px;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-field-label {
+  top: 10px;
+  inset-inline: 21px 21px;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-email-input {
+  min-height: 64px;
+  padding: 31px 20px 10px;
+  border-color: #8e8e93;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-email-input:focus {
+  border-color: var(--sp-line);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 1px var(--sp-line);
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-send,
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-pdf {
+  min-height: 64px;
+  padding: 0 24px;
+}
+
+/* Corners drawn precisely (user, 7 Dec 2026, "make this corners
+   pixel perfect", on a green card's corner inside a drawer's):
+   continuous curves (corner-shape: squircle, where the browser has it; a
+   plain round corner elsewhere), and concentric, the outer radius the inner
+   one plus the gap between them. A card sits 20px inside its drawer, so
+   the drawer is 28px and the card 8px; a squircle of 28px reads about as
+   round as the 20px circle it replaces. The open drawer's 1px edge layer
+   takes the same shape. */
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *),
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
+  border-radius: 28px;
+  corner-shape: squircle;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]),
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)[aria-expanded="true"] {
+  border-radius: 28px 28px 0 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row {
+  border-radius: 0 0 28px 28px;
+  corner-shape: squircle;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"])::before,
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row::before {
+  corner-shape: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-field, .a11y-occurrence .a11y-alt-card),
+.a11y-widget-biz .a11y-chat .a11y-code-fix-col {
+  border-radius: 8px;
+  corner-shape: squircle;
+}
+
+/* Checked in the dark and on a phone (user, 7 Dec 2026, "check dark mode
+   and mobile too"). In the dark the open drawer's body is #2c2c2e, so Learn
+   more's line is #636366 there (#3a3a3c vanished on it). On a phone the
+   email field is 56px tall and its two buttons 48px, a step under the
+   desktop's 64px. The section buttons' full-bleed row ran 4px past the
+   window on a desktop and drew a sideways scrollbar; the chat clips that
+   overflow (clip, not hidden, so nothing inside becomes a scroll box and
+   the sticky box still sticks). */
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+    --sp-learn-line: #636366;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
+  --sp-learn-line: #636366;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-field-label {
+    top: 8px;
+    inset-inline: 17px 17px;
+  }
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-field > .a11y-ra-email-input {
+    min-height: 56px;
+    padding: 26px 16px 7px;
+    font-size: 16px;
+  }
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-send,
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-pdf {
+    min-height: 48px;
+    padding: 0 20px;
+  }
+}
+.a11y-widget-biz .a11y-chat-layout {
+  overflow-x: clip;
 }

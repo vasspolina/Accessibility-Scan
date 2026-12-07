@@ -227,9 +227,11 @@
         helpUrl: undefined,
       }),
       finding({
+        // The keyboard probe's own rule id, so the row carries the
+        // "Keyboard test" mark as a scanned page's would.
         id: "f9",
         severity: "serious",
-        ruleId: "focus-not-visible",
+        ruleId: "keyboard-no-visible-focus",
         wcagCriterion: "2.4.7",
         wcagLevel: "AA",
         selector: ".menu button",
