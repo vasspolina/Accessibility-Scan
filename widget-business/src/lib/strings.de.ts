@@ -817,7 +817,7 @@ export const STRINGS_DE: Record<string, string> = {
   "Your designer decides how much of the screen the fixed bar may cover. Your developer shrinks it.": "Das Design legt fest, wie viel Bildschirm die feste Leiste verdecken darf. Die Entwicklung verkleinert sie.",
   "Your designer marks required fields, such as with the word ‘required’. Your developer adds it.": "Das Design kennzeichnet Pflichtfelder, etwa mit dem Wort „Pflichtfeld“. Die Entwicklung baut es ein.",
   "Your designer sets the type size, weight and line spacing. Your developer applies it.": "Das Design legt Schriftgröße, Stärke und Abstände fest. Die Entwicklung setzt es um.",
-  "Whoever builds your site.": "Die Person, die Ihre Website baut.",
+  "Your developer.": "Die Entwicklung.",
   "Whoever writes your pages. No developer needed.": "Wer Ihre Seiten schreibt. Ohne Entwicklung.",
   "Your designer picks the new style. Your developer applies it.": "Das Design wählt den neuen Stil. Die Entwicklung setzt ihn um.",
   "Whoever made the PDF. They fix the original file and upload it again.": "Wer das PDF erstellt hat. Die Originaldatei korrigieren und neu hochladen.",

@@ -801,7 +801,7 @@ export const CHROME_KEYS: string[] = [
   "Your designer decides how much of the screen the fixed bar may cover. Your developer shrinks it.",
   "Your designer marks required fields, such as with the word ‘required’. Your developer adds it.",
   "Your designer sets the type size, weight and line spacing. Your developer applies it.",
-  "Whoever builds your site.",
+  "Your developer.",
   "Whoever writes your pages. No developer needed.",
   "Your designer picks the new style. Your developer applies it.",
   "Whoever made the PDF. They fix the original file and upload it again.",
