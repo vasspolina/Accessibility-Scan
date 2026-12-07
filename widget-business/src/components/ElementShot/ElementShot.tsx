@@ -31,15 +31,13 @@ export function ElementShot({
   finding: AccessibilityFinding;
   showLocator?: boolean;
   /** The element's name, set as a speech bubble over the picture's top-left
-   *  corner (user's instruction, 21 Nov 2026, "add bubbles to the finding
-   *  screenshots too"). Real text, before the picture in reading order; the
+   *  corner. Real text, before the picture in reading order; the
    *  occurrence then leaves its own label out, so the name is said once. */
   bubble?: string;
 }) {
   if (!finding.elementScreenshot) return null;
-  // An outline round the whole picture marks nothing and read as a double
-  // black frame (user's instruction, 29 Nov 2026, "delete black double
-  // frame"), so the box is drawn only when it marks part of the frame.
+  // An outline round the whole picture marks nothing and reads as a double
+  // frame, so the box is drawn only when it marks part of the frame.
   const box =
     finding.elementBox && !(finding.elementBox.width >= 0.9 && finding.elementBox.height >= 0.9)
       ? finding.elementBox
@@ -82,8 +80,7 @@ export function ElementShot({
   );
 }
 
-/* Every element the report points at is pictured (user's instruction, 25 Nov
-   2026). Where the element could not be photographed on its own, the backend
+/* Every element the report points at is pictured. Where the element could not be photographed on its own, the backend
    took a second kind of picture and says which; this line says it to the
    reader, so a picture of a menu bar is not read as the link folded inside. */
 const PICTURE_SHOWS: Record<NonNullable<AccessibilityFinding["pictureShows"]>, string> = {

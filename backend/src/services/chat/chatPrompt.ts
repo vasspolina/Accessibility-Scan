@@ -4,11 +4,9 @@ import type Anthropic from "@anthropic-ai/sdk";
  * The conversational front of the checker.
  *
  * An assistant held to its subject: accessibility, the scanned site and its
- * report. The owner's decision of 13 Oct 2026 was a general assistant that
- * answers anything; they reversed it on 27 Oct 2026 ("apply to all
- * answers", stay on topic), because the page is public and runs on their
- * API key. Off-topic questions get a short redirect to something the
- * checker does. Its own tools are the scan and the report's sections, and
+ * report. It answers nothing else, because the page is public and runs on the
+ * service's own API key. Off-topic questions get a short redirect to something
+ * the checker does. Its own tools are the scan and the report's sections, and
  * about the scanned site it stays held to the report: general knowledge is
  * welcome, but never as something the scan found.
  *
@@ -173,10 +171,10 @@ export const START_SCAN_TOOL: Anthropic.Beta.BetaTool = {
 };
 
 /** Live search, run on Anthropic's side: the model writes the query, the
- *  results come back inside the same response, and the route never sees a
- *  page. The reader's fallback when the report and the model's own
- *  knowledge run out (the owner's instruction, 18 Oct 2026). Capped per
- *  turn: each search bills, and a question rarely needs more than a few.
+ *  results come back inside the same response, and the route never sees a page.
+ *  The reader's fallback when the report and the model's own knowledge run out.
+ *  Capped per turn: each search bills, and a question rarely needs more than a
+ *  few.
  *
  *  The plain variant, not 20260209: tried live on 18 Oct 2026, the
  *  filtering variant ran its searches through code execution, so the

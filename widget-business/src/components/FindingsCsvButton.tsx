@@ -7,8 +7,8 @@ import { Icon } from "./Icon";
  * The findings as a file: one press saves every accessibility finding of the
  * report on screen as a CSV (lib/findingsCsv.ts says what is in it).
  *
- * It sits at the head of the findings, beside their title, in both readings
- * (user's choice, 22 Nov 2026): with the rows it saves, and not in the
+ * It sits at the head of the findings, beside their title, in both
+ * readings: with the rows it saves, and not in the
  * Report actions block, which sends or prints the whole report and keeps
  * its own layout. A site audit has no button: it returns counts for
  * each page and no findings to write.

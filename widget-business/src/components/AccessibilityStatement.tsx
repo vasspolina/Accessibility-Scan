@@ -283,9 +283,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
   const [organisation, setOrganisation] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [copied, setCopied] = useState(false);
-  /* The draft folds under a caret, shut at first (user's instruction, 24
-     Nov 2026, "make into carret and add copy button on top of it"): Copy
-     sits on the step's line above it, so the text can be taken without
+  /* The draft folds under a caret, shut at first: Copy sits on the step's line above it, so the text can be taken without
      opening it. */
   const [draftOpen, setDraftOpen] = useState(false);
   const draftToggleRef = useRef<HTMLButtonElement>(null);
@@ -357,16 +355,10 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         description={t("European law asks for one if you serve EU customers.")}
       />
 
-      {/* One panel (user's instruction, 25 Nov 2026, "combine these two in
-          one design, no need to number it"): the two fields and the facts
-          they feed share the blue panel, the fields on top and the facts
-          under them, so what you type and where it lands read as one thing.
-          The step numbers went with it. No submit: the facts and the
-          statement below follow the fields as they are typed. */}
-      {/* No "Tell us who this is for" over the fields: the panel is set as
-          the Settings rows, fields and facts alike (user's instruction,
-          29 Nov 2026, "delete Tell us who this is for and design more like
-          this"). */}
+      {/* One panel: the two fields on top and the facts they feed under
+          them, set as the Settings rows, so what you type and where it lands
+          read as one thing. No submit: the facts and the statement below
+          follow the fields as they are typed. */}
       <div className="a11y-stmt-form">
 
       <div className="a11y-stmt-fields">
@@ -420,12 +412,8 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
         />
       </dl>
 
-      {/* One caret (user's instruction, 25 Nov 2026, "combine in one
-          carret"): the step's own line opens the draft, the triangle before
-          its number. Copy stays at the line's far end (24 Nov 2026, "the
-          button can be at same row on far right"), so the draft can be
-          taken shut. The second line, "The statement", that used to open
-          it is gone. */}
+      {/* One caret: the step's own line opens the draft. Copy stays at the
+          line's far end, so the draft can be taken shut. */}
       <div className="a11y-stmt-step">
         <h3 className="a11y-stmt-step-head">
           <button
@@ -446,8 +434,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
       </div>
 
       {/* The draft stands on the page under the form panel, in the report's
-          own columns, not in a frame of its own (user's instruction, 29 Nov
-          2026, "do not put it in its own frame"). Take the statement and
+          own columns, not in a frame of its own. Take the statement and
           Copy stay in the panel, under the facts. */}
       <div className="a11y-stmt-card" data-open={draftOpen || undefined}>
         <div className="a11y-stmt-code" id="a11y-stmt-draft" hidden={!draftOpen}>
@@ -460,7 +447,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
               flags on other people's sites. */}
           {/* Drawn as a document, not as its markdown source: the headings,
               bold and lists are rendered, and Copy still copies the markdown
-              so it pastes into a CMS as structure (16 Oct 2026). */}
+              so it pastes into a CMS as structure. */}
           <div
             className="a11y-stmt-text"
             tabIndex={0}
@@ -469,10 +456,8 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
           >
             {renderReply(statement)}
           </div>
-          {/* Close, at the end of the draft, centred, in the widget's
-              button face on the yellow (user's instruction, 29 Nov 2026: it
-              floated sticky over the draft's right column and covered its
-              words). It shuts the draft and gives focus back to Take the
+          {/* Close, at the end of the draft, in the flow, so it never covers
+              the draft's words. It shuts the draft and gives focus back to Take the
               statement, since the button itself goes with the draft. */}
           <button
             type="button"

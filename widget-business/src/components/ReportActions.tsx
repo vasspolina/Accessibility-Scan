@@ -64,14 +64,8 @@ export function ReportActions({
         {t("Report actions")}
       </h2>
 
-      {/* One rounded panel (user's instruction, 24 Nov 2026,
-          "delete descriptions"): the title centred over the
-          address field, the send a black pill under it, Download in PDF a
-          small pill at the foot. The notes that sat under the two controls
-          are gone; the status line stays for the outcome of a send. */}
-      {/* Two columns (user's instruction, 28 Nov 2026, "typeset this in
-          two column too"): the title at the left, the field and the two
-          buttons at the right. */}
+      {/* Two columns: the title at the left, the field and the two buttons
+          at the right. The status line is for the outcome of a send. */}
       <div className="a11y-ra-panel">
         <h3 className="a11y-ra-head">{t("Email me this report")}</h3>
         <div className="a11y-ra-body">

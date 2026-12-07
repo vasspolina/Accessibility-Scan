@@ -159,10 +159,9 @@ describe("the chat contract", () => {
     expect(schema.additionalProperties).toBe(false);
   });
 
-  // The owner's decision, 27 Oct 2026, reversing the 13 Oct one: every
-  // answer stays on accessibility and the scanned site's report, and an
-  // off-topic question is redirected, not answered. About the scanned site
-  // it still speaks only from the report.
+  // Every answer stays on accessibility and the scanned site's report, and an
+  // off-topic question is redirected, not answered. About the scanned site it
+  // still speaks only from the report.
   it("stays on topic, and keeps general knowledge apart from what the scan found", () => {
     expect(CHAT_SYSTEM_PROMPT).not.toMatch(/help with whatever the person asks/);
     expect(CHAT_SYSTEM_PROMPT).toMatch(/Every answer you give is about that subject/);
@@ -171,8 +170,7 @@ describe("the chat contract", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/fenced code block/);
   });
 
-  // "- **Name:** the label..." read as machine writing (user, 18 Nov 2026:
-  // "don't overdo semicolons, this is slop").
+  // "- **Name:** the label..." reads as machine writing.
   it("asks for plain list items and few colons, no semicolons", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/Do not open a list item with a bold label and a colon/);
     expect(CHAT_SYSTEM_PROMPT).toMatch(/Never use a semicolon/);
@@ -194,10 +192,9 @@ describe("the chat contract", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/A list is for three or more items/);
   });
 
-  // The post-scan summary once read as a run of quoted titles, "the score
-  // leaves it out" and a menu of sections (user's word, 22 Nov 2026: "vague
-  // and looks like a slop"). It now says what each finding does to a person,
-  // where, and who fixes it, and what an unfinished check may have missed.
+  // The post-scan summary says what each finding does to a person, where, and
+  // who fixes it, and what an unfinished check may have missed, not a run of
+  // quoted titles and a menu of sections.
   it("opens a report with facts, not a list of titles", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/A title alone is a label, not a fact/);
     expect(CHAT_SYSTEM_PROMPT).toMatch(/which problems may be missing from it, and for whom/);
@@ -206,9 +203,8 @@ describe("the chat contract", () => {
     expect(CHAT_SYSTEM_PROMPT).not.toMatch(/One line on what else you can show/);
   });
 
-  // The user's instruction, 25 Nov 2026, "delete this chapter": a finished
-  // scan gets no reply, so the prompt must not ask for a summary of it in
-  // the answer to the next question either.
+  // A finished scan gets no reply, so the prompt must not ask for a summary of
+  // it in the answer to the next question either.
   it("writes no summary after a finished scan", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/A finished scan gets no reply from you/);
     expect(CHAT_SYSTEM_PROMPT).not.toMatch(/Your first reply after a scan/);
@@ -219,9 +215,9 @@ describe("the chat contract", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/Never say or imply the site is compliant/);
   });
 
-  // The owner's instruction, 18 Oct 2026: when the report and the model's
-  // own knowledge run out, search the web live — never for the scanned
-  // site's own accessibility, which only the report speaks for.
+  // When the report and the model's own knowledge run out, search the web live
+  // — never for the scanned site's own accessibility, which only the report
+  // speaks for.
   it("searches the web as the last resort, and never for the scanned site itself", () => {
     expect(WEB_SEARCH_TOOL.name).toBe("web_search");
     expect(WEB_SEARCH_TOOL.type).toBe("web_search_20250305");

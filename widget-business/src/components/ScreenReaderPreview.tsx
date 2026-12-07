@@ -143,11 +143,10 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
   const filtered = onlyIssues ? entries.filter((e) => e.line.issue) : entries;
   const visible = expanded ? filtered : filtered.slice(0, 12);
 
-  // The filter and the skip link stand in Play's row (user's instruction,
-  // 25 Nov 2026, "all in one row": a black pill beside grey ones). While it
-  // reads they drop to a row of their own under
-  // the bar, so only the transport sticks: on a 375px phone the whole bar
-  // stuck was 300px, more than a third of the screen.
+  // The filter and the skip link stand in Play's row. While it reads they
+  // drop to a row of their own under the bar, so only the transport sticks:
+  // on a 375px phone the whole bar stuck is 300px, more than a third of the
+  // screen.
   const showTools = panelOpen && (issueCount > 0 || filtered.length > 12);
   const tools = (
     <>
@@ -204,8 +203,6 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
       <div className="a11y-accordion-row">
         {inChat ? (
           <h2 className="a11y-section-title" id="a11y-sr-heading">
-            {/* No "(120 announcements)" after it (user's instruction, 25 Nov
-                2026, "delete (120 announcements)"). */}
             {t("Screen reader simulation")}
           </h2>
         ) : (
@@ -220,8 +217,7 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
             <span>
               {t("Screen reader simulation")}
               {/* The total rides in the badge when there are problems ("3 of
-                  16 say nothing useful", user's choice, 24 Nov 2026), so the
-                  head says the count once; with none it stays beside the
+                  16 say nothing useful"), so the head says the count once; with none it stays beside the
                   title. */}
               {issueCount === 0 && (
                 <>
@@ -259,9 +255,7 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
           so they appear with it. */}
       {/* While it reads, the bar holds the whole transport and sticks to
           the top of the scroll, so Stop is in reach however far down the
-          transcript the highlighted line has gone (user's report,
-          24 Nov 2026: "there is no way to stop screen reader from reading
-          page"). The first button is one element throughout, Play, Pause,
+          transcript the highlighted line has gone. The first button is one element throughout, Play, Pause,
           Resume, so the focus that pressed it stays on it. */}
       <div className="a11y-sr-bar" data-active={active ? "true" : undefined}>
         {supported && (
@@ -425,7 +419,7 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
           disappears under the keyboard focus that just used it strands the
           user at the top of the page. */}
       {/* Pause, set as Show fewer and beside it, while the page is read
-          aloud (user's instructions, 1 Dec 2026): the row sticks to the
+          aloud: the row sticks to the
           window's foot while it reads or while the list is open in full.
           Paused, it reads Resume, so it never vanishes from under the
           pointer that pressed it. The sticky bar's Pause stays at the top. */}

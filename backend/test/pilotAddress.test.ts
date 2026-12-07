@@ -3,8 +3,8 @@ import { clearAddressCache, normaliseAddress, readAddress } from "../src/service
 
 /**
  * The pilot's address field reads typed text the way a chat would
- * (readAddress.ts). The case that started it: "acsessobilty nl", refused
- * on 18 Nov 2026 with "Enter the address starting with https".
+ * (readAddress.ts). The case that started it: "acsessobilty nl", once refused
+ * with "Enter the address starting with https".
  */
 
 describe("normaliseAddress", () => {

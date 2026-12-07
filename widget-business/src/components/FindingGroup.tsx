@@ -322,10 +322,9 @@ function fieldLabel(purpose: string): string {
  * artwork description", whose affected-element list read, in full: Heading.
  */
 
-/** How wide a card of the expanded finding runs on the mosaic (user's
- *  instruction, 18 Nov 2026: tiles of different widths on one grid). Measured on the words, so a one-line
- *  answer is a narrow tile set large and a paragraph takes the width it
- *  needs. s spans two of six columns, m three, l four. */
+/** How wide a card of the expanded finding runs on the mosaic. Measured on the
+ *  words, so a one-line answer is a narrow tile set large and a paragraph takes
+ *  the width it needs. s spans two of six columns, m three, l four. */
 export function tileSize(text: string | null | undefined): "s" | "m" | "l" {
   const n = (text ?? "").length;
   return n <= 90 ? "s" : n <= 200 ? "m" : "l";
@@ -608,10 +607,10 @@ export function FindingDetails({
    *  Not confirmed."), so the opened finding does not say where it came
    *  from a second time. */
   badged?: boolean;
-  /** The schedule's opened row: WCAG, level, fix kind and count as one
-   *  "Key: value" line at the top, since the row no longer has columns
-   *  for them. The printed cards and the professional table carry them
-   *  in their own heads and leave this off. */
+  /** The schedule's opened row: WCAG, level, fix kind and count as one "Key:
+   *  value" line at the top, since the row has no columns for them. The printed
+   *  cards and the professional table carry them in their own heads and leave
+   *  this off. */
   meta?: boolean;
   /** The calendar's header row over the parts (schedule rows and design
    *  notes on screen). */
@@ -669,17 +668,15 @@ export function FindingDetails({
             ))}
         </p>
       )}
-      {/* The calendar's header row (user's instruction, 30 Nov 2026,
-          "try designing the whole thing like this, including top"): the
-          criterion in the label column, level and fix kind beside it,
-          then the places, as one phrase. On screen it
-          replaces the facts line over the row's title (CSS hides that
-          from 672px); phones keep the facts line. */}
+      {/* The header row: the criterion in the label column, level and fix kind
+          beside it, then the places, as one phrase. On screen it replaces the
+          facts line over the row's title (CSS hides that from 672px); phones
+          keep the facts line. */}
       {head && (calCriterion || calWords.length > 0 || count > 1) && (
         <p className="a11y-fd-cal">
           <span className="a11y-fd-cal-key">{calCriterion ? `WCAG ${calCriterion}` : ""}</span>
-          {/* One phrase, commas between (user's instruction, 30 Nov
-              2026: "Basic requirement (Level A), Code fix, in 2 places"). */}
+          {/* One phrase, commas between: "Basic requirement (Level A), Code
+              fix, in 2 places". */}
           <span className="a11y-fd-cal-words">
             {[...calWords, count > 1 ? tf("in {count} places", { count }) : ""]
               .filter(Boolean)
@@ -696,18 +693,14 @@ export function FindingDetails({
           grid-template-rows: 261px 129px 129px 557px. Columns that flow
           independently cannot do that. */}
       <div className="a11y-fd-col">
-      {/* What was actually measured on this page. It used to sit inside
-          the technical drawer, two clicks from view, which left the
-          summary above saying a ring was "too pale" and never how pale or
-          on how many controls — the numbers are the most useful sentence
-          in the finding. Skipped when there is no plain-language title,
-          because then the description is already the heading. */}
-      {/* Three hints, three paragraphs. They used to be concatenated into one
-          with spaces, which produced a sixty-seven word block under a label
-          that promised to answer one question and then answered three. Each
-          of these answers something different — who does the work, whether
-          you can check it without them, and where the finding came from — so
-          each gets its own line and its own label. */}
+      {/* What was actually measured on this page, here and not in the technical
+          drawer: the numbers (how pale, on how many controls) are the most
+          useful sentence in the finding. Skipped when there is no
+          plain-language title, because then the description is already the
+          heading. */}
+      {/* Three hints, three paragraphs. Each answers something different — who
+          does the work, whether you can check it without them, and where the
+          finding came from — so each gets its own line and its own label. */}
       <div className="a11y-method-hint" data-size={tileSize(fixHint(rep))}>
         <strong>{t("Who fixes this")}</strong> <TileBody text={fixHint(rep)} />
       </div>
@@ -730,10 +723,9 @@ export function FindingDetails({
           <TileBody text={tf("A rule check found this. {model}, our own language model, wrote the words. The check set the severity.", { model: worded.model })} />
         </div>
       )}
-      {/* A row like its siblings, its label the note's own lead ("No
-          picture", "Kein Bild", "Sin imagen", "Pas d'image"), so no new
-          string is needed. It sat bare on the bubble, its en dash hung past
-          the bubble's edge (user's screenshot, 25 Nov 2026, "fix"). */}
+      {/* A row like its siblings, its label the note's own lead ("No picture",
+          "Kein Bild", "Sin imagen", "Pas d'image"), so no new string is
+          needed. */}
       {!rep.elementScreenshot && pictureNote && (
         <div className="a11y-method-hint a11y-picture-note" data-size={tileSize(pictureNote.body)}>
           {pictureNote.label && <strong>{pictureNote.label}</strong>} <TileBody text={pictureNote.body} />
@@ -767,10 +759,9 @@ export function FindingDetails({
           <strong>{t("Past sixty")}</strong> <TileBody text={rep.ageNote} />
         </div>
       )}
-      {/* The AI review's account of the same fault (aiSupport, folded in
-          on the server by foldAiIntoMeasured) is not shown: it retold What
-          we found and Why this matters in other words, three cards saying
-          one thing (user's instruction, 25 Nov 2026, "no repetition"). */}
+      {/* The AI review's account of the same fault (aiSupport, folded in on the
+          server by foldAiIntoMeasured) is not shown: it would retell What we
+          found and Why this matters in other words. */}
       {/* The model's account of what happens on this page, from the
           elements it was shown. Beside the curated "why", not instead of
           it: the curated line is reviewed, this one is not. */}
@@ -949,9 +940,8 @@ export function FindingDetails({
               <strong>{t("What we found:")}</strong> <CodeText text={rep.description} />
             </p>
           )}
-          {/* The rule and each element are grey fields to copy from, like
-              the suggested alt text (user's word, 28 Nov 2026, "make this
-              into a form with copy"). */}
+          {/* The rule and each element are grey fields to copy from, like the
+              suggested alt text. */}
           {rep.ruleId && <TechField label={unColon(t("Rule:"))} value={rep.ruleId} />}
           <ul className="a11y-tech-elements" role="list">
             {devElementRefs(findings).map((ref, i, all) => (
@@ -970,11 +960,9 @@ export function FindingDetails({
         </div>
       )}
       {/* Learn more stands last, under the technical version (or the
-          professional block), as a prompt pill like the opening
-          questions' "Ask this" (user's word, 25 Nov 2026, "put links about
-          learn more under technical description also make it into prompt
-          button"). A press asks the chat about the issue with the help page
-          as its source; a modified click, or no chat, opens the page. */}
+          professional block), as a prompt pill. A press asks the chat about the
+          issue with the help page as its source; a modified click, or no chat,
+          opens the page. */}
       {rep.helpUrl && (
         <p className="a11y-fd-learn">
           <a
@@ -993,35 +981,25 @@ export function FindingDetails({
   );
 }
 
-/* The Instances cell. The count used to be the bare string "3 ×" in a
-   table cell, which put a number and a floating multiplication sign in a
-   column with nothing to hold them — they get a bordered
-   tile instead, and the border is doing real work here: the fill is a
-   hair off white (1.02:1 against the row) and would otherwise be
-   invisible.
-   Number and mark are two flex children because the 10px gap is
-   between them, not inside a string. The mark is aria-hidden and carries
-   no replacement text: the column header already says "Instances", so a
-   screen reader hears "Instances, 3" and adding "3 places" here would
-   say the same thing twice. */
+/* The Instances cell. No replacement text: the column header already says
+   "Instances", so a screen reader hears "Instances, 3" and adding "3 places"
+   here would say the same thing twice. */
 export function CountPill({ count }: { count: number }) {
-  // The number alone: the "×" mark beside it read as a second symbol to
-  // decode under a header that already says Instances (16 Oct 2026).
+  // The number alone: a "×" mark beside it reads as a second symbol to decode
+  // under a header that already says Instances.
   return <span className="a11y-count-pill">{count}</span>;
 }
 
-// One DataTable row for a group, set as a list of questions (user's
-// instruction, 24 Nov 2026: a solid triangle, the
-// question on one line, its category at the far end in its own colour, and
-// the answer opening under it in a round bubble). Two cells: the issue, and
-// the severity as a coloured word at the end of the row; the list is sorted
-// by severity, so the words run in groups.
-// The opened finding's facts: WCAG criterion, level, fix kind and count.
-// The schedule sets them as a small row over the opened row's title
-// (findingRow); the meta strip of FindingDetails uses the same list.
-// A finding with no criterion and no level (a dark pattern) carries its
-// fix kind beside the severity, "Content fix, Fix eventually" (user's
-// instruction, 30 Nov 2026), not as a lone fact.
+// One DataTable row for a group, set as a list of questions: the question on
+// one line, its category at the far end in its own colour, and the answer
+// opening under it. Two cells: the issue, and the severity as a coloured word
+// at the end of the row; the list is sorted by severity, so the words run in
+// groups.
+// The opened finding's facts: WCAG criterion, level, fix kind and count. The
+// schedule sets them as a small row over the opened row's title (findingRow);
+// the meta strip of FindingDetails uses the same list.
+// A finding with no criterion and no level (a dark pattern) carries its fix
+// kind beside the severity, "Content fix, Fix eventually", not as a lone fact.
 export function fixBesideSeverity(rep: AccessibilityFinding): boolean {
   const criterion =
     rep.wcagCriterion && rep.wcagCriterion !== "N/A" ? /^\d\.\d+\.\d+/.test(rep.wcagCriterion) : false;
@@ -1040,9 +1018,9 @@ export function findingFacts(findings: AccessibilityFinding[], asNotes = false):
   return [
     !asNotes && criterion ? `${t("WCAG:")} ${criterion}` : "",
     !asNotes && rep.wcagLevel ? levelFraming(rep.wcagLevel) : "",
-    // The fix kind alone ("Content fix"): a "Fix:" key before it said
-    // fix twice (user's instruction, 25 Nov 2026). With no criterion and
-    // no level it stands beside the severity instead (fixBesideSeverity).
+    // The fix kind alone ("Content fix"): a "Fix:" key before it would say fix
+    // twice. With no criterion and no level it stands beside the severity
+    // instead (fixBesideSeverity).
     !asNotes && !fixBesideSeverity(rep) ? fixKindForFinding(rep).label : "",
     // French sets a space before the colon, as its "WCAG :" key does.
     count > 1 ? `${t("Instances")}${getLang() === "fr" ? " :" : ":"} ${count}` : "",
@@ -1070,13 +1048,11 @@ export function findingRow(
   const issueCell = (
     // data-finding: the score summary's links find this row by it (lib/openFinding).
     <span className="a11y-finding-issue" data-finding={rep.id}>
-      {/* Shown only while the row is open (CSS): the facts as a small row
-          over a hairline, the title large under it (user's instruction,
-          28 Nov 2026, "typeset this like this"). */}
+      {/* Shown only while the row is open (CSS): the facts as a small row over
+          a hairline, the title large under it. */}
       {facts.length > 0 && (
         <span className="a11y-finding-facts">
-          {/* The fix kind is set as a tag (user's instruction, 30 Nov
-              2026, "wrapp as tag"). */}
+          {/* The fix kind is set as a tag. */}
           {facts.map((item) => (
             <span key={item} className={item === fixKindForFinding(rep).label ? "a11y-fact-tag" : undefined}>
               {item}
@@ -1090,8 +1066,8 @@ export function findingRow(
           {keyboardCheck && asNotes && (
             <span className="a11y-method-badge a11y-method-keyboard">{t("Keyboard test")}</span>
           )}
-          {/* The method beside the claim (reviewer's note, 22 Nov 2026):
-              not only that the model wrote it, but that no one confirmed it. */}
+          {/* The method beside the claim: not only that the model wrote it, but
+              that no one confirmed it. */}
           {fromAi && <span className="a11y-method-badge a11y-method-ai">{methodLine(rep)}</span>}
           {rep.triage && rep.triage.state !== "open" && (
             <span className={`a11y-method-badge a11y-triage-badge a11y-triage-${rep.triage.state}`}>
@@ -1110,10 +1086,9 @@ export function findingRow(
       : [
           issueCell,
           <span key="sev" className={`a11y-finding-sev-word a11y-finding-sev-${rep.severity}`}>
-            {/* The method beside the severity, at its size, a comma between
-                (user's instruction, 28 Nov 2026). The comma has its own span
-                so a look that sets the method as a badge can drop it (the
-                Spark look, user, 7 Dec 2026, "delete comma"). */}
+            {/* The method beside the severity, at its size, a comma between.
+                The comma has its own span so a look that sets the method as a
+                badge can drop it. */}
             {keyboardCheck && (
               <span className="a11y-method-badge a11y-method-keyboard a11y-finding-sev-method">
                 {t("Keyboard test")}
@@ -1217,8 +1192,8 @@ export function FindingGroup({
           {keyboardCheck && (
             <span className="a11y-method-badge a11y-method-keyboard">{t("Keyboard test")}</span>
           )}
-          {/* The method beside the claim (reviewer's note, 22 Nov 2026):
-              not only that the model wrote it, but that no one confirmed it. */}
+          {/* The method beside the claim: not only that the model wrote it, but
+              that no one confirmed it. */}
           {fromAi && <span className="a11y-method-badge a11y-method-ai">{methodLine(rep)}</span>}
           {rep.triage && rep.triage.state !== "open" && (
             <span className={`a11y-method-badge a11y-triage-badge a11y-triage-${rep.triage.state}`}>
@@ -1382,10 +1357,8 @@ function Occurrence({
   const { professional } = useReportView();
   return (
     <li className="a11y-occurrence">
-      {/* Without a picture the name is the label here. With one, the name
-          is a plain line under the picture, not a speech bubble over it
-          (user's instruction, 29 Nov 2026, "delete this green buble and add
-          the description under element"). */}
+      {/* Without a picture the name is the label here. With one, the name is a
+          plain line under the picture. */}
       {(!finding.elementScreenshot || repeatCount > 1) && (
         <div className="a11y-occurrence-head">
           {!finding.elementScreenshot && <span className="a11y-occurrence-label">{label}</span>}
@@ -1504,11 +1477,10 @@ function CodeFixSuggestion({ fix }: { fix: NonNullable<AccessibilityFinding["sug
 
   return (
     <div className="a11y-code-fix">
-      {/* Set as a list (user's instruction, 25 Nov 2026): the
-          title, the warning under it as a red word, then each markup as a
-          white card over its name, and Copy as one black pill. The name
-          comes first in the markup for screen readers; CSS order puts the
-          card above it. */}
+      {/* Set as a list: the title, the warning under it as a red word, then
+          each markup as a white card over its name, and Copy as one black pill.
+          The name comes first in the markup for screen readers; CSS order puts
+          the card above it. */}
       <p className="a11y-code-fix-label">
         <strong>{t("AI fix")}</strong>{" "}
         <span className="a11y-code-fix-warn">{t("Written by AI. Check it before you use it.")}</span>
@@ -1618,10 +1590,9 @@ function AltTextSuggestion({ value }: { value: string }) {
     }
   }
 
-  /* A card to copy from (user's instruction, 23 Nov 2026, "design, what to
-     copy needs to be in a card"), like the chat's code card: the label and
-     Copy on one bar at the top, the alt text under it. The card is what
-     Copy acts on, so it is a control's ground, not a content card. */
+  /* A card to copy from, like the chat's code card: the label and Copy on one
+     bar at the top, the alt text under it. The card is what Copy acts on, so it
+     is a control's ground, not a content card. */
   return (
     <div className="a11y-alt-suggestion a11y-alt-card">
       <div className="a11y-alt-card-head">

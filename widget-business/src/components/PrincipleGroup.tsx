@@ -47,10 +47,7 @@ export function PrincipleGroup({ findings }: { findings: AccessibilityFinding[] 
                 heading already asks about — but a sibling ahead of it is read
                 once, in the order it is seen. Moving it in the DOM rather than
                 with CSS order keeps reading order and visual order together. */}
-            {/* The group head is the title and its one-line description.
-                The pill row that sat above it (principle name, count, WCAG
-                levels) and the "Next category" chip beside it are gone
-                (14 Oct 2026): badges across the content, each repeating what
+            {/* The group head is the title alone: no badges repeating what
                 the title, the section count, the Level column or the
                 Sections rail already says. */}
             <div className="a11y-pg-head">
@@ -66,12 +63,8 @@ export function PrincipleGroup({ findings }: { findings: AccessibilityFinding[] 
       })}
       {unclassified.length > 0 && (
         <div className="a11y-principle-group">
-          {/* The same head as the principle groups: a title alone. Its count,
-              "(3)" on a marker, is gone (user's instruction, 21 Nov 2026,
-              "delete number 3"): the list under it shows how many.
-              The "Worth a look anyway" title and the sentence under it said
-              only that these are worth a look, which is what listing them
-              already says. */}
+          {/* The same head as the principle groups: a title alone, with no
+              count (the list under it shows how many). */}
           <div className="a11y-pg-head">
             <div className="a11y-pg-titles">
               <h3 className="a11y-principle-title">

@@ -25,19 +25,17 @@ import { PLAIN_STYLE_RULES } from "../plainStyle.js";
  * beside the draft and are the record; the draft is only ever labelled as
  * the model's.
  *
- * The system writes the report on its own (user's instruction, 19 Nov
- * 2026): the form asks only for the address, an optional sentence and what
- * the person uses. The finding is written out at length (what happens, who
- * it stops, how to see it, what to change), shown as finished text, and
- * sent as it is; to change it they go back and change what they wrote.
+ * The system writes the report on its own: the form asks only for the address,
+ * an optional sentence and what the person uses. The finding is written out at
+ * length (what happens, who it stops, how to see it, what to change), shown as
+ * finished text, and sent as it is; to change it they go back and change what
+ * they wrote.
  *
- * The form is a short conversation (user's instruction, 19 Nov 2026, later
- * the same day): one question at a time, each with answers to pick, at
- * most one follow-up question about what the owner would still need
- * (`nextFollowUp`), then the draft. After reading it the person can say
- * what is wrong and it is written again (`draftFinding` with `revise`).
- * What was asked and what they answered is kept with their words
- * (`barrierRecord`).
+ * The form is a short conversation: one question at a time, each with answers
+ * to pick, at most one follow-up question about what the owner would still need
+ * (`nextFollowUp`), then the draft. After reading it the person can say what is
+ * wrong and it is written again (`draftFinding` with `revise`). What was asked
+ * and what they answered is kept with their words (`barrierRecord`).
  *
  * Three rules hold it together:
  *
@@ -46,12 +44,11 @@ import { PLAIN_STYLE_RULES } from "../plainStyle.js";
  *   and is labelled as the model's everywhere it shows; the stored row says
  *   "unrated", so their rating and the model's guess are never mixed.
  *
- *   Anyone can report: there is no invitation code (removed on the user's
- *   instruction, 17 Nov 2026). The pilot is open whenever a report has
- *   somewhere to go (storage or mail), and the routes' rate limits bound
- *   how much anyone can write. "How many people used it" counts a random
- *   id the form keeps on the participant's device, stored only as a hash:
- *   an estimate (a cleared browser counts twice), said as one.
+ *   Anyone can report: there is no invitation code. The pilot is open whenever
+ *   a report has somewhere to go (storage or mail), and the routes' rate limits
+ *   bound how much anyone can write. "How many people used it" counts a random
+ *   id the form keeps on the participant's device, stored only as a hash: an
+ *   estimate (a cleared browser counts twice), said as one.
  *
  *   Without the model the pilot still works: `draft` says there is no
  *   draft, and the barrier is stored as written.
@@ -99,8 +96,8 @@ export const reportFieldsSchema = z.object({
     .array(z.object({ question: text(300), answer: text(1000) }))
     .max(12)
     .default([]),
-  /** The person's own rating. The form no longer asks for it (19 Nov 2026);
-   *  an older form, or a later one that asks again, may still send it. */
+  /** The person's own rating. The form no longer asks for it; an older form, or
+   *  a later one that asks again, may still send it. */
   impact: z.enum(IMPACTS).optional(),
   lang: z.enum(["en", "de", "es", "fr"]).default("en"),
 });
@@ -169,9 +166,9 @@ export function severityFor(impact: ReportFields["impact"], estimate?: PilotDraf
   return i ? IMPACT_SEVERITY[i] : undefined;
 }
 
-/** How many follow-up questions one report gets before the draft. One:
- *  the form is meant to be quick (user's instruction, 19 Nov 2026), and
- *  anything still missing can be said after reading the draft. */
+/** How many follow-up questions one report gets before the draft. One: the form
+ *  is meant to be quick, and anything still missing can be said after reading
+ *  the draft. */
 export const MAX_FOLLOW_UPS = 1;
 /** The question the form files a change under, so it can be told from a
  *  follow-up in the record. */
@@ -424,9 +421,9 @@ export function resetWake(): void {
   lastWake = 0;
 }
 
-/** The keys the model fills, the same for a report and for a scan. The
- *  finding is written out at length so the owner can act on it without
- *  writing back to ask (user's instruction, 19 Nov 2026). */
+/** The keys the model fills, the same for a report and for a scan. The finding
+ *  is written out at length so the owner can act on it without writing back to
+ *  ask. */
 const FINDING_KEYS = `"title", "explanation", "whoItStops", "steps", "fix", "impact" and "wcagCriterion"`;
 
 /**

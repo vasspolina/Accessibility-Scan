@@ -55,12 +55,8 @@ export function FindingsList({
   }
 
   const grouped = groupFindings(findings);
-  // A column with nothing in it, in this table, is dropped header and all
-  // (user's instruction, 18 Nov 2026: "if there is no items under raw, then
-  // do not show table header either"). This replaces the report-wide
-  // decision of 17 Nov, which kept Level and Instances in every section's
-  // table so they lined up, and left a header over an empty column in a
-  // section where no finding had one. Every column is built, then any whose
+  // A column with nothing in it, in this table, is dropped header and all,
+  // so no header stands over an empty column. Every column is built, then any whose
   // cells are all blank goes: WCAG for best-practice rules, Level, Instances.
   const fullHeaders = asNotes
     ? [
@@ -68,11 +64,10 @@ export function FindingsList({
         { key: "count", label: t("Instances"), align: "right" as const },
       ]
     : [
-        // Two columns, set as a list of questions (user's instruction,
-        // 24 Nov 2026): the issue, and its severity as a coloured word at
-        // the end of the row. WCAG, Level, Fix and Instances are the first
-        // line of the opened finding (findingRow's comment). The severity
-        // badge that sat over the title (23 Nov 2026) is this word now.
+        // Two columns, set as a list of questions: the issue, and its
+        // severity as a coloured word at the end of the row. WCAG, Level, Fix
+        // and Instances are the first line of the opened finding (findingRow's
+        // comment).
         { key: "issue", label: t("Issue") },
         { key: "severity", label: t("Severity") },
       ];

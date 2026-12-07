@@ -1,6 +1,5 @@
 /**
- * Every icon in the widget comes from one icon set (user's instruction,
- * 21 Nov 2026). The paths are copied from @carbon/icons 11 (Apache-2.0),
+ * Every icon in the widget comes from one icon set. The paths are copied from @carbon/icons 11 (Apache-2.0),
  * svg/32, so nothing is redrawn by hand; the package itself is not a
  * dependency because a dozen paths do not need a 30MB install.
  *
@@ -97,8 +96,7 @@ const PATHS = {
 export type IconName = keyof typeof PATHS;
 
 /* The sheet demo (`vite build --mode sheet`) draws every caret and chevron
-   as the icon set's arrow (user's instruction, 5 Dec 2026, "use arrows
-   instead of carets"). A build-time constant, so the product bundle keeps
+   as the icon set's arrow. A build-time constant, so the product bundle keeps
    its own. */
 const SHEET = import.meta.env.MODE === "sheet" || import.meta.env.MODE === "studio";
 const AS_ARROW: Partial<Record<IconName, IconName>> = {

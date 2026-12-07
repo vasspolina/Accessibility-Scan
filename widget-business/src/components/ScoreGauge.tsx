@@ -10,9 +10,7 @@ import { useReportView } from "./ReportViewContext";
 
 /* The way to the checks by hand, given by the chat, which owns the
    section. When set, How the score works gets a second column explaining
-   the checks over a button that opens them (user's instruction, 29 Nov
-   2026, "make two columns in this case and explain checks by hand feature
-   above button"). */
+   the checks over a button that opens them. */
 export const ScoreHandChecks = createContext<(() => void) | null>(null);
 
 const SEVERITY_LABEL: Record<AccessibilityFinding["severity"], string> = {
@@ -44,8 +42,7 @@ const PREVIEW_LIMIT = 3;
 // was looked for and found clean, and stop there.
 export const SUMMARIES: Record<"good" | "middling" | "poor", string[]> = {
   // One plain line per band, said beside the number as what that range
-  // means for visitors (user's copy, 24 Nov 2026, for the band under 70;
-  // the other two follow its form). It names the range itself, so the
+  // means for visitors. It names the range itself, so the
   // band needs no label of its own.
   good: ["A score of 90 or more means the scan found little to fix."],
   middling: ["A score from 70 to 89 means some visitors may struggle with parts of your site."],
@@ -71,25 +68,16 @@ export function scoreSummary(score: number, seed: string): string {
 /* The score caveat is a honesty fixture — single-sourced so the business
    card and the professional summary can never drift apart on what the
    number means. */
-/* The five things a reader has to know about the number, as five things
-   rather than as one paragraph.
-
-   It was a five-sentence block sitting under the score, which is the worst
-   place in the report for dense prose: it is the first thing anybody reads,
-   and every sentence in it is a separate fact that changes what the number
-   means. Split, each one can be taken in on its own — and the last two, the
-   ones that stop somebody quoting 87 as proof of compliance, stop being the
-   tail of a paragraph nobody finished. */
-/* How the score works, three paragraphs in the user's words (24 Nov
-   2026), true to scoreFindings
+/* How the score works, as separate paragraphs rather than one block: each
+   is a fact that changes what the number means, and the last one stops
+   somebody quoting 87 as proof of compliance. True to scoreFindings
    (backend/src/services/merge/scoring.ts), which is the one place that
    knows. axe's best-practice rules count with no criterion at all. What is
    left out is what scoreFindings and summarizeSeverity leave out: design
-   notes, dark patterns, AAA, WCAG 2.2-only criteria, and since 22 Nov 2026
-   every AI review finding (they counted when their criterion survived the
-   allow-list, which billed one repair twice when the model retold a rule's
-   finding). computeScore caps each severity's
-   penalty, which is why the second point exists. English keys; the screen and the plain-text summary render them through
+   notes, dark patterns, AAA, WCAG 2.2-only criteria, and every AI review
+   finding (one repair would be billed twice when the model retold a rule's
+   finding). computeScore caps each severity's penalty, which is why the
+   first point says so. English keys; the screen and the plain-text summary render them through
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
@@ -169,14 +157,13 @@ function criterionOf(rep: AccessibilityFinding): string | null {
     : null;
 }
 
-/* The band as its range, not an adjective: "middling" told a reader
-   nothing about where the line sat (user's question, 26 Aug 2026). */
+/* The band as its range, not an adjective: "middling" tells a reader
+   nothing about where the line sits. */
 const BAND_WORD = (score: number) =>
   score >= 90 ? "90 or more" : score >= 70 ? "70 to 89" : "under 70";
 
 /* The score's figure: a disc in perspective on its axis, crossed by two
-   lines, one sector filled (user's instruction, 4 Dec 2026, "make score
-   here look like this", with the drawing). One figure for every score,
+   lines, one sector filled. One figure for every score,
    in place of a numeral per digit; the number itself is set under it. */
 const SCORE_FIGURE: ReactNode = (
   <>
@@ -198,8 +185,7 @@ export function ScoreGauge({
 }: {
   score: number;
   /* Checks that did not finish, said as the key's third column beside
-     Score … and What the score counts (user's instruction, 24 Nov 2026,
-     "combine in 3 columns"): it qualifies the score, so it stands with
+     Score … and What the score counts: it qualifies the score, so it stands with
      the key rather than in a bubble under it. */
   warning?: { title: string; subtitle: string };
   /* For the run pills beside the dial: how many issues, and how long it
@@ -265,14 +251,10 @@ export function ScoreGauge({
   }
   return (
     <div className="a11y-score">
-      {/* No "Start here" lead over the score (user's instruction, 29 Nov
-          2026, "this is a slop", "this too", then "Delete it"). Do not
-          bring it back without the user asking. */}
       {/* Professional mode gets an explicit results header in this slot
           (App.tsx); business mode had none, which left heading navigation
           with no way to jump straight to the score at all. */}
-      {/* Kept for heading navigation, not shown (user's instruction, 29 Nov
-          2026, "delet", on the large Your score title). */}
+      {/* Kept for heading navigation, not shown. */}
       <h2
         className="a11y-section-title a11y-sr-only"
         id="a11y-score-heading"
@@ -406,17 +388,13 @@ export function ScoreGauge({
           </section>
         )}
 
-        {/* How the score works and the warning are plain text under titles
-            (user's instruction, 27 Nov 2026, "this can be plain text with
-            titles", on the yellow cards beside the "Can people
-            use it?" section): no ground, no corners, no icon. Each title is
+        {/* How the score works and the warning are plain text under
+            titles: no ground, no corners, no icon. Each title is
             set as a report section's title; the points are prose under it,
             one line apart. Side by side where there is room. The warning
             is a status, so it waits its turn to be read. */}
         <div className="a11y-sum-plains">
-          {/* Its words in the serif, the warning's in the sans (user's
-              instruction, 29 Nov 2026, "make this text serif and keep
-              worning text sans"). */}
+          {/* Its words in the serif, the warning's in the sans. */}
           <section className="a11y-sum-plain a11y-sum-counts" aria-labelledby={countsId}>
             <h3 className="a11y-sum-plain-title" id={countsId}>{t("How the score works")}</h3>
             {SCORE_POINTS.map((point) => (

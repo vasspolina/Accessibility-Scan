@@ -85,11 +85,11 @@ export function UrlForm({
   const [value, setValue] = useState("");
   const [mode, setMode] = useState<ScanMode>("page");
   const [maxPages, setMaxPages] = useState(5);
-  // On by default (user's instruction, 17 Nov 2026), with the switch as the
-  // opt-out. It was off because the rule-based scan returns in ~15s and the
-  // AI review adds ~25s; it now also writes the AI fix for each element
-  // (backend aiReview/suggestCodeFix.ts), which runs beside the review and
-  // adds no time of its own. The backend's own default was already on.
+  // On by default, with the switch as the opt-out, as the backend's own
+  // default is. The rule-based scan returns in ~15s and the AI review adds
+  // ~25s; it also writes the AI fix for each element (backend
+  // aiReview/suggestCodeFix.ts), which runs beside the review and adds no
+  // time of its own.
   const [includeAiReview, setIncludeAiReview] = useState(true);
   const [auth, setAuth] = useState<AuthConfig | undefined>(undefined);
 
@@ -145,12 +145,8 @@ export function UrlForm({
     onSubmit(withProtocol, includeAiReview, mode, maxPages, auth);
   }
 
-  /* The scan form as filled rows (user's instruction, 18 Nov 2026):
-     the name large; a serif heading
-     over each group; every field a filled box with its label inside at the
-     top; each choice a filled row with its radio showing; the action one
-     wide block with its words set large; the note under it. The address
-     comes first, the choices after it. DOM order is the visual order. */
+  /* The address comes first, the choices after it. DOM order is the
+     visual order. */
   return (
     <form
       className="a11y-url-form a11y-tester"
@@ -163,8 +159,7 @@ export function UrlForm({
       <h3 className="a11y-sr-only">{t("Which site?")}</h3>
       {/* The field's one description, for screen readers only. */}
       <span id="a11y-url-hint" className="a11y-sr-only">{t("Public pages only.")}</span>
-      {/* Set as the Settings panel (user's instruction, 29 Nov 2026, "design
-          all other forms like this"): one row per question in a light grey
+      {/* Set as the Settings panel: one row per question in a light grey
           border, the name at the left, the control at the right, every
           two-way choice one switch. */}
       <div className="a11y-form-rows">
@@ -230,8 +225,8 @@ export function UrlForm({
       </p>
 
       {/* Not "How much?" — that reads as price, and this is scope. */}
-      {/* The group's name, for screen readers only (user's instruction, 18 Nov
-          2026, "delete this text"): the toggles' own words say the choice. */}
+      {/* The group's name, for screen readers only: the toggles' own words
+          say the choice. */}
       <div className="a11y-form-row">
         <span className="a11y-form-label" id="a11y-scope-q">{t("Scope")}</span>
         <div className="a11y-form-switch" role="radiogroup" aria-labelledby="a11y-scope-q">

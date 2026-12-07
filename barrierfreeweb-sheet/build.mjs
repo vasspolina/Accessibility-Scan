@@ -2,12 +2,11 @@
 // the left, every piece of copy on its own hairline row, two columns of sheets.
 // `node build.mjs` writes one HTML file per page beside this script.
 //
-// The copy is the user's, verbatim (26 Nov 2026: "do not add or delete
-// anything from text"). No typesetting pass: dashes, quote marks, typos and
-// mixed straight/curly apostrophes stay exactly as supplied. Where a line is
-// "Term - definition", the term and definition sit in two columns and the
-// separator stays in the text, clipped from view (.sep), so copying a row
-// still gives the original line.
+// The copy is kept verbatim. No typesetting pass: dashes, quote marks, typos
+// and mixed straight/curly apostrophes stay exactly as supplied. Where a line
+// is "Term - definition", the term and definition sit in two columns and the
+// separator stays in the text, clipped from view (.sep), so copying a row still
+// gives the original line.
 
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

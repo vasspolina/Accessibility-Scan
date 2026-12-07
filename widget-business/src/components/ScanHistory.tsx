@@ -17,8 +17,8 @@ const DATE_LOCALE: Record<Lang, string> = { en: "en-GB", de: "de-DE", es: "es-ES
 function formatDate(iso: string): string {
   // European format, house style.
   return new Date(iso).toLocaleDateString(DATE_LOCALE[getLang()], {
-    // No year: the runs stand under their year's line, and "2026" over
-    // "22 Nov 2026" said it twice.
+    // No year: the runs stand under their year's line, and the year over a
+    // date with the year would say it twice.
     day: "numeric",
     month: "short",
   });
@@ -40,8 +40,7 @@ function ruleLabel(ruleId: string): string {
 type Run = { scannedAt: string; score: number; note?: string; times: number };
 
 /* Runs in a row on the same day with the same score and note are one line
-   with a count (user's instruction, 25 Nov 2026, "no repetition"): twenty
-   lines of "24 Nov 2026 – 62 / 100" said one thing twenty times. */
+   with a count: twenty identical lines would say one thing twenty times. */
 function collapseRepeats(entries: { scannedAt: string; score: number; note?: string }[]): Run[] {
   const out: Run[] = [];
   for (const e of entries) {

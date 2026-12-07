@@ -81,32 +81,14 @@ export function UndecidedChecks({
       <h2 className="a11y-section-title" id="a11y-undecided-heading" data-nav-label={t("Designer and developer")}>
         {countTitle(rows.length, "Your designer and developer have 1 check to make", "Your designer and developer have {count} checks to make")}
       </h2>
-      {/* No line under the title: "The scan couldn't decide these." was
-          deleted as over-explaining (user's word, 28 Nov 2026), and the
-          title is in title case at the user's word the same day. */}
       </div>
       {rows.length > 0 && (
-        /* A list, not a table. It was a one-column DataTable, which meant
-           the cards it renders as could only be laid out side by side by
-           giving table elements a grid display. And that quietly took the
-           table role out of the accessibility tree. A <ul> is what this
-           always was: a set of notes in no particular relation to each
-           other. Now the semantics and the layout agree instead of one
-           being undone by the other. */
-        /* The design's ledger: numbered rows under NO / WHAT THE CHECKER SAW /
-           WHAT TO ASK FOR / CALL. An <ol>, because the design numbers the
-           rows and an order implies an <ol>. The numbers are drawn by us so
-           the column header can sit over them, but the semantics agree. The
-           header strip is aria-hidden: a list has no real columns, and each
-           cell carries its own label for a listener. */
-        /* A list of questions (user's instruction, 24 Nov 2026, "apply this
-           design to other elements", after the findings list): each check is
-           one line, the solid triangle, its number and what the checker saw,
+        /* A list of questions, not a table: a table laid out as rows of
+           cards needs a grid display, which takes the table role out of the
+           accessibility tree. Each check is one line, what the checker saw,
            with the fix kind at the far end as a coloured word. Pressing it
-           opens the answer under it in the round bubble: places as a
-           "Key: value" mono line, what to ask for, and Learn more. The NO /
-           WHAT THE CHECKER SAW / WHAT TO ASK FOR / CALL strip is gone with
-           the columns it headed. The answer is always in the DOM, hidden
+           opens the answer under it: places, what to ask for, and Learn
+           more. The answer is always in the DOM, hidden
            when shut, so the printed report shows every one (the print rule
            undoes [hidden]) and the button's aria-controls always points at
            something real. */
@@ -138,9 +120,7 @@ export function UndecidedChecks({
                   >
                     <Icon name="caret--right" className="a11y-undecided-caret" />
                     {/* The places, over the title while the row is open, as
-                        an opened finding's facts stand over its title
-                        (user's instruction, 28 Nov 2026, "type set this like
-                        these"). */}
+                        an opened finding's facts stand over its title. */}
                     <span className="a11y-undecided-facts">
                       <span>{`${t("Places")}${colon} ${r.count}`}</span>
                       {most && <span>{t("Most places")}</span>}
@@ -161,17 +141,15 @@ export function UndecidedChecks({
                         <strong className="a11y-undecided-label">
                           {t("What to ask for:").replace(/\s*[:\uFF1A]\s*$/, "")}
                         </strong>
-                        {/* Each answer says its own advice: "Same as item 2"
-                            pointed at the numbers, which are gone (user's
-                            instruction, 25 Nov 2026, "delete numbers"). */}
+                        {/* Each answer says its own advice, never "Same as
+                            item 2": the rows are not numbered. */}
                         <p className="a11y-undecided-ask">{e.ask}</p>
                       </div>
                     )}
                     {r.helpUrl && (
                       <a
-                        /* The black prompt pill of the opened finding's
-                           Learn more (user's word, 26 Nov 2026, "this
-                           should be button"); it already asks the chat. */
+                        /* The prompt pill of the opened finding's Learn
+                           more; it asks the chat. */
                         className="a11y-learn-more a11y-learn-prompt"
                         href={r.helpUrl}
                         onClick={learnMoreClick(

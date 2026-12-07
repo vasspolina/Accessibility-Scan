@@ -276,9 +276,8 @@ export function VoiceControl({ iconOnly = false }: { iconOnly?: boolean } = {}) 
     }
   }
 
-  // In the chat's box, beside Back (user's instruction, 20 Nov 2026: "move
-  // button into chat and no description needed"). The line that sat beside
-  // it at rest is gone; what the control heard and did still shows, under
+  // In the chat's box, beside Back, with no line beside it at rest; what the
+  // control heard and did still shows, under
   // the button, once there is something to say. Where the browser has no
   // recogniser there is no button, rather than a button with an excuse.
   if (!Rec) return null;
@@ -291,8 +290,7 @@ export function VoiceControl({ iconOnly = false }: { iconOnly?: boolean } = {}) 
         </button>
       ) : (
         <button type="button" className="a11y-btn a11y-btn-ghost a11y-btn-md" aria-pressed={on} onClick={toggle}>
-          {/* On a phone the button is its icon (user's instruction, 29 Nov
-              2026, "use icons for these on mobile"); the word is clipped
+          {/* On a phone the button is its icon; the word is clipped
               there, still the button's name. Wider, the icon is not drawn. */}
           <Icon name="microphone" className="a11y-chat-box-icon-phone" />
           <span className="a11y-chat-box-word">{t("Voice control")}</span>

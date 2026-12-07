@@ -77,10 +77,8 @@ export function Notification({
 }) {
   return (
     <div className={`a11y-note a11y-note-${kind}${className ? ` ${className}` : ""}`} role={kind === "error" ? "alert" : "status"}>
-      {/* No icon before the words (user's instruction, 25 Nov 2026, "delete
-          these icons", on the enamel pins that marked info, error and
-          success): the title says the kind. A warning keeps its small badge
-          with the word "Warning" (23 Nov 2026), which is read out. */}
+      {/* No icon before the words: the title says the kind. A warning keeps
+          its small badge with the word "Warning", which is read out. */}
       {kind === "warning" && <span className="a11y-note-badge">{t("Warning")}</span>}
       <div className="a11y-note-body">
         <div className="a11y-note-title">{title}</div>

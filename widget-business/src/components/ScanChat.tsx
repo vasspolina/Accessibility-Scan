@@ -76,7 +76,7 @@ import {
  * login.
  *
  * A plain assistant chat, on purpose: no glyph marks and no monospace tool
- * lines, at the user's word (3 Oct 2026).
+ * lines.
  *
  * Accessibility, decided rather than defaulted:
  *  - The thread is a plain ordered list, not a live region; streamed text
@@ -107,8 +107,8 @@ type Turn =
       id: number;
       who: "you" | "checker";
       text: string;
-      /** When the reader sent it (ms); drawn as a date line over the
-       *  message (chatWhen). Turns saved before 29 Nov 2026 have none. */
+      /** When the reader sent it (ms); drawn as a date line over the message
+       *  (chatWhen). Older saved turns have none. */
       at?: number;
       streaming?: boolean;
       marks?: Mark[];
@@ -174,12 +174,9 @@ export function renderReply(text: string, marks?: Mark[]): ReactNode {
   return out;
 }
 
-/** A fenced block as a card to copy from (user's instruction, 22 Nov 2026,
- *  "make this into copy form in a card with small text"): the assistant
- *  writes templates to fill in, such as an issue report, and these were
- *  27px monospace running the thread's full width. The card is the tile
- *  ground with the text at 15px and Copy at its top; Copy takes the code
- *  without the streaming marks, so what pastes is what was written. */
+/** A fenced block as a card to copy from: the assistant writes templates to
+ *  fill in, such as an issue report. Copy takes the code without the streaming
+ *  marks, so what pastes is what was written. */
 function CodeCard({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
@@ -239,12 +236,12 @@ function searchingLine(query: string | null): ReactNode {
   return urlInSentence(before, query, after);
 }
 
-/** An address set into its translated sentence. The address may break at
- *  any character (a long one must fit 320px), and that let the line break
- *  between its last letter and the full stop after it, so "Checking
- *  https://example.com." left the stop alone at the start of the next line
- *  ("whats this dot", 21 Nov 2026). The last letter and the punctuation that
- *  closes on it are held together; the rest of the address still breaks. */
+/** An address set into its translated sentence. The address may break at any
+ *  character (a long one must fit 320px), and that let the line break between
+ *  its last letter and the full stop after it, so "Checking
+ *  https://example.com." left the stop alone at the start of the next line. The
+ *  last letter and the punctuation that closes on it are held together; the
+ *  rest of the address still breaks. */
 function urlInSentence(before: string, url: string, after: string): ReactNode {
   const close = after.match(/^\p{P}+/u)?.[0];
   if (!close || url.length < 2) {
@@ -647,10 +644,9 @@ export function ScanChat({
   /** Opens Report a barrier, the assistive-technology pilot's conversation.
    *  Optional: without it the panel shows no entry for it. */
   onReportBarrier?: () => void;
-  /** Report a barrier, open: it takes the conversation's place inside the
-   *  chat (user's instruction, 20 Nov 2026, "add this feature to main chat
-   *  scan"), so the Conversations panel and the language stay beside it,
-   *  and the thread underneath is kept for the way back. */
+  /** Report a barrier, open: it takes the conversation's place inside the chat,
+   *  so the Conversations panel and the language stay beside it, and the thread
+   *  underneath is kept for the way back. */
   barrier?: ReactNode;
   /** Closes Report a barrier. New chat and a past conversation call it, so
    *  they show the thread they open instead of leaving the barrier on top. */
@@ -678,8 +674,8 @@ export function ScanChat({
   const [attached, setAttached] = useState<ChatImage[]>([]);
   const [attachNote, setAttachNote] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
-  // The opening questions: drawn fresh on every load, one from each group,
-  // each in a different layout (user's instruction, 4 Nov 2026).
+  // The opening questions: drawn fresh on every load, one from each group, each
+  // in a different layout.
   const [picks, setPicks] = useState(() => pickOpeningPrompts());
   const [busy, setBusy] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -697,9 +693,8 @@ export function ScanChat({
   /** Stop: aborts the reply streaming in. */
   const stopRef = useRef<AbortController | null>(null);
   /** A message sent while the assistant was still thinking or a scan was
-   *  running (user's report, 1 Dec 2026, "it doesnt let me send while its
-   *  thinking"): a reply in progress is stopped, a scan is let finish, and
-   *  the message goes as soon as the chat is free. */
+   *  running: a reply in progress is stopped, a scan is let finish, and the
+   *  message goes as soon as the chat is free. */
   const queued = useRef<{ text: string; images: ChatImage[] } | null>(null);
   /** The last question sent, for Try again under a reply that failed. */
   const lastAsk = useRef<{ text: string; images: ChatImage[]; source?: ChatSource } | null>(null);
@@ -800,13 +795,11 @@ export function ScanChat({
     if (atBottom.current && turns.some((x) => x.who === "checker" && x.streaming)) followDown();
   }, [turns]);
 
-  // Keeps the thread on screen in the panel. A new conversation gets its
-  // row the moment its first question is asked, streaming or not, so the
-  // open chat is always in the list and marked (user's report, 18 Nov 2026:
-  // "its not showing current chat in row"; it used to wait for the first
-  // reply, and a scan's reply can take a minute). After that, not while a
-  // reply streams: every chunk is a render, and the finished reply is
-  // saved once.
+  // Keeps the thread on screen in the panel. A new conversation gets its row
+  // the moment its first question is asked, streaming or not, so the open chat
+  // is always in the list and marked (a scan's reply can take a minute). After
+  // that, not while a reply streams: every chunk is a render, and the finished
+  // reply is saved once.
   useEffect(() => {
     if (turns === opened.current) return;
     if (!turns.some((x) => x.who === "you")) return;
@@ -928,7 +921,7 @@ export function ScanChat({
 
   /** Where a block takes focus: its first heading (made focusable for the
    *  purpose), or the block itself when it has none. Blocks have no fold
-   *  line since 22 Nov 2026. */
+   *  line. */
   function blockTarget(id: number): HTMLElement | null {
     const block = rootRef.current?.querySelector<HTMLElement>(`#a11y-chat-block-${id}`);
     if (!block) return null;
@@ -996,13 +989,11 @@ export function ScanChat({
       sharedScan.current = key;
       if (outcome.kind === "report") {
         // The score and its dial are the first thing a completed scan shows,
-        // straight under the scan line and before the assistant's reply
-        // (user's instruction, 4 Nov 2026). It used to show only when checks
-        // were missing behind it; that block still says which did not run.
-        // Silent, like every block the widget adds on its own account.
-        // A banner that hides the page from screen readers comes first,
-        // before the score: the report leads with what to fix (reviewer's
-        // note, 22 Nov 2026).
+        // straight under the scan line and before the assistant's reply. When
+        // checks are missing behind it, that block says which did not run.
+        // Silent, like every block the widget adds on its own account. A banner
+        // that hides the page from screen readers comes first, before the
+        // score: the report leads with what to fix.
         if (outcome.report.findings.some((f) => f.ruleId === "consent-blocks-reader")) {
           add({ id: nextId++, who: "block", section: "stop", resultKey: key });
         }
@@ -1035,8 +1026,7 @@ export function ScanChat({
       showSection("score", { ...quiet, resultKey: key });
       showSection("findings", { ...quiet, resultKey: key });
       // The checks a person makes by hand are not opened here: they are a
-      // button of their own under the score (user's instruction, 29 Nov
-      // 2026, "make them separate button under score").
+      // button of their own under the score.
     }
     if (outcome.kind === "audit") showSection("audit", { ...quiet, resultKey: resultKeyOf(outcome.audit) });
   }
@@ -1153,10 +1143,9 @@ export function ScanChat({
       // Committed before the next request, success or not: a tool call
       // without its result would make every later turn invalid.
       history.current = appendUser(history.current, [toolResult]);
-      // A finished scan gets no reply (user's instruction, 25 Nov 2026,
-      // "delete this chapter", on the paragraph that retold the score and
-      // the first findings over the blocks that show them). The result
-      // stays in the history, and the next question joins that user turn.
+      // A finished scan gets no reply: the blocks already show the score and
+      // the findings. The result stays in the history, and the next question
+      // joins that user turn.
       if (!failed) {
         showResult(outcome);
         return;
@@ -1339,11 +1328,10 @@ export function ScanChat({
   }, [busy, loading]);
 
   async function dispatch(text: string, images: ChatImage[]) {
-    // One box for both (user's instruction, 22 Nov 2026, "merge inputs"):
-    // on the opening screen a message that is only an address scans
-    // straight away, as the separate address field did; anything else, or
-    // an address with words around it, goes to the assistant. A message
-    // with a picture is always a question about the picture.
+    // One box for both: on the opening screen a message that is only an address
+    // scans straight away; anything else, or an address with words around it,
+    // goes to the assistant. A message with a picture is always a question
+    // about the picture.
     const url = images.length || /\s/.test(text) || text.startsWith("/") ? null : addressIn(text);
     if (url && turns.length === 0 && !currentKeyRef.current) {
       await scanAddress(url);
@@ -1527,14 +1515,13 @@ export function ScanChat({
     return true;
   }
 
-  /** A switch of language re-answers the latest reply in the new one (user's
-   *  report, 20 Nov 2026: switched to Deutsch, and the answer on screen
-   *  stayed English). The language only rode with the next question, so the
-   *  reader saw German controls around an English answer and nothing to say
-   *  the switch had worked. Only a plain last answer is redone: the history
-   *  must end on it, and it must be the last thing in the thread, so a shown
-   *  section, a scan underway or a failed turn is left as it is. Earlier
-   *  answers stay in the language they were written in. */
+  /** A switch of language re-answers the latest reply in the new one. Otherwise
+   *  the language only rides with the next question, so the reader sees German
+   *  controls around an English answer and nothing to say the switch has
+   *  worked. Only a plain last answer is redone: the history must end on it,
+   *  and it must be the last thing in the thread, so a shown section, a scan
+   *  underway or a failed turn is left as it is. Earlier answers stay in the
+   *  language they were written in. */
   const answeredIn = useRef(language);
   useEffect(() => {
     if (answeredIn.current === language) return;
@@ -1587,13 +1574,11 @@ export function ScanChat({
     };
   }, [barrier]);
 
-  /** WCAG 2.4.11: the pinned composer must never cover what the keyboard
-   *  is on. Anything that takes focus underneath it is scrolled clear.
-   *  Keyboard focus only (:focus-visible): a press focuses its control too,
-   *  and scrolling on that moved the control out from under the pointer
-   *  between press and release, so the click never landed. The criterion
-   *  number at the foot of an opening card, beside the composer, did
-   *  nothing when pressed until this (18 Nov 2026). */
+  /** WCAG 2.4.11: the pinned composer must never cover what the keyboard is on.
+   *  Anything that takes focus underneath it is scrolled clear. Keyboard focus
+   *  only (:focus-visible): a press focuses its control too, and scrolling on
+   *  that moved the control out from under the pointer between press and
+   *  release, so the click never landed. */
   function keepFocusClear(e: FocusEvent<HTMLDivElement>) {
     const dock = dockRef.current;
     const target = e.target as HTMLElement;
@@ -1612,7 +1597,7 @@ export function ScanChat({
       !turns.some((x) => x.who === "block" && x.section === s.key && x.resultKey === currentKey)
   );
   // On the opening screen the box is the one way in, for an address or a
-  // question alike (user's instruction, 22 Nov 2026, "merge inputs").
+  // question alike.
   const prompt = currentKey
     ? t("Scan your website")
     : turns.length === 0 && !barrier
@@ -1625,13 +1610,13 @@ export function ScanChat({
   const switchLocked = busy || loading;
 
   if (CHAT_APP) {
-    // The demo's own view (demo-chat-app.html), built only in the chat-app mode.
-    // Laid out at the user's instruction of 26 Nov 2026: small label pills stacked in the left margin, a row of
-    // fixed-width tabs over a 1px rule, then two columns, each a 13px title
-    // over a rule and rows between 1px rules. One face, three sizes (16, 13,
-    // 11px). The chat's behaviour stays: Send only once there is text,
-    // tooltips on icon buttons, Copy under a finished reply. The same state
-    // and handlers as the product's view below.
+    // The demo's own view (demo-chat-app.html), built only in the chat-app
+    // mode. Small label pills stacked in the left margin, a row of fixed-width
+    // tabs over a 1px rule, then two columns, each a 13px title over a rule and
+    // rows between 1px rules. One face, three sizes (16, 13, 11px). The chat's
+    // behaviour stays: Send only once there is text, tooltips on icon buttons,
+    // Copy under a finished reply. The same state and handlers as the product's
+    // view below.
     const canSend = !!draft.trim() || attached.length > 0;
     const composer = (
       <form className="g-composer" onSubmit={send} aria-label={t("New scan")}>
@@ -1709,10 +1694,8 @@ export function ScanChat({
               <Icon name="add" size={20} />
             </button>
             <VoiceControl iconOnly />
-            {/* Send as in a chat box (user's instruction,
-                26 Nov 2026): a round arrow at the right that
-                appears once there is something to send; Enter still submits
-                the form without it. */}
+            {/* Send: a round arrow at the right that appears once there is
+                something to send; Enter still submits the form without it. */}
             {canSend && (
               <button type="submit" className="g-send" aria-label={t("Send")} data-tip={t("Send")}>
                 <Icon name="arrow--up" size={18} />
@@ -1765,7 +1748,7 @@ export function ScanChat({
             </button>
           )}
           <ChatAppLanguage value={language} onChange={onLanguageChange} />
-          {/* Recent, in the margin under the pills (user's instruction, 26 Nov 2026: "move recent ... underneath buttons"). */}
+          {/* Recent, in the margin under the pills. */}
           {chats.length > 0 && (
             <section className="g-nav-recent" aria-labelledby="g-recent-title">
               <h3 className="g-nav-title" id="g-recent-title">
@@ -1803,8 +1786,7 @@ export function ScanChat({
 
         <div className="g-page" ref={rootRef} onFocus={keepFocusClear}>
           {/* The page's title is for screen readers only, and so is the
-              conversation column's (user's "delete this", 26 Nov 2026, on
-              both): the outline stays, nothing is drawn. */}
+              conversation column's: the outline stays, nothing is drawn. */}
           <h2 className="a11y-sr-only" id="a11y-newscan-title">
             {t("New scan")}
           </h2>
@@ -1965,10 +1947,8 @@ export function ScanChat({
                   )}
                   <div className="g-dock" ref={dockRef}>
                     {composer}
-                    {/* The report's sections under the box once a scan has
-                        run (user's "this can go underneath chat when scan
-                        was done", 26 Nov 2026); each adds its block to the
-                        thread. */}
+                    {/* The report's sections under the box once a scan has run;
+                        each adds its block to the thread. */}
                     {offered.length > 0 && (
                       <div className="g-tabs" role="group" aria-label={t("Show from the report")}>
                         {offered.map((sec) => (
@@ -2022,10 +2002,9 @@ export function ScanChat({
 
   return (
     <div className="a11y-chat-layout">
-      {/* The conversations panel, on the left (user's
-          instruction, 18 Nov 2026). A second navigation beside the report's
-          Sections rail, but the two never show together: this one lives in
-          the chat, the rail in the form's report. */}
+      {/* The conversations panel, on the left. A second navigation beside the
+          report's Sections rail, but the two never show together: this one
+          lives in the chat, the rail in the form's report. */}
       <nav className="a11y-chats" aria-label={t("Conversations")} data-open={panelOpen ? "" : undefined}>
         <button
           type="button"
@@ -2037,20 +2016,17 @@ export function ScanChat({
           <Icon name="menu" size={20} />
           {t("Conversations")}
         </button>
-        {/* The language, the panel's first row, over New chat (user's
-            instruction, 28 Nov 2026, "move language button on top"; it was
-            the last row at the column's foot from 22 Nov). Outside the
+        {/* The language, the panel's first row, over New chat. Outside the
             folding body so it stays beside the Conversations toggle on a
-            phone. The class keeps its old name. */}
+            phone. */}
         <div className="a11y-chats-foot">
           <LanguageMenu value={language} onChange={onLanguageChange} />
         </div>
         {/* On a phone the report's sections are a drawer at the top of the
-            screen, not rows of pills under the box (user's instruction,
-            29 Nov 2026, "make filters on mobile go on top of screen in
-            draver"): nine pills under the box took half a phone's window.
-            Drawn only under 672px, where the group under the box is not;
-            a pill shows its section and shuts the drawer. */}
+            screen, not rows of pills under the box: nine pills under the box
+            take half a phone's window. Drawn only under 672px, where the group
+            under the box is not; a pill shows its section and shuts the
+            drawer. */}
         {offered.length > 0 && (
           <div className="a11y-chats-sections" data-open={sectionsOpen ? "" : undefined}>
             <button
@@ -2087,14 +2063,11 @@ export function ScanChat({
           </div>
         )}
         <div className="a11y-chats-body" id="a11y-chats-body">
-        {/* No icons (user's instruction, 23 Nov 2026, "delete icons"):
-            the words alone, in a button sized to
-            them, New chat and Report a barrier side by side. */}
         <button type="button" className="a11y-chats-new" onClick={newChat} disabled={switchLocked}>
           {t("New chat")}
         </button>
-        {/* Report a barrier sits under New chat, the panel's other way to
-            start something (user's instruction, 20 Nov 2026). */}
+        {/* Report a barrier sits under New chat, the panel's other way to start
+            something. */}
         {onReportBarrier && (
           <button type="button" className="a11y-chats-new a11y-chats-barrier" onClick={onReportBarrier} disabled={switchLocked}>
             {t("Report a barrier")}
@@ -2102,8 +2075,8 @@ export function ScanChat({
         )}
         {chats.length > 0 && (
           <>
-            {/* The label is for screen readers only (user's instruction, 25
-                Nov 2026, "delete recent"): it still names the list. */}
+            {/* The label is for screen readers only: it still names the
+                list. */}
             <h2 className="a11y-chats-head a11y-sr-only" id="a11y-chats-head">
               {t("Recent")}
             </h2>
@@ -2119,8 +2092,8 @@ export function ScanChat({
                     onClick={() => openChat(c)}
                   >
                     <span className="a11y-chats-title">{c.title}</span>
-                    {/* The open conversation's small pill (user's
-                        instruction, 25 Nov 2026). aria-current already says it. */}
+                    {/* The open conversation's small pill. aria-current already
+                        says it. */}
                     {c.id === chatId && <span className="a11y-chats-open" aria-hidden="true">{t("Open")}</span>}
                   </button>
                   <button
@@ -2130,7 +2103,6 @@ export function ScanChat({
                     disabled={switchLocked && c.id === chatId}
                     onClick={() => removeChat(c)}
                   >
-                    {/* A trash-can drawn on a 32px grid (user's instruction, 18 Nov 2026). */}
                     <Icon name="trash-can" size={18} />
                   </button>
                 </li>
@@ -2153,19 +2125,15 @@ export function ScanChat({
               {t("New scan")}
             </h2>
             {/* No address field here: the box below takes an address or a
-                question (user's instruction, 22 Nov 2026, "merge inputs";
-                a separate field and "Check this site" stood here that day). */}
+                question. */}
           </div>
         </div>
       </div>
       {barrier}
-      {/* The opening questions as round pills over the box (user's
-          instructions, 7 Dec 2026, "make chat on start look like this with
-          no text repeated", then "put prompt in round pills and above
-          chat"): one pill per question, its own words and nothing else. The group's name stays first in the
-          button's name for screen readers; the criterion number, Report a
-          barrier (already in the conversations panel) and Other questions
-          left the opening. They go once the conversation starts. */}
+      {/* The opening questions as round pills over the box: one pill per
+          question, its own words and nothing else. The group's name stays first
+          in the button's name for screen readers; Report a barrier is in the
+          conversations panel. They go once the conversation starts. */}
       {!barrier && turns.length === 0 && (
         <section className="a11y-prompts" aria-label={t("Questions to start with")}>
           <div className="a11y-prompt-grid">
@@ -2191,10 +2159,8 @@ export function ScanChat({
         // eslint-disable-next-line jsx-a11y/no-redundant-roles
         <ol className="a11y-chat-thread" role="list" aria-label={t("Conversation")}>
           {turns.map((turn, i) => {
-            // A date line over the reader's message, as a phone's messages
-            // app sets one (user's instruction, 29 Nov 2026, "add date"):
-            // over the first stamped message, then again only after a
-            // quiet gap of WHEN_GAP_MS.
+            // A date line over the reader's message: over the first stamped
+            // message, then again only after a quiet gap of WHEN_GAP_MS.
             const showWhen = (at: number) => {
               for (let j = at - 1; j >= 0; j--) {
                 const p = turns[j];
@@ -2205,11 +2171,10 @@ export function ScanChat({
             // One assistant message, however many parts it lands in. A scan
             // line, the blocks it opens and the reply about them follow one
             // another as one speaker's turn: the label is said once, on the
-            // first part, and the parts after it sit a line apart rather
-            // than two (user's instruction, 20 Nov 2026, "file a report in
-            // chat like an assistant would do"; it read as four speakers
-            // cutting in). The label stays for screen readers on every part,
-            // since each is its own list item.
+            // first part, and the parts after it sit a line apart rather than
+            // two, so it does not read as several speakers cutting in. The
+            // label stays for screen readers on every part, since each is its
+            // own list item.
             const prev = i > 0 ? turns[i - 1] : null;
             const cont = !!prev && prev.who !== "you" && prev.who !== "notice" && turn.who !== "you" && turn.who !== "notice";
             const contClass = cont ? " a11y-chat-cont" : "";
@@ -2228,9 +2193,9 @@ export function ScanChat({
                 <li key={turn.id} className={`a11y-chat-turn a11y-chat-tool a11y-chat-scan-${turn.state}${contClass}`}>
                   <p className={whoClass}>{t("Assistant")}</p>
                   <div className="a11y-chat-text">
-                    {/* No seconds beside the address: the step list below
-                        says where the scan is, and the number was one
-                        more thing to read (user's instruction, 16 Oct 2026). */}
+                    {/* No seconds beside the address: the step list below says
+                        where the scan is, and the number was one more thing to
+                        read. */}
                     <p>{urlInSentence(before, turn.url, after)}</p>
                   </div>
                   {steps.length > 0 && (
@@ -2275,16 +2240,10 @@ export function ScanChat({
                   </li>
                 ) : null;
               }
-              // No fold line over a block (user's instructions: 21 Nov 2026,
-              // "delete these" on "Findings · Hide details"; 22 Nov 2026,
-              // "delete all repetition" on "WCAG 2.2 · Hide details" over
-              // "Ready for WCAG 2.2?"): every section carries its own
-              // heading, so the line only said it again. A block stands
+              // No fold line over a block: every section carries its own
+              // heading, so a line would only say it again. A block stands
               // open. One from an earlier scan is not drawn: its report is
-              // gone, and a row per section saying so ("Since last time –
-              // From an earlier scan. Run it again to see it.") was a list
-              // of nothing (user's instruction, 29 Nov 2026, "this is a
-              // slop").
+              // gone.
               if (!fresh) return null;
               return (
                 <li key={turn.id} id={`a11y-chat-block-${turn.id}`} className={`a11y-chat-turn a11y-chat-block${contClass}`}>
@@ -2292,8 +2251,7 @@ export function ScanChat({
                     {turn.section === "findings" && renderSection("protable")}
                     {/* The checks written for this page: under the score, the
                         second column beside How the score works explains them
-                        over a button that opens them (user's instructions,
-                        29 Nov 2026). */}
+                        over a button that opens them. */}
                     {turn.section === "score" && availableSections.includes("handchecks") ? (
                       <ScoreHandChecks.Provider value={() => showSection("handchecks", { takeFocus: true })}>
                         {body}
@@ -2318,9 +2276,8 @@ export function ScanChat({
                 className={`a11y-chat-turn a11y-chat-${turn.who}${contClass}`}
                 aria-busy={turn.who === "checker" && turn.streaming ? true : undefined}
               >
-                {/* Set as a printed calendar (user's instruction, 30 Nov
-                    2026, "design it like this"): the day and the time are
-                    the title line over the exchange ("put time here"). */}
+                {/* The day and the time are the title line over the
+                    exchange. */}
                 {turn.who === "you" && turn.at && showWhen(i) && (
                   <p className="a11y-chat-when">
                     <time dateTime={new Date(turn.at).toISOString()}>
@@ -2337,9 +2294,7 @@ export function ScanChat({
                           far: the wait has a name, and the query once it is known. */}
                       {turn.streaming && turn.searching !== undefined && waiting(searchingLine(turn.searching))}
                       {/* "Did you mean accessibility.nl?": the address is a
-                          button, and pressing it is the yes (user's
-                          instruction, 18 Nov 2026, "i would like to click
-                          website so it is researching it"). Only under the
+                          button, and pressing it is the yes. Only under the
                           last reply, and only once it has finished. */}
                       {!turn.streaming && turn.id === lastReplyId && confirmAddress && (
                         <p className="a11y-chat-confirm">
@@ -2445,9 +2400,8 @@ export function ScanChat({
               onChange={(e) => {
                 setDraft(e.target.value);
                 // Measured from 0px, not auto, so the field fits its words
-                // exactly. It starts at one line on every width since
-                // 25 Nov 2026 ("make chat half tall"); the CSS min-height
-                // holds that line when the field is empty.
+                // exactly. It starts at one line on every width; the CSS
+                // min-height holds that line when the field is empty.
                 e.target.style.height = "0px";
                 e.target.style.height = e.target.scrollHeight + "px";
               }}
@@ -2535,11 +2489,10 @@ export function ScanChat({
                   <Icon name="image" />{" "}
                   <span className="a11y-chat-box-word">{t("Add an image")}</span>
                 </Button>
-                {/* In the box (user's instruction, 20 Nov 2026), and only
-                    while a website is being scanned: the message names an
-                    address, or a website's report is open. It opens the
-                    form, so the login goes to the scanner and never into
-                    the chat or its model. */}
+                {/* In the box, and only while a website is being scanned: the
+                    message names an address, or a website's report is open. It
+                    opens the form, so the login goes to the scanner and never
+                    into the chat or its model. */}
                 {(addressIn(draft) || (report && report.meta.documentKind !== "pdf")) && (
                   <Button variant="ghost" onClick={onSignInForm}>
                     {/* Its icon on a phone, as the buttons beside it: the
@@ -2550,14 +2503,13 @@ export function ScanChat({
                 )}
               </span>
               {/* The line Tab would fill in, in the row of buttons and cut to
-                  one line (user's report, 23 Nov 2026, "the typed text is
-                  flickering"). It sat on its own line under the text, and
-                  came and went as letters matched an opening question or
-                  stopped matching; the box is pinned to the window's foot
-                  and grows upwards, so the words being typed jumped 51px up
-                  and down with it. Here it takes the row's empty middle, so
-                  the box keeps its height. Screen readers still get the
-                  whole question through aria-describedby. */}
+                  one line. On a line of its own under the text it would come
+                  and go as letters matched an opening question or stopped
+                  matching; the box is pinned to the window's foot and grows
+                  upwards, so the words being typed would jump up and down with
+                  it. Here it takes the row's empty middle, so the box keeps its
+                  height. Screen readers still get the whole question through
+                  aria-describedby. */}
               {suggestion && (
                 <p className="a11y-chat-tabhint" id="a11y-chat-tabhint">
                   <span className="a11y-sr-only">{t("Press Tab to use this suggestion:")} </span>
@@ -2584,10 +2536,9 @@ export function ScanChat({
               )}
             </div>
           </div>
-          {/* The report's sections, under the box in the sticky dock, so
-              they stay on screen while the thread scrolls (user's
-              instruction, 20 Nov 2026, "put them below chat so it's not on
-              scroll"). Each is type="button", so none submits the form. */}
+          {/* The report's sections, under the box in the sticky dock, so they
+              stay on screen while the thread scrolls. Each is type="button", so
+              none submits the form. */}
           {offered.length > 0 && (
             <div className="a11y-chat-suggest" role="group" aria-label={t("Show from the report")}>
               {offered.map((s) => (

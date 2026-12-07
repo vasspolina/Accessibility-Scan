@@ -442,18 +442,15 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   layers.forEach((layer) => seen.observe(layer));
 })();
 
-// On the home page the notes run on waves (user, 7 Dec 2026, "make the text
-// notes run on curves like thise exept violet ones on servises section",
-// "font size can be 24", "make it vavier", "animate those", "make it wawe
-// only on load"): each note's
-// words are set along a sine wave in an SVG textPath, the wave as long as the
-// words measure, and the wave travels along the line so the words rise and
-// fall as it passes, once, over 3s as the chapter comes in, and then the
-// wave holds still. A note with data-lines is set on that many waves, one
-// under another, each shallower. What we offer's pills are left as they are.
-// Runs before the guard below, which measures the box the waves fill; the
-// wave keeps its height while it travels, so that box never changes. No
-// travel under reduced motion; Pause motion holds it.
+// On the home page the notes run on waves: each note's words are set along a
+// sine wave in an SVG textPath, the wave as long as the words measure, and the
+// wave travels along the line so the words rise and fall as it passes, once,
+// over 3s as the chapter comes in, and then the wave holds still. A note with
+// data-lines is set on that many waves, one under another, each shallower. What
+// we offer's pills are left as they are. Runs before the guard below, which
+// measures the box the waves fill; the wave keeps its height while it travels,
+// so that box never changes. No travel under reduced motion; Pause motion holds
+// it.
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains("helpers-curve")) return;
@@ -569,15 +566,14 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   new MutationObserver(hold).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
 })();
 
-// The helpers keep their distance (user's instruction, 7 Dec 2026, "do not
-// keep it close to other elements"). An item is drawn only where the whole
-// box it can cover keeps CLEAR px from every word, control, line, coloured
-// edge and other item. That box is the item turned through its tilt and its
-// drift, moved by its drift, grown by the entrance's overshoot and by its
-// shadow to half its blur past its offset. An item with no room where the
-// stylesheet set it takes the nearest clear spot within RANGE px; with none,
-// it is not drawn. Measured again whenever the page changes size. The
-// stylesheet draws no helper until this has run once.
+// The helpers keep their distance. An item is drawn only where the whole box it
+// can cover keeps CLEAR px from every word, control, line, coloured edge and
+// other item. That box is the item turned through its tilt and its drift, moved
+// by its drift, grown by the entrance's overshoot and by its shadow to half its
+// blur past its offset. An item with no room where the stylesheet set it takes
+// the nearest clear spot within RANGE px; with none, it is not drawn. Measured
+// again whenever the page changes size. The stylesheet draws no helper until
+// this has run once.
 (() => {
   const layers = [...document.querySelectorAll(".helper")];
   if (!layers.length) return;
@@ -679,7 +675,7 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
         if (getComputedStyle(item).display === "none") continue;
         const area = reach(item);
         const zone = grow(area, RANGE + CLEAR, RANGE + CLEAR, RANGE + CLEAR, RANGE + CLEAR);
-        // What we offer's tags float on the rows (user, 7 Dec 2026, "like it was"): only words count there.
+        // What we offer's tags float on the rows: only words count there.
         const over = layer.matches(".helper--offers");
         const close = fixed.filter((o) => !over || o.word).concat(drawn).filter((o) => meets(o, zone));
         // and stay inside their section, so a large word never runs into the band under it.
@@ -741,16 +737,15 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   show();
 })();
 
-// The scanner in a full-window panel (user's instruction, 28 Nov 2026,
-// "make scan chat load like this"). A link to the scanner (demo.html)
-// opens it over the page instead of leaving it: a dark sheet grows from
-// the link's own place to the window, less a margin, and the scanner
-// loads inside it under a bar with Close. Close, Escape and the browser's
-// own dialog handling shut it; the sheet goes back to the link and focus
-// returns there. The scanner's page may only be framed by its own origin
-// (frame-ancestors 'self'), so the frame takes the copy beside this site
-// and the links are left alone where there is none. A modified click
-// (new tab, new window) and a page without script still follow the link.
+// The scanner in a full-window panel. A link to the scanner (demo.html) opens
+// it over the page instead of leaving it: a dark sheet grows from the link's
+// own place to the window, less a margin, and the scanner loads inside it under
+// a bar with Close. Close, Escape and the browser's own dialog handling shut
+// it; the sheet goes back to the link and focus returns there. The scanner's
+// page may only be framed by its own origin (frame-ancestors 'self'), so the
+// frame takes the copy beside this site and the links are left alone where
+// there is none. A modified click (new tab, new window) and a page without
+// script still follow the link.
 (() => {
   const links = [...document.querySelectorAll('a[href$="/demo.html"]')];
   if (!links.length || !window.HTMLDialogElement) return;
@@ -833,9 +828,9 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   fetch(src, { method: "HEAD" }).then((r) => { if (r.ok) bind(); }).catch(() => {});
 })();
 
-/* The opening title as staggered groups of words (30 Nov 2026): the
-   sentence once, each group of words in its own span, raised or dropped
-   by --o (a fraction of a line). The look is in styles.css. */
+/* The opening title as staggered groups of words: the sentence once, each group
+   of words in its own span, raised or dropped by --o (a fraction of a line).
+   The look is in styles.css. */
 (() => {
   const title = document.querySelector("main.wrap > .title--lede");
   if (!title || title.querySelector(".lede-field")) return;

@@ -26,8 +26,7 @@ import type { Lang } from "../lib/i18n";
  * seconds — or, for a site audit, several minutes — would be the kind of
  * control this report files against other people's sites.
  *
- * Set as a form panel of pills (user's instruction, 25 Nov 2026): each
- * choice is a pill with a ring at its start, the ring filled on the
+ * Set as a form panel of pills: each choice is a pill with a ring at its start, the ring filled on the
  * setting in force, so the three rows read alike while the words still say
  * which ones run the scan again.
  */
@@ -100,8 +99,7 @@ export function ScanSettings({
 
   return (
     <section className="a11y-settings" aria-labelledby="a11y-settings-heading">
-      {/* Set as a section title (user's instruction, 29 Nov 2026, "make
-          title in this style"), named Settings. */}
+      {/* Set as a section title, named Settings. */}
       <h2
         className="a11y-section-title a11y-settings-heading"
         id="a11y-settings-heading"

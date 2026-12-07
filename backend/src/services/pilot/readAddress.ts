@@ -6,10 +6,10 @@ import { CLAUDE_MODEL, getClaudeClient } from "../aiReview/claudeClient.js";
  * The pilot form's address field reads what a person typed the way a chat
  * would, instead of refusing anything that does not start with https.
  *
- * The owner typed "acsessobilty nl" into it on 18 Nov 2026 and was told to
- * "Enter the address starting with https". A person who uses a screen
- * reader or voice control types an address the way they say it: spaces
- * or commas for dots, no scheme, a word misspelled. So, in order:
+ * Typed as "acsessobilty nl", an address used to be refused with "Enter the
+ * address starting with https". A person who uses a screen reader or voice
+ * control types an address the way they say it: spaces or commas for dots, no
+ * scheme, a word misspelled. So, in order:
  *
  *  1. normaliseAddress (pure): trim, drop wrapping quotes and end
  *     punctuation, " dot " and a space or comma before a top-level domain

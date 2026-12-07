@@ -97,9 +97,9 @@ describe("the pilot", () => {
     const res = await post("/api/pilot/draft", {});
     expect(res.statusCode).toBe(400);
     expect(res.json().fields).toEqual(expect.arrayContaining(["assistiveTech"]));
-    // Optional now: the rating (the form stopped asking, 19 Nov 2026), what
-    // they were trying to do, and what happened when the address is given
-    // (the route checks that one of the two is there).
+    // Optional now: the rating (the form stopped asking), what they were trying
+    // to do, and what happened when the address is given (the route checks that
+    // one of the two is there).
     expect(res.json().fields).not.toContain("impact");
     expect(res.json().fields).not.toContain("task");
   });

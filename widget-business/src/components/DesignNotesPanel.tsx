@@ -53,17 +53,14 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
       >
         {countTitle(groups.length, "The scan has 1 note on the design", "The scan has {count} notes on the design")}
       </h2>
-      {/* No line under the title (user's instruction, 28 Nov 2026, "remove
-          all slogans from text"): the title says what the section is. */}
+      {/* No line under the title: the title says what the section is. */}
 
       {/* Professional mode gets the notes as cards only — the black panel is
           the business reading of them, and the pro screen already lists every
           finding once. */}
       {!professional && (
         <div className="a11y-dn-panel">
-          {/* Carets (user's instruction, 24 Nov 2026, "make these into
-              carrets", replacing the tabs of 22 Nov and the list in one
-              grey panel): each note is a bar with the caret and its title, a
+          {/* Carets: each note is a bar with the caret and its title, a
               button that opens the note in place, under its title, inside
               the same rounded ground. Each opens and shuts on its own, so
               two notes can be read side by side; nothing opens by itself. */}
@@ -83,9 +80,8 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
                       onClick={() => toggle(id)}
                     >
                       <span className="a11y-dn-bar-title">{noteTitle(group)}</span>
-                      {/* How many places, at the card's far end (user's
-                          instruction, 25 Nov 2026). Only
-                          past one, as the professional table counts; the
+                      {/* How many places, at the card's far end. Only past
+                          one, as the professional table counts; the
                           opened note does not say it again. */}
                       {group.length > 1 && (
                         <span className="a11y-dn-bar-count">
@@ -100,9 +96,8 @@ export function DesignNotesPanel({ findings }: { findings: AccessibilityFinding[
                     role="region"
                     aria-labelledby={`a11y-dn-note-${id}`}
                     hidden={!open}
-                    /* A tap anywhere in an open note shuts it (user's
-                       instruction, 28 Nov 2026, "close it on tap
-                       everywhere"), since the whole note hovers as one. Not
+                    /* A tap anywhere in an open note shuts it, since the
+                       whole note hovers as one. Not
                        on a control inside it, and not at the end of a text
                        selection. The bar's button stays the keyboard's and
                        the screen reader's way to shut it. */

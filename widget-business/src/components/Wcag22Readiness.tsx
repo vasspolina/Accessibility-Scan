@@ -25,8 +25,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
   // The backend writes the date in English ("late 2026"). Looked up like the
   // backend's check names: a date with no translation stays as it came.
   const expectedFrom = t(readiness.expectedFrom);
-  /* Each item is a caret row like a finding (user's instruction, 24 Nov
-     2026, "align properly and make a carret"): the question and its call
+  /* Each item is a caret row like a finding: the question and its call
      on one line, the criterion (number, level, name) and why a person is
      needed inside it. All shut at first. */
   const [open, setOpen] = useState<Set<string>>(() => new Set());
@@ -41,14 +40,11 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
 
   return (
     <section className="a11y-section a11y-w22" aria-labelledby="a11y-w22-heading">
-      {/* The whole section is one caret (user's instruction, 25 Nov 2026,
-          "this whole content needs to be a caret"): the title opens and
-          shuts the sentence and the six items, and the when and the fail
-          count stay under it shut, as the picture of the shut section
-          showed. Shut at first. */}
+      {/* The whole section is one caret: the title opens and shuts the
+          sentence and the six items, and the when and the fail count stay
+          under it shut. Shut at first. */}
       {/* The eyebrow over the title says when, not the standard's name
-          again (user's instruction, 29 Nov 2026, "put Expected early 2027
-          instead of wcag 2.2 in eyebrow"); the side list keeps "WCAG 2.2". */}
+          again; the side list keeps "WCAG 2.2". */}
       <h2
         className="a11y-section-title a11y-w22-title"
         id="a11y-w22-heading"
@@ -68,13 +64,11 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
 
       {/* The heading already names the standard, so the line under it
           says only when, and the six items are listed once, in the
-          schedule below (user's instruction, 22 Nov 2026, "delete all
-          repetition"). */}
+          schedule below. */}
       <WhatsNextPanel
         expected={tf("Expected {date}", { date: expectedFrom })}
         /* No "1 would fail today" in the head: the failing row below
-           carries that call itself (user's instruction, 25 Nov 2026, "no
-           repetition"). */
+           carries that call itself. */
         description={tf(
           "Not required yet. The {total} new items count once EN 301 549 adopts WCAG 2.2.",
           { total }
@@ -83,12 +77,10 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
         descriptionHidden={!sectionOpen}
       />
 
-      {/* The six items stand open under the sentence (user's instruction,
-          23 Nov 2026, "just unfold all info under text"): no title and no
+      {/* The six items stand open under the sentence: no title and no
           Show details toggle over them, since the sentence names them. */}
       <div className="a11y-w22-panel" id="a11y-w22-body" hidden={!sectionOpen}>
-        {/* A list of caret rows, as the findings (user's instruction, 24 Nov
-            2026, "align properly and make a carret"): the triangle, the
+        {/* A list of caret rows, as the findings: the triangle, the
             plain question, the call at the far end; opened, the criterion
             (number, level, official name) and why a person is needed.
             Nothing here is a requirement yet, so the only weight any row

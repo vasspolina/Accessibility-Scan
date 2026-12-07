@@ -20,9 +20,7 @@ export function AppShell({
   sections: NavSection[];
   activeId: string | null;
   /* "hostname · date" for the nav's footer. Optional: before a report
-     exists there is nothing to name. The sheet's spread word along the top
-     and the host along the foot are gone (user's instruction, 20 Nov 2026,
-     "delete this"), and the line is back in the rail. */
+     exists there is nothing to name. */
   navMeta?: string;
   /* The run's settings, shown in the rail under the section list. */
   navSettings?: ReactNode;
@@ -54,8 +52,6 @@ export function AppShell({
           />
         )}
         <div className="a11y-shell-content" ref={contentRef}>
-          {/* Voice control sits in the chat's box now, beside Back
-              (user's instruction, 20 Nov 2026, "move button into chat"). */}
           {children}
         </div>
       </div>

@@ -5,9 +5,8 @@ import { VoiceControl } from "./VoiceControl";
 import { Icon } from "./Icon";
 
 /**
- * Report a barrier, inside the widget (user's instruction, 20 Nov 2026:
- * "merge this to the report barrier accessibility scan page"). It is the
- * assistive-technology pilot's form, which lived on its own page
+ * Report a barrier, inside the widget. It is the assistive-technology
+ * pilot's form, which lived on its own page
  * (backend/public/pilot.html, now a redirect here), ported as it stood:
  * a conversation of a few fixed slots asked one at a time (what the person
  * uses, which page, what happened, at most one follow-up), then the report
@@ -415,10 +414,8 @@ class Talk {
   }
 
   // Before the report is written, the assistant reads back what it has and
-  // asks whether it is right (user's instruction, 20 Nov 2026, "make
-  // assistant check the information"). It had gone from the last answer
-  // straight to writing, a wait of up to two minutes on answers nobody had
-  // looked over. Yes writes it; anything typed is a correction, sent with
+  // asks whether it is right, so nobody waits up to two minutes on answers
+  // nobody looked over. Yes writes it; anything typed is a correction, sent with
   // the answers; Change on an earlier answer works as before.
   private stepCheck(): Step {
     const self = this;
@@ -809,11 +806,8 @@ function Says({ children, className = "" }: { children: ReactNode; className?: s
 }
 
 /*
- * Drawn as the chat (user's instruction, 20 Nov 2026: "make it full bleed
- * and make it operate in conversational model"). It had been set as a form
- * in a 640px column: the question as a heading over a filled field, answered
- * questions stacked above it as boxes. Now it is the chat's own thread and
- * box, at the chat's full width: the assistant asks, your answer is your
+ * Drawn as the chat: the chat's own thread and box, at the chat's full
+ * width: the assistant asks, your answer is your
  * turn, the answers to pick sit under the question as buttons, and you type
  * in the chat's box docked at the foot of the window, Enter to send. The
  * written report is the assistant's last turn. The controller above is
@@ -858,10 +852,8 @@ export function BarrierReport({ apiBase, onBack }: { apiBase: string; onBack: ()
         setOpen("open");
         // Waking starts as the view opens; see askWake below.
         void fetch(`${apiBase}/api/pilot/wake`, { method: "POST" }).catch(() => undefined);
-        // The view opens on the first question and its choices, nothing else
-        // (user's instruction, 20 Nov 2026, "just only show this to user
-        // first"). A remembered answer no longer answers it ahead: it had
-        // opened on that answer and the second question. The heading is read
+        // The view opens on the first question and its choices, nothing
+        // else; a remembered answer does not answer it ahead. The heading is read
         // first, then the question.
         talk.turns = [];
         talk.ask(talk.stepUse(), { quiet: true });
@@ -921,8 +913,7 @@ export function BarrierReport({ apiBase, onBack }: { apiBase: string; onBack: ()
   // after the wake call still missed its ten seconds, and the first report
   // took 87s; warm, they took 1s and 4s). Someone who picks their answers
   // reaches the follow-up in ten or twenty seconds, so the waking starts as
-  // the view opens (user's instruction, 20 Nov 2026, carried over from the
-  // old page), and is asked once more at the first press or move into the
+  // the view opens, and is asked once more at the first press or move into the
   // conversation, for someone who read for a while first; a press counts as
   // well as focus, because Safari does not focus a button that is clicked.
   // The server lets one call through per two minutes, however many ask.
@@ -985,11 +976,8 @@ export function BarrierReport({ apiBase, onBack }: { apiBase: string; onBack: ()
                 </div>
                 {/* Every choice the question offered stays under the question,
                     where it was offered, the one picked pressed, so another
-                    is one press away (user's instruction, 20 Nov 2026, "put
-                    all the choices here"). They sat under the answer, which
-                    read answer, then choices; now each step reads one by one:
-                    the question, its choices, your answer, the next question
-                    (user's instruction, 20 Nov 2026, "make it one by one").
+                    is one press away. Each step reads one by one: the
+                    question, its choices, your answer, the next question.
                     A typed answer, or a question with nothing to pick (the
                     page), keeps Change. */}
                 {turn.step.id !== "change" && !talk.sent && (
@@ -1076,13 +1064,10 @@ export function BarrierReport({ apiBase, onBack }: { apiBase: string; onBack: ()
 
         {open === "open" && talk.phase === "review" && d && (
           <Says className="a11y-barrier-review">
-            {/* Filed the way an assistant hands one over (user's
-                instruction, 20 Nov 2026, "make report a barrier also like
-                this"): a sentence saying what it is, the report, who wrote
-                it, then what to do with it, and the button last, where the
-                reading ends. It opened on a bare "Your report", and the
-                line about changing it came after the button. The lead is
-                still the heading, so heading navigation and focus land on
+            {/* Filed the way an assistant hands one over: a sentence saying
+                what it is, the report, who wrote it, then what to do with
+                it, and the button last, where the reading ends. The lead is
+                the heading, so heading navigation and focus land on
                 it, set as the turn's own words. */}
             <div className="a11y-chat-text">
               <h3 className="a11y-barrier-lead" ref={refs.review} tabIndex={-1}>

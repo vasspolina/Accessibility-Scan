@@ -1566,15 +1566,13 @@ async function captureElementScreenshots(
 // purpose: real controls often run the full width of their column, so a width
 // test would reject exactly what we want to picture.
 const MAX_COMPONENT_HEIGHT_PX = 220;
-// Every element the report points at gets a picture (user's instruction, 25
-// Nov 2026, "add always screenshots when an item on website is pointed out").
-// Ten shots in twelve seconds left whatever came eleventh with the
-// "not-attempted" note: seven bare cards on moma.org, every one of them a
-// limit rather than a fact about the page. Thirty in twenty leaves room for
-// the fallbacks below as well (focusing a skip link, picturing a hidden
-// element's container), which cost a second look each. The visit is one
-// navigation on the pooled browser; the budget bounds the worst case at
-// eight seconds more than before.
+// Every element the report points at gets a picture. Ten shots in twelve
+// seconds left whatever came eleventh with the "not-attempted" note: seven bare
+// cards on moma.org, every one of them a limit rather than a fact about the
+// page. Thirty in twenty leaves room for the fallbacks below as well (focusing
+// a skip link, picturing a hidden element's container), which cost a second
+// look each. The visit is one navigation on the pooled browser; the budget
+// bounds the worst case at eight seconds more than before.
 const SECOND_PASS_BUDGET_MS = 20_000;
 const MAX_SECOND_PASS_SHOTS = 30;
 // A region's picture is its top: at most 0.6 of its width tall, never less
@@ -2014,13 +2012,12 @@ export async function captureSelectorsFresh(
         if (!alwaysCapture(selector)) {
           const box = await scope.locator(selector).first().boundingBox().catch(() => null);
           if (box && box.height > MAX_COMPONENT_HEIGHT_PX) {
-            // A whole region rather than a component. It used to get no
-            // picture, on the grounds that a photograph of an entire section
-            // does not say which part of it is at fault; but a card with no
-            // picture does not say where on the page the section is either,
-            // and every element pointed at gets a picture now (user's
-            // instruction, 25 Nov 2026). Its top, then, cut to a frame, and
-            // the reader is told it is the top of a region.
+            // A whole region rather than a component. A photograph of an entire
+            // section does not say which part of it is at fault, but a card
+            // with no picture does not say where on the page the section is
+            // either, and every element pointed at gets a picture. Its top,
+            // then, cut to a frame, and the reader is told it is the top of a
+            // region.
             const top = await captureTopOf(scope.locator(selector).first());
             if (top) {
               result.shots[selector] = top;

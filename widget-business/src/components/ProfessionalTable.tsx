@@ -66,9 +66,8 @@ export function ProfessionalTable({
     return {
       id: rep.id,
       cells: [
-        // Severity follows the title (user, 30 Nov 2026, "put badges after
-        // title") instead of holding its own
-        // column — same fix as the business-mode findings table: the
+        // Severity follows the title instead of holding its own column —
+        // same fix as the business-mode findings table: the
         // badge, the rule-id chip, and the issue text together already
         // ran past a phone's width with Severity as a separate column,
         // forcing horizontal scroll before a reader reached the row.
@@ -92,9 +91,8 @@ export function ProfessionalTable({
             )}
           </span>
           {/* The criterion and the count under the title on a narrow table,
-              where their columns are hidden (user's instruction, 24 Nov
-              2026, "optimise properly for mobile": at 320px both columns
-              broke every word letter by letter). Hidden while the columns
+              where their columns are hidden (at 320px both columns would
+              break every word letter by letter). Hidden while the columns
               show, so nothing is said twice. */}
           <span className="a11y-pro-fold">
             {criterionLine(rep) && <span className="a11y-pro-fold-line">{criterionLine(rep)}</span>}

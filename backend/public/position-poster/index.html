@@ -13,15 +13,14 @@
 @font-face{font-family:"Panell Compressed";font-weight:500;src:url(../fonts/PanellCompressed-TRIAL-Medium.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Panell Compressed";font-weight:600;src:url(../fonts/PanellCompressed-TRIAL-SemiBold.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Panell Compressed";font-weight:700;src:url(../fonts/PanellCompressed-TRIAL-Bold.woff2) format("woff2");font-display:block}
-/* PP Neue Gstaad Compact Bold (Pangram Pangram; supplied by the user on
-   11 Nov 2026 as the title face; check its licence before publishing): the
-   default title face, embedded in exported SVGs like Panell. */
+/* PP Neue Gstaad Compact Bold (Pangram Pangram; check its licence before
+   publishing): the default title face, embedded in exported SVGs like
+   Panell. */
 @font-face{font-family:"PP Neue Gstaad Compact";font-weight:700;src:url(../fonts/PPNeueGstaad-CompactBold.woff2) format("woff2");font-display:block}
-/* Atlas Grotesk Condensed (Commercial Type, a commercial licence): the title
-   face the user asked for on 10 Nov 2026. It is not in the repository; these
-   rules use it when it is installed on the viewer's machine, or when licensed
-   web files are added to ../fonts under these names, and otherwise the stack
-   falls through to Panell Compressed. */
+/* Atlas Grotesk Condensed (Commercial Type, a commercial licence): a title
+   face. It is not in the repository; these rules use it when it is installed on
+   the viewer's machine, or when licensed web files are added to ../fonts under
+   these names, and otherwise the stack falls through to Panell Compressed. */
 @font-face{font-family:"Atlas Grotesk Condensed";font-weight:400;src:local("Atlas Grotesk Condensed Regular"),local("AtlasGroteskCondensed-Regular"),url(../fonts/AtlasGroteskCondensed-Regular.woff2) format("woff2")}
 @font-face{font-family:"Atlas Grotesk Condensed";font-weight:500;src:local("Atlas Grotesk Condensed Medium"),local("AtlasGroteskCondensed-Medium"),url(../fonts/AtlasGroteskCondensed-Medium.woff2) format("woff2")}
 @font-face{font-family:"Atlas Grotesk Condensed";font-weight:600;src:local("Atlas Grotesk Condensed Semibold"),local("AtlasGroteskCondensed-Semibold"),url(../fonts/AtlasGroteskCondensed-Semibold.woff2) format("woff2")}
@@ -598,53 +597,41 @@ RSVP for the address</textarea>
   }
 
   // ---------- the Shade look ----------
-  // User's instruction, 9 Nov 2026:
-  // heavy condensed capitals printed in a white that barely lifts off grey
+  // Heavy condensed capitals printed in a white that barely lifts off grey
   // stock, a dark spot blurred over the middle of the sheet so the lines of
   // type sink under it, grain over everything, and one line of small serif
   // along the bottom edge. Here the spot is the game: every square a move left
   // or landed on throws a soft disc, bigger the more traffic it saw, and the
-  // discs are blurred into one shadow, so an open middlegame darkens the
-  // centre and a kingside attack pulls the shadow to one side. The last move's
-  // square is the core, tinted with the accent colour when the last move is
-  // marked. The title is set in lines across the full width, not one letter
-  // per piece: the first and last lines bleed a little past the edges,
-  // and the lines between are set smaller and centred. The
-  // info items run as one serif line along the bottom, parted by middle dots.
-  // Traffic is used rather than occupancy because occupancy is heaviest on
-  // the pawns and rooks that never moved, at the edges of the board, and the
-  // shadow would sit on the margins; traffic gathers where the game was.
+  // discs are blurred into one shadow, so an open middlegame darkens the centre
+  // and a kingside attack pulls the shadow to one side. The last move's square
+  // is the core, tinted with the accent colour when the last move is marked.
+  // The title is set in lines across the full width, not one letter per piece:
+  // the first and last lines bleed a little past the edges, and the lines
+  // between are set smaller and centred. The info items run as one serif line
+  // along the bottom, parted by middle dots. Traffic is used rather than
+  // occupancy because occupancy is heaviest on the pawns and rooks that never
+  // moved, at the edges of the board, and the shadow would sit on the margins;
+  // traffic gathers where the game was.
   const TONES = {
-    // The user's colours of 10 Nov 2026:
-    // white paper, black ink, one vermilion, and grey only as black thinned
-    // out, which the Black slider gives at 50.
-    // The grey squares are the user's blue swatch (10 Nov 2026), about
+    // Palace: white paper, black ink, and grey only as black thinned out, which
+    // the Black slider gives at 50. The grey squares are a pale blue, about
     // #A6B0DE: board is set so that at Black 50 (a 50% white veil) the square
-    // lands on it. The queen is sand, about #C4936A
-    // (user's instruction, 11 Nov 2026);
-    // she was vermilion before. The flipped type is clipped square by square and takes the
-    // other square's colour: the blue on the white squares, white on the blue
-    // ones, so the letters are the board inverted. It is drawn above the veil
-    // and adds no colour of its own (user's instructions, 10 Nov 2026, "don't
-    // add any grey", then "don't add any black"). A difference blend over blue
-    // would turn yellow.
-    // "Liquid night" (user's instruction, 11 Nov 2026, "keep
-    // this option and make the rest"): a near-black sheet with glowing swirls,
-    // teal outside and periwinkle at the core, and the type in
-    // lavender. No board, no veil.
-    // Since 11 Nov 2026 ("change green to blue and make chess board over the
-    // background, in the background colour"): the swirls glow on a slate paper
-    // and the board's night squares lie over them, so the glow shows through
-    // every other square; the teal glow is blue (#3d7bea). The type is
-    // periwinkle over the night squares and near-white over the others.
+    // lands on it. The queen is sand, about #C4936A. The flipped type is
+    // clipped square by square and takes the other square's colour: the blue on
+    // the white squares, white on the blue ones, so the letters are the board
+    // inverted. It is drawn above the veil and adds no colour of its own. A
+    // difference blend over blue would turn yellow. Liquid night: glowing
+    // swirls on a slate paper, blue (#3d7bea) outside and periwinkle at the
+    // core, with the board's night squares lying over them, so the glow shows
+    // through every other square. No veil. The type is periwinkle over the
+    // night squares and near-white over the others.
     liquid:    { ground:'#161c30', night:'#07090c', ghost:'#b8c2f2', ghostA:1, shade:'#b8c2f2', foot:'#b8c2f2', grainA:0, square:'#000000', squareA:0, line:'#000000', liquid:true, noVeil:true, board:'#07090c', boardA:0.6, flipLight:'#f1f2ff', flipDark:'#9fb1f2', footLight:'#f1f2ff', overVeil:true },
     palace:    { ground:'#F3F1EC', ghost:'#FFFFFF', ghostA:0.5,  shade:'#141414', foot:'#141414', grainA:0.3,  square:'#000000', squareA:0.09, line:'#000000', red:'#C4936A', board:'#4D61BD', flipLight:'#A6B0DE', flipDark:'#FFFFFF', footLight:'#A6B0DE', overVeil:true },
-    // The user's second set of colours of 10 Nov 2026:
-    // pale cornflower blue, red, black and white. The
-    // Black slider pulls toward the blue here (veil), not toward white, so the
-    // blue keeps its colour; the flipped type is drawn clipped square by square
-    // (flipLight on the blue, flipDark on the dark squares) instead of with a
-    // difference blend, which would turn the blue's complement, an olive.
+    // Murmur: pale cornflower blue, red, black and white. The Black slider
+    // pulls toward the blue here (veil), not toward white, so the blue keeps
+    // its colour; the flipped type is drawn clipped square by square (flipLight
+    // on the blue, flipDark on the dark squares) instead of with a difference
+    // blend, which would turn the blue's complement, an olive.
     murmur:    { ground:'#A9B9E2', ghost:'#FFFFFF', ghostA:0.5,  shade:'#111111', foot:'#111111', grainA:0.3,  square:'#000000', squareA:0.09, line:'#000000', red:'#E5352A', veil:'#A9B9E2', flipLight:'#E5352A', flipDark:'#FFFFFF', footLight:'#111111', overVeil:true },
     newsprint: { ground:'#C8CAC4', ghost:'#FFFFFF', ghostA:0.5,  shade:'#17131C', foot:'#454842', grainA:0.38, square:'#000000', squareA:0.09, line:'#000000' },
     chalk:     { ground:'#E7E5DE', ghost:'#FFFFFF', ghostA:0.85, shade:'#262230', foot:'#575550', grainA:0.3,  square:'#000000', squareA:0.07, line:'#000000' },
@@ -660,20 +647,16 @@ RSVP for the address</textarea>
     return { w: m.width/100, cap: (m.actualBoundingBoxAscent || 70)/100 };
   }
   // The info block is set in Instrument Serif, a condensed display serif with
-  // an italic, open-licensed
-  // (user's instruction, 10 Nov 2026; it replaced
-  // the EB Garamond set earlier that day). TIMES stays for the pinned size:
-  // the size is measured on the first face, so it is the same px as before.
+  // an italic, open-licensed. TIMES stays for the pinned size: the size is
+  // measured on Times, so it keeps the same px.
   const SERIF = "'Instrument Serif', 'Times New Roman', serif";
   const TIMES = "'Times New Roman', Times, 'Liberation Serif', serif";
 
-  const QUEEN_RED = '#E5432A';   // the vermilion (user's colour, 10 Nov 2026)
-  // The queen from the user's own SVG (11 Nov 2026, "add this chess instead of
-  // current"): a five-point crown with balls, a waisted stem, a stepped base,
+  const QUEEN_RED = '#E5432A';   // the vermilion
+  // The queen: a five-point crown with balls, a waisted stem, a stepped base,
   // in a local box from x -300 to 300 and y -472 to 400, drawn as two blurred
-  // layers exactly as in the file: a plum haze a little larger behind, and the
-  // figure in a radial gradient, pale blue at the centre to blue at the edge.
-  // The file's dark ground is left out; the poster has its board.
+  // layers: a plum haze a little larger behind, and the figure in a radial
+  // gradient, pale blue at the centre to blue at the edge.
   const QUEEN2_D = 'M-240 -380 L-150 -240 L-120 -400 L-45 -250 L0 -425 L45 -250 L120 -400 L150 -240 L240 -380 L175 -170 L205 -150 L205 -108 L120 -94 L110 -78 Q128 100 200 208 L252 228 L252 270 L214 286 L300 330 L300 400 L-300 400 L-300 330 L-214 286 L-252 270 L-252 228 L-200 208 Q-128 100 -110 -78 L-120 -94 L-205 -108 L-205 -150 L-175 -170 Z';
   const QUEEN2_BALLS = '<circle cx="-240" cy="-388" r="30"/><circle cx="-120" cy="-410" r="30"/><circle cx="0" cy="-440" r="32"/><circle cx="120" cy="-410" r="30"/><circle cx="240" cy="-388" r="30"/>';
   const QUEEN2_TOP = 472, QUEEN2_H = 872, QUEEN2_W = 600;
@@ -682,11 +665,11 @@ RSVP for the address</textarea>
     const t = TONES[s.tone] || { ground:s.paper, ghost:s.ink, ghostA:0.08, shade:s.ink, foot:s.ink, grainA:0.3, square:s.ink, squareA:0.08, line:s.ink };
     const cell = W/8, y0 = (H - 8*cell)/2;          // the board fills the width, centred on the sheet
     const parts = [], defs = [];
-    // The editable export (user's instruction, 11 Nov 2026, "create editable
-    // file"): the same drawing with named layers (Paper, Board, Title and Info
-    // with a group per line, Queen with its halo and core, the veils), live
-    // text, and fonts referenced by name instead of embedded, so it opens for
-    // editing in Illustrator, Figma or Inkscape with the fonts installed.
+    // The editable export: the same drawing with named layers (Paper, Board,
+    // Title and Info with a group per line, Queen with its halo and core, the
+    // veils), live text, and fonts referenced by name instead of embedded, so
+    // it opens for editing in Illustrator, Figma or Inkscape with the fonts
+    // installed.
     const ed = !!s.editable;
     // a desktop install of the trial Panell names its family with -TRIAL
     if (ed) s = Object.assign({}, s, { font: s.font.replace("'Panell Compressed'", "'Panell Compressed', 'Panell Compressed-TRIAL'").replace("'PP Neue Gstaad Compact'", "'PP Neue Gstaad Compact', 'PP Neue Gstaad'") });
@@ -694,11 +677,11 @@ RSVP for the address</textarea>
     const useHref = ed ? 'href="#shQueen" xlink:href="#shQueen"' : 'href="#shQueen"';
     parts.push(`<rect${ed ? ' id="Paper"' : ''} width="${W}" height="${H}" fill="${esc(t.ground)}"/>`);
 
-    // the chess board in the stock (user's instruction, 10 Nov 2026): the
-    // eight files chequered across the whole sheet, the board's own ranks in
-    // the middle, where the shadow is measured. The dark squares are the ink
-    // at a few per cent, as quiet as the ghost type is light, so the type and
-    // the queen stay in front; the grain prints over them like everything else.
+    // the chess board in the stock: the eight files chequered across the whole
+    // sheet, the board's own ranks in the middle, where the shadow is measured.
+    // The dark squares are the ink at a few per cent, as quiet as the ghost
+    // type is light, so the type and the queen stay in front; the grain prints
+    // over them like everything else.
     let boardSq = '';
     let swirlsOut = '';
     if (t.liquid){
@@ -719,13 +702,12 @@ RSVP for the address</textarea>
       const blue = swirls.map(d => `<path d="${d}" stroke-width="${(0.09*W).toFixed(0)}"/>`).join('');
       swirlsOut = L('Swirls', `<g filter="url(#shLFlow)" fill="none" stroke-linecap="round"><g${ed ? ' id="Swirls_glow"' : ''} stroke="#3d7bea" opacity="0.85" filter="url(#shLTeal)">${teal}</g><g${ed ? ' id="Swirls_blue"' : ''} stroke="#9fb1f2" filter="url(#shLBlue)">${blue}</g></g>`);
     }
-    // the board stays under the swirls on the liquid night stock (user's
-    // instruction, 11 Nov 2026, "keep the chess board"): night black and a
-    // deep slate periwinkle, the swirls screened over it
+    // the board stays under the swirls on the liquid night stock: night black
+    // and a deep slate periwinkle, the swirls screened over it
     if (swirlsOut) parts.push(swirlsOut);   // under the board, which lies over the glow
     if (s.ground === 'board' || s.ground === 'faint'){
-      // 'board' (user's instruction, 10 Nov 2026, "same dark"): the dark
-      // squares are the shade colour itself, the same dark as the queen.
+      // 'board': the dark squares are the shade colour itself, the same dark as
+      // the queen.
       const dark = s.ground === 'board';
       let sq = '';
       for (let r = Math.floor(-y0/cell); y0 + r*cell < H; r++) for (let f = 0; f < 8; f++){
@@ -736,14 +718,12 @@ RSVP for the address</textarea>
       boardSq = sq;
     }
 
-    // On the strong board the type is traced in flipped colours (user's
-    // instruction, 10 Nov 2026): white drawn with a difference blend, so over
-    // a dark square it stays white and over a light square it turns dark,
-    // square by square. The footer flips the same way. On the other grounds the
-    // type stays the ghost.
-    // the type changes colour square by square on the liquid night board too
-    // (user's instruction, 11 Nov 2026, "keep font over chess effect"):
-    // near-white over the slate squares, periwinkle over the night ones
+    // On the strong board the type is traced in flipped colours: white drawn
+    // with a difference blend, so over a dark square it stays white and over a
+    // light square it turns dark, square by square. The footer flips the same
+    // way. On the other grounds the type stays the ghost. The type changes
+    // colour square by square on the liquid night board too: near-white over
+    // the slate squares, periwinkle over the night ones.
     const flip = s.ground === 'board';
     const flipAttr = flip ? ' style="mix-blend-mode:difference"' : '';
     // A stock with flipLight sets the flip by clipping instead: the text is
@@ -775,23 +755,17 @@ RSVP for the address</textarea>
     const capRatio = measure('H', s.font, s.weight).cap;
     const bleed = 1.04 * s.titleScale;                // 100 on the slider: the edge letters are just cut
     const maxSize = 0.2*H;                            // a two-character line is not a quarter of the sheet
-    // 10% of the sheet lower and 20% larger than first set (user's
-    // instruction, 10 Nov 2026), so the first line runs a little past the
-    // edges.
-    // Then moved 15% of the sheet up (user's instruction, 11 Nov 2026), but no
-    // higher than 1.5% below the top edge, so the overshoot of round capitals
-    // (C, S) above the cap height is not cut.
-    // and 30% smaller (user's instruction, 11 Nov 2026, with PP Neue Gstaad,
-    // which is wider than Panell): 1.2 x 0.7
+    // The title stands no higher than 1.5% below the top edge, so the overshoot
+    // of round capitals (C, S) above the cap height is not cut. TITLE_GROW
+    // allows for PP Neue Gstaad, which is wider than Panell.
     const TITLE_DROP = 0.10 - 0.15, TITLE_GROW = 1.2 * 0.7;
-    // then dropped 10% of the sheet again (user's instruction, 11 Nov 2026)
     let y = Math.max(0.015*H, (0.018 + TITLE_DROP)*H) + 0.10*H, firstSize = 0;
     let titleOut = '';
     lines.forEach((line, i) => {
       const w = measure(line, s.font, s.weight).w || 0.5*Array.from(line).length;
       // the first line bleeds; the last does too when there are three or more
-      // lines. A two-line title keeps its second line at the middle size, as
-      // the user asked to keep it (10 Nov 2026: "CHESS.IRL" over a smaller "№4").
+      // lines. A two-line title keeps its second line at the middle size
+      // ("CHESS.IRL" over a smaller "№4").
       const full = i === 0 || (i === lines.length-1 && lines.length > 2);
       let size = Math.min(W*bleed / w, maxSize) * TITLE_GROW;
       if (!full) size = Math.min(size, firstSize*0.62);
@@ -807,11 +781,10 @@ RSVP for the address</textarea>
     // behind them.
     if (t.liquid && !defs.some(d => d.indexOf('id="shLHalo"') !== -1))
       defs.push(`<filter id="shLHalo" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="${(0.012*W).toFixed(1)}" result="d"/><feGaussianBlur in="d" stdDeviation="${(0.03*W).toFixed(1)}" result="b"/><feFlood flood-color="${esc(t.night || t.ground)}" flood-opacity="0.6"/><feComposite in2="b" operator="in" result="pool"/><feMerge><feMergeNode in="pool"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
-    // The pools were taken out the same day (user's instruction, "blend both
-    // more into the board like the previous option"): the letters sit straight
-    // on the board, changing colour square by square, periwinkle over the night
-    // squares and near-white over the others. Night letters over the glowing
-    // squares were tried first and vanished where the glow is faint.
+    // No pools: the letters sit straight on the board, changing colour square
+    // by square, periwinkle over the night squares and near-white over the
+    // others. Night letters over the glowing squares vanish where the glow is
+    // faint.
     const pool = inner => inner;
     textTo.push(pool(L('Title', titleOut)));
     const titleBottom = y;
@@ -821,10 +794,8 @@ RSVP for the address</textarea>
     // strong board. The queen stands clear of its top line.
     let infoTop = H, infoLeft = W;
     const infoBoxes = [];   // each info line's box, for keeping the queen clear of it
-    // The info block's layout (user's instruction, 10 Nov 2026,
-    // "put it in the right corner"): set flush right
-    // in the bottom right corner, in this order and at these sizes, as
-    // multiples of the footer size:
+    // The info block's layout: set flush right in the bottom right corner, in
+    // this order and at these sizes, as multiples of the footer size:
     //   the date group first: the date underlined (1.1), a small italic "at"
     //   (0.45), the time (1.1);
     //   the first other group, the tagline, in italic (1.1);
@@ -832,23 +803,20 @@ RSVP for the address</textarea>
     //   label small and italic (0.45) beside the first name (1.5), then a
     //   small italic "and" beside each further name (1.5);
     //   any other group on one line at the footer size, items parted by an em
-    //   space. No dots or dashes are added (user's instruction, 10 Nov 2026).
+    //   space. No dots or dashes are added.
     // A line wider than the measure is scaled down to fit.
     const EMSP = ' ';
     const groups = (s.infoGroups && s.infoGroups.length) ? s.infoGroups.map(g => g.slice()) : (s.info.length ? [s.info.slice()] : []);
     if (groups.length){
-      // The size is pinned (user's instruction, 10 Nov 2026, "keep exactly
-      // this font size") to what the doubled footer had with the first info
-      // text, then made 20% larger; it is measured on Times, the face it was
-      // pinned in, so it is the same px in the serif now used.
+      // The size is pinned to a reference footer, measured on Times, so it does
+      // not change with the serif in use.
       const FOOT_REF = '12/05/2026 · 7pm · RSVP · for · address · Greenpoint, · Brooklyn · Anya Tran · (live) · Daren Ho · (live) · Iggy Nuclear · (dj) · Sofiya V · (dj)';
       const fw = measure(FOOT_REF, TIMES, 400).w || 0.45*FOOT_REF.length;
       const size = 1.2 * Math.max(cell*0.2, Math.min(2 * W / fw * s.infoScale, cell*0.64));
       const isLabel = x => /(\bby|:)$/i.test(x);
       const SERIF_CAP = measure('H', SERIF, 400).cap;
       const isDate = x => /\d{1,2}\s*[\/.·-]\s*\d{1,2}\s*[\/.·-]\s*\d{2,4}|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d/i.test(x);
-      // italic runs are 80% larger than first set (user's instruction,
-      // 11 Nov 2026, "make italic text larger 80%")
+      // italic runs are set larger than their roman neighbours
       const ITALIC_GROW = 1.8;
       const R = (t, k, o) => Object.assign({ t, k: o && o.i ? k * ITALIC_GROW : k }, o || {});
       const lines = [];
@@ -865,10 +833,8 @@ RSVP for the address</textarea>
           g.slice(2).forEach(x => lines.push([R('and', 0.45, { i: true }), R(EMSP, 0.45), R(x, 1.5)]));
         } else if (!taglineDone && g.length === 1){
           taglineDone = true;
-          // 15% smaller and broken into two lines (user's instruction,
-          // 11 Nov 2026), at the word break that leaves the halves nearest
-          // in width
-          // then 20% smaller again (user's instruction, 11 Nov 2026)
+          // the tagline is set smaller and broken into two lines, at the word
+          // break that leaves the halves nearest in width
           const k = 1.1 * 0.85 * 0.8, words = g[0].split(/\s+/);
           if (words.length > 1){
             let best = 1, bestD = Infinity;
@@ -894,8 +860,7 @@ RSVP for the address</textarea>
         infoBoxes.push({ left: W - m - widthOf(line) * fit, top: y - big*0.8, bottom: y + big*0.3 });
         // A small italic run beside larger roman text ("at", a role label,
         // "and") is raised so its capitals are centred on the larger text's
-        // capitals instead of sharing its baseline (user's instruction,
-        // 11 Nov 2026: "center only italics and Anya Tran horizontally").
+        // capitals instead of sharing its baseline.
         const romanK = Math.max(0, ...line.filter(r => !r.i && r.t.trim()).map(r => r.k));
         let off = 0;
         const body = line.map((r, ri) => {
@@ -935,40 +900,32 @@ RSVP for the address</textarea>
     let rx = cell*(1.0 + 1.2*sx)*spread, ry = cell*(1.0 + 1.2*sy)*spread;
     ry = Math.max(rx*0.85, Math.min(rx*1.3, ry));     // a little taller than wide at most
     // The red queen is drawn over the Black and Contrast veils, so her colour
-    // keeps its strength; the shadow queen (the default, user's instruction,
-    // 10 Nov 2026, "keep like this shadow for figure") sinks into the board
-    // under the veils, as the first queen did.
+    // keeps its strength; the shadow queen sinks into the board under the
+    // veils.
     const queenParts = [];
     const queenTo = ['red', 'file', 'grey', 'liquid'].includes(s.queenCol) ? queenParts : parts;
     if (s.spot === 'queen'){
-      // The queen (user's instructions, 9 and 10 Nov 2026): the silhouette
-      // traced off the user's photo (QUEEN_D), a shadow in the shade colour
-      // unless the Queen colour select asks for red. She keeps the soft look of the
-      // first queen (user's instruction, 10 Nov 2026): the core blurred to
-      // about 2% of her height, so the edge goes and the crown, the collar
-      // and the base still read, and a wider blur of the same shape as the
-      // halo that fades her into the stock.
-      // Core 75% and halo 45% opaque (from 96% and 60%; user's instruction,
-      // 10 Nov 2026, "a bit less dense"), so the board shows through her. Her height follows the
-      // game's spread as the round spot's radius does, capped at 78% of the
-      // sheet; her width keeps the photo's proportion.
-      // her base stands a little above the info, so the details stay readable;
-      // her crown may run up into the title
-      // She sits in the free space at the bottom left, below the title and to
-      // the left of the info block, so she crosses no text (user's
-      // instruction, 11 Nov 2026, "put chess figure to the left and down so it
-      // doesn't cross text"). Her box allows for the haze (9% wider, 5% taller)
-      // and two blur radii on every side: local x -405 to 405, y -575 to 500.
-      // She fills that space, left and bottom aligned; the game no longer
-      // places or sizes her.
-      // The largest box that fits against the left edge without meeting the
-      // title or any info line: for each candidate bottom edge the box grows
-      // until it would reach the title or a line's left end, and the biggest
-      // wins (the info lines step, so a box beside the shorter lines can be
-      // larger than one under them). Then she is lifted as high as that size
-      // still fits, just under the title (user's instruction, 11 Nov 2026,
-      // "move it up and make it bigger"). The box allows for the haze and one
-      // blur radius: local x -367 to 367, y -536 to 460.
+      // The queen: the silhouette (QUEEN_D), a shadow in the shade colour
+      // unless the Queen colour select asks for red. The core is blurred to
+      // about 2% of her height, so the edge goes and the crown, the collar and
+      // the base still read, and a wider blur of the same shape as the halo
+      // that fades her into the stock. Core 75% and halo 45% opaque, so the
+      // board shows through her. Her height follows the game's spread as the
+      // round spot's radius does, capped at 78% of the sheet; her width keeps
+      // her proportion. Her base stands a little above the info, so the details
+      // stay readable; her crown may run up into the title. She sits in the
+      // free space at the bottom left, below the title and to the left of the
+      // info block, so she crosses no text. Her box allows for the haze (9%
+      // wider, 5% taller) and two blur radii on every side: local x -405 to
+      // 405, y -575 to 500. She fills that space, left and bottom aligned; the
+      // game does not place or size her. The largest box that fits against the
+      // left edge without meeting the title or any info line: for each
+      // candidate bottom edge the box grows until it would reach the title or a
+      // line's left end, and the biggest wins (the info lines step, so a box
+      // beside the shorter lines can be larger than one under them). Then she
+      // is lifted as high as that size still fits, just under the title. The
+      // box allows for the haze and one blur radius: local x -367 to 367, y
+      // -536 to 460.
       const BX = 367, BT = 536, BB = 460;
       const gap = 0.015*W, rL = gap, floorY = H - 0.02*H, ceil = titleBottom + gap;
       const clear = (k, yb) => {
@@ -994,13 +951,11 @@ RSVP for the address</textarea>
       defs.push(`<filter id="shQHaze" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="40"/></filter>`);
       defs.push(`<filter id="shQFigure" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="24"/></filter>`);
       let fill;
-      // "grey" (the default since 11 Nov 2026, "make chess figure grey") is the
-      // file's look with each colour replaced by the grey of the same
-      // luminance: #cfe6ff to #e3e3e3, #4a8ff0 to #8f8f8f, the haze #4a2c48
-      // to #363636.
-      // On the liquid night stock the patterned queen would sink into the dark,
-      // so she is drawn pale lavender, light
-      // at the centre, with a teal glow round her.
+      // "grey" (the default) is the blue figure's look with each colour
+      // replaced by the grey of the same luminance: #cfe6ff to #e3e3e3, #4a8ff0
+      // to #8f8f8f, the haze #4a2c48 to #363636. On the liquid night stock the
+      // patterned queen would sink into the dark, so she is drawn pale
+      // lavender, light at the centre, with a teal glow round her.
       const qc = t.liquid && s.queenCol === 'liquid' ? 'glow' : s.queenCol;
       const lit = qc === 'file' || qc === 'grey' || qc === 'liquid' || qc === 'glow';
       const pal = qc === 'glow' ? { hi:'#f1f2ff', lo:'#a3b4f4', haze:'#3d7bea' }
@@ -1012,10 +967,10 @@ RSVP for the address</textarea>
       const haze = lit
         ? `<g${ed ? ' id="Queen_haze"' : ''} filter="url(#shQHaze)" fill="${pal.haze}" transform="scale(1.09 1.05)">${shape}</g>`
         : `<g${ed ? ' id="Queen_haze"' : ''} filter="url(#shQHaze)" fill="${fill}" opacity="0.45" transform="scale(1.09 1.05)">${shape}</g>`;
-      // The liquid pattern (user's instruction, 11 Nov 2026, "no butterflies"): the
-      // figure filled with near-black and soft bands of periwinkle edged in
-      // teal, warped by turbulence so they flow, clipped to her outline and
-      // softened with her own blur. In her local units, so it scales with her.
+      // The liquid pattern: the figure filled with near-black and soft bands of
+      // periwinkle edged in teal, warped by turbulence so they flow, clipped to
+      // her outline and softened with her own blur. In her local units, so it
+      // scales with her.
       let body = `<g${ed ? ' id="Queen_figure"' : ''} filter="url(#shQFigure)" fill="${fill}"${lit ? '' : ' opacity="0.75"'}>${shape}</g>`;
       if (qc === 'liquid'){
         const bands = [
@@ -1051,25 +1006,19 @@ RSVP for the address</textarea>
       discs += `<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${(cell*0.8*spread).toFixed(1)}" fill="${esc(s.markLast ? s.accent : t.shade)}" fill-opacity="${s.markLast ? 0.45 : 0.6}"/>`;
     }
     // the blurred traffic belongs to the shadow; under a red queen it only
-    // added grey smudges (user's instruction, 10 Nov 2026, "don't add any grey")
+    // added grey smudges
     if (!(s.spot === 'queen' && ['red', 'file', 'grey', 'liquid'].includes(s.queenCol))) parts.push(`<g${ed ? ' id="Traffic"' : ''} filter="url(#shBlur)" opacity="${s.spot === 'queen' ? 0.3 : 0.5}">${discs}</g>`);
 
-    // Black (user's instruction, 10 Nov 2026, "keep contrast but make black
-    // 50% black"): a veil of white over the sheet under the queen, at
-    // one minus the slider, so the darkest tone becomes that share of black
-    // and white stays white. At 50 the black of a square is a mid grey. It
-    // replaced the mid-grey contrast veil as the default softening the same
-    // day; the Contrast slider stays, at 100, for a veil that moves both ends.
+    // Black: a veil of white over the sheet under the queen, at one minus the
+    // slider, so the darkest tone becomes that share of black and white stays
+    // white. At 50 the black of a square is a mid grey. The Contrast slider, at
+    // 100 by default, is a veil that moves both ends.
     if (s.black < 1 && !t.noVeil) parts.push(`<rect${ed ? ' id="Black_veil"' : ''} width="${W}" height="${H}" fill="${esc(t.veil || '#FFFFFF')}" opacity="${(1 - s.black).toFixed(2)}"/>`);
     if (s.contrast < 1 && !t.noVeil) parts.push(`<rect${ed ? ' id="Contrast_veil"' : ''} width="${W}" height="${H}" fill="#808080" opacity="${(1 - s.contrast).toFixed(2)}"/>`);
 
     // The red queen goes on after the veils, so her red is not washed toward pink.
     parts.push(...overParts);
     parts.push(...queenParts);
-
-    // No paper texture (user's instruction, 10 Nov 2026, "don't add any paper
-    // quality"): the grain and the scanlines that printed over the sheet are
-    // removed, so the board, the type and the queen are flat.
 
     if (ed) return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><title>${esc(s.title)}</title><defs>${defs.join('')}</defs>${parts.join('')}</svg>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(s.title)} poster"><defs>${fontDefs(s)}${serifStyle()}${defs.join('')}</defs>${parts.join('')}</svg>`;

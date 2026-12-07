@@ -4,10 +4,9 @@ import { LANG_NAMES, SUPPORTED_LANGS, type Lang } from "../lib/i18n";
 import { Icon } from "./Icon";
 
 /**
- * The chat's language switcher, folded into one button at the right that
- * stays on screen while the conversation scrolls (user's instruction,
- * 21 Nov 2026: "fold the language button on the right ... and keep it on
- * top on scroll"): the translate mark beside the word Language.
+ * The chat's language switcher, one button in the conversations panel: the
+ * translate mark beside the word Language, and the chosen language after
+ * the word, so the button's name is what it shows.
  *
  * A disclosure, not an ARIA menu: the button says whether it is open, and
  * the list under it is plain buttons, each saying whether it is the chosen
@@ -18,12 +17,7 @@ import { Icon } from "./Icon";
  *
  * The form and the report's settings keep the full Select (LanguageSelect):
  * there the language is one setting among several, set as rows.
- *
- * Since 22 Nov 2026 it is the conversations panel's last row, at the foot
- * of the column (user's instruction, "add language button to
- * the bottom menu"). The row shows the chosen language after
- * the word, so the button's name is what it shows; its list opens upward,
- * over the panel, since below it is the window's edge.
+
  */
 export function LanguageMenu({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
   const [open, setOpen] = useState(false);

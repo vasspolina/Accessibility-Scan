@@ -59,8 +59,8 @@ export function savePilotReport(body: SubmitBody, model: string | undefined): st
     // Their side of the conversation: what happened, then each question
     // with their answer (barrierRecord).
     barrierRecord(body) || "(not described: drafted from a scan of the page)",
-    // NOT NULL in the table; the form stopped asking (19 Nov 2026), and the
-    // model's estimate stays in draft_json, never in this column.
+    // NOT NULL in the table; the form stopped asking, and the model's estimate
+    // stays in draft_json, never in this column.
     body.impact ?? "unrated",
     body.draft ? JSON.stringify(body.draft) : null,
     body.draft ? (model ?? null) : null,

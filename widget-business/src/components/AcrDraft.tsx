@@ -10,7 +10,7 @@ import { buildAcrDraft } from "../lib/buildAcrDraft";
 // body, usually before they will sign anything — and completing one by hand is
 // mostly the work of finding the failures. Those are already found.
 //
-// Always open since 29 Nov 2026 (user's instruction): no drawer.
+// Always open: no drawer.
 
 export function AcrDraft({ report }: { report: AccessibilityReport }) {
   const [productName, setProductName] = useState("");
@@ -89,8 +89,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
           columns, so loose head siblings get pushed below a tall content item
           — 2,200px, in the section where that was measured. */}
       <div className="a11y-section-head">
-      {/* Not a drawer (user's instruction, 29 Nov 2026, "do not do draver
-          and delet underline"): the title is plain, the form always shows. */}
+      {/* Not a drawer: the title is plain, the form always shows. */}
       <h2 className="a11y-section-title a11y-acr-title" id="a11y-acr-heading" data-nav-label={t("Conformance report")}>
         {t("Conformance report for buyers")}{" "}
         <span className="a11y-section-count">{t("VPAT 2.5, draft")}</span>
@@ -102,14 +101,12 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
       </div>
 
       <div>
-          {/* One panel, as the accessibility statement's form (user's
-              instruction, 25 Nov 2026, "design this like the other forms"):
-              the title, the three fields on top and the facts they feed
+          {/* One panel, as the accessibility statement's form: the title, the three fields on top and the facts they feed
               under a rule, so what you type and where it lands read as one
               thing. No submit: the facts and the draft follow the fields as
               they are typed. */}
           {/* No "Tell us about the product": the panel is the Settings
-              rows, as the statement's (user's instruction, 29 Nov 2026). */}
+              rows, as the statement's. */}
           <div className="a11y-stmt-form">
           <div className="a11y-stmt-fields">
             <label className="a11y-stmt-field a11y-field-box">
@@ -172,8 +169,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
             </div>
           </dl>
 
-          {/* The form's actions, one centred row (user's instruction, 29 Nov
-              2026): Read more, which reads Close on the widget's yellow while
+          {/* The form's actions, one row: Read more, which reads Close on the widget's yellow while
               the draft is open, then Download the report and Copy the draft.
               Download is here only, not again under the draft. */}
           <div className="a11y-acr-actions">
@@ -211,8 +207,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
               at a real element, and a blocked clipboard still leaves the
               text one press away to copy by hand. */}
           <div id={moreId} className="a11y-acr-rest" hidden={!more}>
-            {/* Three plain sentences (user's word, 29 Nov 2026, "looks like a
-                slop"): what the scan filled in, what is left and the one rule
+            {/* Three plain sentences: what the scan filled in, what is left and the one rule
                 for it, and why. The four answers the template allows are
                 already in the draft's rows, so they are not listed here. */}
             <div className="a11y-conf-caveat">

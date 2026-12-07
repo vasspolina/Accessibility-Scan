@@ -35,8 +35,7 @@ interface Condition {
 
 /* The normal-vision note claims "as most visitors see it", which is false
    when the stage shows the page with its cookie banner set aside. That view
-   says nothing then: a line explaining the set-aside banner was deleted as
-   over-explaining (user's word, 28 Nov 2026). */
+   says nothing then. */
 function noteFor(c: Condition, behindConsent: boolean): string {
   if (c.id === "none" && behindConsent) return "";
   return t(c.note);
@@ -164,8 +163,7 @@ export function VisionSimulator({
           }}
         />
       </div>
-      {/* The note sits under the picture (user's instruction, 22 Nov 2026,
-          "move text underneath below the image"), so the buttons and the
+      {/* The note sits under the picture, so the buttons and the
           picture they change stand together on one screen. The prevalence
           leads it: a fact about the chosen condition, said where the
           condition is explained. */}

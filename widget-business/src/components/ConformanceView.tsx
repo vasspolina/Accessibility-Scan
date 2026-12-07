@@ -39,12 +39,9 @@ const HUMAN_QUESTIONS = [
 /* Counts come from the conformance summary, never recounted here. */
 type Filter = "failed" | "needs-review" | "no-issues-found" | "not-measured" | "all";
 
-/* The sentence under the count is back (user's instruction, 24 Nov 2026,
-   "bring this design back", with a picture of the cards as first set on
-   23 Nov): the status word small at the top, the count, then "We found
+/* Each result: the status word small at the top, the count, then "We found
    problems", "We checked, found nothing", "We couldn't check" or "A check
-   didn't finish" large under it. It was dropped on 23 Nov as restating the
-   status badge. */
+   didn't finish" large under it. */
 function RESULT_ROWS(c: ConformanceSummary): Array<{
   key: string;
   /** The checklist filter this tile opens. */
@@ -63,8 +60,7 @@ function RESULT_ROWS(c: ConformanceSummary): Array<{
       mark: t("Fix first"), n: c.failed },
     // No meaning line on these two: the band above says "nothing found"
     // is not a pass, and the mark says "Needs a person". No mark on the
-    // clean row or the unfinished one: it only said the label again (user's
-    // instruction, 25 Nov 2026, "no repetition").
+    // clean row or the unfinished one: it would only say the label again.
     { key: "clean", filter: "no-issues-found", severity: "pass", label: t("We checked, found nothing"),
       n: c.noIssuesFound },
     { key: "human", filter: "needs-review", severity: "minor", label: t("We couldn't check"),
@@ -87,7 +83,7 @@ function unfinishedChecks(names: string[]): string {
   /* The backend's stand-in for an axe rule that returned "incomplete" is a
      phrase, not a check's name, and set into "The {check} check" it read
      "The an automated check that couldn't decide check didn't finish this
-     scan" (user's screenshot, 25 Nov 2026). It is said in a sentence of its
+     scan". It is said in a sentence of its
      own, and left out of a list beside named checks. */
   const UNDECIDED = "an automated check that couldn't decide";
   const local = names.filter((n) => n !== UNDECIDED).map((n) => t(n));
@@ -125,14 +121,11 @@ function CriterionRow({ c, verdict }: { c: CriterionResult; verdict?: RecordedVe
       className={`a11y-conf-row a11y-conf-${c.status}`}
     >
       <span className="a11y-conf-id">
-        {/* The number and level are the row's call-out, in EB Garamond
-            italic (user's instruction, 25 Nov 2026, "use italicks", after
-            the morning's PP Lettra Mono); the name under them stays in
-            the body face. */}
+        {/* The number and level are the row's call-out; the name under
+            them stays in the body face. */}
         <span className="a11y-conf-key">{c.id} <em>{c.level}</em></span>
         {/* The criterion's official name under its number, in the key's
-            column (user's instruction, 25 Nov 2026, "move focus visible to
-            first column"); the column on the right holds only the line. */}
+            column; the column on the right holds only the line. */}
         <span className="a11y-conf-name">{c.name}</span>
       </span>
       <span className="a11y-conf-body">
@@ -154,16 +147,12 @@ function CriterionRow({ c, verdict }: { c: CriterionResult; verdict?: RecordedVe
         )}
       </span>
       {/* A small bubble that sits on its row at a place and tilt
-          of its own (user's instruction, 23 Nov 2026, "design
-          these badges randomly sit on related content in small
-          bubles", "it need to say fails in 2 places"). The
-          place comes from the criterion's id, so it stays put
+          of its own. The place comes from the criterion's id, so it stays put
           across renders and differs from row to row. Still last
           in the row's markup, so a screen reader meets it after
           the line it qualifies. */}
       {/* The row sits in its result's group, whose title already says
-          the status (user's instruction, 24 Nov 2026, "do not repeat this
-          content"), so it adds only what the title does not: how many
+          the status, so it adds only what the title does not: how many
           places a failure was found in. */}
       {c.status === "failed" && c.findingCount > 0 && (
         <span className="a11y-conf-status" data-status={c.status} style={bubblePlace(c.id)}>
@@ -223,9 +212,7 @@ export function ConformanceView({
         </h2>
       </div>
 
-      {/* The standard, the band and the questions as three yellow cards in
-          a row, set like the score's issue cards (user's instruction, 25 Nov
-          2026, "make this as yellow pils above as well"). */}
+      {/* The standard, the band and the questions, side by side. */}
       <div className="a11y-legal-cards">
         <div className="a11y-legal-std">
           <span className="a11y-legal-standard">{conformance.standard}</span>
@@ -259,17 +246,15 @@ export function ConformanceView({
         </div>
 
         <div className="a11y-legal-panel" aria-labelledby="a11y-legal-tells-heading">
-          {/* The questions alone (user's instructions, 22 Nov 2026, "delete
-              all repetition", "do not over explain"): "It can't confirm that
-              anything meets the standard" said the band above again, and the
-              count of items needing a person is the Needs a person tile. */}
+          {/* The questions alone: the band above already says nothing is
+              confirmed, and the count of items needing a person is the Needs
+              a person tile. */}
           <h3 className="a11y-legal-eyebrow" id="a11y-legal-tells-heading">{t("Questions a person has to answer")}</h3>
           <div className="a11y-legal-card">
             <div className="a11y-legal-questions">
               {HUMAN_QUESTIONS.map((q) => (
                 <span key={q} className="a11y-legal-q">
-                  {/* A hung en dash, not a numbered ring (user's instruction,
-                      25 Nov 2026, "change to dashes"): the questions are not
+                  {/* A hung en dash, not a number: the questions are not
                       steps in an order. */}
                   <span className="a11y-legal-qdash" aria-hidden="true">–</span>
                   <span>{t(q)}</span>
@@ -299,12 +284,9 @@ export function ConformanceView({
             <span className="a11y-legal-col-result">{t("Result")}</span>
             <span className="a11y-legal-col-items">{t("Items")}</span>
           </div>
-          {/* Each result is a caret (user's instruction, 24 Nov 2026, "this
-              can be carrets as well"): the line opens its own group of the
-              checklist in place, under it inside the panel, and shuts again.
-              That replaces the lines as a filter and the Show the checklist
-              button under them, so every criterion is listed once, under
-              its result. Every group stays in the DOM, hidden when shut: a
+          {/* Each result is a caret: the line opens its own group of the
+              checklist in place, under it inside the panel, and shuts again,
+              so every criterion is listed once, under its result. Every group stays in the DOM, hidden when shut: a
               printed report is compliance evidence, and the print
               stylesheet can reveal a hidden element but not one React never
               rendered. */}
@@ -322,8 +304,7 @@ export function ConformanceView({
                   onClick={() => toggleGroup(r.filter)}
                 >
                   {/* Read left to right as drawn: the sentence, the count in
-                      the middle of the row (user's instruction, 24 Nov 2026,
-                      "numbers can go in the middle"), then the small print,
+                      the middle of the row, then the small print,
                       its parts parted by a comma. */}
                   <span className="a11y-legal-col-result">
                     <span className="a11y-legal-row-label">{r.label}</span>
@@ -332,8 +313,7 @@ export function ConformanceView({
                   <span className="a11y-legal-row-desc">
                     {r.mark && <span className={`a11y-legal-mark a11y-legal-mark-${r.severity}`}>{r.mark}</span>}
                     {/* Each part between commas held whole, so a line
-                        breaks only after a comma (user's instruction,
-                        30 Nov 2026, "break properly after comma"). */}
+                        breaks only after a comma. */}
                     {r.meaning && (
                       <span className="a11y-legal-row-meaning">
                         {r.meaning.split(", ").map((part, i, all) => (
@@ -368,12 +348,6 @@ export function ConformanceView({
               the line under the title above already say both. */}
         </div>
       </div>
-
-
-      {/* The plain-text repeat of the two panels above used to sit here —
-          seven sentences, twice each, in both audiences. The panels are
-          already text; a screen reader read them twice. */}
-
     </section>
   );
 }
