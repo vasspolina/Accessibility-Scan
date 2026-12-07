@@ -102,7 +102,7 @@ describe("pictureNoteText", () => {
     const reasons = ["hidden", "offscreen", "no-usable-image", "too-large", "missing", "unreachable"] as const;
     for (const reason of reasons) {
       const text = pictureNoteText(finding({ pictureReason: reason }))!;
-      // t() sets a straight apostrophe as ’ on screen (Hochuli fig. 53);
+      // t() sets a straight apostrophe as ’ on screen;
       // the backend's source keeps the straight one it was written with.
       expect(backend, reason).toContain(JSON.stringify(text.replace(/’/g, "'")));
     }
