@@ -53,7 +53,7 @@ export const FIX_KINDS: Record<FixOwner, FixKind> = {
       return t("Content fix");
     },
     get hint() {
-      return t("Whoever writes your pages. No developer needed.");
+      return t("Your content editor.");
     },
   },
   design: {
@@ -76,7 +76,7 @@ export const FIX_KINDS: Record<FixOwner, FixKind> = {
       return t("Document fix");
     },
     get hint() {
-      return t("Whoever made the PDF. They fix the original file and upload it again.");
+      return t("The PDF's author.");
     },
   },
 };
