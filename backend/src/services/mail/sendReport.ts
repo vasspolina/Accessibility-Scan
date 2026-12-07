@@ -87,9 +87,9 @@ function renderText(report: AccessibilityReport): string {
     // the email and the screen must not disagree about what the number
     // counts. backend/test/scoreCopy.test.ts holds them together.
     "How the score works:",
-    "- Issues cost points based on their impact on visitors. Each severity level has a maximum deduction.",
+    "- Issues cost points by severity, up to a maximum deduction for each level.",
     "- The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.",
-    "- A scan finds roughly a third to half of accessibility issues. A person needs to check for other barriers and verify AI findings. The score alone can't establish legal compliance.",
+    "- A scan finds a third to half of accessibility issues. A person has to check the rest and verify AI findings. The score does not prove legal compliance.",
     "",
     "You asked for this report from the accessibility scanner on this page."
   );

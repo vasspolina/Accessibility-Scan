@@ -2,6 +2,26 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "backend-public-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5192", "--directory", "/Users/polinavasilyeva/a11y-checker/backend/public"],
+      "port": 5192
+    },
+    {
+      "name": "widget-business-spark-chatbox-look",
+      "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
+      "runtimeArgs": [
+        "/Users/polinavasilyeva/a11y-checker/.claude/worktrees/chatbox-look/widget-business/node_modules/vite/bin/vite.js",
+        "/Users/polinavasilyeva/a11y-checker/.claude/worktrees/chatbox-look/widget-business",
+        "--mode",
+        "spark",
+        "--port",
+        "5197"
+      ],
+      "port": 5197,
+      "autoPort": true
+    },
+    {
       "name": "widget-bg",
       "runtimeExecutable": "/Users/polinavasilyeva/a11y-checker/.tools/node/bin/node",
       "runtimeArgs": [

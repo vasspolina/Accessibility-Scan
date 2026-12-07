@@ -93,9 +93,9 @@ export function scoreSummary(score: number, seed: string): string {
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
-  "Issues cost points by severity, up to a cap for each level.",
+  "Issues cost points by severity, up to a maximum deduction for each level.",
   "The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.",
-  "A scan finds a third to half of accessibility issues, so a person has to check the rest. The score does not prove legal compliance.",
+  "A scan finds a third to half of accessibility issues. A person has to check the rest and verify AI findings. The score does not prove legal compliance.",
 ];
 
 /* A heading in the plain-text summary takes a colon, and French sets a
