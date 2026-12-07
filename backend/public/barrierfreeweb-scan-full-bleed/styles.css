@@ -2178,7 +2178,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .chat:has(.chat__thread:not([hidden])) > .helper { display: none; }
 
 .helper__item {
-  position: absolute; left: var(--x, 50%); top: var(--y, 50%);
+  position: absolute; left: calc(var(--x, 50%) + var(--ox, 0px)); top: calc(var(--y, 50%) + var(--oy, 0px));
   transform: translate(-50%, -50%) rotate(var(--r, 0deg));
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s03);
   min-height: 40px; padding: var(--s03) var(--s06); white-space: nowrap;
@@ -2221,8 +2221,8 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 
 @media (max-width: 1055px) {
   .helper .helper__item { display: none; }
-  .helper .helper__item--gap { display: inline-flex; top: calc(100% + var(--s07)); }
-  .helper--send .helper__item--gap { top: calc(100% - 26px); }
+  .helper .helper__item--gap { display: inline-flex; top: calc(100% + var(--s07) + var(--oy, 0px)); }
+  .helper--send .helper__item--gap { top: calc(100% - 26px + var(--oy, 0px)); }
   .helper .helper__item--gap { --x: 50%; }
 }
 @media (max-width: 671px) {
@@ -2273,3 +2273,4 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .cols > .text > .terms dt, .acc__panel .terms dt { overflow-wrap: normal; word-break: normal; }
 .cols > .text > .terms { grid-template-columns: minmax(min-content, 35%) minmax(0, 1fr); }
 @media (min-width: 672px) { .acc__panel .acc__body > .terms { grid-template-columns: minmax(min-content, 35%) minmax(0, 1fr); } }
+:root:not([data-helper-guard]) .helper, .helper__item[data-off] { display: none; }

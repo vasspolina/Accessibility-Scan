@@ -442,6 +442,146 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   layers.forEach((layer) => seen.observe(layer));
 })();
 
+// The helpers keep their distance (user's instruction, 7 Dec 2026, "do not
+// keep it close to other elements"). An item is drawn only where the whole
+// box it can cover keeps CLEAR px from every word, control, line, coloured
+// edge and other item. That box is the item turned through its tilt and its
+// drift, moved by its drift, grown by the entrance's overshoot and by its
+// shadow to half its blur past its offset. An item with no room where the
+// stylesheet set it takes the nearest clear spot within RANGE px; with none,
+// it is not drawn. Measured again whenever the page changes size. The
+// stylesheet draws no helper until this has run once.
+(() => {
+  const layers = [...document.querySelectorAll(".helper")];
+  if (!layers.length) return;
+  const root = document.documentElement;
+  const CLEAR = 24, OVERSHOOT = 1.08, RANGE = 160, STEP = 8;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const num = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? n : d; };
+  const grow = (r, t, rt, b, l) => ({ l: r.l - l, t: r.t - t, r: r.r + rt, b: r.b + b });
+  const shift = (r, x, y) => ({ l: r.l + x, r: r.r + x, t: r.t + y, b: r.b + y });
+  const near = (a, b) => a.l < b.r + CLEAR && b.l < a.r + CLEAR && a.t < b.b + CLEAR && b.t < a.b + CLEAR;
+  const meets = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  const box = (r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+  const shown = (r) => r.width > 1 || r.height > 1;
+  const alpha = (c) => {
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return c === "transparent" ? 0 : 1;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean);
+    return p.length > 3 ? num(p[3], 1) : 1;
+  };
+  const spots = [];
+  for (let y = -RANGE; y <= RANGE; y += STEP) for (let x = -RANGE; x <= RANGE; x += STEP) spots.push([x, y]);
+  spots.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]));
+
+  const obstacles = () => {
+    const out = [];
+    const skip = ".helper, .sr-only, [hidden], script, style, dialog:not([open])";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest(skip) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) if (shown(r)) out.push(box(r));
+    }
+    for (const el of document.body.querySelectorAll("*")) {
+      if (el.closest(skip)) continue;
+      const r = el.getBoundingClientRect();
+      if (!shown(r)) continue;
+      const s = getComputedStyle(el);
+      if (s.visibility === "hidden" || s.opacity === "0") continue;
+      if (el.matches("a, button, input, select, textarea, label, img, svg, video, iframe, summary, [role='button'], [tabindex]:not([tabindex='-1'])")) { out.push(box(r)); continue; }
+      const sides = { Top: [r.left, r.top, r.right, r.top], Bottom: [r.left, r.bottom, r.right, r.bottom], Left: [r.left, r.top, r.left, r.bottom], Right: [r.right, r.top, r.right, r.bottom] };
+      const filled = el !== document.body && (alpha(s.backgroundColor) > 0 || s.backgroundImage !== "none");
+      for (const [side, [l, t, rt, b]] of Object.entries(sides)) {
+        const line = s[`border${side}Style`] !== "none" && num(s[`border${side}Width`], 0) > 0 && alpha(s[`border${side}Color`]) > 0;
+        if (line || filled) out.push({ l, t, r: rt, b });
+      }
+    }
+    return out;
+  };
+
+  const reach = (item) => {
+    const s = getComputedStyle(item);
+    const layer = item.parentElement.getBoundingClientRect();
+    const w = item.offsetWidth, h = item.offsetHeight;
+    // The drift's translate, rotate and scale act about the layout box's
+    // centre, which the stylesheet's own translate(-50%, -50%) has moved off
+    // the pill: the pill swings round that point as it turns.
+    const ox = layer.left + num(s.left, 0) + w / 2;
+    const oy0 = layer.top + num(s.top, 0) + h / 2;
+    const k = still.matches ? 0 : num(s.getPropertyValue("--k"), 1);
+    const dx = num(s.getPropertyValue("--dx"), 12) * k;
+    const dy = num(s.getPropertyValue("--dy"), -16) * k;
+    const dr = num(s.getPropertyValue("--dr"), 5) * k;
+    const r0 = num(s.getPropertyValue("--r"), 0);
+    const swept = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+    for (const sc of [1, OVERSHOOT]) {
+      for (let i = 0; i <= 24; i += 1) {
+        const f = i / 24;
+        const turn = (dr * f * Math.PI) / 180;
+        const a = turn + (r0 * Math.PI) / 180;
+        const cx = ox + dx * f + sc * (-w / 2 * Math.cos(turn) + h / 2 * Math.sin(turn));
+        const cy = oy0 + dy * f + sc * (-w / 2 * Math.sin(turn) - h / 2 * Math.cos(turn));
+        const hw = (sc * (w * Math.abs(Math.cos(a)) + h * Math.abs(Math.sin(a)))) / 2;
+        const hh = (sc * (w * Math.abs(Math.sin(a)) + h * Math.abs(Math.cos(a)))) / 2;
+        swept.l = Math.min(swept.l, cx - hw); swept.r = Math.max(swept.r, cx + hw);
+        swept.t = Math.min(swept.t, cy - hh); swept.b = Math.max(swept.b, cy + hh);
+      }
+    }
+    const sh = s.boxShadow.match(/(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/);
+    if (!sh) return swept;
+    const oy = num(sh[2], 0), half = num(sh[3], 0) / 2;
+    return grow(swept, Math.max(0, half - oy), half, Math.max(0, half + oy), half);
+  };
+
+  const place = () => {
+    root.dataset.helperGuard = "";
+    for (const item of document.querySelectorAll(".helper__item")) {
+      delete item.dataset.off;
+      item.style.removeProperty("--ox");
+      item.style.removeProperty("--oy");
+    }
+    const fixed = obstacles();
+    const drawn = [];
+    const width = root.clientWidth;
+    for (const layer of layers) {
+      if (getComputedStyle(layer).display === "none") continue;
+      for (const item of layer.children) {
+        if (getComputedStyle(item).display === "none") continue;
+        const area = reach(item);
+        const zone = grow(area, RANGE + CLEAR, RANGE + CLEAR, RANGE + CLEAR, RANGE + CLEAR);
+        const close = fixed.concat(drawn).filter((o) => meets(o, zone));
+        const spot = spots.find(([x, y]) => {
+          const a = shift(area, x, y);
+          return a.l >= CLEAR && a.r <= width - CLEAR && !close.some((o) => near(a, o));
+        });
+        if (!spot) { item.dataset.off = ""; continue; }
+        item.style.setProperty("--ox", `${spot[0]}px`);
+        item.style.setProperty("--oy", `${spot[1]}px`);
+        drawn.push(shift(area, spot[0], spot[1]));
+      }
+    }
+  };
+
+  let queued = false;
+  const later = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; place(); });
+  };
+  place();
+  if (document.fonts) document.fonts.ready.then(later);
+  addEventListener("load", later);
+  addEventListener("resize", later);
+  still.addEventListener("change", later);
+  if ("ResizeObserver" in window) new ResizeObserver(later).observe(document.body);
+  document.addEventListener("click", () => setTimeout(later, 50));
+  document.addEventListener("animationend", (e) => { if (!e.target.closest(".helper")) later(); });
+  document.addEventListener("transitionend", (e) => { if (!e.target.closest(".helper")) later(); });
+})();
+
 // Pause motion. The floating illustrations drift for as long as the page is
 // open, so WCAG 2.2.2 asks for a way to stop them. The button is shown only
 // where there is something to stop (a .helper panel, and the reader has not
