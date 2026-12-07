@@ -119,7 +119,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "reflow-height-pinned": {
     plain: "Pinned bars leave no reading room",
-    impact: "People who zoom in to read see the bars and almost nothing else. Not one line of the page fits between them.",
+    impact: "People who zoom in to read see only the bars. No line of the page fits between them.",
   },
   "reflow-height-pinned-advisory": {
     plain: "Pinned bars squeeze the zoomed page",
@@ -156,7 +156,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "element carries" : "elements carry"} a label the code does not allow on that kind of tag.`,
     impact:
-      "The element looks named in the source code, so nobody notices anything wrong. Screen readers ignore the label and announce whatever text sits inside, often nothing.",
+      "Screen readers ignore the label and announce the text inside, often nothing.",
   },
   "aria-required-children": {
     plain: "Menus or lists missing their items",
@@ -169,7 +169,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "element is labelled as a piece" : "elements are labelled as pieces"} of a larger control: a tab, a menu item, an option, a row. ${n === 1 ? "It does not sit" : "None sits"} inside the control ${n === 1 ? "it belongs" : "they belong"} to.`,
     impact:
-      "A tab outside its tab strip belongs to no group. Screen readers can't say which one of how many it is. The arrow keys people use to move through these controls have nothing to move through.",
+      "Screen readers can't say which one of how many it is, and the arrow keys have nothing to move through.",
   },
   "landmark-unique": {
     plain: "Two page areas share one name",
@@ -186,13 +186,13 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "landmark-no-duplicate-contentinfo": {
     plain: "More than one page footer",
     found: () =>
-      `The page marks more than one area as its footer. There is then no single place to jump to for contact details or terms.`,
+      `The page marks more than one area as its footer.`,
     impact: "Screen readers list several footers, and people can't tell which is which.",
   },
   "landmark-no-duplicate-main": {
     plain: "More than one main content area",
     found: () =>
-      `More than one area is marked as the main content. "Skip to main content" has to pick one, and can't know which you meant.`,
+      `More than one area is marked as the main content.`,
     impact: "The skip link can take people to the wrong part of the page.",
   },
   "landmark-banner-is-top-level": {
@@ -229,7 +229,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "color-contrast": {
     research:
-      "Low-contrast text is the most common failure in WebAIM's yearly check of a million homepages. Many people see less sharply than the design team that chose the colours.",
+      "Low-contrast text is the most common failure in WebAIM's yearly check of a million homepages.",
     plain: "Text too faint to read",
     found: (n) =>
       `${n} ${n === 1 ? "piece" : "pieces"} of text on this page ${n === 1 ? "sits" : "sit"} too close in colour to the background behind ${n === 1 ? "it" : "them"}.`,
@@ -250,7 +250,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "icon is" : "icons are"} marked in the code as ${n === 1 ? "a picture" : "pictures"} but ${n === 1 ? "carries" : "carry"} no words saying what ${n === 1 ? "it shows" : "they show"}.`,
     impact:
-      "Often the icon is the only label on a control: a magnifying glass for search, a basket for the cart. A screen reader reaches it and has nothing to announce.",
+      "Often the icon is the only label on a control, such as a magnifying glass for search. A screen reader has nothing to announce.",
   },
   "input-image-alt": {
     plain: "Image button has no description",
@@ -263,9 +263,9 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Empty links are among the most common failures in WebAIM's annual survey of a million homepages.",
     plain: "Links have no readable text",
     found: (n) =>
-      `${n} ${n === 1 ? "link has" : "links have"} no words inside and no label. ${n === 1 ? "Usually this is an icon or an image used as a link." : "Usually these are icons or images used as links."} The picture shows the destination, and the code does not say it.`,
+      `${n} ${n === 1 ? "link has" : "links have"} no words inside and no label. ${n === 1 ? "Usually this is an icon or an image used as a link." : "Usually these are icons or images used as links."}`,
     impact:
-      "Screen reader users often pull up a list of every link and pick from it. A link with no text appears there as the single word \"link\". Several of them turn the list into \"link, link, link\".",
+      "Screen reader users often pick from a list of every link. A link with no text appears there as the single word \"link\".",
   },
   "link-text-vague": {
     plain: "Links say only \"read more\"",
@@ -283,10 +283,10 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages. Usually they are icon-only controls that were obvious to whoever designed them.",
+      "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages.",
     plain: "Buttons have no label",
     found: (n) =>
-      `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code. It is nearly always an icon button: the symbol shows what it does, and the code does not say it.`,
+      `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code. It is nearly always an icon button.`,
     impact: "Screen reader users can't tell what it does before pressing it.",
   },
   label: {
@@ -312,7 +312,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "A missing document language is one of the few failures WebAIM finds on a majority of the web. It stays common because the page looks right. Only people who hear it read in the wrong voice notice.",
+      "A missing document language is one of the few failures WebAIM finds on a majority of the web. It stays common because the page looks right.",
     plain: "The page declares no language",
     found: () => `The page does not declare what language it is written in.`,
     impact: "People hear the content in the wrong accent, which is hard to follow.",
@@ -356,7 +356,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: () =>
       `Zooming works, but the page caps it below 500%.`,
     impact:
-      "It is milder than blocking zoom, and it fails the same people. Anyone who needs very large text gets to the cap and no further.",
+      "Anyone who needs very large text stops at the cap.",
   },
   "frame-title": {
     plain: "An embedded frame has no title",
@@ -451,7 +451,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     // saying so is both more accurate and more confident than "something".
     plain: "A control the keyboard can't reach",
     impact:
-      "There is no workaround. Anyone who can't use a mouse can't do what this control does. If it's a Buy button or a form step, they can't finish.",
+      "Anyone who can't use a mouse can't use this control. If it's a Buy button or a form step, they can't finish.",
   },
   "keyboard-no-visible-focus": {
     plain: "You can't see which item has keyboard focus",
@@ -498,7 +498,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     // paragraph below is where it gets explained.
     plain: "Keyboard marker too faint to see",
     impact:
-      "Tab moves an invisible cursor, and the outline is the only thing showing where it has reached. If it is too faint, a keyboard user can't tell what they are about to activate. Testing often misses it, because an outline does exist.",
+      "The outline is the only sign of where the keyboard is. If it is too faint, a keyboard user can't tell what they are about to activate.",
   },
   // A short title of its own (user's screenshot, 26 Nov 2026): without one
   // the backend's whole description stood as the title, and the opened
@@ -538,7 +538,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "sr-vague-button-name": {
     plain: "Button names that say nothing",
     impact:
-      "A sighted visitor sees the × in the corner and knows what it does. A listener hears only \"times, button\".",
+      "For the × in the corner, a listener hears only \"times, button\".",
   },
   "form-field-placeholder-label": {
     plain: "Fields labelled only by placeholders",
@@ -679,7 +679,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dialog-keyboard-trap": {
     plain: "Keyboard users can't leave a pop-up",
     impact:
-      "A keyboard user reaches this pop-up and stops. Escape does not close it, and Tab only cycles around inside it. Closing the tab is the only way out. On a cookie banner, that happens before they have seen anything.",
+      "Escape does not close this pop-up, and Tab only cycles around inside it. Closing the tab is the only way out. On a cookie banner, that happens before a keyboard user has seen anything.",
   },
   "dialog-no-escape": {
     plain: "Pop-up ignores the Escape key",

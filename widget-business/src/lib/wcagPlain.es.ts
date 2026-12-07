@@ -10,7 +10,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "reflow-height-pinned": {
     plain: "Barras fijas sin sitio para leer",
-    impact: "Quien amplía la página para leer ve las barras y casi nada más. No cabe ni una línea de la página entre ellas.",
+    impact: "Quien amplía la página para leer solo ve las barras. No cabe ninguna línea de la página entre ellas.",
   },
   "reflow-height-pinned-advisory": {
     plain: "Barras fijas estrechan la página",
@@ -48,7 +48,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "elemento lleva" : "elementos llevan"} un nombre que el código no permite en ese tipo de elemento.`,
     impact:
-      "En su código el elemento parece nombrado, así que nadie nota nada raro. Los lectores de pantalla ignoran ese nombre y anuncian el texto que haya dentro, que a menudo no es nada.",
+      "Los lectores de pantalla ignoran ese nombre y anuncian el texto que haya dentro, que a menudo no es nada.",
   },
   "aria-required-children": {
     plain: "Menús o listas sin sus elementos",
@@ -61,7 +61,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "elemento está etiquetado como pieza" : "elementos están etiquetados como piezas"} de un control mayor: una pestaña, una opción de menú, una opción de lista, una fila. ${n === 1 ? "No está" : "Ninguno está"} dentro del control al que ${n === 1 ? "pertenece" : "pertenecen"}.`,
     impact:
-      "Una pestaña fuera de su barra de pestañas no pertenece a ningún grupo. El lector de pantalla no puede decir cuál es ni de cuántas. Las flechas del teclado que sirven para moverse por estos controles no tienen por dónde moverse.",
+      "El lector de pantalla no puede decir cuál es ni de cuántas, y las flechas del teclado no tienen por dónde moverse.",
   },
   "landmark-unique": {
     plain: "Dos zonas de la página con el mismo nombre",
@@ -78,13 +78,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "landmark-no-duplicate-contentinfo": {
     plain: "Más de un pie de página",
     found: () =>
-      `La página marca más de una zona como su pie, así que no hay un único sitio al que ir a buscar el contacto o las condiciones.`,
+      `La página marca más de una zona como su pie.`,
     impact: "Los lectores de pantalla enumeran varios pies de página, y la gente no sabe cuál es cuál.",
   },
   "landmark-no-duplicate-main": {
     plain: "Más de un contenido principal",
     found: () =>
-      `Más de una zona está marcada como contenido principal. «Ir al contenido principal» tiene que elegir una, y no puede saber cuál quería usted.`,
+      `Más de una zona está marcada como contenido principal.`,
     impact: "El enlace para saltar al contenido puede llevar a las personas a la parte equivocada de la página.",
   },
   "landmark-banner-is-top-level": {
@@ -121,7 +121,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "color-contrast": {
     research:
-      "El texto con poco contraste es el fallo más común en la revisión anual de WebAIM de un millón de páginas de inicio. Mucha gente ve con menos nitidez que el equipo de diseño que eligió los colores.",
+      "El texto con poco contraste es el fallo más común en la revisión anual de WebAIM de un millón de páginas de inicio.",
     plain: "Texto demasiado claro para leerlo",
     found: (n) =>
       `${n} ${n === 1 ? "texto de esta página está" : "textos de esta página están"} demasiado cerca en color del fondo que ${n === 1 ? "tiene" : "tienen"} detrás.`,
@@ -142,7 +142,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "icono está marcado" : "iconos están marcados"} en el código como ${n === 1 ? "imagen" : "imágenes"}, pero no ${n === 1 ? "lleva" : "llevan"} palabras que digan qué ${n === 1 ? "muestra" : "muestran"}.`,
     impact:
-      "A menudo el icono es la única etiqueta de un control: una lupa para buscar, una cesta para el carrito. El lector de pantalla llega y no tiene nada que anunciar.",
+      "A menudo el icono es la única etiqueta de un control, como una lupa para buscar. El lector de pantalla no tiene nada que anunciar.",
   },
   "input-image-alt": {
     plain: "Botón de imagen sin descripción",
@@ -155,9 +155,9 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Los enlaces vacíos están entre los fallos más comunes de la revisión anual que WebAIM hace de un millón de páginas de inicio.",
     plain: "Enlaces sin texto legible",
     found: (n) =>
-      `${n} ${n === 1 ? "enlace no tiene" : "enlaces no tienen"} ni palabras ni nombre. ${n === 1 ? "Casi siempre es un icono, una flecha o una imagen usada como enlace." : "Casi siempre son iconos, flechas o imágenes usadas como enlace."} La imagen muestra el destino, pero el código no lo dice.`,
+      `${n} ${n === 1 ? "enlace no tiene" : "enlaces no tienen"} ni palabras ni nombre. ${n === 1 ? "Casi siempre es un icono, una flecha o una imagen usada como enlace." : "Casi siempre son iconos, flechas o imágenes usadas como enlace."}`,
     impact:
-      "Quien usa un lector de pantalla suele sacar una lista con todos los enlaces y elegir de ahí. Un enlace sin texto aparece ahí como la palabra suelta «enlace». Varios así convierten la lista en «enlace, enlace, enlace».",
+      "Quien usa un lector de pantalla suele elegir de una lista con todos los enlaces. Un enlace sin texto aparece ahí como la palabra suelta «enlace».",
   },
   "link-text-vague": {
     found: (n) => (n === 1 ? "Un enlace solo dice algo como «leer más» o «aquí». Leído por sí solo, no dice adónde lleva." : "{n} enlaces solo dicen algo como «leer más» o «aquí». Leído por sí solo, ninguno dice adónde lleva.".replace("{n}", String(n))),
@@ -173,10 +173,10 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Los botones sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio. Suelen ser controles de solo icono, evidentes para quien los diseñó.",
+      "Los botones sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio.",
     plain: "Los botones no tienen etiqueta",
     found: (n) =>
-      `${n} ${n === 1 ? "botón no tiene" : "botones no tienen"} etiqueta de ningún tipo: ni palabras dentro ni nombre en el código. Casi siempre se trata de botones de icono: el símbolo muestra lo que hacen, pero el código no lo dice.`,
+      `${n} ${n === 1 ? "botón no tiene" : "botones no tienen"} etiqueta de ningún tipo: ni palabras dentro ni nombre en el código. Casi siempre se trata de botones de icono.`,
     impact: "Quien usa un lector de pantalla no sabe qué hace antes de pulsarlo.",
   },
   label: {
@@ -202,7 +202,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "El idioma del documento sin declarar es uno de los pocos fallos que WebAIM encuentra en la mayor parte de la web. Sigue siendo común porque la página se ve bien. Solo quien la oye con la voz equivocada lo nota.",
+      "El idioma del documento sin declarar es uno de los pocos fallos que WebAIM encuentra en la mayor parte de la web. Sigue siendo común porque la página se ve bien.",
     plain: "La página no declara su idioma",
     found: () => `La página no declara en qué idioma está escrita.`,
     impact: "La gente oye su contenido con el acento equivocado, y cuesta seguirlo.",
@@ -246,7 +246,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: () =>
       `Ampliar funciona, pero la página lo limita por debajo del 500 %.`,
     impact:
-      "Es más suave que bloquear la ampliación, y falla a las mismas personas. Quien necesita el texto muy grande llega al tope y no pasa de ahí.",
+      "Quien necesita el texto muy grande no pasa del tope.",
   },
   "frame-title": {
     plain: "Un marco incrustado sin título",
@@ -336,7 +336,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Según Nielsen Norman Group, el acceso por teclado sirve a usuarios expertos y a quien no puede sostener un ratón.",
     plain: "Un control que el teclado no alcanza",
     impact:
-      "No hay alternativa. Quien no puede usar el ratón no puede hacer lo que hace este control. Si es un botón de compra o un paso del formulario, no puede terminar.",
+      "Quien no puede usar el ratón no puede usar este control. Si es un botón de compra o un paso del formulario, no puede terminar.",
   },
   "keyboard-no-visible-focus": {
     found: (n) => (n === 1 ? "Al recorrer la página con el tabulador, hay controles que no cambian a la vista. Ni contorno ni resalte muestran dónde se está." : "{n} controles no cambian a la vista cuando el tabulador llega a ellos. Ni contorno ni resalte muestran dónde se está.".replace("{n}", String(n))),
@@ -379,7 +379,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "En al menos un control, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG." : "En {n} controles, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG.".replace("{n}", String(n))),
     plain: "La marca del teclado apenas se ve",
     impact:
-      "El tabulador mueve un cursor invisible, y el contorno es lo único que muestra hasta dónde ha llegado. Si es demasiado tenue, quien usa el teclado no sabe qué está a punto de activar. Las pruebas suelen pasarlo por alto, porque el contorno existe.",
+      "El contorno es lo único que muestra dónde está el teclado. Si es demasiado tenue, quien usa el teclado no sabe qué está a punto de activar.",
   },
   "keyboard-focus-order": {
     plain: "El orden de tabulación salta hacia atrás",
@@ -418,7 +418,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un botón solo tiene un nombre genérico como «Más» o «Ir». Ese nombre no dice qué hace." : "{n} botones solo tienen nombres genéricos como «Más» o «Ir». Esos nombres no dicen qué hacen.".replace("{n}", String(n))),
     plain: "Nombres de botón que no dicen nada",
     impact:
-      "Quien puede ver encuentra la × en la esquina y entiende lo que hace. Quien escucha oye solo «por, botón».",
+      "De la × de la esquina, quien escucha oye solo «por, botón».",
   },
   "form-field-placeholder-label": {
     found: (n) => (n === 1 ? "Al menos un campo del formulario solo tiene como etiqueta su texto de ejemplo. No hay otra etiqueta ni al lado ni en el código." : "{n} campos del formulario solo tienen como etiqueta su texto de ejemplo. No hay otra etiqueta ni al lado ni en el código.".replace("{n}", String(n))),
@@ -574,7 +574,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Una ventana emergente no deja salir con el teclado. Escape no la cierra, y tras quince pulsaciones del tabulador el foco sigue dentro." : "{n} ventanas emergentes no dejan salir con el teclado. Escape no las cierra, y tras quince pulsaciones del tabulador el foco sigue dentro.".replace("{n}", String(n))),
     plain: "Una ventana emergente atrapa el teclado",
     impact:
-      "Quien solo usa el teclado llega a esta ventana y se para. Escape no la cierra, y el tabulador solo da vueltas dentro. Cerrar la pestaña es la única salida. En un aviso de cookies, eso pasa antes de haber visto nada.",
+      "Escape no cierra esta ventana, y el tabulador solo da vueltas dentro. Cerrar la pestaña es la única salida. En un aviso de cookies, eso pasa antes de haber visto nada.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Una ventana emergente siguió abierta al pulsar Escape. Con el tabulador sí se puede salir de ella." : "{n} ventanas emergentes siguieron abiertas al pulsar Escape. Con el tabulador sí se puede salir de ellas.".replace("{n}", String(n))),
