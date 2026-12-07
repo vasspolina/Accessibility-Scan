@@ -4088,3 +4088,64 @@
   justify-items: start;
   text-align: left;
 }
+
+/* The legal head's three groups set alike (user, 7 Dec 2026, "fix", on
+   WCAG 2.1 AA beside 'We checked, found nothing' still needs checking and
+   Questions a person has to answer): each a serif heading at the text's
+   size, 8px over its words; every paragraph and list item 20px on 1.3
+   (the left one was set tighter); groups 32px apart; figures in the text's
+   own face, not the tabular, slashed-zero set that read as monospace. */
+.a11y-widget-biz .a11y-chat .a11y-legal-cards {
+  align-items: start;
+  row-gap: 32px;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-cards :is(.a11y-legal-standard, .a11y-legal-eyebrow) {
+  margin: 0 0 8px;
+  color: var(--sp-ink);
+  font-family: "Serrif", Georgia, serif;
+  font-size: var(--sp-text);
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-cards :is(.a11y-legal-std, .a11y-legal-band, .a11y-legal-panel, .a11y-legal-card) {
+  margin: 0;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-cards :is(p, li, .a11y-legal-intro, .a11y-legal-lead, .a11y-legal-questions) {
+  margin: 0;
+  font-size: var(--sp-text);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-cards * {
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+.a11y-widget-biz .a11y-chat .a11y-legal-cards :is(code, .a11y-legal-qdash + *) {
+  font-family: inherit;
+}
+
+/* Every drawer's arrow on its title's first line (user, 7 Dec 2026,
+   "allign arrows", on the design notes, whose arrow kept the product's
+   9.5px top margin and sat under the title): the head's words start at
+   the top of its padding, the title's inner words keep its 1.3 line, and
+   the arrow has no margin, so its centre is the first line's: 22px + (26px
+   - 24px) / 2 = 23px down; on a phone 20px + (22.1px - 24px) / 2. */
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
+  align-items: flex-start;
+  align-content: flex-start;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title) * {
+  line-height: inherit;
+}
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)::before {
+  top: calc(22px + (var(--sp-text) * 1.3 - 24px) / 2);
+  bottom: auto;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)::before {
+    top: calc(20px + (var(--sp-text) * 1.3 - 24px) / 2);
+  }
+}
