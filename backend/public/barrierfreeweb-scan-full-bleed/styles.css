@@ -2276,7 +2276,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 @media (max-width: 671px) { .plates__btn { font-size: 0; } }
 .cols > .text > .terms dt, .acc__panel .terms dt { overflow-wrap: normal; word-break: normal; }
 .cols > .text > .terms { grid-template-columns: minmax(min-content, 35%) minmax(0, 1fr); }
-@media (min-width: 672px) { .acc__panel .acc__body > .terms { grid-template-columns: minmax(min-content, 35%) minmax(0, 1fr); } }
 
 /* The chat as a start page (user, 7 Dec 2026, "design this more like this", on a Gemini start page):
    a soft glow in Displaay's colours behind, one rounded box with a shadow, and the questions
