@@ -9,7 +9,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   },
   "reflow-height-pinned": {
     plain: "Fixierte Leisten lassen keinen Leseplatz",
-    impact: "Wer zum Lesen heranzoomt, sieht die Leisten und fast nichts sonst. Keine einzige Zeile der Seite passt dazwischen.",
+    impact: "Wer zum Lesen heranzoomt, sieht nur die Leisten. Keine Zeile der Seite passt dazwischen.",
   },
   "reflow-height-pinned-advisory": {
     plain: "Fixierte Leisten engen die Seite ein",
@@ -44,7 +44,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Eine Beschriftung, die Screenreader ignorieren müssen",
     found: (n) =>
       `${n} ${n === 1 ? "Element trägt" : "Elemente tragen"} eine Beschriftung, die der Code bei dieser Art von Tag nicht zulässt.`,
-    impact: "Im Quelltext sieht das Element benannt aus, also fällt niemandem etwas auf. Screenreader ignorieren die Beschriftung und lesen vor, was im Element steht, oft nichts.",
+    impact: "Screenreader ignorieren die Beschriftung und lesen vor, was im Element steht, oft nichts.",
   },
   "aria-required-children": {
     plain: "Menüs oder Listen ohne Einträge",
@@ -56,7 +56,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Listeneintrag außerhalb seiner Liste",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist als Teil eines größeren Bedienelements ausgezeichnet: ein Reiter, ein Menüpunkt, eine Listenoption. Es steht nicht in dem Bedienelement, zu dem es gehört." : "Elemente sind als Teile eines größeren Bedienelements ausgezeichnet: Reiter, Menüpunkte, Listenoptionen. Keines steht in dem Bedienelement, zu dem es gehört."}`,
-    impact: "Ein Reiter außerhalb seiner Reiterleiste gehört zu keiner Gruppe. Screenreader können nicht sagen, der wievielte von wie vielen er ist. Die Pfeiltasten, mit denen man durch solche Elemente geht, haben nichts, wodurch sie gehen könnten.",
+    impact: "Screenreader können nicht sagen, der wievielte von wie vielen er ist, und die Pfeiltasten haben nichts, wodurch sie gehen könnten.",
   },
   "landmark-unique": {
     plain: "Zwei Seitenbereiche heißen gleich",
@@ -73,13 +73,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "landmark-no-duplicate-contentinfo": {
     plain: "Mehr als ein Seitenfuß",
     found: () =>
-      `Die Seite kennzeichnet mehr als einen Bereich als Fußbereich. Es gibt also keinen einzigen Ort, zu dem man für Kontakt oder Bedingungen springt.`,
+      `Die Seite kennzeichnet mehr als einen Bereich als Fußbereich.`,
     impact: "Screenreader listen mehrere Fußbereiche auf, und niemand weiß, welcher welcher ist.",
   },
   "landmark-no-duplicate-main": {
     plain: "Mehr als ein Hauptbereich",
     found: () =>
-      `Mehr als ein Bereich ist als Hauptinhalt gekennzeichnet. „Zum Hauptinhalt springen“ muss sich für einen entscheiden und kann nicht wissen, welchen Sie meinten.`,
+      `Mehr als ein Bereich ist als Hauptinhalt gekennzeichnet.`,
     impact: "Der Link zum Überspringen kann Menschen in den falschen Teil der Seite führen.",
   },
   "landmark-banner-is-top-level": {
@@ -113,7 +113,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer einen Screenreader nutzt, hört dasselbe zweimal und verliert Zeit.",
   },
   "color-contrast": {
-    research: "Zu blasser Text ist der häufigste Fehler in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Viele Menschen sehen weniger scharf als das Design-Team, das die Farben gewählt hat.",
+    research: "Zu blasser Text ist der häufigste Fehler in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Text zu blass zum Lesen",
     found: (n) =>
       `${n} ${n === 1 ? "Textstelle auf dieser Seite liegt" : "Textstellen auf dieser Seite liegen"} farblich zu nah am Hintergrund dahinter.`,
@@ -130,7 +130,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Symbole ohne Beschreibung",
     found: (n) =>
       `${n} ${n === 1 ? "Symbol ist im Code als Bild gekennzeichnet, sagt aber mit keinem Wort, was es zeigt." : "Symbole sind im Code als Bilder gekennzeichnet, sagen aber mit keinem Wort, was sie zeigen."}`,
-    impact: "Oft ist das Symbol die einzige Beschriftung: eine Lupe für die Suche, ein Korb für den Warenkorb. Ein Screenreader kommt dort an und hat nichts anzusagen.",
+    impact: "Oft ist das Symbol die einzige Beschriftung, etwa eine Lupe für die Suche. Ein Screenreader hat nichts anzusagen.",
   },
   "input-image-alt": {
     plain: "Bild-Schaltfläche ohne Beschreibung",
@@ -142,8 +142,8 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     research: "Leere Links gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Links ohne lesbaren Text",
     found: (n) =>
-      `${n} ${n === 1 ? "Link enthält" : "Links enthalten"} keine Wörter und keine Beschriftung. ${n === 1 ? "Meist ist es ein Symbol, ein Pfeil oder ein Bild, das als Link dient." : "Meist sind es Symbole, Pfeile oder Bilder, die als Links dienen."} Das Bild zeigt das Ziel, im Code steht es nicht.`,
-    impact: "Wer einen Screenreader nutzt, lässt sich oft eine Liste aller Links geben und wählt daraus. Ein Link ohne Text steht dort nur als das Wort „Link“. Mehrere davon machen aus der Liste „Link, Link, Link“.",
+      `${n} ${n === 1 ? "Link enthält" : "Links enthalten"} keine Wörter und keine Beschriftung. ${n === 1 ? "Meist ist es ein Symbol, ein Pfeil oder ein Bild, das als Link dient." : "Meist sind es Symbole, Pfeile oder Bilder, die als Links dienen."}`,
+    impact: "Wer einen Screenreader nutzt, wählt oft aus einer Liste aller Links. Ein Link ohne Text steht dort nur als das Wort „Link“.",
   },
   "link-text-vague": {
     found: (n) => (n === 1 ? "Ein Link sagt nur etwas wie „Mehr erfahren“ oder „Hier“. Für sich gelesen verrät er nicht, wohin er führt." : "{n} Links sagen nur etwas wie „Mehr erfahren“ oder „Hier“. Für sich gelesen verrät keiner, wohin er führt.".replace("{n}", String(n))),
@@ -157,10 +157,10 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer per Sprache steuert, sagt die Wörter, die zu sehen sind. „Klick auf Nachricht senden“ bewirkt nichts, wenn die Schaltfläche im Code anders heißt. Wer einen Screenreader nutzt und die Seite sieht, hört etwas anderes, als dasteht.",
   },
   "button-name": {
-    research: "Schaltflächen ohne Beschriftung stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten. Meist sind es reine Symbol-Schaltflächen, die für das Designteam selbsterklärend waren.",
+    research: "Schaltflächen ohne Beschriftung stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Schaltflächen ohne Beschriftung",
     found: (n) =>
-      `${n} ${n === 1 ? "Schaltfläche hat" : "Schaltflächen haben"} gar keine Beschriftung: keine Wörter darin und keinen Namen im Code. Fast immer sind es Symbol-Schaltflächen: Das Zeichen zeigt, was sie tun, im Code steht es nicht.`,
+      `${n} ${n === 1 ? "Schaltfläche hat" : "Schaltflächen haben"} gar keine Beschriftung: keine Wörter darin und keinen Namen im Code. Fast immer sind es Symbol-Schaltflächen.`,
     impact: "Wer einen Screenreader nutzt, weiß vor dem Klick nicht, was die Schaltfläche tut.",
   },
   label: {
@@ -183,7 +183,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Tabs, Lesezeichen und Suchergebnisse zeigen nichts Brauchbares.",
   },
   "html-has-lang": {
-    research: "Eine fehlende Sprachangabe ist einer der wenigen Fehler, die WebAIM auf der Mehrheit des Web findet. Er bleibt häufig, weil die Seite richtig aussieht. Nur wer sie in der falschen Stimme hört, merkt etwas.",
+    research: "Eine fehlende Sprachangabe ist einer der wenigen Fehler, die WebAIM auf der Mehrheit des Web findet. Er bleibt häufig, weil die Seite richtig aussieht.",
     plain: "Die Seite nennt keine Sprache",
     found: () => `Die Seite gibt nicht an, in welcher Sprache sie geschrieben ist.`,
     impact: "Ihre Inhalte werden mit dem falschen Akzent vorgelesen, und das ist schwer zu verstehen.",
@@ -226,7 +226,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Zoom auf eine feste Stufe begrenzt",
     found: () =>
       `Zoomen geht, aber die Seite deckelt es unter 500 %.`,
-    impact: "Das ist milder, als das Zoomen ganz zu sperren, und es trifft dieselben Menschen. Wer sehr große Schrift braucht, kommt bis zur Obergrenze und nicht weiter.",
+    impact: "Wer sehr große Schrift braucht, kommt nur bis zur Obergrenze.",
   },
   "frame-title": {
     plain: "Ein eingebetteter Rahmen ohne Titel",
@@ -311,7 +311,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Ein Bedienelement reagiert auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht es nicht, oder Enter und Leertaste bewirken dort nichts." : "{n} Bedienelemente reagieren auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht sie nicht, oder Enter und Leertaste bewirken dort nichts.".replace("{n}", String(n))),
     research: "Forschung der Nielsen Norman Group zeigt: Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
     plain: "Ein Bedienelement, das die Tastatur nicht erreicht",
-    impact: "Hier gibt es keinen Umweg. Wer keine Maus benutzen kann, kann nicht tun, was dieses Element tut. Ist es der Kaufen-Knopf oder ein Formularschritt, kommt man nicht weiter.",
+    impact: "Wer keine Maus benutzen kann, kann dieses Element nicht bedienen. Ist es der Kaufen-Knopf oder ein Formularschritt, kommt man nicht weiter.",
   },
   "keyboard-no-visible-focus": {
     found: (n) => (n === 1 ? "Mindestens ein Bedienelement dieser Seite verändert sich sichtbar nicht, wenn die Tab-Taste darauf landet. Weder Rahmen noch Hervorhebung zeigen, wo man steht." : "{n} Bedienelemente verändern sich sichtbar nicht, wenn die Tab-Taste auf ihnen landet. Weder Rahmen noch Hervorhebung zeigen, wo man steht.".replace("{n}", String(n))),
@@ -347,7 +347,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "keyboard-faint-focus": {
     found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung." : "Bei {n} Bedienelementen ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung.".replace("{n}", String(n))),
     plain: "Tastaturmarkierung zu blass zum Sehen",
-    impact: "Die Tab-Taste bewegt einen unsichtbaren Zeiger, und nur der Rahmen zeigt, wo er angekommen ist. Ist er zu blass, weiß man an der Tastatur nicht, was man gleich auslöst. Beim Testen wird das oft übersehen, weil ein Rahmen vorhanden ist.",
+    impact: "Nur der Rahmen zeigt, wo die Tastatur gerade ist. Ist er zu blass, weiß man an der Tastatur nicht, was man gleich auslöst.",
   },
   "keyboard-focus-order": {
     plain: "Tab-Reihenfolge springt zurück",
@@ -380,7 +380,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "sr-vague-button-name": {
     found: (n) => (n === 1 ? "Mindestens eine Schaltfläche trägt nur einen allgemeinen Namen wie „More“ oder „Go“. Was sie tut, sagt dieser Name nicht." : "{n} Schaltflächen tragen nur allgemeine Namen wie „More“ oder „Go“. Was sie tun, sagen diese Namen nicht.".replace("{n}", String(n))),
     plain: "Schaltflächennamen, die nichts sagen",
-    impact: "Wer sehen kann, sieht das × in der Ecke und weiß, was es tut. Wer zuhört, hört nur „mal, Schaltfläche“.",
+    impact: "Beim × in der Ecke hört man nur „mal, Schaltfläche“.",
   },
   "form-field-placeholder-label": {
     found: (n) => (n === 1 ? "Mindestens ein Formularfeld ist nur mit seinem Platzhaltertext beschriftet. Weder daneben noch im Code steht eine andere Beschriftung." : "{n} Formularfelder sind nur mit ihrem Platzhaltertext beschriftet. Weder daneben noch im Code steht eine andere Beschriftung.".replace("{n}", String(n))),
@@ -512,7 +512,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "dialog-keyboard-trap": {
     found: (n) => (n === 1 ? "Ein Pop-up lässt sich mit der Tastatur nicht verlassen. Escape schließt es nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin." : "{n} Pop-ups lassen sich mit der Tastatur nicht verlassen. Escape schließt sie nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin.".replace("{n}", String(n))),
     plain: "Ein Pop-up hält die Tastatur fest",
-    impact: "Wer nur die Tastatur nutzt, kommt an diesem Pop-up nicht vorbei. Escape schließt es nicht, und Tab dreht sich nur darin im Kreis. Nur das Schließen des Tabs führt hinaus. Bei einem Cookie-Banner passiert das, bevor man etwas gesehen hat.",
+    impact: "Escape schließt dieses Pop-up nicht, und Tab dreht sich nur darin im Kreis. Nur das Schließen des Tabs führt hinaus. Bei einem Cookie-Banner passiert das, bevor man etwas gesehen hat.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Ein Pop-up blieb offen, als wir Escape drückten. Mit Tab kommt man trotzdem heraus." : "{n} Pop-ups blieben offen, als wir Escape drückten. Mit Tab kommt man trotzdem heraus.".replace("{n}", String(n))),

@@ -10,7 +10,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "reflow-height-pinned": {
     plain: "Barres fixes sans place pour lire",
-    impact: "Qui zoome pour lire voit les barres et presque rien d'autre. Pas une ligne de la page ne tient entre elles.",
+    impact: "Qui zoome pour lire ne voit que les barres. Aucune ligne de la page ne tient entre elles.",
   },
   "reflow-height-pinned-advisory": {
     plain: "Barres fixes qui serrent la page",
@@ -48,7 +48,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "élément porte" : "éléments portent"} un libellé que le code n’autorise pas sur ce type de balise.`,
     impact:
-      "L’élément a l’air nommé dans votre source, donc personne ne remarque le problème. Les lecteurs d’écran ignorent le libellé et annoncent le texte qui se trouve dedans, souvent rien.",
+      "Les lecteurs d’écran ignorent le libellé et annoncent le texte qui se trouve dedans, souvent rien.",
   },
   "aria-required-children": {
     plain: "Des menus ou des listes sans leurs entrées",
@@ -61,7 +61,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "élément est désigné comme un morceau" : "éléments sont désignés comme des morceaux"} d’un contrôle plus grand : un onglet, une entrée de menu, une option, une ligne. ${n === 1 ? "Il ne se trouve pas" : "Aucun ne se trouve"} dans le contrôle auquel il appartient.`,
     impact:
-      "Un onglet hors de sa barre d’onglets n’appartient à aucun groupe. Les lecteurs d’écran ne peuvent pas dire lequel il est sur combien. Les flèches du clavier qui servent à parcourir ces contrôles n’ont plus rien à parcourir.",
+      "Les lecteurs d’écran ne peuvent pas dire lequel il est sur combien, et les flèches du clavier n’ont rien à parcourir.",
   },
   "landmark-unique": {
     plain: "Deux zones de page portent le même nom",
@@ -79,13 +79,13 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "landmark-no-duplicate-contentinfo": {
     plain: "Plus d’un pied de page",
     found: () =>
-      `La page marque plus d’une zone comme son pied de page, donc il n’y a pas un seul endroit où trouver les coordonnées ou les conditions.`,
+      `La page marque plus d’une zone comme son pied de page.`,
     impact: "Les lecteurs d’écran listent plusieurs pieds de page, et les gens ne savent pas lequel est lequel.",
   },
   "landmark-no-duplicate-main": {
     plain: "Plus d’une zone de contenu principal",
     found: () =>
-      `Plus d’une zone est marquée comme le contenu principal. « Aller au contenu principal » doit en choisir une, sans pouvoir savoir laquelle vous vouliez.`,
+      `Plus d’une zone est marquée comme le contenu principal.`,
     impact: "Le lien d’accès direct au contenu peut mener les gens à la mauvaise partie de la page.",
   },
   "landmark-banner-is-top-level": {
@@ -122,7 +122,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "color-contrast": {
     research:
-      "Le texte trop peu contrasté est le défaut le plus fréquent du relevé annuel de WebAIM sur un million de pages d’accueil. Beaucoup de gens voient moins net que l’équipe de design qui a choisi les couleurs.",
+      "Le texte trop peu contrasté est le défaut le plus fréquent du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Texte trop pâle pour être lu",
     found: (n) =>
       `${n} ${n === 1 ? "passage de texte sur cette page est trop proche" : "passages de texte sur cette page sont trop proches"} en couleur du fond qui se trouve derrière ${n === 1 ? "lui" : "eux"}.`,
@@ -143,7 +143,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "icône est marquée" : "icônes sont marquées"} dans le code comme ${n === 1 ? "une image" : "des images"} mais ${n === 1 ? "ne porte" : "ne portent"} aucun mot disant ce ${n === 1 ? "qu’elle montre" : "qu’elles montrent"}.`,
     impact:
-      "Souvent l’icône est le seul libellé d’un contrôle : une loupe pour la recherche, un panier pour le panier. Un lecteur d’écran y arrive et n’a rien à annoncer.",
+      "Souvent l’icône est le seul libellé d’un contrôle, par exemple une loupe pour la recherche. Un lecteur d’écran n’a rien à annoncer.",
   },
   "input-image-alt": {
     plain: "Le bouton-image n’a pas de description",
@@ -156,9 +156,9 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Les liens vides comptent parmi les défauts les plus fréquents du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Des liens sans texte lisible",
     found: (n) =>
-      `${n} ${n === 1 ? "lien n’a" : "liens n’ont"} ni mots ni libellé. ${n === 1 ? "C’est le plus souvent une icône, une flèche ou une image servant de lien." : "Ce sont le plus souvent des icônes, des flèches ou des images servant de liens."} L’image montre la destination, mais le code ne la dit pas.`,
+      `${n} ${n === 1 ? "lien n’a" : "liens n’ont"} ni mots ni libellé. ${n === 1 ? "C’est le plus souvent une icône, une flèche ou une image servant de lien." : "Ce sont le plus souvent des icônes, des flèches ou des images servant de liens."}`,
     impact:
-      "Les utilisateurs de lecteurs d’écran affichent souvent la liste de tous les liens et y choisissent. Un lien sans texte y apparaît comme le seul mot « lien ». Plusieurs d’entre eux transforment la liste en « lien, lien, lien ».",
+      "Les utilisateurs de lecteurs d’écran choisissent souvent dans la liste de tous les liens. Un lien sans texte y apparaît comme le seul mot « lien ».",
   },
   "link-text-vague": {
     found: (n) => (n === 1 ? "Un lien ne dit que quelque chose comme « en savoir plus » ou « ici ». Lu seul, il ne dit pas où il mène." : "{n} liens ne disent que quelque chose comme « en savoir plus » ou « ici ». Lu seul, aucun ne dit où il mène.".replace("{n}", String(n))),
@@ -174,10 +174,10 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Les boutons sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil. Ce sont en général des contrôles réduits à une icône, évidente pour qui les a dessinés.",
+      "Les boutons sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Les boutons n’ont pas de libellé",
     found: (n) =>
-      `${n} ${n === 1 ? "bouton n’a" : "boutons n’ont"} aucun libellé : pas de mots à l’intérieur et pas de nom dans le code. C’est presque toujours un bouton-icône, dont le symbole montre ce qu’il fait sans que le code le dise.`,
+      `${n} ${n === 1 ? "bouton n’a" : "boutons n’ont"} aucun libellé : pas de mots à l’intérieur et pas de nom dans le code. C’est presque toujours un bouton-icône.`,
     impact: "Les utilisateurs de lecteurs d’écran ne savent pas ce qu’il fait avant d’appuyer dessus.",
   },
   label: {
@@ -203,7 +203,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "La langue du document absente est l’un des rares défauts que WebAIM trouve sur la majorité du web. Il reste fréquent parce que la page a l’air correcte. Seules les personnes qui l’entendent dans la mauvaise voix remarquent le problème.",
+      "La langue du document absente est l’un des rares défauts que WebAIM trouve sur la majorité du web. Il reste fréquent parce que la page a l’air correcte.",
     plain: "La page ne déclare aucune langue",
     found: () => `La page ne déclare pas dans quelle langue elle est écrite.`,
     impact: "Les gens entendent votre contenu avec le mauvais accent, ce qui est difficile à suivre.",
@@ -246,7 +246,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: () =>
       `Le zoom fonctionne, mais la page le plafonne sous 500 %.`,
     impact:
-      "C’est moins grave que bloquer le zoom, et cela dessert les mêmes personnes. Qui a besoin d’un très gros texte atteint le plafond et rien de plus.",
+      "Qui a besoin d’un très gros texte s’arrête au plafond.",
   },
   "frame-title": {
     plain: "Un cadre intégré sans titre",
@@ -338,7 +338,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "La recherche sur l’usage, en grande partie celle du Nielsen Norman Group, constate que l’accès au clavier sert autant les personnes aguerries que celles qui ne peuvent pas tenir une souris.",
     plain: "Un contrôle que le clavier n’atteint pas",
     impact:
-      "Il n’y a aucun contournement. Qui ne peut pas se servir d’une souris ne peut pas faire ce que fait ce contrôle. Si c’est un bouton d’achat ou une étape de formulaire, la personne ne peut pas terminer.",
+      "Qui ne peut pas se servir d’une souris ne peut pas utiliser ce contrôle. Si c’est un bouton d’achat ou une étape de formulaire, la personne ne peut pas terminer.",
   },
   "keyboard-no-visible-focus": {
     found: (n) => (n === 1 ? "Quand la touche Tab atteint au moins un contrôle, ni contour ni surbrillance n’apparaît pour montrer où l’on est." : "Quand la touche Tab atteint {n} contrôles, ni contour ni surbrillance n’apparaît pour montrer où l’on est.".replace("{n}", String(n))),
@@ -381,7 +381,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Sur au moins un contrôle, le contour qui marque le focus clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG." : "Sur {n} contrôles, le contour qui marque le focus clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG.".replace("{n}", String(n))),
     plain: "Repère clavier trop pâle pour être vu",
     impact:
-      "Tab déplace un curseur invisible, et le contour est la seule chose qui montre où il est arrivé. S’il est trop pâle, la personne au clavier ne sait pas ce qu’elle s’apprête à activer. Les tests le manquent souvent, parce qu’un contour existe bien.",
+      "Le contour est la seule chose qui montre où se trouve le clavier. S’il est trop pâle, la personne au clavier ne sait pas ce qu’elle s’apprête à activer.",
   },
   "keyboard-focus-order": {
     plain: "L’ordre de tabulation revient en arrière",
@@ -420,7 +420,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Au moins un bouton ne porte qu’un nom générique comme « More » ou « Go ». Ce nom ne dit pas ce que fait le bouton." : "{n} boutons ne portent que des noms génériques comme « More » ou « Go ». Ces noms ne disent pas ce que font les boutons.".replace("{n}", String(n))),
     plain: "Des noms de bouton qui ne disent rien",
     impact:
-      "Qui voit l’écran repère le × dans le coin et comprend ce qu’il fait. La personne qui écoute entend seulement « fois, bouton ».",
+      "Pour le × dans le coin, la personne qui écoute entend seulement « fois, bouton ».",
   },
   "form-field-placeholder-label": {
     found: (n) => (n === 1 ? "Au moins un champ de formulaire n’a pour libellé que son texte d’exemple. Il n’y a aucun autre libellé, ni à côté ni dans le code." : "{n} champs de formulaire n’ont pour libellé que leur texte d’exemple. Il n’y a aucun autre libellé, ni à côté ni dans le code.".replace("{n}", String(n))),
@@ -576,7 +576,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Une fenêtre surgissante ne laisse pas sortir le clavier. Échap ne la ferme pas, et après quinze appuis sur Tab, le focus est toujours dedans." : "{n} fenêtres surgissantes ne laissent pas sortir le clavier. Échap ne les ferme pas, et après quinze appuis sur Tab, le focus est toujours dedans.".replace("{n}", String(n))),
     plain: "Une fenêtre qui piège le clavier",
     impact:
-      "Une personne qui n’a que le clavier arrive à cette fenêtre et s’arrête. Échap ne la ferme pas, et Tab ne fait que tourner dedans. Fermer l’onglet est la seule issue. Sur une bannière cookies, cela arrive avant qu’elle ait vu quoi que ce soit.",
+      "Échap ne ferme pas cette fenêtre, et Tab ne fait que tourner dedans. Fermer l’onglet est la seule issue. Sur une bannière cookies, cela arrive avant que la personne ait vu quoi que ce soit.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Une fenêtre est restée ouverte quand nous avons appuyé sur Échap. On peut quand même en sortir avec Tab." : "{n} fenêtres sont restées ouvertes quand nous avons appuyé sur Échap. On peut quand même en sortir avec Tab.".replace("{n}", String(n))),
