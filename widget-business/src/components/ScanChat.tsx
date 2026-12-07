@@ -27,7 +27,6 @@ import { digestAudit, digestReport } from "../lib/reportDigest";
 import { NARRATION_STEPS, narrationIndex, narrationLabel } from "../lib/scanNarration";
 import { SHOWABLE, sectionForCommand, sectionLabel, type SectionKey } from "../lib/sections";
 import { pickOpeningPrompts, OPENING_PROMPTS } from "../lib/openingPrompts";
-import { CRITERIA, criterionFor } from "../lib/promptCriteria";
 import { addressToConfirm, tabSuggestion } from "../lib/chatSuggest";
 import { planSteps } from "../lib/testPlan";
 import {
@@ -1204,25 +1203,6 @@ export function ScanChat({
     setAnnouncement(line);
   }
 
-  /** The criterion number on an opening card, pressed: the question and a
-   *  short answer from the conformance table, set in the thread at once.
-   *  Nothing goes to the assistant, so it works with no scan and no key. */
-  function explainCriterion(id: string) {
-    const c = CRITERIA[id];
-    if (!c || busy || loading) return;
-    setBackTo(null);
-    add({ id: nextId++, who: "you", at: Date.now(), text: tf("What does WCAG {id} ask for?", { id }) });
-    const line = tf("**{id} {name}**, level {level}. The question it asks: {plain}", {
-      id,
-      name: c.name,
-      level: c.level,
-      plain: c.plain[getLang()] ?? c.plain.en,
-    });
-    add({ id: nextId++, who: "checker", text: line });
-    setAnnouncement(line.replace(/\*\*/g, ""));
-    focusInput();
-  }
-
   /** A re-run asked for outside the thread — the settings block, the top
    *  bar. It runs as a scan turn like any other; the assistant did not start
    *  it, so the next message carries the result, as a form scan does. */
@@ -2169,7 +2149,7 @@ export function ScanChat({
             up under it instead of jumping; hidden from readers once gone. */}
         <div className="a11y-newscan-fold" data-gone={turns.length > 0 || barrier ? "" : undefined}>
           <div>
-            <h2 className="a11y-section-title a11y-newscan-title" id="a11y-newscan-title">
+            <h2 className="a11y-sr-only" id="a11y-newscan-title">
               {t("New scan")}
             </h2>
             {/* No address field here: the box below takes an address or a
@@ -2178,79 +2158,7 @@ export function ScanChat({
           </div>
         </div>
       </div>
-      {/* The opening questions as cards (user's instruction, 18 Nov 2026):
-          a tall pale card per group, the group as its name top-left with
-          the question under it, and at the foot the WCAG criterion the
-          question checks in a marker highlight (it replaced a big question
-          mark the same day). The question covers the whole card and sends
-          itself as if typed; hover and focus turn the card solid black with
-          white words and show a pill that says what a press does. The
-          number is its own button and puts what the criterion asks in the
-          thread. They go once the conversation starts. */}
       {barrier}
-      {!barrier && turns.length === 0 && (
-        <section className="a11y-prompts" aria-label={t("Questions to start with")}>
-          <div className="a11y-prompt-grid">
-          {picks.map((p) => {
-            const crit = criterionFor(p.prompt);
-            return (
-              // The card is a frame, not the button: it holds two controls,
-              // the question (stretched over the whole card) and the
-              // criterion number, and a button may not hold a button.
-              <div key={p.group} className="a11y-prompt">
-                <button
-                  type="button"
-                  className="a11y-prompt-q"
-                  disabled={busy || loading}
-                  onClick={() => void ask(t(p.prompt))}
-                >
-                  <span className="a11y-prompt-label">{t(p.group)}</span>
-                  <span className="a11y-prompt-ask">{smarten(t(p.prompt), getLang())}</span>
-                  {/* The press, said in words; the button's name is already
-                      the label and the question, so this is not read twice. */}
-                  <span className="a11y-prompt-go" aria-hidden="true">{t("Ask this")}</span>
-                </button>
-                {/* The criterion the question checks, at the foot of the
-                    card. A question that checks none shows nothing. */}
-                {crit && (
-                  <button
-                    type="button"
-                    className="a11y-prompt-wcag"
-                    disabled={busy || loading}
-                    aria-label={tf("WCAG {id} {name}: what it asks", { id: crit, name: CRITERIA[crit].name })}
-                    onClick={() => explainCriterion(crit)}
-                  >
-                    {crit}
-                  </button>
-                )}
-              </div>
-            );
-          })}
-          {/* Report a barrier, promoted into the opening (user's
-              instruction, 20 Nov 2026: "promote it so it appears in chat on
-              load"). Set as the other cards, with its own words for the
-              press, on the marker yellow (a11y-prompt-barrier; user's
-              instruction, 20 Nov 2026, "make the barrier card stand out
-              more"), and the fourth card in their row (user's instruction,
-              20 Nov 2026, "add yellow button 4th in a row"). It stays when
-              the questions are shuffled. */}
-          {onReportBarrier && (
-            <div className="a11y-prompt a11y-prompt-barrier">
-              <button type="button" className="a11y-prompt-q" disabled={busy || loading} onClick={onReportBarrier}>
-                <span className="a11y-prompt-label">{t("Report a barrier")}</span>
-                <span className="a11y-prompt-ask">{smarten(t("Did something on a website stop you or slow you down?"), getLang())}</span>
-                <span className="a11y-prompt-go" aria-hidden="true">{t("Start a report")}</span>
-              </button>
-            </div>
-          )}
-          </div>
-          <p className="a11y-prompt-more">
-            <Button variant="ghost" onClick={() => setPicks((last) => pickOpeningPrompts(Math.random, last))}>
-              {t("Other questions")}
-            </Button>
-          </p>
-        </section>
-      )}
       {!barrier && turns.length > 0 && (
         // role="list" said out loud: WebKit drops the list role from a list
         // drawn without markers, and the label with it.
@@ -2665,6 +2573,32 @@ export function ScanChat({
           )}
         </form>
       </div>
+      )}
+      {/* The opening questions under the box (user's instruction, 7 Dec
+          2026, "make chat on start look like this with no text repeated"):
+          the box first, then one grey chip per question, the question's own
+          words and nothing else. The group's name stays first in the
+          button's name for screen readers; the criterion number, Report a
+          barrier (already in the conversations panel) and Other questions
+          left the opening. They go once the conversation starts. */}
+      {!barrier && turns.length === 0 && (
+        <section className="a11y-prompts" aria-label={t("Questions to start with")}>
+          <div className="a11y-prompt-grid">
+          {picks.map((p) => (
+            <div key={p.group} className="a11y-prompt">
+              <button
+                type="button"
+                className="a11y-prompt-q"
+                disabled={busy || loading}
+                onClick={() => void ask(t(p.prompt))}
+              >
+                <span className="a11y-sr-only">{t(p.group)}: </span>
+                <span className="a11y-prompt-ask">{smarten(t(p.prompt), getLang())}</span>
+              </button>
+            </div>
+          ))}
+          </div>
+        </section>
       )}
 
       {/* The one place the assistant is announced from: the finished reply,
