@@ -2197,7 +2197,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .helper--eaa > :nth-child(2) { --x: 81%; --y: 84%; --r: 4deg; }
 .helper--eaa > :nth-child(3) { --x: 33%; --y: 90%; --r: -6deg; }
 
-.helper--scan > :nth-child(1) { --x: 16%; --y: 94%; --r: -3deg; }
+.helper--scan > :nth-child(1) { --x: 16%; --y: 106%; --r: -3deg; }
 .helper--scan > :nth-child(2) { --x: 46%; --y: 88%; --r: 5deg; }
 .helper--scan > :nth-child(3) { --x: 93.5%; --y: 98%; --r: 6deg; }
 
@@ -2297,13 +2297,12 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   width: auto; min-height: 56px; padding: var(--s03) 0; border-radius: 0; background: transparent; color: var(--ink);
   font-size: 22px; line-height: 1.2; letter-spacing: 0.01em; text-align: left; text-wrap: pretty;
 }
-.chat .chat__prompt::before {
-  content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
-  background: var(--sw, #a2e3ff); box-shadow: 0 3px 8px rgb(0 0 0 / 0.12);
-}
-.chat .chat__prompt:nth-child(2) { --sw: #ffa0ff; }
-.chat .chat__prompt:nth-child(3) { --sw: #beffbd; }
 .chat .chat__prompt::after { display: none; }
+/* The conversation and the box in small type (user, 7 Dec 2026, "use small font here", on an answer at 24px). */
+.chat .chat__thread .chat__turn .chat__text, .chat .chat__thinking { font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
+.chat .chat__thread { gap: var(--s07); }
+.chat .chat__turn:nth-child(odd) .chat__text { padding: var(--s04) var(--s05); border-radius: 18px; }
+.chat .chat__box textarea { min-height: 2.9em; font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
 :root .chat .chat__prompts > .chat__prompt:nth-child(n):is(:hover, :focus-visible):not(:disabled) {
   background: transparent; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
 }
@@ -2313,7 +2312,4 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   .chat .chat__prompts { padding-left: 20px; }
   :root .chat .chat__prompts > .chat__prompt:nth-child(n) { min-height: 48px; font-size: 18px; }
 }
-@media (forced-colors: active) {
-  .chat::before { display: none; }
-  .chat .chat__prompt::before { border: 1px solid CanvasText; }
-}
+@media (forced-colors: active) { .chat::before { display: none; } }
