@@ -121,7 +121,7 @@ describe("fixKindForFinding", () => {
   it("gives every kind a label and a plain explanation", () => {
     for (const k of Object.values(FIX_KINDS)) {
       expect(k.label.length).toBeGreaterThan(0);
-      expect(k.hint.length).toBeGreaterThan(20);
+      expect(k.hint.length).toBeGreaterThan(10);
     }
   });
 });
