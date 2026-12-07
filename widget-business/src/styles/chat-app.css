@@ -1,12 +1,3 @@
-/* The chat demo page's stylesheet, used only by the demo build
-   (vite build in its own mode); the product's global.css and bundle are
-   untouched by it. The demo view's markup is the g-* branch of ScanChat;
-   the report blocks inside it are the product's components. */
-
-
-
-/* ---------- Behaviour: what the widget needs to work ---------- */
-
 .a11y-widget-biz [hidden] { display: none !important; }
 
 .a11y-widget-biz .a11y-sr-only,
@@ -36,9 +27,6 @@
 .a11y-widget-biz .a11y-poster,
 .a11y-widget-biz .a11y-sum-spec-go { display: none; }
 
-/* The findings as cards are for print only, as in the product: on screen
-   the table is the one list (without this every finding showed twice, and
-   the closed table rows read as white stripes between the two). */
 .a11y-widget-biz .a11y-print-cards { display: none; }
 @media print {
   .a11y-widget-biz .a11y-print-cards { display: block; }
@@ -52,8 +40,6 @@
 
 .a11y-widget-biz { overflow-wrap: anywhere; }
 .a11y-widget-biz img, .a11y-widget-biz table, .a11y-widget-biz pre { max-width: 100%; }
-
-/* ---------- Tokens ---------- */
 
 .a11y-widget-biz {
   --bg: #ffffff;
@@ -86,15 +72,6 @@
   --icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 8 22 16 12 24z'/%3E%3C/svg%3E");
   --margin: 288px;
 
-  /* Jokker Regular (user's instructions, 26 Nov 2026, "use jokker", then
-     "use jokker regular", "use medium font", then "use regular font"):
-     the variable file's Regular instance, wght 400
-     at slant 0, pinned, with the alternate letterforms on (ss04, ss05,
-     as the product sets them; the user's "use alternatives"); no
-     synthesized bold or slope. */
-  /* PP Telegraf Regular since the user's "use pp telegraph font" (26 Nov
-     2026); its files are static cuts, so no variation settings, and
-     Jokker's stylistic sets do not apply (Telegraf's are other glyphs). */
   font-family: "PP Telegraf", "DejaVu Sans", sans-serif;
   font-feature-settings: normal;
   font-kerning: normal;
@@ -125,8 +102,6 @@
   }
 }
 
-/* ---------- Elements: three sizes, one weight ---------- */
-
 .a11y-widget-biz *, .a11y-widget-biz *::before, .a11y-widget-biz *::after { box-sizing: border-box; }
 .a11y-widget-biz :is(h1, h2, h3, h4, h5, h6) { font-size: 24px; font-weight: 400; line-height: 29px; letter-spacing: inherit; margin: 0 0 20px; }
 .a11y-widget-biz p { margin: 0 0 20px; }
@@ -156,10 +131,6 @@
 .a11y-widget-biz :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .a11y-widget-biz :focus:not(:focus-visible) { outline: none; }
 
-/* ---------- Buttons: label pills ---------- */
-
-/* Every button is a small pill: 32px tall, 0 8px inside, 2px corners, the
-   23px words in the page colour on ink; the chosen one in the accent. */
 .a11y-widget-biz button {
   font: inherit; letter-spacing: inherit; color: inherit;
   background: transparent; border: 0; border-radius: 2px; cursor: pointer;
@@ -179,7 +150,6 @@
 .a11y-widget-biz .a11y-btn-ghost:hover:not(:disabled) { background: transparent; color: var(--ink); text-decoration-thickness: 2px; }
 .a11y-widget-biz .a11y-seg:has(> input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* Round icon buttons, 32px, ink with the page colour inside. */
 .a11y-widget-biz .g-icon-btn {
   display: inline-grid; place-items: center; flex: none;
   width: var(--row); height: var(--row); padding: 0; border-radius: 50%;
@@ -189,11 +159,8 @@
 .a11y-widget-biz .g-icon-btn:disabled { background: var(--fill); color: var(--ink-2); }
 .a11y-widget-biz .g-icon-btn svg { width: 23px; height: 23px; }
 
-/* A text button: underlined words, no pill. */
 .a11y-widget-biz .g-text-btn { padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 5px; font-size: inherit; line-height: inherit; }
 .a11y-widget-biz .g-text-btn:hover { text-decoration-thickness: 2px; }
-
-/* ---------- Fields: a line to write on ---------- */
 
 .a11y-widget-biz :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
   font: inherit; letter-spacing: inherit; color: var(--ink);
@@ -206,12 +173,8 @@
 .a11y-widget-biz :is(label, .a11y-input-label) { font-size: 20px; line-height: 24px; }
 .a11y-widget-biz .a11y-input { display: grid; gap: 6px; margin-bottom: 20px; }
 
-/* ---------- The demo view: margin pills, tabs, two columns ---------- */
-
 .a11y-widget-biz .g-app { position: relative; min-height: 100vh; padding: 18px 38px 38px var(--margin); }
 
-/* The margin: the name and the ways to start, stacked pills, 2px apart,
-   fixed to the window's top left. */
 .a11y-widget-biz .g-nav {
   position: fixed;
   top: 18px;
@@ -223,8 +186,6 @@
   gap: 2px;
   width: calc(var(--margin) - 38px);
 }
-/* The margin holds the pills, then Recent under them; it keeps to the
-   window's height and the list scrolls inside it. */
 .a11y-widget-biz .g-nav { max-height: calc(100vh - 38px); }
 .a11y-widget-biz .g-nav-recent { display: flex; flex-direction: column; align-self: stretch; min-height: 0; margin-top: 38px; }
 .a11y-widget-biz .g-nav-title {
@@ -255,8 +216,6 @@
 }
 .a11y-widget-biz .g-menu-item:hover { background: var(--accent); color: var(--on-accent); }
 
-/* The tabs: equal 236px tabs over a 1px rule, the current one in ink, the
-   others in the secondary ink. */
 .a11y-widget-biz .g-tabs { display: flex; flex-wrap: wrap; gap: 0 15px; margin-bottom: 30px; }
 .a11y-widget-biz .g-tab-group { display: contents; }
 .a11y-widget-biz .g-tab {
@@ -268,11 +227,7 @@
 .a11y-widget-biz .g-tab[data-on] { color: var(--ink); border-bottom-color: var(--rule); }
 .a11y-widget-biz button.g-tab:hover { color: var(--ink); border-bottom-color: var(--rule); }
 
-/* Two columns, 15px apart; each opens on a 18px title over a 1px rule. */
 .a11y-widget-biz .g-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 15px; align-items: start; }
-/* One column always: the conversation, or before it starts the starter
-   questions across the whole width (user's "stretch through all chat window
-   horizontally", 26 Nov 2026). */
 .a11y-widget-biz .g-app .g-cols { grid-template-columns: minmax(0, 1fr); }
 .a11y-widget-biz .g-col { min-width: 0; }
 .a11y-widget-biz .g-col-side > section + section { margin-top: 46px; }
@@ -281,7 +236,6 @@
   border-bottom: 1px solid var(--rule); font-size: 20px; line-height: 24px;
 }
 
-/* Rows: 32px between 1px rules, the words on a 19px line. */
 .a11y-widget-biz .g-list { margin: 0; }
 .a11y-widget-biz .g-list > li { margin: 0; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .g-list-row { display: flex; align-items: center; gap: 12px; }
@@ -298,9 +252,6 @@
 .a11y-widget-biz .g-list-row[data-current] .g-list-delete,
 .a11y-widget-biz .g-list-delete:focus-visible { opacity: 1; }
 
-/* The conversation: each turn a row under a 1px rule, its speaker as a
-   18px label, the words at 23px. Prose gets a reading line (1.35); rows
-   keep 28px. */
 .a11y-widget-biz .g-thread { margin: 0; }
 .a11y-widget-biz .g-row { margin: 0; padding: 18px 0 18px; animation: a11y-rise 0.3s cubic-bezier(0.2, 0, 0, 1) both; }
 .a11y-widget-biz .g-row + .g-row:not(.g-row-cont) { margin-top: 20px; }
@@ -339,7 +290,6 @@
 .a11y-widget-biz .a11y-chat-copy-btn:hover { background: var(--accent); color: var(--on-accent); }
 .a11y-widget-biz .a11y-chat-copy pre,
 .a11y-widget-biz .g-text pre { margin: 0; padding: 6px 23px 21px; border: 0; font-size: 20px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
-/* A test plan in a reply: numbered steps, the name then its line. */
 .a11y-widget-biz .g-text .a11y-chat-plan { list-style: none; padding: 0; }
 .a11y-widget-biz .a11y-chat-plan > li { position: relative; padding-inline-start: 26px; }
 .a11y-widget-biz .a11y-chat-plan-no { position: absolute; inset-inline-start: 0; }
@@ -363,8 +313,6 @@
   margin-top: 20px; padding: 38px 0 18px; border: 0;
   background: linear-gradient(to bottom, transparent, var(--bg) 38px);
 }
-/* The report's sections under the box once a scan has run: one wrapping
-   row of underlined 23px words, 29px apart, so the docked box stays short. */
 .a11y-widget-biz .g-dock .g-tabs { display: flex; flex-wrap: wrap; gap: 2px 29px; margin: 12px 0 0; padding: 0 6px; }
 .a11y-widget-biz .g-dock .g-tab { width: auto; min-height: 38px; border-bottom: 1px solid var(--rule-soft); color: var(--ink); }
 .a11y-widget-biz .g-dock .g-tab:hover { border-bottom-color: var(--rule); background: transparent; }
@@ -386,8 +334,6 @@
 .a11y-widget-biz .g-input:focus-visible { outline: none; padding-bottom: 2px; }
 .a11y-widget-biz .g-input::placeholder { color: var(--ink-2); opacity: 1; }
 .a11y-widget-biz .g-tools { display: flex; align-items: center; gap: 6px; margin-inline-start: -8px; padding: 0; }
-/* The image and microphone as filled rounds, teal with the light icon
-   (user's instruction, 26 Nov 2026), green on hover. */
 .a11y-widget-biz .g-tools .g-icon-btn { width: 52px; height: 52px; background: var(--pill); color: var(--on-pill); }
 .a11y-widget-biz .g-tools .g-icon-btn:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
 .a11y-widget-biz .g-tools .g-icon-btn svg { width: 29px; height: 29px; }
@@ -406,8 +352,6 @@
 .a11y-widget-biz .g-attached-remove { position: absolute; top: -8px; right: -8px; width: 29px; height: 29px; }
 .a11y-widget-biz .g-barrier { padding-top: 18px; }
 
-/* Tooltips on icon buttons: their own name, drawn after a short wait, not
-   read (content's alt text is empty). */
 .a11y-widget-biz .g-app [data-tip] { position: relative; }
 .a11y-widget-biz .g-app [data-tip]::after {
   content: attr(data-tip) / "";
@@ -423,10 +367,6 @@
   .a11y-widget-biz *, .a11y-widget-biz *::before, .a11y-widget-biz *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- Report blocks in the thread: flat, on rules ---------- */
-
-/* The report's own components, set in the same three sizes: titles 16px,
-   labels 18px, notes 16px; groups on 1px rules instead of filled cards. */
 .a11y-widget-biz .g-row-block { padding-top: 18px; }
 .a11y-widget-biz :is(.a11y-section-title, .a11y-legal-title, .a11y-sum-label) { font-size: 24px; line-height: 29px; margin: 0 0 20px; }
 .a11y-widget-biz :is(.a11y-section-desc, .a11y-note-sub, .a11y-conf-caveat, .a11y-url-submit-note, .a11y-sum-card) { font-size: 20px; line-height: 24px; color: var(--ink-2); }
@@ -439,8 +379,6 @@
 .a11y-widget-biz .a11y-blockflag p { margin-bottom: 12px; }
 .a11y-widget-biz .a11y-note-title { margin-bottom: 6px; }
 
-/* The score: a 138px ring, the number at 23px inside; the worst issues as
-   ruled rows with their picture. */
 .a11y-widget-biz .a11y-sum-grid { display: grid; gap: 38px; }
 .a11y-widget-biz .a11y-sum-actions { display: flex; flex-wrap: wrap; gap: 2px; }
 .a11y-widget-biz .a11y-sum-run { display: flex; align-items: center; gap: 18px; }
@@ -465,7 +403,6 @@
 .a11y-widget-biz .a11y-sum-card { padding-top: 12px; border-top: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-sum-card :is(h3, h4) { font-size: 20px; line-height: 24px; color: var(--ink); margin-bottom: 6px; }
 
-/* Findings and their marks. */
 .a11y-widget-biz .a11y-findings-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
 .a11y-widget-biz .a11y-dt-toggle { display: inline-flex; gap: 9px; padding: 0; text-align: start; }
 .a11y-widget-biz .a11y-dt-toggle [data-open="true"] { transform: rotate(90deg); }
@@ -512,10 +449,6 @@
 }
 .a11y-widget-biz .a11y-datatable tr:has(.a11y-fd):hover > td,
 .a11y-widget-biz .a11y-dt-expand-row:hover > td { background: transparent; }
-/* The drawer's two columns are the markup's own two groups (user's "put
-   drawer content in two columns", 26 Nov 2026): the short parts at the
-   left, what to do and the affected elements at the right; the facts line
-   across the top, the technical version and Learn more across the foot. */
 .a11y-widget-biz .a11y-fd > * { grid-column: 1 / -1; }
 .a11y-widget-biz .a11y-fd > .a11y-fd-col { grid-column: auto; display: block; min-width: 0; padding-top: 18px; }
 .a11y-widget-biz .a11y-fd-meta {
@@ -546,8 +479,6 @@
   .a11y-widget-biz .a11y-fd > *, .a11y-widget-biz .a11y-fd > .a11y-fd-col { grid-column: 1; }
 }
 
-/* Affected elements: each element a block under a soft rule, its name at
-   18px, the picture under it, then what to write. */
 .a11y-widget-biz .a11y-occurrence-list > li { margin: 0; padding: 0 0 18px; }
 .a11y-widget-biz .a11y-occurrence-list > li + li { padding-top: 18px; border-top: 1px solid var(--rule-soft); }
 .a11y-widget-biz .a11y-occurrence-head,
@@ -556,8 +487,6 @@
 .a11y-widget-biz .a11y-shot-bubble { display: block; margin: 0 0 9px; font-size: 20px; line-height: 24px; color: var(--ink-2); }
 .a11y-widget-biz .a11y-shot-frame { position: relative; display: block; width: fit-content; max-width: 100%; line-height: 0; border: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-shot-img { display: block; width: auto; max-width: 100%; max-height: 316px; border-radius: 0; }
-/* The element's place on its picture: ink inside, paper outside, so one
-   ring shows on any photograph. Its position comes from the markup. */
 .a11y-widget-biz .a11y-shot-box { position: absolute; min-width: 12px; min-height: 12px; pointer-events: none; border: 2px solid var(--ink); outline: 2px solid var(--bg); }
 .a11y-widget-biz .a11y-shot-caption { display: block; margin-top: 9px; font-size: 20px; line-height: 24px; color: var(--ink-2); }
 .a11y-widget-biz .a11y-alt-suggestion { margin: 0; font-size: 20px; line-height: 24px; }
@@ -570,7 +499,6 @@
 .a11y-widget-biz .a11y-alt-decorative strong { display: block; margin-bottom: 6px; font-size: 20px; line-height: 24px; color: var(--ink-2); }
 .a11y-widget-biz .a11y-fd code { font-size: 0.85em; }
 
-/* The technical version: a row with its caret, opening to 13px lines. */
 .a11y-widget-biz .a11y-tech-details { margin: 0; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-tech-details > summary {
   display: flex; align-items: center; gap: 9px; min-height: var(--row); padding: 9px 0 10px;
@@ -583,16 +511,10 @@
 .a11y-widget-biz .a11y-tech-elements { list-style: none; padding: 0; }
 .a11y-widget-biz .a11y-tech-elements code { overflow-wrap: anywhere; }
 
-/* Learn more: a 13px link with its arrow, under the rule. */
 .a11y-widget-biz .a11y-fd-learn { margin: 12px 0 0; font-size: 20px; line-height: 24px; }
 .a11y-widget-biz .a11y-fd-learn a { display: inline-flex; align-items: center; gap: 6px; }
 .a11y-widget-biz .a11y-fd-learn svg { width: 17px; height: 17px; }
 
-/* The findings grouped under each question ("Will it keep working?" and
-   the others; user's "and here", 26 Nov 2026): no markers, each finding a
-   ruled row set left, severity at 18px over the title at 23px, the
-   criterion after it at 18px, the fix and level marks under it. A picture,
-   when there is one, sits small at the row's left. */
 .a11y-widget-biz .a11y-principle-group + .a11y-principle-group { margin-top: 38px; }
 .a11y-widget-biz .a11y-pg-head { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-principle-title { margin: 0; font-size: 24px; line-height: 29px; }
@@ -616,14 +538,9 @@
 .a11y-widget-biz .a11y-finding-meta > * { margin: 0; }
 .a11y-widget-biz .a11y-finding > [id] { padding: 0 0 12px; }
 
-/* The rest of the report's blocks, from one pass over every section open
-   at once (26 Nov 2026): no list markers anywhere in a report block, every
-   multi-line button set left, and the parts that are spans in the markup
-   given their own line or a gap. */
 .a11y-widget-biz button { text-align: start; }
 .a11y-widget-biz .g-row-block :is(ul, ol) { list-style: none; padding-inline-start: 0; }
 
-/* Rows that are buttons: the whole width, words left, a rule under each. */
 .a11y-widget-biz :is(.a11y-sr-row, .a11y-dn-bar, .a11y-undecided-cell > button) {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; width: 100%;
   min-height: var(--row); padding: 9px 0 10px; text-align: start;
@@ -638,13 +555,11 @@
 .a11y-widget-biz .a11y-undecided-cell { margin: 0; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-undecided-what { flex: 1 1 0; min-width: 0; }
 
-/* The legal rows: the result, its count, then the marks, each apart. */
 .a11y-widget-biz .a11y-legal-row-desc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; flex: 1 1 100%; }
 .a11y-widget-biz .a11y-legal-mark { font-size: 20px; line-height: 24px; }
 .a11y-widget-biz .a11y-legal-mark-critical { color: var(--error); }
 .a11y-widget-biz .a11y-legal-row-meaning { font-size: 20px; line-height: 24px; color: var(--ink-2); }
 
-/* The settings block: label in a 160px column, its controls beside it. */
 .a11y-widget-biz .a11y-settings-row {
   display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 6px 18px; align-items: center;
   padding: 9px 0 10px; border-bottom: 1px solid var(--rule);
@@ -664,8 +579,6 @@
   .a11y-widget-biz .a11y-settings-row > :not(.a11y-settings-label) { grid-column: 1; }
 }
 
-/* The findings table: the caret and the severity take only their width;
-   the title runs the row, the severity a 18px word at its end. */
 .a11y-widget-biz .a11y-datatable { table-layout: auto; }
 .a11y-widget-biz .a11y-dt-toggle-cell { width: 35px; padding-inline-end: 0; }
 .a11y-widget-biz .a11y-dt-toggle { width: 23px; min-height: 28px; justify-content: center; }
@@ -692,11 +605,6 @@
 .a11y-widget-biz .a11y-sum-point + .a11y-sum-point,
 .a11y-widget-biz .a11y-note-body p + p { margin-top: 20px; }
 
-/* Hover on a row (user's instruction, 26 Nov 2026, as the
-   current Recent row): the whole row fills red-orange and its words turn
-   black, every secondary word and status colour with them (black on
-   #34c759 9.9:1). Findings rows, Recent, the starter questions, the legal,
-   designer-and-developer and screen-reader rows, the technical version. */
 .a11y-widget-biz :is(
   .a11y-datatable tr:not(.a11y-dt-expand-row):has(.a11y-dt-toggle):hover > td,
   .g-list > li:hover,
@@ -708,9 +616,6 @@
   .a11y-accordion-row:hover,
   .a11y-w22-head:hover
 ) {
-  /* Yellow since the user's "make this hover yellow" (26 Nov 2026), the
-     open drawers' pale #fff5c2 since later that day;
-     black words 19:1. */
   background: var(--row-hover);
   color: #000;
   --ink: #000;
@@ -723,21 +628,11 @@
 .a11y-widget-biz .a11y-datatable tr:not(.a11y-dt-expand-row):has(.a11y-dt-toggle) { cursor: pointer; }
 .a11y-widget-biz .g-list > li:hover .g-list-btn,
 .a11y-widget-biz .g-list > li:hover .g-list-quiet { color: #000; }
-/* No jump on hover (user's "do not make it jump on hover"): the rows keep
-   their 6px sides all the time, so hover changes the colour only. */
 .a11y-widget-biz .g-list > li { padding-inline: 6px; margin-inline: -6px; }
 .a11y-widget-biz .g-nav-recent .g-list > li { margin-inline: 0; }
 .a11y-widget-biz .a11y-findings-list > .a11y-finding > .a11y-finding-header { padding-inline: 6px; }
 
-/* The drawer's icon on a finding card (user's "make drawer icon"): the
-   icon set's solid caret in a 23px column at the row's start, as the
-   findings table has it; right while shut, down while open. */
 .a11y-widget-biz .a11y-finding-header { grid-template-columns: 23px minmax(0, 1fr); column-gap: 12px; }
-/* The picture at the card's right end (user's "image can be aligned to
-   right in these cases", 26 Nov 2026): caret, the words, then the picture. */
-/* Fixed columns so the pictures line up row to row (user's "add third
-   row for images in between text"): caret, the words, a 138px picture
-   column, and a 184px severity column set to its right end. */
 .a11y-widget-biz .a11y-finding-header:has(> .a11y-shot) { grid-template-columns: 23px minmax(0, 1fr) 138px 184px; column-gap: 18px; }
 .a11y-widget-biz .a11y-finding-header:not(:has(> .a11y-shot)) { grid-template-columns: 23px minmax(0, 1fr) 138px 184px; column-gap: 18px; }
 .a11y-widget-biz .a11y-finding-header::before {
@@ -747,9 +642,6 @@
   transition: transform 0.15s ease;
 }
 .a11y-widget-biz .a11y-finding-header[aria-expanded="true"]::before { transform: rotate(90deg); }
-/* Then ("or centered and fix soon to the right"): the severity word at
-   the row's right end as in the findings table, the picture centred in the
-   row's height just before it, the title and marks after the caret. */
 .a11y-widget-biz .a11y-finding-header > .a11y-shot { grid-column: 3; grid-row: 1 / span 2; align-self: center; justify-self: center; }
 .a11y-widget-biz .a11y-finding-header > .a11y-sev { grid-column: 4; justify-self: end; text-align: end; grid-row: 1; font-size: 24px; line-height: 29px; margin: 0; white-space: nowrap; }
 .a11y-widget-biz .a11y-finding-header > .a11y-finding-desc { grid-row: 1; }
@@ -757,11 +649,6 @@
 .a11y-widget-biz .a11y-finding-header::before { grid-row: 1 / span 2; }
 .a11y-widget-biz .a11y-finding-header > :is(.a11y-finding-desc, .a11y-finding-meta) { grid-column: 2; }
 
-/* The legal section's head (user's "allign and do not do this content",
-   26 Nov 2026, on its three panels): the "'Nothing found' is not a pass"
-   panel is left out of the demo, and the standard and the questions stand
-   as two article columns on one top rule, each a 23px title over 18px
-   lines; the questions one to a line with a hanging dash. */
 .a11y-widget-biz .a11y-legal-band { display: none; }
 .a11y-widget-biz .a11y-legal-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 38px; align-items: start; margin: 0 0 38px; }
 .a11y-widget-biz .a11y-legal-cards > * { margin: 0 !important; padding: 12px 0 0; border-top: 1px solid var(--rule); }
@@ -776,9 +663,6 @@
 .a11y-widget-biz .a11y-legal-q-more strong { color: var(--ink); }
 @media (max-width: 640px) { .a11y-widget-biz .a11y-legal-cards { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 
-/* The automated check results: the result at the left, its count in a
-   right-hand column, the marks under it; the table head left out as the
-   product leaves it out. */
 .a11y-widget-biz .a11y-legal-thead { display: none; }
 .a11y-widget-biz .a11y-legal-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; align-items: baseline; }
 .a11y-widget-biz .a11y-legal-row > .a11y-legal-count { grid-column: 2; grid-row: 1; font-size: 24px; line-height: 29px; text-align: end; }
@@ -810,11 +694,6 @@
 .a11y-widget-biz .a11y-ra-note { margin: 9px 0 0; font-size: 16px; line-height: 20px; color: var(--ink-2); }
 .a11y-widget-biz .a11y-ra-note:empty { display: none; }
 
-/* For your designer and developer (user's "this looks messy", 26 Nov
-   2026): each check a row between rules, the caret, the words at 23px, the
-   fix kind a 18px word at the right end (no box). Opened, the answer hangs
-   under the words as a 18px article: places and spread as one quiet line,
-   the request, then Learn more, one blank line apart, no rule inside. */
 .a11y-widget-biz .a11y-undecided-q {
   display: grid; grid-template-columns: 23px minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline;
   width: 100%; min-height: var(--row); padding: 9px 0 10px; text-align: start;
@@ -832,10 +711,6 @@
 .a11y-widget-biz .a11y-undecided-answer .a11y-learn-more { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; line-height: 24px; }
 .a11y-widget-biz .a11y-undecided-answer .a11y-learn-more svg { width: 17px; height: 17px; }
 
-/* An open drawer stands on a light yellow ground (user's "make light
-   yellow on open", 26 Nov 2026): the row and what it opens, 12px in from
-   the ground's edges. Black on #fff5c2 measures 19:1, the grey 6.1:1;
-   dark mode takes a lighter teal under the pink words. */
 .a11y-widget-biz :is(
   .a11y-undecided-cell[data-open],
   .a11y-findings-list > .a11y-finding:has(> .a11y-finding-header[aria-expanded="true"]),
@@ -849,13 +724,6 @@
 .a11y-widget-biz .a11y-datatable tr[data-open] + tr > td:last-child { padding-inline-end: 12px; }
 .a11y-widget-biz .a11y-datatable tr[data-open] + tr:hover > td { background: var(--open); }
 
-/* The opened finding's type, set properly (user's "typeset this
-   properly", 26 Nov 2026): labels in the grey so they read as labels, the
-   words under them in ink; the points of one part 6px apart (a blank line
-   between them made each read as its own paragraph); the parts 29px apart;
-   in the affected elements, code at the text's size, the two colours as
-   small swatches, Copy a small underlined link, the note in the grey, and
-   each element 18px from the soft rule between them. */
 .a11y-widget-biz .a11y-fd :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-steps, .a11y-affected, .a11y-fd-col > div) { margin: 0 0 29px; }
 .a11y-widget-biz .a11y-fd :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research) > strong,
 .a11y-widget-biz .a11y-fd :is(.a11y-finding-steps, .a11y-affected) > p:first-child { margin: 0 0 2px; color: var(--ink-2); }
@@ -880,33 +748,17 @@
 .a11y-widget-biz .a11y-fd .a11y-alt-copy:hover:not(:disabled) { background: transparent; color: var(--ink); text-decoration-thickness: 2px; }
 .a11y-widget-biz .a11y-colour-fix-note { margin: 6px 0 0; font-size: 20px; line-height: 24px; color: var(--ink-2); }
 
-/* A row's end word at the title's size (user's "fix soon needs to be same
-   font size as title", 26 Nov 2026): the findings table's severity and the
-   designer list's fix kind, 23px on the title's 28px line. */
 .a11y-widget-biz .a11y-finding-sev-word,
 .a11y-widget-biz .a11y-undecided-q .a11y-undecided-kind { font-size: 24px; line-height: 29px; }
 
-/* The chat box always at the foot (user's "the chat needs to be at
-   bottom", 26 Nov 2026): the page is a column the window's height; the
-   starter questions come first, the conversation fills what is left, and
-   the box is pushed to its end, where it stays (sticky) as the thread
-   scrolls. */
 .a11y-widget-biz .g-page { display: flex; flex-direction: column; min-height: calc(100vh - 56px); }
 .a11y-widget-biz .g-app .g-cols { display: flex; flex-direction: column; flex: 1 1 auto; }
 .a11y-widget-biz .g-app .g-col-side { order: -1; }
 .a11y-widget-biz .g-app .g-col-main { display: flex; flex-direction: column; flex: 1 1 auto; }
 .a11y-widget-biz .g-app .g-dock { margin-top: auto; }
 
-/* The box keeps the column's width: the flex column stretches it (the
-   grid's align-items: start shrank it to its words). */
 .a11y-widget-biz .g-app .g-cols { align-items: stretch; }
 
-/* Every place you copy from is the code card (user's instruction,
-   26 Nov 2026): the chat box's
-   grey, 17px corners, Copy with its icon at the top right (green on hover),
-   what you copy under it at 18px. The alt text suggestion, the AI code
-   fix, the colour fix, the statement's draft and the conformance report's
-   draft. */
 .a11y-widget-biz :is(.a11y-alt-card, .a11y-code-fix, .a11y-colour-fix, .a11y-stmt-code) {
   margin: 12px 0 0; padding: 12px 12px 21px 23px; border: 0; border-radius: 17px; background: var(--chat-box);
 }
@@ -921,9 +773,7 @@
 }
 .a11y-widget-biz :is(.a11y-alt-copy, .a11y-code-fix .a11y-copy-btn, .a11y-colour-fix .a11y-copy-btn, .a11y-stmt-copy, .a11y-acr .a11y-acr-copy) svg { width: 21px; height: 21px; }
 .a11y-widget-biz :is(.a11y-alt-copy, .a11y-code-fix .a11y-copy-btn, .a11y-colour-fix .a11y-copy-btn, .a11y-stmt-copy, .a11y-acr .a11y-acr-copy):hover:not(:disabled) { background: var(--accent); color: var(--on-accent); text-decoration: none; }
-/* The alt text: its label and Copy on the bar, the words under it. */
 .a11y-widget-biz .a11y-alt-card .a11y-alt-suggestion-value { margin: 6px 0 0; padding: 0 12px 0 0; border: 0; }
-/* The AI fix: its label and Copy on one line, the markup under them. */
 .a11y-widget-biz .a11y-code-fix { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
 .a11y-widget-biz .a11y-code-fix > * { grid-column: 1 / -1; }
 .a11y-widget-biz .a11y-code-fix > .a11y-code-fix-label { grid-column: 1; grid-row: 1; margin: 0; font-size: 20px; line-height: 24px; }
@@ -933,12 +783,9 @@
 .a11y-widget-biz .a11y-code-fix-key { margin: 0 0 6px; font-size: 20px; line-height: 24px; color: var(--ink-2); }
 .a11y-widget-biz .a11y-code-fix-pre { margin: 0; padding: 0; border: 0; font-size: 20px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .a11y-widget-biz .a11y-code-fix-note { margin: 6px 0 0; font-size: 20px; line-height: 24px; color: var(--ink-2); }
-/* The colour fix: the sentence in the card, Copy at its end. */
 .a11y-widget-biz .a11y-colour-fix { position: relative; padding-top: 21px; padding-inline-end: 126px; }
 .a11y-widget-biz .a11y-colour-fix .a11y-copy-btn { position: absolute; top: 12px; inset-inline-end: 12px; }
-/* The statement: Copy on its step's line, the draft in the card under it. */
 .a11y-widget-biz .a11y-stmt-code { font-size: 20px; line-height: 24px; padding-inline-end: 23px; }
-/* The conformance report: Copy and Download on a bar, the draft the card. */
 .a11y-widget-biz .a11y-acr .a11y-stmt-actions {
   display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 20px 0 0;
   padding: 12px 12px 0; border-radius: 17px 17px 0 0; background: var(--chat-box);
@@ -952,7 +799,6 @@
   font-size: 20px; line-height: 24px; white-space: pre-wrap;
 }
 
-/* Badges may wrap: the long level names ran 100px past a phone's edge. */
 .a11y-widget-biz :is(.a11y-tag, .a11y-rule-chip, .a11y-pro-chip, .a11y-method-badge, .a11y-level-badge, .a11y-count-badge, .a11y-status-chip, .a11y-undecided-kind, .a11y-sum-chip) { white-space: normal; max-width: 100%; }
 
 .a11y-widget-biz .g-who { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -986,11 +832,6 @@
 .a11y-widget-biz .g-send:hover:not(:disabled) { background: var(--pill); color: var(--on-pill); }
 .a11y-widget-biz .g-send svg { width: 23px; height: 23px; }
 
-/* Email me this report as one form field (user's "make this into a form
-   field", 26 Nov 2026), in the chat box's style: the title, the label
-   above, a white field with a light edge and 14px corners holding the
-   address, Send this report a green button inside its right end; Download
-   in PDF a small outlined button under it. No rules. */
 .a11y-widget-biz .a11y-ra-email-form {
   display: grid; grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "head" "label" "input" "note"; row-gap: 9px;
@@ -1030,11 +871,6 @@
   .a11y-widget-biz .a11y-finding-header > .a11y-shot { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 7px; }
 }
 
-/* The score's issues in the finding cards' columns (user's "images on
-   the middle, fix first on the right", 26 Nov 2026): the title with its
-   criterion and places at the left, the picture centred in a 138px middle
-   column, the severity at the right end at the title's size. The body and
-   caption are flattened (display: contents) so each part takes its cell. */
 .a11y-widget-biz .a11y-sum-spec,
 .a11y-widget-biz .a11y-sum-spec:not(:has(.a11y-sum-spec-shot)) {
   display: grid; grid-template-columns: minmax(0, 1fr) 138px 184px; column-gap: 18px; row-gap: 2px; align-items: start;
@@ -1054,13 +890,6 @@
   .a11y-widget-biz .a11y-sum-spec > .a11y-sum-spec-shot { grid-column: 1; grid-row: 4; justify-self: start; margin-top: 7px; }
 }
 
-/* A notice highlighted with colour (user's "highlight with color", 26
-   Nov 2026, on the overlay notice): a pale yellow panel, square ("do not do
-   round corners on it"), the
-   words in black (19:1), no rule. Dark mode takes the lighter teal. */
-/* Then set exactly as the Start here banner (user's "should be like
-   this", on it): the green ground, black words at the banner's sizes, its
-   12px inside and 2px corners. */
 .a11y-widget-biz .a11y-note.a11y-yellow-note {
   padding: 12px; border: 0; border-radius: 2px; background: var(--accent); color: var(--on-accent);
   --ink: var(--on-accent); --ink-2: var(--on-accent);
@@ -1068,29 +897,16 @@
 .a11y-widget-biz .a11y-yellow-note .a11y-note-title { margin: 0 0 12px; font-size: 24px; line-height: 29px; }
 .a11y-widget-biz .a11y-yellow-note .a11y-note-sub { font-size: 24px; line-height: 29px; color: var(--on-accent); overflow-wrap: anywhere; }
 
-/* No rule under the last of the score's issues (user's "delete line under
-   this", 26 Nov 2026); the rules between them stay. */
 .a11y-widget-biz .a11y-sum-specs > li:last-child { border-bottom: 0; }
 
-/* The drawer's facts line as the cards' tags (user's instruction,
-   26 Nov 2026): each fact a small outlined tag, no
-   rules above or below the line. */
 .a11y-widget-biz .a11y-fd > .a11y-fd-meta { gap: 6px; padding: 12px 0 0; border: 0; }
 .a11y-widget-biz .a11y-fd > .a11y-fd-meta > span {
   display: inline-flex; align-items: center; min-height: 26px; padding: 0 6px; margin: 0;
   border: 1px solid var(--rule-soft); border-radius: 2px; font-size: 16px; line-height: 20px; color: var(--ink);
 }
 
-/* No rule between an opened row and its drawer (user's "this line divider
-   is not needed", 26 Nov 2026): the two read as one yellow block. */
 .a11y-widget-biz .a11y-datatable tr[data-open] > td { border-bottom: 0; }
 
-/* The drawer's parts flow across both columns in order (user's "strange
-   distribution of content", 26 Nov 2026): the two markup groups are opened
-   (display: contents) so each part takes the next cell, left then right;
-   the affected elements, with their pictures and AI fix, run the full
-   width under them. A single "What to do" sentence is labelled like the
-   others. No rule under the technical version. */
 .a11y-widget-biz .a11y-fd > .a11y-fd-col { display: contents; }
 .a11y-widget-biz .a11y-fd > .a11y-fd-col > * { grid-column: auto; min-width: 0; }
 .a11y-widget-biz .a11y-fd > .a11y-fd-col > .a11y-affected { grid-column: 1 / -1; }
@@ -1102,10 +918,6 @@
 .a11y-widget-biz .a11y-tech-details { border-bottom: 0; }
 .a11y-widget-biz .a11y-fd .a11y-code-fix { max-width: 874px; }
 
-/* The drawer's parts as balanced columns: they flow down the left column
-   and on into the right, never split mid-part, so a short part never leaves
-   a hole beside a long one. The tags line, the affected elements, the
-   technical version and Learn more run across both columns. */
 .a11y-widget-biz .a11y-fd { display: block; columns: 2; column-gap: 38px; }
 .a11y-widget-biz .a11y-fd > .a11y-fd-col { display: contents; }
 .a11y-widget-biz .a11y-fd > .a11y-fd-col > * { break-inside: avoid; }
@@ -1114,40 +926,22 @@
 .a11y-widget-biz .a11y-fd > .a11y-fd-col > .a11y-affected { margin-top: 20px; padding-top: 18px; }
 @media (max-width: 640px) { .a11y-widget-biz .a11y-fd { columns: 1; } }
 
-/* The score as a black C (user's instruction, 26 Nov
-   2026): one thick ink arc with round ends and no track, its length the
-   score, the opening at the right what is missing; the number in the
-   middle at the title size. */
 .a11y-widget-biz .a11y-sum-dial { width: 230px; background: none; }
 .a11y-widget-biz .a11y-sum-dial circle { stroke: var(--ink); }
 .a11y-widget-biz .a11y-sum-dial-num { font-size: 46px; line-height: 1; }
 .a11y-widget-biz .a11y-sum-run { gap: 38px; }
 @media (max-width: 640px) { .a11y-widget-biz .a11y-sum-dial { width: 150px; } }
 
-/* The delete button in Recent as a rounded square, like the box's buttons
-   (user's "this can be a square too", 26 Nov 2026). */
 .a11y-widget-biz .g-list-delete { border-radius: 7px; }
 
-/* The box's plus and microphone, and Recent's delete, set as the Back
-   button (user's "and all of these as back button", 26 Nov 2026): the teal
-   fill with the light icon, 2px corners, the Back button's 46px height;
-   green on hover. */
 .a11y-widget-biz .g-tools .g-icon-btn {
   width: 37px; height: 37px; border-radius: 2px;
   background: var(--pill); color: var(--on-pill); box-shadow: none;
 }
-/* Smaller (user's "make smaller"): 32px squares, the icon 16px. */
 .a11y-widget-biz .g-tools .g-icon-btn svg { width: 18px; height: 18px; }
 .a11y-widget-biz .g-tools .g-icon-btn:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
 .a11y-widget-biz .g-list-delete { border-radius: 2px; }
 
-/* Type, 26 Nov 2026: 21px on 25px for titles and rows, 17px on 21px for
-   body text, 16px on 20px for small print, letters +0.02em; paragraphs one
-   body line (20px) apart; rows 51px, the margin 288px. */
-
-/* The design notes' rows carry the solid caret again (user's "add carets
-   back", 27 Nov 2026), as the findings rows do: right while shut, down
-   while open. */
 .a11y-widget-biz .a11y-dn-caret-head { margin: 0; }
 .a11y-widget-biz .a11y-dn-bar { display: flex; align-items: baseline; gap: 12px; width: 100%; text-align: start; }
 .a11y-widget-biz .a11y-dn-bar::before {
@@ -1158,12 +952,6 @@
 .a11y-widget-biz .a11y-dn-bar[aria-expanded="true"]::before { transform: rotate(90deg); }
 .a11y-widget-biz .a11y-dn-bar-title { flex: 1 1 auto; min-width: 0; }
 
-/* The statement's form as a fill-in form on grey (user's "make this into
-   a fill in form on grey background", 27 Nov 2026): one grey card, 16px
-   corners; the step titles inside it; each field a white box with a light
-   edge and its label above; the facts as columns of label over value, the
-   position's explanation on its own line; Take the statement and Copy at
-   the foot. */
 .a11y-widget-biz .a11y-stmt .a11y-stmt-form {
   display: grid; gap: 24px; padding: 24px 29px 29px; border-radius: 16px; background: var(--chat-box);
 }
@@ -1187,17 +975,12 @@
 .a11y-widget-biz .a11y-stmt .a11y-stmt-card:not([data-open]) { display: none; }
 .a11y-widget-biz .a11y-stmt > .a11y-conf-caveat { margin-top: 15px; }
 
-/* A row's badge in a column beside its title (user's "the badge can go
-   into column next to text", 27 Nov 2026), not on a line under it. */
 .a11y-widget-biz td[data-col="issue"] .a11y-finding-issue { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 15px; }
 .a11y-widget-biz td[data-col="issue"] .a11y-finding-title { flex: 0 1 auto; }
 .a11y-widget-biz td[data-col="issue"] .a11y-finding-meta-line { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .a11y-widget-biz td[data-col="issue"] .a11y-finding-meta-line > * { margin: 0; }
 .a11y-widget-biz .a11y-finding-header:not(:has(> .a11y-shot)) > .a11y-finding-meta { grid-row: 1; grid-column: 3; justify-self: end; }
 
-/* The fold-out heads of the conformance report and the screen reader
-   simulation: their arrows sized (unsized, the SVG filled the row), the
-   caret first and turned while open, the head one row like the others. */
 .a11y-widget-biz .a11y-accordion-head {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 0;
   font-size: 24px; line-height: 29px; text-align: start; background: none;
@@ -1210,10 +993,6 @@
 .a11y-widget-biz .a11y-accordion-title { margin: 0; }
 .a11y-widget-biz .a11y-accordion-row { background: none; }
 
-/* The legal checklist typeset (user's "typeset properly", 27 Nov 2026):
-   each criterion a row between rules in three columns, the number and
-   level at 16px over the criterion's name at 20px, what was found at 20px,
-   and the count at the right end in its status colour. */
 .a11y-widget-biz .a11y-conf-list { list-style: none; margin: 0; padding: 0; }
 .a11y-widget-biz .a11y-conf-row {
   display: grid; grid-template-columns: minmax(207px, 299px) minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline;
@@ -1233,10 +1012,6 @@
   .a11y-widget-biz .a11y-conf-body { grid-column: 1 / -1; grid-row: 2; margin-top: 5px; }
 }
 
-/* Every button as Send this report (user's "make all buttons look like
-   this one", 27 Nov 2026): green fill, black words, 12px corners, 48px
-   tall, 16px sides; teal with light words on hover. A chosen button takes
-   the teal, so it stands apart. Icon buttons are 48px squares. */
 .a11y-widget-biz :is(.a11y-btn, .a11y-seg, .a11y-show-all, .a11y-sim-btn, .a11y-ra-pdf, .a11y-blockflag-jump, .g-pill:not(.g-brand), .a11y-cta-link, .a11y-settings-opt, .a11y-report-actions .a11y-ra-pdf) {
   min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; box-shadow: none;
   background: var(--accent); color: var(--on-accent); font-size: 20px; line-height: 24px; text-decoration: none;
@@ -1254,9 +1029,6 @@
 .a11y-widget-biz .g-list-delete { border-radius: 7px; background: var(--accent); color: var(--on-accent); }
 .a11y-widget-biz .g-list-delete:hover:not(:disabled) { background: var(--pill); color: var(--on-pill); }
 
-/* Every disclosure's caret as an arrow at the row's right end (user's
-   instruction, 27 Nov 2026): pointing down in the grey
-   while shut, up in ink while open. */
 .a11y-widget-biz { --arrow: 24px; }
 .a11y-widget-biz :is(.a11y-finding-header, .a11y-dn-bar, .a11y-tech-details > summary, .a11y-accordion-head, .a11y-undecided-q)::after,
 .a11y-widget-biz .a11y-datatable tr:has(.a11y-dt-toggle) > td:last-child::after {
@@ -1267,10 +1039,8 @@
 .a11y-widget-biz :is(.a11y-finding-header, .a11y-dn-bar, .a11y-accordion-head, .a11y-undecided-q)[aria-expanded="true"]::after,
 .a11y-widget-biz .a11y-tech-details[open] > summary::after,
 .a11y-widget-biz .a11y-datatable tr:has(.a11y-dt-toggle[aria-expanded="true"]) > td:last-child::after { background: var(--ink); transform: none; }
-/* The old carets go. */
 .a11y-widget-biz :is(.a11y-finding-header, .a11y-dn-bar, .a11y-tech-details > summary)::before { content: none; display: none; }
 .a11y-widget-biz :is(.a11y-acr-caret, .a11y-accordion-chevron), .a11y-widget-biz .a11y-undecided-q > svg { display: none; }
-/* Card rows: the arrow takes the last column, at the end of the first line. */
 .a11y-widget-biz .a11y-finding-header,
 .a11y-widget-biz .a11y-finding-header:not(:has(> .a11y-shot)) { grid-template-columns: minmax(0, 1fr) 138px 184px var(--arrow); }
 .a11y-widget-biz .a11y-finding-header::after { grid-column: 4; grid-row: 1; align-self: start; margin-top: 2px; }
@@ -1278,7 +1048,6 @@
 .a11y-widget-biz .a11y-finding-header > .a11y-shot { grid-column: 2; }
 .a11y-widget-biz .a11y-finding-header > .a11y-sev { grid-column: 3; }
 .a11y-widget-biz .a11y-finding-header:not(:has(> .a11y-shot)) > .a11y-finding-meta { grid-column: 1; grid-row: 2; justify-self: start; }
-/* Flex rows: the arrow at the far end. */
 .a11y-widget-biz :is(.a11y-dn-bar, .a11y-accordion-head, .a11y-tech-details > summary) { display: flex; align-items: center; gap: 12px; }
 .a11y-widget-biz .a11y-dn-bar-title { flex: 1 1 auto; }
 .a11y-widget-biz .a11y-accordion-head > span { flex: 1 1 auto; }
@@ -1288,9 +1057,6 @@
 .a11y-widget-biz .a11y-undecided-q .a11y-undecided-what { grid-column: 1; }
 .a11y-widget-biz .a11y-undecided-q .a11y-undecided-kind { grid-column: 2; }
 .a11y-widget-biz .a11y-undecided-answer { padding-inline-start: 0; }
-/* The findings table: the toggle's button spans the whole row (still a real
-   button, focus ring and all), its cell takes no width, and the arrow sits
-   after the severity. */
 .a11y-widget-biz .a11y-datatable tr:has(.a11y-dt-toggle) { position: relative; }
 .a11y-widget-biz .a11y-dt-toggle-cell { width: 0; padding: 0 !important; }
 .a11y-widget-biz .a11y-datatable .a11y-dt-toggle { position: absolute; inset: 0; width: 100%; min-height: 0; padding: 0; border-radius: 0; background: transparent; }
@@ -1299,7 +1065,6 @@
 .a11y-widget-biz .a11y-datatable tr:has(.a11y-dt-toggle) > td:last-child { white-space: nowrap; text-align: end; }
 .a11y-widget-biz .a11y-datatable tr:has(.a11y-dt-toggle) > td:last-child::after { display: inline-block; vertical-align: -5px; margin-inline-start: 14px; }
 
-/* The form's report (a page behind a login) keeps the product shell. */
 .a11y-widget-biz .a11y-shell-with-nav > .a11y-shell-main { display: grid; grid-template-columns: 259px minmax(0, 1fr); gap: 15px; padding: 18px; }
 .a11y-widget-biz .a11y-shell-nav { position: sticky; top: 18px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
 .a11y-widget-biz .a11y-shell-nav ul { margin: 0 0 20px; }
@@ -1314,10 +1079,6 @@
 .a11y-widget-biz .a11y-dialog-scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; background: rgb(0 0 0 / 0.32); }
 .a11y-widget-biz .a11y-dialog { max-width: min(1035px, 100%); max-height: 90vh; overflow: auto; padding: 18px; border-radius: 2px; background: var(--bg); color: var(--ink); box-shadow: var(--shadow); }
 
-/* ---------- Narrow windows ---------- */
-
-/* Under 960px the pills run in a row at the top, the columns stack, and
-   the tabs share the width two to a row. */
 @media (max-width: 960px) {
   .a11y-widget-biz .g-app { padding: 18px; }
   .a11y-widget-biz .g-nav { position: static; flex-direction: row; flex-wrap: wrap; width: auto; max-height: none; margin-bottom: 30px; }

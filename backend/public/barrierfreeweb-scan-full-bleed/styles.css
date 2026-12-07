@@ -1839,7 +1839,6 @@ main.wrap > .title.title--lede {
   .chat__box textarea:focus-visible { outline-color: Highlight; }
 }
 
-
 .content > .cols.cols--background:has(> .text > h2:first-child) > .text > p + p + p:nth-child(n) { margin-top: 1lh; }
 .content > .cols.cols--background:has(> .text > h2:first-child):not(:has(.bg__links)) { padding-bottom: var(--s10); }
 
@@ -2154,20 +2153,12 @@ main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; 
   font-variation-settings: "wght" 400, "slnt" 0; font-size: 16px; line-height: 1.2; letter-spacing: 0.025em;
   --h-mid: #a2e3ff; --h-shadow: rgb(70 170 230 / 0.42);
 }
-/* Each tag is one hue, shaded precisely (user, 7 Dec 2026, "make it colored and shaded more presise",
-   "change these colors"): top to bottom, a lighter tint of the hue over the hue, closing on a thin edge of
-   the hue mixed toward its ink; a 1px white highlight along the top, a 1px ring in the edge colour, a tight
-   contact shadow and a soft one in the hue. No slide into a dark shade: the words stay on their own colour.
-   Each tag sets --h-mid (the hue) and --h-ink (its words). */
 .helper__item {
   --h-light: color-mix(in oklch, var(--h-mid), #fff 30%); --h-edge: color-mix(in oklch, var(--h-mid), #000 16%);
   --h-ring: color-mix(in srgb, color-mix(in oklch, var(--h-mid), #000 32%) 55%, transparent);
   --h-fill: linear-gradient(180deg, var(--h-light), var(--h-mid) 60%, var(--h-edge));
   --h-dark: var(--h-ink); --h-hi: rgb(255 255 255 / 0.8);
 }
-/* The title's two keep their first colours (user, 7 Dec 2026, "use these colors for first two"): cream
-   with dark olive words, olive with white words; in the dark, dark olive with pale yellow words and pale
-   yellow with dark words. The olive is never lightened, since white words on it measure 5.7:1. */
 .helper--send > .helper__item { --h-mid: #fffef0; --h-ink: #2b2a00; --h-fill: linear-gradient(180deg, #fff, #fffef0 60%, #ebe8b8); --h-edge: #dcd9a4; --h-shadow: rgb(107 106 20 / 0.3); }
 .helper--send > .helper__item--solid { --h-mid: #6b6a14; --h-ink: #fff; --h-fill: linear-gradient(180deg, #6b6a14 55%, #5a5908); --h-edge: #3c3b04; --h-hi: rgb(255 255 255 / 0.22); --h-shadow: rgb(107 106 20 / 0.32); }
 :root[data-theme="dark"] .helper--send > .helper__item { --h-mid: #3a3814; --h-ink: #fcfb9e; --h-fill: linear-gradient(180deg, #46441c, #3a3814 60%, #2e2c0c); --h-edge: #23220c; --h-hi: rgb(255 255 255 / 0.14); --h-shadow: rgb(0 0 0 / 0.5); }
@@ -2176,15 +2167,6 @@ main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; 
   :root:not([data-theme="light"]) .helper--send > .helper__item { --h-mid: #3a3814; --h-ink: #fcfb9e; --h-fill: linear-gradient(180deg, #46441c, #3a3814 60%, #2e2c0c); --h-edge: #23220c; --h-hi: rgb(255 255 255 / 0.14); --h-shadow: rgb(0 0 0 / 0.5); }
   :root:not([data-theme="light"]) .helper--send > .helper__item--solid { --h-mid: #fcfb9e; --h-ink: #23220c; --h-fill: linear-gradient(180deg, #fefdd6, #fcfb9e 60%, #eeec80); --h-edge: #cfcc58; --h-hi: rgb(255 255 255 / 0.8); }
 }
-/* New colours (user, 7 Dec 2026, "change these colors", on the sky, stone, mint and lime tags): violet and
-   coral by the statements, aqua by the EAA, periwinkle blue by the scanner, sunflower in What we offer.
-   Words on the hue measure 8:1 or more, 5.4:1 on the edge at the very foot. */
-/* On light, the palette's custom-page colours (user, 7 Dec 2026, "use this colors for floating elements on
-   light", on its type panels and buttons): peach with the teal words and
-   orange by the statements, mint in the EAA block, violet by the scanner, lime in What we offer. Black words
-   on the orange and violet (white on them is under 3:1). Fine-tuned the same day ("change these colors",
-   "finetune"): both tags by the statements are the palette's peach with its deep teal words ("use these colors",
-   on its Understood Sans panel), What we offer is the orange, and dark mode takes the same colours (only the title pair has its own). */
 .helper--plates { --h-mid: #e8c3b4; --h-ink: #1a4153; --h-shadow: rgb(190 110 80 / 0.28); }
 .helper--eaa { --h-mid: #bdf3d2; --h-ink: #0b3d2a; --h-shadow: rgb(40 160 100 / 0.24); }
 .helper--scan { --h-mid: #a487f7; --h-ink: #000; --h-shadow: rgb(110 70 230 / 0.3); }
@@ -2205,17 +2187,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   border-radius: 999px; background: var(--h-fill); color: var(--h-dark);
   box-shadow: 0 14px 26px -10px var(--h-shadow), 0 1px 2px color-mix(in srgb, var(--h-edge) 45%, transparent), 0 0 0 1px var(--h-ring), inset 0 1px 0 var(--h-hi), inset 0 -1px 0 color-mix(in srgb, var(--h-edge) 35%, transparent);
 }
-/* The tags (user, 7 Dec 2026, "make them look like these", on two tilted select bars, Yes and No):
-   12px corners, the words at the left. No caret: a caret only marks a drop-down of questions and links
-   (user, the same day, "no carrets unless its a drop down with qwestions and linnks"). No square shapes
-   (user, the same day, "dont do sqware obnes"). */
 .helper__item { justify-content: flex-start; padding: var(--s03) 18px; border-radius: 12px; }
-/* Placed where app.js's 24px guard (#134) finds room for them from 1056 to 1920px (user, 7 Dec 2026,
-   "Re-place the tags", when the guard hid most of them): the title's pair above the title and between
-   it and the form; the statements' pair either side of the arrows, under the slide's words. Both pairs
-   tilt 2 degrees and drift at 0.3, and the title's pair have a tighter shadow, so the room each needs is
-   small (the band over the title at 1300 by 800 is 134px). Where the band is too short for
-   Real people with real disabilities test your site. (under 1300px) the guard leaves it out. */
 .helper--send > :nth-child(1) { --x: calc(40% + 38px); --y: 14%; --r: -2deg; }
 .helper--send > :nth-child(2) { --x: 70%; --y: 84%; --r: 2deg; }
 .helper--send > .helper__item { box-shadow: 0 10px 20px -8px var(--h-shadow), 0 1px 2px color-mix(in srgb, var(--h-edge) 45%, transparent), 0 0 0 1px var(--h-ring), inset 0 1px 0 var(--h-hi), inset 0 -1px 0 color-mix(in srgb, var(--h-edge) 35%, transparent); }
@@ -2226,9 +2198,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 
 .helper--scan > :nth-child(1) { --x: 90%; --y: 94%; --r: 5deg; }
 
-/* What we offer's six float on the rows, right of the row titles (user, 7 Dec 2026, "make these float on
-   top of this section like it was"). The guard in app.js lets this layer cross the rows' hairlines and
-   keeps it 24px from words and other tags only; there is never 24px between two hairlines here. */
 .helper--offers > :nth-child(1) { --x: 46%; --y: 25.6%; --r: -4deg; }
 .helper--offers > :nth-child(2) { --x: 72%; --y: 25.6%; --r: 3deg; }
 .helper--offers > :nth-child(3) { --x: 60%; --y: 39.1%; --r: 4deg; }
@@ -2289,9 +2258,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .cols > .text > .terms dt, .acc__panel .terms dt { overflow-wrap: normal; word-break: normal; }
 .cols > .text > .terms { grid-template-columns: minmax(min-content, 35%) minmax(0, 1fr); }
 
-/* The chat as a start page (user, 7 Dec 2026, "design this more like this", on a a chat app start page):
-   a soft glow in the palette's colours behind, one rounded box with a shadow, and the questions
-   under it, one to a line, each after a small square of colour. */
 .chat { isolation: isolate; --chat-box: #f2f2f0; --chat-hint: #5f5e58; --chat-glow: 1; }
 :root[data-theme="dark"] .chat { --chat-box: #1c1c1e; --chat-hint: #a1a1a6; --chat-glow: 0.35; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat { --chat-box: #1c1c1e; --chat-hint: #a1a1a6; --chat-glow: 0.35; } }
@@ -2308,7 +2274,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   border: 1px solid rgb(255 255 255 / 0.7); border-radius: var(--r-card); background: var(--chat-box);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.05);
 }
-/* Its shadow is a blurred band of the palette's five colours (user, 7 Dec 2026, "use palette colors for chat gradient shadow"). */
 .chat .chat__box::before {
   content: ""; position: absolute; z-index: -1; inset: 14px 10px -10px; border-radius: inherit; pointer-events: none;
   background: linear-gradient(90deg, #a2e3ff, #ffa0ff 28%, #beffbd 52%, #ddf94e 76%, #ffff3c);
@@ -2318,15 +2283,11 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__box { border-color: #2c2c2e; } }
 .chat .chat__box textarea::placeholder { color: var(--chat-hint); }
 .chat .chat__box:has(textarea:focus-visible) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
-/* Every corner in the chat is the request form's 6px (user, 7 Dec 2026, "keep these corners for chat"). */
 .chat .chat__send { min-height: 44px; padding: 0 var(--s06); border-radius: var(--r-card); }
 .chat .chat__send:enabled { border-color: #a2e3ff; background: #a2e3ff; color: #000; }
 .chat .chat__send:enabled:hover { border-color: #000; background: #000; color: #fff; }
 .chat .chat__send:disabled { border-color: var(--chat-hint); }
 
-/* The questions are buttons again, set like the chat's own bubbles (user, 7 Dec 2026, "bring buttons back
-   but make them look like chat more"): one to a line, as wide as their words, the box's fill, 18px corners,
-   the chat's 16px type; on hover each takes one of the palette's colours. */
 .chat .chat__prompts:not([hidden]) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s03); margin: var(--s06) 0 0; padding: 0; }
 :root .chat .chat__prompts > .chat__prompt:nth-child(n) {
   flex-direction: row; align-items: center; justify-content: flex-start;
@@ -2339,7 +2300,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 :root[data-theme="dark"] .chat .chat__prompts > .chat__prompt:nth-child(n) { border-color: #2c2c2e; box-shadow: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chat .chat__prompts > .chat__prompt:nth-child(n) { border-color: #2c2c2e; box-shadow: none; } }
 .chat .chat__prompt::after { display: none; }
-/* The conversation and the box in small type (user, 7 Dec 2026, "use small font here", on an answer at 24px). */
 .chat .chat__thread .chat__turn .chat__text, .chat .chat__thinking { font-size: 16px; line-height: 1.45; letter-spacing: 0.01em; }
 .chat .chat__thread { gap: var(--s07); }
 .chat .chat__turn:nth-child(odd) .chat__text { padding: var(--s04) var(--s05); border-radius: var(--r-card); }
@@ -2353,16 +2313,10 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 @media (max-width: 671px) {
   .chat .chat__box { padding: 16px 10px 10px 20px; }
 }
-/* Rounder, as a chat app's box (user, 7 Dec 2026, "make chat a bit more round like a chat app"): the box 28px
-   (20px on a phone), Send a round-ended pill, the questions and your bubble 18px. Overrides the 6px above. */
 .chat .chat__box { border-radius: 28px; }
 .chat .chat__send { border-radius: 999px; }
 :root .chat .chat__prompts > .chat__prompt:nth-child(n), .chat .chat__turn:nth-child(odd) .chat__text { border-radius: 18px; }
 @media (max-width: 671px) { .chat .chat__box { border-radius: 20px; } }
-/* On light the chat takes the tags' the palette colours too (user, 7 Dec 2026, "make the chat box colors match
-   too"): the box's blurred band cyan, violet, peach, mint and lime; the glow behind the chapter cyan, lime
-   and violet; Send the cyan with black words; the questions' hover cyan, peach and lime. Dark keeps the
-   earlier five. */
 .chat {
   --cb1: #c6f4f9; --cb2: #a487f7; --cb3: #f0c2b3; --cb4: #d9f6e4; --cb5: #dcf8ad;
   --cg1: rgb(150 225 235 / 0.7); --cg2: rgb(200 240 150 / 0.6); --cg3: rgb(164 135 247 / 0.3);
@@ -2392,8 +2346,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .chat .chat__prompts > .chat__prompt:nth-child(2) { --sw: var(--sw2); }
 .chat .chat__prompts > .chat__prompt:nth-child(3) { --sw: var(--sw3); }
 @media (forced-colors: active) { .chat::before { display: none; } }
-/* Side by side, the chat starts level with the title, not with the caption over it (user, 7 Dec 2026,
-   "allign chat with title on the left"): pushed down by the caption's line and its 24px gap. */
 @media (min-width: 1056px) {
   .chat > .chat__thread:not([hidden]), .chat > .chat__thread[hidden] + .chat__composer { margin-top: var(--chat-title-drop); }
   .chat { --chat-title-drop: calc(16px * 1.2 + var(--s06)); }

@@ -1,21 +1,3 @@
-/* The studio demo's stylesheet, used only by `vite build --mode studio`
-   (backend/public/demo-studio.html). Written from a blank file over the
-   product's own markup, in the design of the studio site
-   (backend/public/barrierfreeweb-scan-full-bleed/); global.css and the
-   product bundle are untouched. Not organised by scripts/organise-css.mjs.
-
-   The system, as the studio site's: white paper, black ink, full bleed on a
-   32px margin; Jokker thin for statements and Regular for names and rows,
-   Serrif Light for words to read; a 16px caption over a grey hairline opens
-   every block; the top is a pale yellow band with the name over a line of
-   grey menu words; a titled section has its grey title at the left and its
-   content from five of twelve columns in; a row that opens ends in an arrow;
-   the opening questions are cream cards; a link is blue and underlined; a
-   button is a 1px outline with 6px corners; side notes are pale yellow; the
-   email block is the green band. */
-
-/* ---------- Behaviour ---------- */
-
 .a11y-widget-biz [hidden] { display: none !important; }
 
 .a11y-widget-biz .a11y-sr-only,
@@ -71,8 +53,6 @@
   .a11y-widget-biz .a11y-chats,
   .a11y-widget-biz .a11y-chat-dock { display: none; }
 }
-
-/* ---------- The page ---------- */
 
 .a11y-widget-biz {
   --paper: #fff;
@@ -162,14 +142,11 @@
 .a11y-widget-biz .a11y-icon { flex: none; vertical-align: -0.12em; }
 .a11y-widget-biz :is(p, ul, ol, dl, pre, table, figure) + :is(p, ul, ol, dl, pre, table, figure) { margin-top: 0.75lh; }
 
-/* The small size: a caption. */
 .a11y-widget-biz :is(.a11y-chat-who, .a11y-chat-when, .a11y-chat-at, .a11y-prompt-label, .a11y-prompt-wcag, .a11y-sev, .a11y-method-badge, .a11y-level-badge, .a11y-count-badge, .a11y-status-chip, .a11y-legal-mark, .a11y-next-status, .a11y-conf-status, .a11y-fact-tag, .a11y-finding-facts, .a11y-undecided-facts, .a11y-fd-cal, .a11y-conf-id, .a11y-w22-detail-ref, .a11y-w22-count, .a11y-legal-row-desc, .a11y-dn-bar-count, .a11y-sr-num, .a11y-sr-line-note, .a11y-shell-nav-meta, .a11y-chat-stepfold, .a11y-chat-suggest, .a11y-chat-tab, .a11y-rule-chip, .a11y-pro-snippet, .a11y-hist-head, .a11y-hist-fact-label, .a11y-hist-promise, .a11y-note-sub, .a11y-spec-gloss, .a11y-code-fix-warn, .a11y-barrier-note, .a11y-barrier-small, .a11y-barrier-doc-note, .a11y-alt-decorative, .a11y-occurrence-caption, .a11y-url-submit-note, .a11y-login-note, .a11y-sum-spec-cap, .a11y-findings-csv) {
   font-size: var(--cap);
   line-height: 1.2;
   letter-spacing: 0.025em;
 }
-
-/* ---------- Links and buttons ---------- */
 
 .a11y-widget-biz a {
   color: var(--blue);
@@ -197,8 +174,6 @@
 }
 .a11y-widget-biz :is(input, textarea, select):focus-visible { outline-offset: 0; }
 
-/* A button: a 1px outline, 6px corners, small words. Rows, menu words and
-   cards set their own look below, after this rule. */
 .a11y-widget-biz :is(.a11y-btn, .a11y-chat-actions > button, .a11y-acr-actions > button, .a11y-sim-controls > button, .a11y-sr-bar button, .a11y-sr-foot > button, .a11y-sum-actions > button, .a11y-ra-body button, .a11y-url-submit > button, .a11y-barrier-actions > button, .a11y-barrier-picks > button, .a11y-stmt-step button, .a11y-blockflag button, .a11y-undecided-ledger > button, .a11y-chat-box-row button, .a11y-code-card button, .a11y-code-card-bar button, .a11y-tech-field-head button, .a11y-alt-card-head button, .a11y-findings-csv, .a11y-sum-plain > button, .a11y-chat-alt button, .a11y-stmt-collapse, .a11y-input-shell > button, .a11y-login button, .a11y-settings-row button, .a11y-seg > span, .a11y-sr-filter, [role="tab"], .a11y-filter button, .a11y-mode button, .a11y-code-fix button, .a11y-learn-more, .a11y-learn-prompt) {
   display: inline-flex; align-items: center; gap: 0.4em;
   min-height: 40px;
@@ -244,8 +219,6 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
 }
 
-/* ---------- Fields ---------- */
-
 .a11y-widget-biz :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
   display: block; width: 100%;
   min-height: 56px;
@@ -271,7 +244,6 @@
 .a11y-widget-biz .a11y-login { margin-top: 24px; padding: 24px; border: 1px solid var(--ink); border-radius: 6px; }
 .a11y-widget-biz .a11y-login-close { float: inline-end; min-width: 40px; justify-content: center; padding: 0; }
 
-/* Anything to copy from: an outlined field that scrolls inside itself. */
 .a11y-widget-biz :is(pre, .a11y-tech-field-value, .a11y-stmt-text, .a11y-alt-suggestion-value, .a11y-code-card-code, .a11y-undecided-code, .a11y-barrier-doc) {
   display: block;
   max-height: 14lh;
@@ -291,8 +263,6 @@
 .a11y-widget-biz :is(.a11y-stmt-text, .a11y-barrier-doc) { white-space: normal; max-height: 22lh; }
 .a11y-widget-biz pre pre,
 .a11y-widget-biz .a11y-tech-field-value pre { max-height: none; padding: 0; border: 0; overflow: visible; }
-
-/* ---------- The top: the yellow band, the name over the menu ---------- */
 
 .a11y-widget-biz .a11y-chats {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35em;
@@ -347,8 +317,6 @@
   .a11y-widget-biz .a11y-chats { font-size: 20px; padding: 12px var(--m) 16px; }
 }
 
-/* ---------- The chat ---------- */
-
 .a11y-widget-biz .a11y-chat {
   display: flex; flex-direction: column;
   min-height: 70dvh;
@@ -360,8 +328,6 @@
 .a11y-widget-biz :is(.a11y-chat-who, .a11y-chat-when, .a11y-chat-at) { margin-bottom: 8px; }
 .a11y-widget-biz .a11y-chat-when { margin-bottom: 24px; padding-top: 8px; border-top: 1px solid var(--edge); }
 
-/* Your words: a cream bubble at the right. The assistant's: serif, on the
-   right seven columns from 1056px, the caption at the left. */
 .a11y-widget-biz .a11y-chat-you { display: flex; flex-direction: column; align-items: flex-end; }
 .a11y-widget-biz .a11y-chat-you > .a11y-chat-when { align-self: stretch; }
 .a11y-widget-biz .a11y-chat-you > .a11y-chat-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -403,7 +369,6 @@
 .a11y-widget-biz .a11y-code-card-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
 .a11y-widget-biz .a11y-code-card > button { margin-inline-start: auto; width: max-content; }
 
-/* The box you write in, pinned to the foot. */
 .a11y-widget-biz .a11y-chat-dock {
   position: sticky; bottom: 0; z-index: 4;
   padding: 16px 0 24px;
@@ -443,7 +408,6 @@
   .a11y-widget-biz .a11y-chat-suggest > button:hover { color: var(--ink); }
 }
 
-/* The opening questions: cream cards in serif, yellow under the pointer. */
 .a11y-widget-biz .a11y-prompts { padding-top: 48px; margin-bottom: 48px; }
 .a11y-widget-biz .a11y-prompt-grid,
 .a11y-widget-biz .a11y-prompts > ul {
@@ -500,8 +464,6 @@
   .a11y-widget-biz .a11y-prompt-wcag { inset-inline-end: 16px; bottom: 16px; }
 }
 
-/* ---------- The report ---------- */
-
 .a11y-widget-biz .a11y-widget-inner:not(:has(.a11y-chat-layout)) { padding: 0 var(--m) 96px; }
 .a11y-widget-biz .a11y-shell-nav {
   margin: 0 calc(-1 * var(--m)) 48px;
@@ -522,9 +484,6 @@
   .a11y-widget-biz .a11y-shell-nav { font-size: 20px; }
 }
 
-/* A block opens on a grey hairline. Its title is grey, at the name's size;
-   from 1056px the title stands at the left and the content from five of
-   twelve columns in. */
 .a11y-widget-biz :is(.a11y-section, .a11y-score, .a11y-settings, .a11y-pro-panel, .a11y-barrier) {
   margin-top: 96px;
   padding-top: 12px;
@@ -569,7 +528,6 @@
   .a11y-widget-biz .a11y-settings > :not(:first-child) { grid-column: 2; min-width: 0; }
 }
 
-/* Captions: 16px, over what they name. */
 .a11y-widget-biz :is(.a11y-tester-name, .a11y-ra-head, .a11y-note-title, .a11y-blockflag-title, .a11y-sum-label, .a11y-sum-plain-title, .a11y-legal-eyebrow, .a11y-legal-standard, .a11y-stmt-step-head, .a11y-hist-year, .a11y-pro-eyebrow, .a11y-pro-findings-heading, .a11y-pro-sev-heading, .a11y-pro-decided-heading, .a11y-barrier-doc-title, .a11y-code-fix-label, .a11y-code-fix-key) {
   display: block;
   font-size: var(--cap);
@@ -578,12 +536,9 @@
   margin-bottom: 12px;
 }
 
-/* The principle groups: the group's name in regular over its rows. */
 .a11y-widget-biz .a11y-principle-group + .a11y-principle-group { margin-top: 64px; }
 .a11y-widget-biz .a11y-principle-title { display: block; margin-bottom: 12px; font-size: var(--big); line-height: 1.05; letter-spacing: -0.01em; font-variation-settings: var(--regular); }
 
-/* The score: a statement. A caption, the number thin and large, the
-   sentence under it in the blue; the issues as rows beside it. */
 .a11y-widget-biz .a11y-sum-grid { display: grid; grid-template-columns: minmax(0, var(--left)) minmax(0, var(--right)); gap: 32px var(--gutter); align-items: start; }
 .a11y-widget-biz .a11y-sum-grid > * { grid-column: 2; min-width: 0; }
 .a11y-widget-biz .a11y-sum-grid > .a11y-sum-run { grid-column: 1; grid-row: 1 / span 4; }
@@ -624,7 +579,6 @@
   .a11y-widget-biz .a11y-sum-grid > * + * { margin-top: 32px; }
 }
 
-/* Side notes: pale yellow, as the studio site's. */
 .a11y-widget-biz :is(.a11y-note, .a11y-sum-plain, .a11y-blockflag) {
   padding: 24px;
   border-radius: 6px;
@@ -641,11 +595,8 @@
 .a11y-widget-biz .a11y-blockflag-title { color: var(--red); margin: 0; }
 .a11y-widget-biz[data-theme="dark"] .a11y-blockflag-title { color: var(--red); }
 
-/* Severity and status are small words; the worst is red-orange. */
 .a11y-widget-biz :is(.a11y-sev, .a11y-method-badge, .a11y-level-badge, .a11y-count-badge, .a11y-status-chip, .a11y-legal-mark, .a11y-next-status, .a11y-conf-status, .a11y-fact-tag, .a11y-finding-sev-word, .a11y-rule-chip) { white-space: nowrap; }
 .a11y-widget-biz :is(.a11y-sev-critical, .a11y-legal-mark-critical, .a11y-status-chip-critical, .a11y-next-status[data-status="fails"], .a11y-conf-failed .a11y-conf-status, .a11y-error, .a11y-barrier-error, .a11y-code-fix-warn, .a11y-sr-line-note) { color: var(--red); }
-
-/* ---------- Rows that open ---------- */
 
 .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-undecided-q, .a11y-dn-bar, .a11y-accordion-head) {
   display: flex; align-items: baseline; gap: 4px var(--gutter);
@@ -657,7 +608,6 @@
 .a11y-widget-biz :is(.a11y-legal-carets, .a11y-w22-list, .a11y-undecided-table, .a11y-dn-carets) { border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz :is(.a11y-legal-carets, .a11y-w22-list, .a11y-undecided-table, .a11y-dn-carets) > :first-child { border-top-color: var(--edge); }
 
-/* The arrow at the row's far end: down while shut, up while open. */
 .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-dn-bar, .a11y-stmt-toggle, .a11y-w22-head, .a11y-tech-details > summary)::after {
   content: "";
   flex: none;
@@ -682,8 +632,6 @@
   .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-dn-bar):hover::after { background: var(--blue); }
 }
 
-/* What an opened row holds: an info block, two columns under hairlines,
-   each part a name in ink over its words in grey. */
 .a11y-widget-biz :is(.a11y-legal-group, .a11y-w22-detail, .a11y-undecided-answer, .a11y-dn-detail) { padding: 8px 0 48px; }
 .a11y-widget-biz .a11y-w22-count { display: block; padding-bottom: 12px; color: var(--grey); }
 .a11y-widget-biz .a11y-w22-toggle > .a11y-w22-q,
@@ -739,7 +687,6 @@
 .a11y-widget-biz .a11y-legal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px var(--gutter); margin-bottom: 48px; }
 .a11y-widget-biz .a11y-legal-cards > * { padding-top: 12px; border-top: 1px solid var(--edge); }
 
-/* The findings: a table set as rows, the severity and the arrow at the end. */
 .a11y-widget-biz .a11y-datatable-schedule,
 .a11y-widget-biz .a11y-datatable-schedule > tbody,
 .a11y-widget-biz .a11y-datatable-schedule > tbody > tr > td { display: block; padding: 0; }
@@ -788,13 +735,10 @@
 .a11y-widget-biz .a11y-occurrence-caption { display: block; margin-top: 4px; }
 .a11y-widget-biz .a11y-finding-steps > * + * { margin-top: 8px; }
 
-/* Generic tables: the conformance draft, the professional findings. */
 .a11y-widget-biz table:not(.a11y-datatable-schedule) { width: 100%; border-collapse: collapse; font-size: var(--cap); letter-spacing: 0.025em; }
 .a11y-widget-biz table:not(.a11y-datatable-schedule) :is(th, td) { padding: 10px 16px 10px 0; border-top: 1px solid var(--rule); text-align: start; vertical-align: top; }
 .a11y-widget-biz table:not(.a11y-datatable-schedule) th { font-variation-settings: var(--regular); }
 .a11y-widget-biz .a11y-findings-table { overflow-x: auto; }
-
-/* ---------- The other sections ---------- */
 
 .a11y-widget-biz .a11y-hist-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px var(--gutter); }
 .a11y-widget-biz .a11y-hist-cols > * { padding-top: 12px; border-top: 1px solid var(--edge); }
@@ -804,7 +748,6 @@
 .a11y-widget-biz :is(.a11y-hist-head, .a11y-hist-fact-label) { display: block; color: var(--grey); }
 .a11y-widget-biz .a11y-hist-card + .a11y-hist-card { margin-top: 24px; }
 
-/* Email me this report: the green band, edge to edge. */
 .a11y-widget-biz .a11y-report-actions {
   margin: 96px calc(-1 * var(--m)) 0;
   padding: 48px var(--m) 64px;
@@ -836,7 +779,6 @@
   .a11y-widget-biz .a11y-ra-panel { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* The scan form: on the yellow band, outlined fields. */
 .a11y-widget-biz .a11y-url-form {
   margin: 0 calc(-1 * var(--m));
   padding: 48px var(--m) 84px;
@@ -914,8 +856,6 @@
   .a11y-widget-biz :is(.a11y-prompt, .a11y-note, .a11y-sum-plain, .a11y-blockflag) { border: 1px solid CanvasText; }
 }
 
-/* The opening: the yellow band runs on under the menu, the title thin and
-   large on it, as the studio site's opening. */
 .a11y-widget-biz .a11y-newscan-head {
   margin: 0 calc(-1 * var(--m));
   padding: 48px var(--m) 84px;
@@ -930,7 +870,6 @@
   font-variation-settings: var(--thin);
 }
 
-/* A findings row: the title, then its facts under it in grey. */
 .a11y-widget-biz .a11y-finding-issue { display: flex; flex-direction: column; }
 .a11y-widget-biz .a11y-finding-issue > .a11y-finding-title { order: -1; }
 .a11y-widget-biz .a11y-shell-nav { margin-bottom: 0; }
@@ -938,8 +877,6 @@
 .a11y-widget-biz .a11y-chat-alt { margin: 0 calc(-1 * var(--m)); padding: 0 var(--m) 48px; background: var(--y); }
 .a11y-widget-biz .a11y-url-form { padding-bottom: 32px; }
 
-/* A designer-and-developer or hand-check row: the words, the fix kind and
-   the arrow on one line, its facts under them in grey. */
 .a11y-widget-biz .a11y-undecided-q { flex-wrap: wrap; }
 .a11y-widget-biz .a11y-undecided-q > svg { order: 3; }
 .a11y-widget-biz .a11y-undecided-what { order: 1; flex: 1 1 0; }

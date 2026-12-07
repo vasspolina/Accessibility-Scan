@@ -1,9 +1,3 @@
-/* BarrierFreeWeb: the studio site, set in the Accessible Scan widget's design.
-   Ink on paper (#000 and #fff, swapped in dark), PP Telegraf, literal px sizes,
-   pill buttons, 1px ink rules over 15px labels, and a marker highlight with
-   black text on the few phrases that matter. Every highlight fill measures
-   7:1 or better against #000; see ../CLAUDE.md for the measured rules. */
-
 @font-face {
   font-family: "PP Telegraf";
   src: url("fonts/PPTelegraf-Light.otf") format("opentype");
@@ -67,7 +61,6 @@ a:hover { text-decoration-thickness: 3px; }
 }
 .skip:focus { top: 10px; z-index: 10; }
 
-/* ── Top bar: the brand and the one navigation ─────────────────────────── */
 .top { border-bottom: 1px solid var(--ink); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 30px; padding-block: 12px; }
 .brand { font-size: 18px; letter-spacing: 0.01em; font-weight: 500; text-decoration: none; padding-block: 8px; }
@@ -76,7 +69,6 @@ a:hover { text-decoration-thickness: 3px; }
 .nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .nav a[aria-current="page"] { padding-block: 0; }
 
-/* ── The marker highlight: black text in both themes ───────────────────── */
 .hl, .nav a[aria-current="page"] {
   background: var(--hl-orange); color: #000;
   padding: 0 0.12em; margin-inline: 0.14em;
@@ -86,7 +78,6 @@ a:hover { text-decoration-thickness: 3px; }
 .hl-blue { background: var(--hl-blue); }
 .hl-green { background: var(--hl-green); }
 
-/* ── Buttons: pills, 1px ink edge, marker yellow on hover ──────────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 18px; letter-spacing: 0.01em; font-weight: 500; line-height: 1.2;
@@ -100,21 +91,12 @@ a:hover { text-decoration-thickness: 3px; }
 .nav .btn:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .btn, .blocks a { transition: none; } }
 
-/* ── Display type: Light, 40px and up only ─────────────────────────────── */
 .hero { padding-block: 96px 72px; }
 .display { margin: 0; font-size: 56px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.02; max-width: 19em; }
 .hero .lede { margin: 36px 0 0; max-width: 30em; }
 .hero .btn { margin-top: 36px; }
 .closing { padding-block: 72px 120px; }
 
-/* The opening screen (measured at
-   1440 and 390px): one screen tall, the display type centred on both axes at
-   line-height 1 and -0.03em, and a centred 15px line at +0.02em sitting 32px
-   off the bottom. This is a sentence, not a few words at 160px, so
-   the size steps down with the width and height until it fits one screen.
-   --top is the measured height of the top bar, which grows where the
-   navigation wraps: 64px, then 51px from 640px down, 95px under 600px and
-   129px under 440px. */
 .open {
   --top: 64px;
   min-height: calc(100vh - var(--top)); min-height: calc(100svh - var(--top));
@@ -128,7 +110,6 @@ a:hover { text-decoration-thickness: 3px; }
 @media (min-width: 1200px) and (min-height: 700px) { .open .display { font-size: 112px; } }
 @media (min-width: 1700px) and (min-height: 900px) { .open .display { font-size: 144px; } }
 
-/* ── Sections: a number hung in the margin, everything else on one edge ── */
 main { counter-reset: poster; }
 .sec { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); padding-block: 0 72px; }
 .sec::before {
@@ -143,15 +124,12 @@ p, ul, ol, dl { margin: 0 0 1.2em; }
 .sec > div > :last-child { margin-bottom: 0; }
 strong, b { font-weight: 500; }
 
-/* A run of capitals in prose: 25px at +0.06em, no hole in O, C or G. */
 .caps { font-size: 25px; letter-spacing: 0.06em; }
 
-/* A bullet is an en dash hung outside the block. */
 .dash { list-style: none; padding: 0; }
 .dash li { position: relative; padding-inline-start: 1.2em; }
 .dash li::before { content: "\2013" / ""; position: absolute; inset-inline-start: 0; }
 
-/* ── Groups of parallel items: a 15px label over a 1px ink rule, 18px lines */
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2em 15px; margin: 1.2em 0; padding: 0; }
 .cols > div { min-width: 0; }
 .cols dt, .label {
@@ -163,7 +141,6 @@ strong, b { font-weight: 500; }
 .lines li { break-inside: avoid; padding-block: 0.3em; }
 .group { margin-block: 1.2em; }
 
-/* ── Round tappable blocks: 20px corners, fixed ground, black text ─────── */
 .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 1.2em 0; padding: 0; list-style: none; }
 .blocks a {
   display: flex; align-items: center; justify-content: center; text-align: center;
@@ -174,10 +151,6 @@ strong, b { font-weight: 500; }
 .blocks a:hover { background: var(--hl-cap-a); }
 .blocks a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 
-/* ── Reviews: round blocks scattered across a 12-column grid, each quote
-   centred in its own block, one under another on a phone. The ground is
-   fixed (#f0efe8 with #000 measures 18.4:1), so the text is black in both
-   themes. The scatter repeats every six blocks. ───────────────────────── */
 .reviews-head { text-align: center; padding-block: 72px 96px; }
 .reviews-head .display { max-width: none; }
 .reviews-head .open-note { margin: 24px auto 0; }
@@ -194,21 +167,17 @@ strong, b { font-weight: 500; }
 .reviews figcaption { font-size: 15px; letter-spacing: 0.01em; line-height: 1.3; }
 .reviews-foot { display: flex; justify-content: center; }
 
-/* ── The scan widget: its title in the hung column, the widget full width.
-   It mounts in a shadow root and brings its own styles and 1em padding. ── */
 .scan { padding-bottom: 72px; }
 .scan .sec { padding-bottom: 0; }
 .scan #a11y-widget-business-root { min-height: 320px; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.2em; }
 
-/* ── Foot ──────────────────────────────────────────────────────────────── */
 .foot { border-top: 4px solid var(--ink); padding-block: 24px 72px; }
 .foot .cols { margin: 0; }
 .foot a { display: inline-block; padding-block: 0.3em; }
 .foot ul { list-style: none; padding: 0; margin: 0; }
 
-/* ── Phone typesetting: 10px gutter, 22px prose ───────────────────────── */
 @media (max-width: 640px) {
   :root { --gutter: 10px; }
   body { font-size: 22px; letter-spacing: 0.005em; }

@@ -1,38 +1,4 @@
-/* The spark demo's stylesheet, used only by `vite build --mode spark`
-   (backend/public/demo-spark.html). The user's instruction, 7 Dec 2026:
-   copy the demo, keep its content and its typography but not its layout, and
-   make it look and work like an AI assistant's chat app.
-
-   So global.css comes in whole, first: the faces (Jokker, Serrif on the
-   buttons), the sizes, the report's blocks and every behaviour rule. Every
-   product rule is wrapped in :where(), so each rule below wins on a single
-   class without !important; the one exception is the score's two type
-   sizes, which the product sets in inline styles. The product bundle and
-   global.css are untouched.
-
-   The shell, laid out again over the product's own markup:
-   - a rail down the left: a round menu button, New chat and Report a barrier
-     as round icon buttons; the menu button opens it into a drawer with the
-     words beside the icons and the recent conversations as rounded rows
-     (an overlay drawer under a top bar on a phone);
-   - the language as a pill at the top of the page.
-
-   The look, from the references the user gave the same day: one column at
-   every width (columns only for a data table); the opening a hairline, New
-   scan, then the questions as separate flat grey chips, then the box, the
-   order Tab takes; no words the product does not have. The box is the
-   chips' light grey with no frame, over a blurred rainbow; in a conversation it is pinned to
-   the foot of the window with the report's sections in one full-width row
-   under it. Findings are pale aqua drawers with the severity badge beside
-   the arrow; fields are soft yellow boxes with the label inside; one sans,
-   regular, large and tight. The colours are a later palette the user
-   pointed to (white, greys, black, flat sky, cyan, mint, yellow, lime and
-   red); the token names keep the first pass's roles. The box's buttons are
-   plain and upright; the assistant's mark is a flat yellow circle. */
-
 @import "./global.css";
-
-/* ---------- Tokens ---------- */
 
 .a11y-widget-biz {
   --sp-ink: #000;
@@ -54,10 +20,6 @@
   --sp-lime: #ddf94e;
   --sp-lime-ink: #1e361f;
   --sp-forest: #1e361f;
-  /* The glow behind the opening and under the box in one pale mint,
-     #e0f8e9, the colour the user pointed to (7 Dec 2026, "use this color
-     on the chat background effect"; before it sky and mint, no yellow or
-     pink). */
   --sp-glow-a: rgb(224 248 233);
   --sp-glow-b: rgb(224 248 233);
   --sp-glow-c: rgb(224 248 233 / 0.8);
@@ -65,11 +27,6 @@
   --sp-rainbow-opacity: 1;
   --sp-soft: 0 6px 18px rgb(0 0 0 / 0.06);
   --sp-shadow: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.08);
-  /* Everything 20% larger (user, 7 Dec 2026, "now lets make everything 20%
-     larger"): the product draws the widget at zoom 0.95 above 671px and 1
-     below; here 1.14 (0.95 x 1.2) and 1.2, so every size, gap and corner
-     grows alike. A viewport unit shrinks with the zoom: this is a full
-     window inside it. */
   zoom: 1.14;
   --sp-vh: calc(100dvh / 1.14);
   --sp-rail: 72px;
@@ -77,8 +34,6 @@
   --sp-top: 64px;
   --sp-column: 760px;
   --sp-hero: 1200px;
-  /* The statement's size, and where its line ends below the head's top
-     edge (8px padding, then the line). */
   --sp-head-size: clamp(40px, 6vw, 96px);
   --sp-head-end: calc(8px + 1.1 * var(--sp-head-size));
   --sp-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -86,54 +41,24 @@
   --sp-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 10h24v2H4zm0 10h24v2H4z'/%3E%3C/svg%3E");
   --sp-icon-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 30H4V2h24l-5.8 9L28 20H6Zm0-12h18.33l-4.5-7 4.5-7H6Z'/%3E%3C/svg%3E");
 
-  /* The palette the user pointed to (7 Dec 2026, "use colors from this
-     web"): white paper, the greys #e3e3e3 and #c9cac9, the warm grey
-     #76756f for quiet words, black ink, lines and pills, and its flat
-     accents with black words: sky #a2e3ff, cyan #b8fbff, mint #beffbd,
-     yellow #ffff3c, lime #ddf94e and red #fc3930. The names below are
-     the roles of the first pass (lavender panel, aqua drawers, teal words,
-     blue line); the values are the new palette's. */
   --sp-cyan: #b8fbff;
-  /* The WCAG and fact tags, 30% lighter than the palette's mint #beffbd (user,
-     7 Dec 2026, "make wcag tag lighter too"). */
   --sp-mint: #d2ffd1;
-  /* The technical version's and the AI fix's cards, light green (user, 7
-     Dec 2026, "make forms light green"); very light since the same day
-     ("make this background very light too", #beffbd mixed 70% with white);
-     a deep green in the dark. */
   --sp-card-green: #ecffeb;
   --sp-yellow: #ffff3c;
   --sp-red: #fc3930;
   --sp-lav: #e3e3e3;
   --sp-ring: #000;
   --sp-row: #fff;
-  /* The questions' chips and the box: one flat light grey. */
   --sp-chip: #f0f0ee;
   --sp-sky: #a2e3ff;
   --sp-sky-ink: #000;
   --sp-aqua: #e3e3e3;
-  /* A drawer's head on hover and open: the pale mint #e0f8e9 the user
-     pointed to (7 Dec 2026, "use this color on the chat background
-     effect"), in place of the cyan. */
   --sp-aqua-2: #f0fcf5;
   --sp-panel: #e3e3e3;
   --sp-teal: #000;
   --sp-line: #000;
-  /* The open drawer's outline, green with its mint head (user, 7 Dec 2026,
-     "this outline need to go green too"; before it blue, then yellow): a
-     mint a little deeper than the head's, 2px, so it shows on white. Both
-     30% lighter since the same day ("30% lighter"): mixed 30% with white,
-     the head #e0f8e9 to #e9faf0 and the line #a6e8b8 to #c1efcd.
-     30% lighter again ("make green and outline 30% lighter"): the head
-     #f0fcf5, the line #d4f4dc, 1px. */
   --sp-drawer-line: #d4f4dc;
-  /* The score's blue (user, 7 Dec 2026, "this blue", on an ultramarine
-     specimen): #0a2aff, 7.5:1 on white; on black a lighter #7088ff, 6.5:1. */
   --sp-score-blue: #0a2aff;
-  /* The report's section chips under the box: a sand 40% lighter than the
-     #dad3c6 the user pointed to (7 Dec 2026, "turn this grey into this but
-     40% lighter"), that sand itself on hover; a deep warm grey in the
-     dark. */
   --sp-sand: #e9e5dd;
   --sp-sand-2: #dad3c6;
   --sp-box: #fff;
@@ -147,8 +72,6 @@
   --sp-field-edge: #000;
   --sp-field-label: #76756f;
 
-  /* The product's own tokens, set to the same palette so the report's
-     blocks sit on the same paper. */
   --ink: var(--sp-ink);
   --paper: #fff;
   --focus: var(--sp-primary);
@@ -264,8 +187,6 @@
   --paper: #000;
 }
 
-/* ---------- The frame: edge to edge, nothing round it ---------- */
-
 .a11y-widget-biz:has(.a11y-chat-layout) {
   padding: 0;
   margin: 0;
@@ -294,7 +215,6 @@
   grid-template-columns: var(--sp-drawer) minmax(0, 1fr);
 }
 
-/* One look for every round control the shell draws. */
 .a11y-widget-biz :is(
   .a11y-chats-toggle,
   .a11y-chats-new,
@@ -356,8 +276,6 @@
   content: none;
 }
 
-/* ---------- The rail ---------- */
-
 .a11y-widget-biz .a11y-chats {
   position: sticky;
   top: 0;
@@ -376,9 +294,6 @@
   overflow: hidden;
 }
 
-/* The menu button: the icon only; the word "Conversations" stays its name,
-   pushed past the button's edge. The icon is two lines (user, 7 Dec 2026,
-   "the menu just need two lines"), drawn in place of the product's. */
 .a11y-widget-biz .a11y-chats > .a11y-chats-toggle {
   position: relative;
   display: block;
@@ -407,10 +322,6 @@
   mask: var(--sp-icon-menu) center / contain no-repeat;
 }
 
-/* New chat and Report a barrier: the icon alone in the rail, no circle
-   behind it (user, 7 Dec 2026, "just icons"), the icon and the words in
-   the drawer; the grey shows on hover only. The words are clipped by the rail's width, so they
-   come into view as the drawer opens. */
 .a11y-widget-biz .a11y-chats-body {
   flex: 1 1 auto;
   display: flex;
@@ -458,8 +369,6 @@
   -webkit-mask-image: var(--sp-icon-flag);
   mask-image: var(--sp-icon-flag);
 }
-/* Border-box cannot shrink below its padding, so the rail's buttons drop
-   the end padding to be 48px round. */
 .a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-new {
   width: 48px;
   padding: 0 0 0 48px;
@@ -469,7 +378,6 @@
   cursor: default;
 }
 
-/* The recent conversations, in the drawer only. */
 .a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-list {
   display: none;
 }
@@ -530,12 +438,9 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* aria-current already says which is open; the row's fill shows it. */
 .a11y-widget-biz .a11y-chats-open {
   display: none;
 }
-/* Delete shows on the row under the pointer, the open row, and whenever
-   the keyboard is in the row. */
 .a11y-widget-biz .a11y-chats .a11y-chats-delete {
   flex: none;
   display: grid;
@@ -554,13 +459,9 @@
   background: var(--sp-surface);
 }
 
-/* The report's sections as a drawer exist for a phone only, as in the
-   product; at the desk they sit under the box. */
 .a11y-widget-biz .a11y-chats-sections {
   display: none;
 }
-
-/* ---------- The language, a pill at the top of the page ---------- */
 
 .a11y-widget-biz .a11y-chats > .a11y-chats-foot {
   position: fixed;
@@ -626,8 +527,6 @@
   color: var(--sp-current-ink);
 }
 
-/* ---------- The conversation column ---------- */
-
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat {
   position: relative;
   box-sizing: border-box;
@@ -639,8 +538,6 @@
   padding: 0 24px;
   background: var(--paper);
 }
-/* The top bar: a band of paper the thread scrolls under, behind the
-   language pill. */
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
   content: "";
   position: sticky;
@@ -659,12 +556,6 @@
   margin-inline: auto;
 }
 
-/* ---------- An empty conversation: the scanner's opening ---------- */
-
-/* Set as the site's scanner section: a hairline, the caption "Accessibility
-   scanner", New scan as a thin green statement, a pale glow behind; the
-   opening questions as soft pills; three tilted notes beside the statement
-   (decorative: their words are CSS content with empty alternative text). */
 .a11y-widget-biz .a11y-chat .a11y-newscan-head {
   position: relative;
   display: block;
@@ -692,14 +583,11 @@
   letter-spacing: -0.01em;
   color: var(--sp-ink);
 }
-/* No words the product does not have (user, 7 Dec 2026, "do not add
-   sloppy repeated text"): no caption over New scan, no notes under it. */
 .a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::before,
 .a11y-widget-biz .a11y-newscan-head .a11y-newscan-title::after {
   content: none;
 }
 
-/* The glow: three soft lights behind the opening. */
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat:has(> .a11y-prompts) {
   background:
     radial-gradient(30% 34% at 56% 62%, var(--sp-glow-a), transparent 70%),
@@ -708,12 +596,6 @@
     var(--paper);
 }
 
-/* The opening questions as separate flat grey chips, each as wide as its
-   words, stacked at the left, no ring and no panel round them (user, 7
-   Dec 2026, "make these like this"). The panel sits above the box, as the
-   markup does, so the order on screen is the order Tab takes. The group
-   label is not drawn and not read: each button's name is the words on
-   it. */
 .a11y-widget-biz .a11y-chat > .a11y-prompts {
   box-sizing: border-box;
   margin-top: 40px;
@@ -807,9 +689,6 @@
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt > .a11y-prompt-wcag {
   display: none;
 }
-/* Other questions as a button with an outline (user, 7 Dec 2026, "into
-   button with outline i mean"): no fill, one ink line, the questions'
-   corners and size; the chips' grey on hover. */
 .a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-more {
   display: flex;
   justify-content: flex-start;
@@ -832,17 +711,11 @@
   color: var(--sp-ink);
 }
 
-/* One column at every width (user, 7 Dec 2026, "dont use any two
-   columns"): the statement, its badges under it, the questions, then the
-   box, the order of the markup and of Tab. */
-
 .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::before,
 .a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-newscan-head::after {
   content: none;
   display: none;
 }
-
-/* ---------- The thread ---------- */
 
 .a11y-widget-biz .a11y-chat > .a11y-chat-thread {
   display: flex;
@@ -864,8 +737,6 @@
   margin-top: -16px;
 }
 
-/* No name over a message: the bubble and the spark say who. The name stays
-   for screen readers. */
 .a11y-widget-biz .a11y-chat-thread .a11y-chat-who {
   position: absolute;
   width: 1px;
@@ -877,7 +748,6 @@
   white-space: nowrap;
 }
 
-/* Your words, in a bubble on the right. */
 .a11y-widget-biz .a11y-chat-thread > .a11y-chat-you {
   display: flex;
   flex-direction: column;
@@ -924,10 +794,6 @@
   font-size: var(--fs-16);
 }
 
-/* The assistant's words, beside a flat yellow circle the colour of the
-   current chat's pill (user, 7 Dec 2026, "make this circle into just yellow
-   circle like that button"; before that a glowing sphere): no gradient, no
-   glow; it only swells a little while it works. */
 .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you) {
   padding-left: 48px;
 }
@@ -969,10 +835,6 @@
   color: var(--sp-ink);
 }
 
-/* The scan's steps, folded once it is done, behind a plain "Details" (user,
-   7 Dec 2026, "fix", on the chip grey with a heavy edge and a green arrow):
-   ink words and arrow in every state, no fill, an underline on hover, one
-   ink line round it on keyboard focus; the steps open flush with it. */
 .a11y-widget-biz .a11y-chat-stepfold {
   margin: 8px 0 0;
 }
@@ -1017,8 +879,6 @@
 .a11y-widget-biz .a11y-chat-stepfold[open] > :not(summary) {
   margin-inline-start: 0;
 }
-/* Its arrow (the product draws it as the summary's ::before, grey, set at
-   the line's top): ink, the words' height, centred on them ("fix"). */
 .a11y-widget-biz .a11y-chat-stepfold > summary::before {
   align-self: center;
   width: 0.9em;
@@ -1044,8 +904,6 @@
   color: var(--sp-ink);
 }
 
-/* Under a finished reply: Copy and Try again, as quiet round-ended
-   buttons in a row. */
 .a11y-widget-biz .a11y-chat-actions,
 .a11y-widget-biz .a11y-chat-confirm {
   display: flex;
@@ -1074,12 +932,9 @@
   color: var(--sp-ink-2);
 }
 
-/* The report's own buttons, inside the thread, round-ended as the rest. */
 .a11y-widget-biz .a11y-chat-thread .a11y-btn {
   border-radius: 999px;
 }
-
-/* ---------- The box, pinned to the foot of the window ---------- */
 
 .a11y-widget-biz .a11y-chat > .a11y-chat-dock {
   position: sticky;
@@ -1111,7 +966,6 @@
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.05);
   transition: box-shadow 0.15s ease;
 }
-/* The rainbow under the box, blurred to a glow. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box::before {
   content: "";
   position: absolute;
@@ -1130,8 +984,6 @@
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box:focus-within {
   box-shadow: 0 0 0 2px var(--sp-primary);
 }
-/* The label stays on screen, as in the product, as the box's quiet first
-   line. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-label {
   position: static;
   margin: 0;
@@ -1222,8 +1074,6 @@
   font: inherit;
 }
 
-/* Send: a pill with its word, as the site's: a dashed outline while there
-   is nothing to send, solid ink once there is. */
 .a11y-widget-biz .a11y-chat-box .a11y-btn-primary {
   position: relative;
   flex: none;
@@ -1300,12 +1150,6 @@
   color: var(--paper);
 }
 
-/* The report's sections, as helpers under the box: one line, edge to edge
-   of the conversation (user, 7 Dec 2026, "these helpers can be full bleed
-   in one line"), scrolling sideways. The row keeps room above and below for
-   the chips' shadows, so nothing is cut to a band (user, the same day, "do
-   not cut the background like this"). The conversation is a size container
-   for this; nothing in it is pinned to the window. */
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat {
   --sp-gutter: 24px;
   container-type: inline-size;
@@ -1343,15 +1187,6 @@
   font-size: var(--fs-16);
 }
 
-/* ---------- The findings as drawers ---------- */
-
-/* Each finding a pale aqua drawer with dark teal words, the severity a
-   tilted sky-blue pill under the title; open, the drawer's head deepens and
-   its body is white inside a blue line (user, 7 Dec 2026, "redesign these
-   drawers including typography"). The title at the left, the severity badge
-   at the right beside the arrow; the details in one column (user, the same
-   day, "no columns unless its this type": a table of rows such as the
-   summary of issues keeps its columns). */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule,
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody {
   display: block;
@@ -1392,17 +1227,11 @@
   text-align: left;
   font-size: inherit;
 }
-/* The severity at the right, beside the arrow (user, 7 Dec 2026, "fix
-   first badges can go next to arrows"), sitting across the drawer's top
-   edge as a sticker does ("badges can sit at the edge of drawer"). It takes
-   no clicks, so the whole drawer still opens it; the title has the width. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] {
   position: static;
   grid-column: 1;
   grid-row: 1;
 }
-/* The cell stays put (it also draws the arrow); the badges inside it are
-   placed on the row's top edge. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word {
   position: absolute;
   top: 0;
@@ -1426,8 +1255,6 @@
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td:last-child {
   position: static;
 }
-/* The arrow alone, navy, open or shut (the circle round it went, user, 7
-   Dec 2026, "circle not needed"). */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td:last-child::after {
   top: 18px;
   right: 22px;
@@ -1444,11 +1271,6 @@
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):hover {
   background: var(--sp-aqua-2);
 }
-/* Hover only colours the drawer (user, 7 Dec 2026, "it doesnt need to
-   expand on hover", "also it cuts the badge"): the product's hover draws the
-   ground out past both sides with a box-shadow and clips the row to its own
-   height, which cut the badge on the top edge. Neither here; keyboard focus
-   is one line round the drawer instead of the same bleed. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row):not(:has(.a11y-dt-toggle[aria-expanded="true"])):is(:hover, :has(.a11y-dt-toggle:focus-visible)) {
   clip-path: none;
   box-shadow: none;
@@ -1482,16 +1304,12 @@
   border: 0;
   background: none;
 }
-/* The details one under another. */
 .a11y-widget-biz .a11y-chat .a11y-fd {
   display: block;
 }
 .a11y-widget-biz .a11y-chat .a11y-fd::before {
   display: none;
 }
-/* A plain block, the parts spaced by margins: as a flex column it measured
-   a part with wrapping code taller than its content, leaving a gap under
-   the AI fix. */
 .a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col {
   display: block;
 }
@@ -1543,14 +1361,6 @@
   box-shadow: var(--sp-pill-shadow);
   transform: rotate(var(--sp-tilt, -4deg)) translate(var(--sp-nudge-x, 0px), var(--sp-nudge-y, 0px));
 }
-/* The badges are not set the same on every drawer (user, 7 Dec 2026, "does
-   not need to be arranged the same on each drawer"): each tilts its own way
-   and sits a little higher, lower or further from the arrow, as stickers
-   do, and each of three groups of findings starts the pattern at another
-   place. Only the drawing moves; the arrows stay put. The row sets the
-   tilt and the nudge; the pills before the sticker ("Keyboard test", the
-   kind of fix) move sideways with it, so a nudge never lays the sticker
-   over them. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
   transform: translateX(var(--sp-nudge-x, 0px));
 }
@@ -1595,7 +1405,6 @@
     transition: none;
   }
 }
-/* Fix first stands out: the near-black badge. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-critical > .a11y-finding-sev-label {
   background: var(--sp-badge);
   color: var(--sp-on-badge);
@@ -1606,7 +1415,6 @@
   word-break: normal;
   hyphens: none;
 }
-/* On a phone the badge keeps to the top edge, nearer the arrow. */
 @media (max-width: 671px) {
   .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) {
     grid-template-columns: minmax(0, 1fr);
@@ -1628,11 +1436,6 @@
   }
 }
 
-/* ---------- Fields ---------- */
-
-/* A field is one soft yellow box with its label small inside it, at the top
-   (user, 7 Dec 2026, "make forms look like this"). The edge is a darker gold
-   than the picture's, so the box shows at 3:1 against the page. */
 .a11y-widget-biz :is(.a11y-input, .a11y-textarea, .a11y-select2) {
   position: relative;
   display: grid;
@@ -1646,7 +1449,6 @@
 .a11y-widget-biz .a11y-select2 .a11y-select2-field {
   width: 100%;
 }
-/* Settings and form rows: the label over its control, not beside it. */
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-settings-row, .a11y-form-row) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1712,15 +1514,6 @@
   border-color: var(--sev-critical, #b3261e);
 }
 
-/* ---------- Type ---------- */
-
-/* One sans, regular, black, large and tight, set as running text (user, 7
-   Dec 2026, "make typography look like this", then "keep redesigning
-   typography", on a page of plain paragraphs): three sizes only, 20px on
-   26px for every word you read, 28px for a section's title, 16px for small
-   labels and code; parts of a text one blank line apart; no grey text, no
-   rules between parts; links with a 1px underline. The serif goes from the
-   buttons and headings here. */
 .a11y-widget-biz .a11y-chat-layout {
   --sp-text: 20px;
   --sp-lead: 1.3;
@@ -1758,7 +1551,6 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-/* A section's title: the one size up. */
 .a11y-widget-biz .a11y-chat-thread .a11y-section-title {
   margin: 0 0 var(--sp-gap);
   color: var(--sp-ink);
@@ -1773,9 +1565,6 @@
   line-height: var(--sp-lead);
 }
 
-/* An open drawer's text: one run of paragraphs. Each part's label is its
-   first line, in the same size and colour as its words; parts one blank
-   line apart; the lead sentence no bigger than the rest. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd {
   display: block;
   margin: 0;
@@ -1823,7 +1612,6 @@
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * > p > :is(strong, .a11y-fd-title) {
   display: block;
 }
-/* The suggested alt text is words to paste, set as the text is. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-affected .a11y-alt-suggestion .a11y-alt-suggestion-value code {
   font-family: inherit;
   font-size: inherit;
@@ -1834,7 +1622,6 @@
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > *::after {
   content: none;
 }
-/* Lists keep a hanging dash, so their items still read as a list. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * :is(ul, ol) {
   padding-left: 1em;
   list-style: "– ";
@@ -1846,7 +1633,6 @@
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * li::marker {
   color: var(--sp-ink);
 }
-/* The technical version and Learn more continue the run. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-details {
   margin-top: var(--sp-gap);
 }
@@ -1862,11 +1648,6 @@
   font-size: var(--sp-small);
   line-height: 1.35;
 }
-/* Learn more about this issue: a button with an outline, as Other
-   questions (user, 7 Dec 2026, "design this link button properly and add
-   space underneath"): no underline, one ink line, 6px corners, the arrow
-   beside the words; the light grey on hover. A blank line above it and
-   room under it before the drawer's edge. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd-learn {
   margin: var(--sp-gap) 0 12px;
   padding: 0;
@@ -1909,8 +1690,6 @@
   margin: 0;
 }
 
-/* The affected elements read at the text's size; code a little smaller, in
-   a monospace face; Copy stays a small button. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-affected :where(p, span, strong, div, li, em) {
   color: var(--sp-ink);
   font-size: var(--sp-text);
@@ -1929,10 +1708,6 @@
   font-size: var(--sp-small);
 }
 
-/* The thread on the same three sizes: the product's body and lead sizes
-   both become the text size (no bigger lead), its small size stays 16px for
-   labels such as Copy and the time; every word in the sans but code; the
-   scan's steps in ink, not grey. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat-thread {
   --fs-22: var(--sp-text);
   --fs-26: var(--sp-text);
@@ -1947,8 +1722,6 @@
   color: var(--sp-ink);
 }
 
-/* The score's notes and the report's email panel one under another, set as
-   the rest of the text. */
 .a11y-widget-biz .a11y-chat-thread :is(.a11y-sum-plains, .a11y-ra-panel) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1974,17 +1747,12 @@
   margin-top: var(--sp-gap);
 }
 
-/* No capitals set by style (user, 7 Dec 2026, "dont use all caps"): every
-   label, note title and badge in the words' own case, without the spacing
-   the capitals had. */
 .a11y-widget-biz .a11y-chat-layout *,
 .a11y-widget-biz .a11y-chat-layout *::before,
 .a11y-widget-biz .a11y-chat-layout *::after {
   text-transform: none;
   font-variant-caps: normal;
 }
-/* The note's title is its first line, as a drawer part's label: no rule
-   under it (user, 7 Dec 2026, "Yes, remove it"). */
 .a11y-widget-biz .a11y-chat-thread .a11y-note-title {
   margin-bottom: 0;
   padding-bottom: 0;
@@ -1996,23 +1764,12 @@
   letter-spacing: -0.005em;
 }
 
-/* ---------- The box, as the drawers' controls ---------- */
-
-/* The box with the questions' small corner and a soft shadow, no frame
-   round it (user, 7 Dec 2026, "make these like this", "dont do this grey
-   border"), white ("chat can be white"). Focus draws one ink line round
-   it. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
   border: 0;
   border-radius: 6px;
   background: var(--sp-box);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.06);
 }
-/* One line for focus, not two (user, 7 Dec 2026, "dont do double line"):
-   the product's own outline inside the box is dropped. While the cursor is
-   in the box the line round it is thin and grey, not black ("whats this
-   focus line?", "fix it"); the quiet grey is 4.6:1 on white, so it still
-   shows. The box's buttons keep their own ink line on keyboard focus. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box:focus-within {
   outline: none;
   box-shadow: 0 0 0 1px var(--sp-ink-2), 0 12px 32px rgb(0 0 0 / 0.06);
@@ -2031,10 +1788,6 @@
 .a11y-widget-biz .a11y-chat-box-start {
   gap: 8px;
 }
-/* The box's buttons are not coloured and not tilted (user, 7 Dec 2026, "do
-   not color these buttons and do not put on angle"): its tools plain words
-   and icons that take the grey on hover; Send a black block once there is
-   something to send, a dashed outline before. */
 .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
   min-height: 40px;
   padding: 0 14px 0 12px;
@@ -2087,11 +1840,6 @@
   }
 }
 
-/* ---------- The technical version ---------- */
-
-/* Each rule and affected element a pale aqua card: its name and a sky-blue
-   Copy pill on one line, the code under them (user, 7 Dec 2026, "design
-   these"). The suggested alt text's Copy is the same pill. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements {
   display: flex;
   flex-direction: column;
@@ -2161,11 +1909,6 @@
   box-shadow: inset 0 0 0 1px var(--sp-sky-ink);
 }
 
-/* The facts below the drawer's head, at the top of its white body (user, 7
-   Dec 2026, "this can go below box"): the head keeps only the title, the
-   badge and the arrow; the body's own facts line (the same criterion, level,
-   fix and places, hidden by the product) is shown in its place, the
-   criterion a sky-blue tag. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-facts {
   display: none;
 }
@@ -2195,8 +1938,6 @@
   color: #000;
 }
 
-/* The report's email field is a field like the others: the yellow box with
-   its label inside at the top. */
 .a11y-widget-biz .a11y-chat .a11y-ra-field {
   position: relative;
   display: grid;
@@ -2241,14 +1982,6 @@
   outline-offset: 2px;
 }
 
-/* The kind of fix as a badge too (user, 7 Dec 2026, "turn into badge
-   too"): a white pill with teal words beside the severity, not tilted. Its
-   words end in a comma for the reading order ("Content fix, Fix
-   eventually"); the pill's own colour covers the comma on screen, so a
-   screen reader still pauses there. "Keyboard test" is the same pill, with
-   no comma (user, 7 Dec 2026, "whats up with keyboard test": as loose words
-   on the row's top edge it ran under the tilted severity sticker and was
-   cut; then "delete comma"). */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
   position: relative;
   display: inline-block;
@@ -2281,26 +2014,6 @@
   vertical-align: middle;
 }
 
-/* The score set as a type specimen (user, 7 Dec 2026, "design it like
-   this", on a type specimen page with "Your score 60/100" in one large
-   regular line across the page): "Your score 62/100" in Jokker Regular,
-   ink, on one line across the column's width, left-aligned, with room above
-   and below, and a thin line after it as a text cursor (decoration; it
-   blinks five times, then stays, see below). It replaces the red compressed line and, before it, the
-   halftone picture. The poster keeps its one spoken label (role="img");
-   /100 and the cursor are drawn inside it. The product sets the poster's
-   width, the head's place and both type sizes in inline styles: min-width
-   outruns the inline max-width, the head is display: contents so its
-   inline place does nothing, and the two sizes take !important, the only
-   way past an inline style. Sizes follow the column's width (cqi). */
-/* One column at every width (user, 7 Dec 2026, "dont do in two columns",
-   then "make the rest one column too"). From 1440px the shared layout sets
-   the chat's blocks in a 3/9 grid (the heading or the score on the left,
-   the rest on the right, the score's wrapper dissolved into the grid); from
-   1056px to 1439px it already sets them one under another. That narrower
-   treatment holds here at every width from 1056px: the score, its note, the
-   issues and the rest under each other, and each section's heading above
-   its content. Below 1056px the shared layout is one column already. */
 @media (min-width: 1056px) {
   .a11y-widget-biz .a11y-chat .a11y-chat-blockbody :is(.a11y-sum-specimen, .a11y-sum-specimen > .a11y-sum-run, .a11y-section, .a11y-settings) {
     display: block;
@@ -2315,11 +2028,6 @@
     grid-column: auto;
   }
 }
-/* The score as a type specimen line, "Your score 62/100" in one line
-   across the column (user, 7 Dec 2026, "design it like this"), brought back
-   after a turn as a blue block ("bring back previous score"), then in an
-   ultramarine and regular again ("this blue an back to thin"), with a thin
-   blue cursor after it. */
 .a11y-widget-biz .a11y-chat .a11y-sum-poster {
   position: static;
   display: block;
@@ -2379,10 +2087,6 @@
   letter-spacing: 0.005em;
   vertical-align: baseline;
 }
-/* The cursor blinks (user, 7 Dec 2026, "make the cursor line blink"), five
-   times over five seconds and then stays on: blinking that starts by itself
-   and runs past five seconds needs a way to stop it (WCAG 2.2.2). None
-   under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
     animation: a11y-sp-cursor 1s step-end 5;
@@ -2392,21 +2096,13 @@
   50% { border-right-color: transparent; }
 }
 
-/* The titles under the score in the score's blue (user, 7 Dec 2026, "these
-   titles can go same blue", on "Warning"): the issue count and the notes'
-   titles (How the score works, Warning, Checks by hand). */
 .a11y-widget-biz .a11y-chat :is(.a11y-sum-label, .a11y-sum-plain-title) {
   color: var(--sp-score-blue);
 }
-/* A blank line under each of these titles, as between the paragraphs
-   (user, 7 Dec 2026, "add paragraph break after titles"). */
 .a11y-widget-biz .a11y-chat .a11y-sum-plain-title,
 .a11y-widget-biz .a11y-chat .a11y-sum-label {
   margin-bottom: var(--sp-gap);
 }
-/* Two blank lines before each of these parts (user, 7 Dec 2026, "then two
-   paragraph breaks after each section"): the issues, the notes block, and
-   each note after the first. */
 .a11y-widget-biz .a11y-chat .a11y-sum-specimen > :is(.a11y-sum-issues, .a11y-sum-plains) {
   margin-top: calc(2 * var(--sp-gap));
 }
@@ -2414,11 +2110,6 @@
   row-gap: calc(2 * var(--sp-gap));
 }
 
-/* The AI fix in an open drawer spaced as the rest of the text (user, 7 Dec
-   2026, "make proper vertical spacing"): its label and the warning under it
-   are one part, the note the next, the two markup cards the next, each a
-   blank line apart; the cards 12px apart, Copy 12px under them; inside a
-   card the key 8px over its code. */
 .a11y-widget-biz .a11y-chat .a11y-code-fix {
   display: flex;
   flex-direction: column;
@@ -2456,26 +2147,16 @@
   margin-top: calc(12px - var(--sp-gap));
 }
 
-/* Every title in the serif (user, 7 Dec 2026, "make all titles serif"):
-   New scan, a section's title, every heading in the conversation, the
-   drawers' finding titles and the score's pill. Running text and labels
-   stay in the sans. */
 .a11y-widget-biz .a11y-chat-layout :is(h1, h2, h3, h4, h5, h6, .a11y-section-title, .a11y-newscan-title, .a11y-finding-title, .a11y-sum-poster-title, .a11y-sum-plain-title, .a11y-note-title, .a11y-ra-head) {
   font-family: "Serrif", Georgia, serif;
 }
-/* Not the groups' titles over the drawers ("these titles do not need to go
-   serif", on "Can people use it?"). */
 .a11y-widget-biz .a11y-chat-layout .a11y-principle-group .a11y-principle-title {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
 }
 
-/* The drawers flush with the title over them, not indented ("do not
-   indent", "do not indent drawer"): in the groups and in the design notes. */
 .a11y-widget-biz .a11y-chat .a11y-findings-table {
   padding-inline: 0;
 }
-
-/* ---------- A phone: a top bar, and the drawer over the page ---------- */
 
 @media (max-width: 760px) {
   .a11y-widget-biz .a11y-chat-layout,
@@ -2501,9 +2182,6 @@
     order: 2;
     margin-left: auto;
   }
-  /* With everything 20% larger the bar is narrow: the word Language is
-     hidden on screen and still read, so the button's name stays
-     "Language, English"; the icon and the current language show. */
   .a11y-widget-biz .a11y-chats-foot .a11y-lang-toggle {
     white-space: nowrap;
   }
@@ -2595,7 +2273,6 @@
   .a11y-widget-biz .a11y-chat-you .a11y-chat-text {
     max-width: 85%;
   }
-  /* The box's buttons as icons alone, their words kept as their names. */
   .a11y-widget-biz .a11y-chat-box .a11y-btn-ghost {
     width: 40px;
     padding: 0;
@@ -2619,10 +2296,6 @@
   }
 }
 
-/* The section chips under the box (and in the phone's Sections drawer) in
-   the sand, their words in the serif in the score's blue (user, 7 Dec 2026,
-   "make text blue serif"): #0a2aff on #e9e5dd is 6:1, #7088ff on #2e2b26
-   5:1. Placed last, after the rule that sets every control in the sans. */
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip,
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip * {
   font-family: "Serrif", Georgia, serif;
@@ -2638,10 +2311,6 @@
   color: var(--sp-score-blue);
 }
 
-/* The outlined buttons, Other questions and Learn more about this issue, as
-   the section chips (user, 7 Dec 2026, "make button outline and text on
-   hover also blue serif"): a blue line, blue words in the serif, the sand
-   on hover. */
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-prompt-more .a11y-btn, .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more),
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-prompt-more .a11y-btn, .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more) * {
   font-family: "Serrif", Georgia, serif;
@@ -2658,13 +2327,6 @@
   color: var(--sp-score-blue);
 }
 
-/* Every card with a Copy button has one form (user, 7 Dec 2026, "all copy
-   forms need to look the same", then "different type can be different
-   color"): the technical version's card, a small label at the top left,
-   Copy at the top right, the value under them, 18px corners. The suggested
-   alt text is that card in the sand, its edge on the text's left edge like
-   the technical cards (the list has no indent since the same day); the
-   technical version and the AI fix's markup stay green. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-occurrence .a11y-alt-card {
   box-sizing: border-box;
   display: grid;
@@ -2711,25 +2373,11 @@
   grid-row: 1;
   margin: 0;
 }
-/* The AI fix's markup cards in the same form: 18px corners and the same
-   inset. */
 .a11y-widget-biz .a11y-chat .a11y-code-fix-col {
   padding: 10px 18px 14px;
   border-radius: 18px;
 }
 
-/* ---------- Every other drawer list, as the findings' drawers ---------- */
-
-/* Every list of rows that open in the chat takes the findings' drawer
-   (user, 7 Dec 2026, "make all drawers designed same way i still see the
-   old design"): the design notes' and pinned findings (.a11y-finding), the
-   legal standard's results (.a11y-legal-caret), the checks by hand and the
-   designer-and-developer list (.a11y-undecided-cell), WCAG 2.2
-   (.a11y-w22-row) and the design notes' summary bars (.a11y-dn-caret, its
-   button inside a heading). A grey rounded row 20px from the next, the title in the
-   serif at the text's size, the facts small under it, an ink arrow at the
-   top right; mint on hover; open, the head mint and the body white inside
-   the green line. No rules between rows or parts. */
 .a11y-widget-biz .a11y-chat :is(.a11y-findings-list, .a11y-legal-carets, .a11y-undecided-table, .a11y-w22-list, .a11y-dn-carets):not(.a11y-dt-expand-row *, .a11y-print-cards) {
   display: flex;
   flex-direction: column;
@@ -2766,7 +2414,6 @@
   outline: 2px solid var(--sp-drawer-line);
   outline-offset: -2px;
 }
-/* The head: the whole row is the button. */
 .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
   position: relative;
   box-sizing: border-box;
@@ -2801,14 +2448,12 @@
   outline: 2px solid var(--sp-line);
   outline-offset: 2px;
 }
-/* The design notes' bar sits in a heading: the heading adds nothing. */
 .a11y-widget-biz .a11y-chat .a11y-dn-caret:not(.a11y-dt-expand-row *) > .a11y-dn-caret-head {
   margin: 0;
   padding: 0;
   border: 0;
   font: inherit;
 }
-/* The arrow, as the findings' drawers': ink, 24px, at the top right. */
 .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *)::before {
   top: 23px;
   right: 22px;
@@ -2816,8 +2461,6 @@
   height: 24px;
   background: var(--sp-ink);
 }
-/* The title first, in the serif at the text's size; the rest small under
-   it. */
 .a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title) {
   order: -1;
   flex: 1 1 100%;
@@ -2843,7 +2486,6 @@
   padding: 0 72px 18px 20px;
   font-size: var(--sp-small);
 }
-/* The body: the text's inset, no rules. */
 .a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) > :is(.a11y-finding-details, .a11y-conf-panel, .a11y-undecided-answer, .a11y-w22-detail, .a11y-dn-detail):not([hidden]) {
   margin: 0;
   padding: 20px 20px 24px;
@@ -2854,10 +2496,6 @@
   border-top-color: transparent;
   border-bottom-color: transparent;
 }
-/* The design notes' and pinned findings' severity as the drawers' sticker:
-   across the row's top edge near the arrow, tilted, sky with black words,
-   Fix first black with white; it takes no clicks. The fix kind a small
-   white pill with a thin ink edge under the title. */
 .a11y-widget-biz .a11y-chat .a11y-findings-list:not(.a11y-dt-expand-row *) {
   padding-top: 14px;
 }
@@ -2912,19 +2550,7 @@
   }
 }
 
-/* ---------- The open left panel, a plain list ---------- */
-
-/* The open panel as a plain list of words (user, 7 Dec 2026, "the left
-   panel need to look like this"): white paper with a hairline at its
-   edge; the language as its first row; New chat and Report a barrier as
-   words with no icons; the recent conversations as quiet grey lines, one
-   under another with no fills; the open one in ink with a yellow "Open"
-   pill and its delete icon. From 761px; a phone keeps its top bar and
-   drawer. The pill keeps the product's word as written, no capitals set by
-   style ("dont use all caps"). */
 @media (min-width: 761px) {
-  /* The rail, open or shut, on white paper with a hairline at its edge, not
-     grey ("no need for grey background"). */
   .a11y-widget-biz .a11y-chats {
     background: var(--paper);
     box-shadow: inset -1px 0 0 var(--sp-hover);
@@ -3008,21 +2634,10 @@
   }
 }
 
-/* The findings once, not twice (user, 7 Dec 2026, "why there is
-   repetition"): the printed cards (.a11y-print-cards) repeat every finding
-   for paper and stay hidden on screen, as in the product. The list rule
-   above named .a11y-findings-list and showed them under the table. */
-
-/* No band at the top (user, 7 Dec 2026, "do not cut screen on top"): the
-   strip of paper the thread scrolled under is gone; the thread runs to the
-   window's top edge, the language pill floating over it on its own fill. */
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
   position: static;
 }
 
-/* Margins round the chat 15% smaller (user, 7 Dec 2026): the column takes
-   15% of the room beside it, so the space at each side is 0.85 of what it
-   was at every width, and the chat's own side padding is 0.85 x 24px. */
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat {
   padding-inline: 20px;
 }
@@ -3033,11 +2648,6 @@
   max-width: calc(0.85 * var(--sp-column) + 15%);
 }
 
-/* Every drawer's parts set alike (user, 7 Dec 2026, "typeset this all the
-   same as other dravers", on Link text says nothing): the affected
-   elements stand on the parts' left edge, label over words, with no dash
-   and no indent, so the AI fix under an element lines up with Who fixes
-   this and What to do. */
 .a11y-widget-biz .a11y-chat .a11y-fd .a11y-occurrence-list,
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list {
   margin: 0;
@@ -3049,25 +2659,15 @@
   content: none;
 }
 
-/* With no band at the top, the language pill stands on its own fill so
-   the thread never shows through its words. */
 .a11y-widget-biz .a11y-chats-foot .a11y-lang-toggle {
   background: var(--paper);
   border-radius: 999px;
 }
 
-/* Affected elements stand 16px apart (user, 7 Dec 2026, "fix", on a second
-   "Image" touching the suggested alt text card above it). */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li + li {
   margin-top: 16px;
 }
 
-/* The kind of fix set as the studio site's notes (user, 7 Dec 2026, "do
-   this style for content fix badge", on the grey "Accessibility is a human
-   right." note; "keyboard test badge same style too"): a light grey box with a 1px grey edge and 6px corners,
-   black words in Serrif Light, a slight tilt. The cover over its comma
-   takes the box's grey, so the comma stays hidden on screen and read.
-   Keyboard test, which has no comma, keeps even padding. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-fix, .a11y-finding-sev-method) {
   --sp-fix-fill: #e6e6e6;
   padding: 5px 9px 5px 13px;
@@ -3103,15 +2703,6 @@
   }
 }
 
-/* The chat box in a chat app's shape (user, 7 Dec 2026, "make chat design more
-   like a chat app chat", "shape"): a large rounded rectangle, 32px corners
-   (24px on a phone), so one line of words reads as a capsule; Send a
-   round-ended pill, dashed while there is nothing to send. Fill, shadow
-   and the grey focus ring are unchanged; the ring follows the corners.
-   The margins evened ("finetune the chat, buttons margins"): the words
-   and the tools start on one edge, 20px in (16px on a phone), the tools
-   pulled out by their own padding; Send stands 12px from the right edge
-   and the foot alike; the tools are 4px apart, their words 28px. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
   border-radius: 32px;
   padding: 20px 12px 12px 20px;
@@ -3138,10 +2729,6 @@
   }
 }
 
-/* An affected element's parts at one step (user, 7 Dec 2026, "watch proper
-   spacing", "line height", on a picture touching its name and a name
-   touching its suggestion): picture, name and what to do with it stand
-   12px apart, and elements 32px apart, so each reads as one group. */
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * .a11y-occurrence-list > li > * + * {
   margin-top: 12px;
 }
@@ -3149,14 +2736,6 @@
   margin-top: 32px;
 }
 
-/* The open drawer's edge drawn precisely (user, 7 Dec 2026,
-   "make outline and edges pixel perfect"): a 1px line, the same
-   thickness all round the curve. The head and the body of a findings
-   drawer are two table rows, so each draws its part of the line as a real
-   border on a layer over it (top and sides on the head, sides and foot on
-   the body); the inset shadows before were offset, which drew the curve
-   thicker than the sides. Borders snap to device pixels; shadows do not.
-   The other drawers keep one outline, now 1px. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]),
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row {
   position: relative;
@@ -3182,13 +2761,6 @@
   outline-offset: -1px;
 }
 
-/* Learn more about this issue, quieter (user, 7 Dec 2026, "button can have
-   light grey outline black text 15% smaller and be green dark on hover, but
-   no fill"): a light grey 1px line, ink words in the serif at 85% of their
-   size (18px to 15.3px, the arrow 20px to 17px), and on hover the words,
-   arrow and line turn dark green (#0e6027, 7.6:1 on white; #6fdc8c on
-   black) with no fill. The line is #d1d1d6 (#3a3a3c in the dark); the words
-   carry the button. Keyboard focus keeps its ink line. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
   --sp-learn-line: #d1d1d6;
   --sp-learn-hover: #0e6027;
@@ -3228,10 +2800,6 @@
   }
 }
 
-/* No divider lines in the report (user, 7 Dec 2026, "delete lines
-   dividers", on the hairline over "Can people use it?"): the hairlines over
-   a section, a principle group, the score and a findings table, and the one
-   under the score's caption, are gone; space parts them. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-section, .a11y-section-concern, .a11y-principle-group, .a11y-score, .a11y-datatable-schedule) {
   border-top: 0;
 }
@@ -3239,11 +2807,6 @@
   border-bottom: 0;
 }
 
-/* The chat box's edge as a chat app draws it (user, 7 Dec 2026, "do outline
-   like a chat app not this black one"): a light grey 1px hairline round the box
-   at rest, a little darker while the cursor is in it, in place of the dark
-   grey ring that showed only on focus. The caret and the darker edge mark
-   focus; the box's buttons keep their own ink line on keyboard focus. */
 .a11y-widget-biz .a11y-chat-dock .a11y-chat-box {
   --sp-box-edge: #e3e3e3;
   --sp-box-edge-focus: #c4c7c5;
@@ -3264,11 +2827,6 @@
   --sp-box-edge-focus: #636366;
 }
 
-/* Email me this report as one field (user, 7 Dec 2026, "design this", on
-   a grey box drawn round the yellow field): the product's field box round
-   the input is taken away, so the yellow field with its label inside is
-   the only shape; it is 56px tall, Send this report beside it at the same
-   height, Download in PDF under them, 8px apart. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body {
   align-items: center;
   gap: 8px;
@@ -3296,13 +2854,6 @@
   padding: 0 20px;
 }
 
-/* The email field, one line and more room (user, 7 Dec 2026, "again
-   outline plus focus and form is too tight", on the black edge with a
-   second ring round it on focus): a grey edge at rest (#8e8e93, 3.3:1 on
-   the yellow); on focus the edge turns ink and 2px, drawn inside, never a
-   second ring outside (the transparent outline stays for forced colours).
-   The field is 64px tall with the label 10px from its top, 20px in, and
-   it, Send and Download stand 12px apart, the rows 16px. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body {
   gap: 16px 12px;
 }
@@ -3327,14 +2878,6 @@
   padding: 0 24px;
 }
 
-/* Corners drawn precisely (user, 7 Dec 2026, "make this corners
-   pixel perfect", on a green card's corner inside a drawer's):
-   continuous curves (corner-shape: squircle, where the browser has it; a
-   plain round corner elsewhere), and concentric, the outer radius the inner
-   one plus the gap between them. A card sits 20px inside its drawer, so
-   the drawer is 28px and the card 8px; a squircle of 28px reads about as
-   round as the 20px circle it replaces. The open drawer's 1px edge layer
-   takes the same shape. */
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row),
 .a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-legal-carets > .a11y-legal-caret, .a11y-undecided-table > .a11y-undecided-cell, .a11y-w22-list > .a11y-w22-row, .a11y-dn-carets > .a11y-dn-caret):not(.a11y-dt-expand-row *),
 .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
@@ -3359,14 +2902,6 @@
   corner-shape: squircle;
 }
 
-/* Checked in the dark and on a phone (user, 7 Dec 2026, "check dark mode
-   and mobile too"). In the dark the open drawer's body is #2c2c2e, so Learn
-   more's line is #636366 there (#3a3a3c vanished on it). On a phone the
-   email field is 56px tall and its two buttons 48px, a step under the
-   desktop's 64px. The section buttons' full-bleed row ran 4px past the
-   window on a desktop and drew a sideways scrollbar; the chat clips that
-   overflow (clip, not hidden, so nothing inside becomes a scroll box and
-   the sticky box still sticks). */
 @media (prefers-color-scheme: dark) {
   .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-layout .a11y-chat .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more {
     --sp-learn-line: #636366;
@@ -3395,12 +2930,6 @@
   overflow-x: clip;
 }
 
-/* Copy, in every card to copy from, is a quiet button (user, 7 Dec 2026,
-   "can you do buttons differently", on the sky pills with their shadow):
-   no fill and no shadow, a 1px grey line, 8px squircle corners, the icon
-   set's copy mark before the word, ink words at the small size; on hover the
-   words, mark and line turn dark green, as Learn more does, never a fill.
-   The technical version's cards, the suggested alt text and the AI fix. */
 .a11y-widget-biz .a11y-chat {
   --sp-copy-line: #b9bdb9;
   --sp-copy-hover: #0e6027;
@@ -3462,31 +2991,11 @@
   }
 }
 
-/* Learn more about this issue has no underline (user, 7 Dec 2026, "do not
-   do underline"): the outlined button says it is one; the product's
-   underline on the link and its words is off, at rest and on hover. */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-fd-learn a.a11y-learn-more,
 .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-fd-learn a.a11y-learn-more * {
   text-decoration: none;
 }
 
-/* ---------- Every drawer in the chat set as the findings' drawer ---------- */
-
-/* (user, 7 Dec 2026, "check so all possible dravers in app were designed
-   same way", on the designer-and-developer drawer.) Measured against the
-   findings drawer in ?fixture=chat with every section open:
-   - the legal results' head was a subgrid in a grid with no tracks once
-     the list became a flex column, so it took 605 of 855px; the row, its
-     head and its panel are blocks again, the head the drawer's full width;
-   - WCAG 2.2's call (Would fail today and the rest) was a small red word
-     under the title; it is the findings' sticker on the drawer's top edge,
-     and "2 findings in this report" no longer tucks under the head;
-   - the designer-and-developer fix kind was a coloured word; it is the
-     findings' grey note badge;
-   - every Learn more in a drawer is the same quiet outlined button, no
-     underline;
-   - a drawer's body opens 20px under its head, with no extra margin on its
-     first part. */
 .a11y-widget-biz .a11y-chat .a11y-legal-carets:not(.a11y-dt-expand-row *) > .a11y-legal-caret {
   display: block;
 }
@@ -3648,9 +3157,6 @@
   padding-top: 0;
 }
 
-/* Keyboard focus is one ink line round the whole drawer, not round its head
-   alone, which on an open drawer drew a black box across the green outline
-   (user, 7 Dec 2026, on the open designer-and-developer drawer). */
 .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *):focus-visible {
   outline: 2px solid transparent;
   outline-offset: -2px;
@@ -3660,14 +3166,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- Phone layout, the chat box row, the site audit's lists ---------- */
-
-/* (user, 7 Dec 2026, "check dark mode and mobile too", "allso mobile layout
-   is off", "fix this chat", "this needs to be designed".)
-   On a phone a report block no longer takes the reply's 40px avatar
-   indent: blocks run the column's width, so drawers are not one or two
-   words a line. A drawer's head keeps 16px at the left and 52px for the
-   arrow. */
 @media (max-width: 760px) {
   .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-block:not(.a11y-chat-you) {
     padding-left: 0;
@@ -3686,9 +3184,6 @@
     padding: 0 52px 16px 16px;
   }
 }
-/* On a phone a findings row's two badges (Content fix or Keyboard test
-   beside the severity) are too wide to hang from the arrow's side: they
-   start at the drawer's left edge instead, so neither leaves the drawer. */
 @media (max-width: 671px) {
   .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)) {
     left: 12px;
@@ -3696,8 +3191,6 @@
   }
 }
 
-/* The chat box: Send stays at the right end of the tools' row and never
-   drops to a line of its own; only the tools wrap, on the left. */
 .a11y-widget-biz .a11y-chat-box .a11y-chat-box-row {
   flex-wrap: nowrap;
   align-items: flex-end;
@@ -3712,11 +3205,6 @@
   margin-left: auto;
 }
 
-/* The site audit's lists (differences between pages, problems on every
-   page, page by page) set as shut drawers that do not open: grey rounded
-   rows 12px apart, the title in the serif at the text's size, what it
-   means under it, the count a small line under that, the severity the
-   drawers' tilted sticker on the top edge. No rules between rows. */
 .a11y-widget-biz .a11y-chat .a11y-audit-list {
   display: flex;
   flex-direction: column;
@@ -3824,9 +3312,6 @@
   }
 }
 
-/* Show all and Export the list under a drawer list stand on one line, 8px
-   apart, both on the drawers' left edge (user, 7 Dec 2026, "fix": they
-   stacked and Export stood 18px in). */
 .a11y-widget-biz .a11y-chat .a11y-section :is(.a11y-show-all, .a11y-undecided-export):not(.a11y-sr *) {
   display: inline-flex;
   align-items: center;
@@ -3834,14 +3319,6 @@
   margin: 16px 8px 0 0;
 }
 
-/* Phone type from 15px (user, 7 Dec 2026, "font size can go smaller like
-   starting 15px"): the phone drew the widget at 120%, so 16px small print
-   showed at 19px and the reading text at 22px. Under 672px the zoom is 1
-   and the sizes are set as they show: 15px small print, labels, badges and
-   facts; 17px reading text; 22px titles. Nothing under 15px: the field
-   labels, the open conversation's pill and the fix badge beside a severity,
-   written at 13 or 14px for the zoom, are 15px here. The chat box's typing
-   line stays 16px, the size under which iPhone Safari zooms into a field. */
 @media (max-width: 671px) {
   .a11y-widget-biz {
     --sp-vh: 100dvh;
@@ -3875,17 +3352,12 @@
   }
 }
 
-/* No cursor line after the score (user, 7 Dec 2026, "dont do dash"): the
-   "/100" keeps its place, without the blue line or its blink. */
 .a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
   border-right: 0;
   padding-right: 0;
   animation: none;
 }
 
-/* No left indent on a phone (user, 7 Dec 2026, "no need to do indent on
-   left on mobile"): an assistant turn runs the column's width, the yellow
-   circle on its own line above the words instead of in a 48px gutter. */
 @media (max-width: 760px) {
   .a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn:not(.a11y-chat-you) {
     padding-left: 0;
@@ -3899,12 +3371,6 @@
   }
 }
 
-/* The statement's and the conformance report's form (user, 7 Dec 2026,
-   "design this", on the white boxes flush to a thin frame over ruled fact
-   rows): no frame round it; the two fields are the chat's yellow fields
-   with the name small inside, 12px apart; the facts one grey rounded card
-   like a shut drawer, each fact a small label over its value, no rules;
-   Take the statement and Copy a row under it. */
 .a11y-widget-biz .a11y-chat .a11y-stmt-form {
   margin: 0;
   padding: 0;
@@ -4010,13 +3476,6 @@
   margin: 0;
 }
 
-/* Badges inside the drawer, not on its edge or corner (user, 7 Dec 2026,
-   "do not put on corners", on Keyboard test and Fix soon over a drawer's
-   top edge): the severity, Content fix and Keyboard test stand on a line
-   under the title, 10px under it, keeping their colours and a slight tilt.
-   The same for the design notes', WCAG 2.2's and the site audit's badges.
-   The room the drawer lists kept above their first row for the stickers
-   is gone. */
 .a11y-widget-biz .a11y-chat :is(.a11y-datatable-schedule > tbody, .a11y-findings-list, .a11y-w22-list, .a11y-audit-list):not(.a11y-dt-expand-row *) {
   padding-top: 0;
 }
@@ -4068,9 +3527,6 @@
   order: 3;
 }
 
-/* The score notes' blue titles at 18px (user, 7 Dec 2026, "title can be
-   18", on How the score works): How the score works, the warning's title,
-   Checks by hand and "8 issues found". */
 .a11y-widget-biz .a11y-chat-layout .a11y-chat :is(.a11y-sum-plain-title, .a11y-sum-label) {
   font-size: 18px;
   line-height: 1.3;
@@ -4089,12 +3545,6 @@
   text-align: left;
 }
 
-/* The legal head's three groups set alike (user, 7 Dec 2026, "fix", on
-   WCAG 2.1 AA beside 'We checked, found nothing' still needs checking and
-   Questions a person has to answer): each a serif heading at the text's
-   size, 8px over its words; every paragraph and list item 20px on 1.3
-   (the left one was set tighter); groups 32px apart; figures in the text's
-   own face, not the tabular, slashed-zero set that read as monospace. */
 .a11y-widget-biz .a11y-chat .a11y-legal-cards {
   align-items: start;
   row-gap: 32px;
@@ -4126,12 +3576,6 @@
   font-family: inherit;
 }
 
-/* Every drawer's arrow on its title's first line (user, 7 Dec 2026,
-   "allign arrows", on the design notes, whose arrow kept the product's
-   9.5px top margin and sat under the title): the head's words start at
-   the top of its padding, the title's inner words keep its 1.3 line, and
-   the arrow has no margin, so its centre is the first line's: 22px + (26px
-   - 24px) / 2 = 23px down; on a phone 20px + (22.1px - 24px) / 2. */
 .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *) {
   align-items: flex-start;
   align-content: flex-start;
@@ -4150,11 +3594,6 @@
   }
 }
 
-/* Your words in a chat app's bubble (user, 7 Dec 2026, "make chat bubble like
-   a chat app too"): a flat blue-grey fill, no edge and no shadow, 24px corners
-   with the top right one tight at 4px, 12px 16px inside, the words at the
-   text's size on a 1.5 line. Black on #e9eef6 is 17.6:1; white on #282a2c
-   in the dark 14.7:1. */
 .a11y-widget-biz .a11y-chat-layout {
   --sp-you-fill: #e9eef6;
 }

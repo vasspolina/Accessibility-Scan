@@ -53,11 +53,6 @@ body {
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   line-height: 1.45;
-  /* A word wider than its column breaks instead of pushing past it. Only
-     acts when a word cannot fit, so lines that fit are untouched. Needed
-     because font-display: swap lays the page out in the wider fallback
-     until PP Telegraf arrives (slow connections, and CI's expansion check,
-     which measured the fallback and found 320px paragraphs overflowing). */
   overflow-wrap: break-word;
 }
 
@@ -70,8 +65,6 @@ a {
   margin: 0 auto;
   padding: 0 var(--side-pad);
 }
-
-/* Header */
 
 .site-header {
   position: sticky;
@@ -162,8 +155,6 @@ a {
   left: calc(100% - 1.2em);
 }
 
-/* Banner */
-
 .banner-wrap {
   padding-top: clamp(1rem, 2vw, 1.75rem);
 }
@@ -180,8 +171,6 @@ a {
   font-size: clamp(0.9rem, 1.05vw, 1.1rem);
 }
 
-/* The notice shrinks beside the Close button rather than holding the row at
-   its longest word: a flex item's min-width is otherwise its min-content. */
 .banner > p {
   min-width: 0;
 }
@@ -200,8 +189,6 @@ a {
 .banner[hidden] {
   display: none;
 }
-
-/* Hero */
 
 .hero {
   padding-top: clamp(3rem, 9vw, 7.5rem);
@@ -224,8 +211,6 @@ a {
   color: var(--blue);
   text-decoration: underline;
 }
-
-/* Divider */
 
 hr.divider {
   border: none;
@@ -253,8 +238,6 @@ hr.divider.tan {
   background: var(--blue);
   margin: 0;
 }
-
-/* Layout: sidebar + content */
 
 .layout {
   display: grid;
@@ -321,8 +304,6 @@ hr.divider.tan {
   padding: 0.3em 0;
 }
 
-/* Main content */
-
 .content {
   min-width: 0;
 }
@@ -367,7 +348,6 @@ hr.divider.tan {
   font-size: clamp(1rem, 1.25vw, 1.4rem);
   margin: 0 0 1.4em;
   max-width: 62ch;
-  /* German compounds break at a syllable, not at the column edge. */
   hyphens: auto;
 }
 
@@ -384,8 +364,6 @@ hr.divider.tan {
   font-size: clamp(1.1rem, 1.5vw, 1.6rem);
   margin-bottom: 1.4em;
 }
-
-/* term / description rows */
 
 .def-row {
   display: grid;
@@ -440,8 +418,6 @@ hr.divider.tan {
   padding: 0.15em 0;
 }
 
-/* dot list */
-
 .dot-list {
   margin: 0 0 1.6em;
   padding: 0;
@@ -475,8 +451,6 @@ hr.divider.tan {
   background: var(--blue);
 }
 
-/* Magnifier */
-
 .magnifier-toggle {
   position: fixed;
   right: clamp(1rem, 3vw, 2rem);
@@ -501,8 +475,6 @@ hr.divider.tan {
   color: var(--blue);
 }
 
-/* Lens is just a positioning box; the circular window + clipping lives
-   on the viewport child so the close button can sit outside the circle. */
 .magnifier-lens {
   position: fixed;
   top: 0;
@@ -546,7 +518,6 @@ hr.divider.tan {
 
 .magnifier-close {
   position: absolute;
-  /* Sits outside the circle, at the top-right corner of the lens box. */
   top: -10px;
   right: -10px;
   width: 36px;
@@ -568,8 +539,6 @@ hr.divider.tan {
   border-color: var(--blue);
   color: var(--blue);
 }
-
-/* responsive */
 
 @media (max-width: 900px) {
   .main-nav {
@@ -602,16 +571,6 @@ hr.divider.tan {
   }
 }
 
-
-/* ── Internationalisation ────────────────────────────────────────────────
-   Added with the locale build. Logical properties throughout, per the
-   brief: a physical margin-left is a bet that every future locale reads
-   left to right, and this site is meant to accept locales without a
-   rewrite. */
-
-/* The skip link is the first focusable element on the page, and is visible
-   the moment it takes focus — a skip link nobody can see is a skip link
-   nobody uses. */
 .skip-link {
   position: absolute;
   inset-block-start: -100%;
@@ -626,9 +585,6 @@ hr.divider.tan {
   inset-block-start: 0;
 }
 
-/* The language selector. Endonyms, no flags: a flag is a country, not a
-   language, and Deutsch is not the German flag. Real links, so it works
-   with JavaScript off and every locale is a URL a person can bookmark. */
 .lang-switch {
   display: inline-block;
   margin-inline-start: 0.5rem;
@@ -646,20 +602,11 @@ hr.divider.tan {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* The current language carries a border as well as its colour, so it is
-   still marked for a reader who cannot see the colour — the rule this
-   whole site is selling. */
 .lang-option.is-current {
   text-decoration: none;
   border-block-end: 2px solid currentColor;
 }
 
-/* Announced, never shown. Not display:none, which screen readers skip.
-   clip-path: inset(50%) alone hides it (no painted area, no hit area), so
-   the box keeps its own size and wraps its words: the old 1px box with
-   nowrap held every string wider than itself, which is the shape the
-   expansion check rightly reads as clipped text. Absolute, so it takes no
-   room; max-width keeps a long German word from pushing the page sideways. */
 .visually-hidden {
   position: absolute;
   max-width: 100%;
@@ -671,8 +618,6 @@ hr.divider.tan {
   overflow-wrap: break-word;
   hyphens: auto;
 }
-
-/* ── Cookie banner template page ─────────────────────────────────────── */
 
 .rules {
   margin: 0 0 1.4em;
@@ -773,7 +718,6 @@ hr.divider.tan {
 }
 .demo-button:hover { background: rgba(255, 255, 255, 0.08); }
 
-/* The template on this site, in this site's colours. */
 .consent, .consent__dialog {
   --consent-bg: #000000;
   --consent-text: rgba(255, 255, 255, 0.86);
@@ -801,9 +745,6 @@ hr.divider.tan {
   outline-offset: 2px;
 }
 
-/* Design spec (cookie banner page) */
-
-/* Design spec: static replicas of the banner and dialog with lettered markers. */
 .spec-figure { margin: 0 0 24px; }
 .spec-figure figcaption { font-size: 15px; letter-spacing: 0.01em; margin: 8px 0 0; }
 .spec-wrap { overflow-x: auto; }

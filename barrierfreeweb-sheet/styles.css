@@ -1,19 +1,6 @@
-/* BarrierFreeWeb as a ruled sheet.
-   The sheet (26 Nov 2026): ground rgb(16,16,16), white words,
-   one text size, +0.02em tracking, 2px-cornered white tags 28px tall stacked
-   at the left, the current one red-orange rgb(255,50,0), 1px white rules under
-   headers and 1px rgb(119,119,119) hairlines between 30px rows, 8px between
-   columns, the main column starting 168px in (262px here, for the longer tags).
-   Changed for contrast: grey words (#777, 4.2:1) are #a3a3a3
-   here (7.6:1); the current tag takes black words on the red (5.7:1), not
-   white (3.7:1); red words on the ground measure 5.2:1. The tags are 16px, not 14; the content 22px. */
-
 @font-face {
   font-family: "PP Telegraf";
   src: url("fonts/PPTelegraf-Ultralight.otf") format("opentype");
-  /* The one face, Ultralight (user's instruction, 26 Nov 2026, "use
-     telegraph thin"; the family has no cut named Thin). Declared for every
-     weight so nothing is drawn heavier. */
   font-weight: 100 900;
   font-display: swap;
 }
@@ -54,7 +41,6 @@ a { color: inherit; }
   outline-offset: 2px;
 }
 
-/* ---- the tags ------------------------------------------------------------ */
 .tags {
   position: fixed;
   top: 10px;
@@ -82,9 +68,6 @@ a { color: inherit; }
 .tag:hover { background: var(--red); }
 .tag[aria-current="page"] { background: var(--red); color: #000; }
 
-/* ---- the sheets ---------------------------------------------------------- */
-/* The content is 40% larger than the tags (user's instruction, 26 Nov 2026,
-   "enlarge content 40%"): 16px to 22px, rows and spaces with it. */
 main {
   padding: 12px 24px 40px 262px;
   font-size: 22px;
@@ -94,7 +77,6 @@ main {
 
 .sheets {
   display: grid;
-  /* One column (user's instruction, 26 Nov 2026, "do not do two columns"). */
   grid-template-columns: minmax(0, 1fr);
   row-gap: 90px;
   align-items: start;
@@ -117,13 +99,11 @@ main {
   overflow-wrap: break-word;
 }
 
-/* A term and its definition: the definition under the term, one row. */
 .kv .term, .kv .def { display: block; }
 .kv .def { margin-top: 2px; }
 .kv .def { color: var(--quiet); }
 .kv .def a { color: var(--ink); }
 
-/* The separator stays in the text for copying, out of sight. */
 .sep {
   position: absolute;
   width: 1px;
@@ -133,7 +113,6 @@ main {
   white-space: nowrap;
 }
 
-/* What we offer: the name, and Learn more as a tag at the far end. */
 .more {
   display: flex;
   justify-content: space-between;
@@ -144,7 +123,6 @@ main {
 }
 .more .tag { flex: none; min-height: 39px; padding: 5px 10px 4px; line-height: 30px; }
 
-/* An action: red words at the far right of its row. */
 .action { text-align: right; }
 .action a {
   color: var(--red);
@@ -157,7 +135,6 @@ a.inline {
   text-underline-offset: 3px;
 }
 
-/* The bar under a page: a white rule, the action, then a line under it. */
 .bar {
   margin-top: 90px;
   border-top: 1px solid var(--ink);
@@ -170,7 +147,6 @@ a.inline {
   color: var(--quiet);
 }
 
-/* ---- narrow -------------------------------------------------------------- */
 @media (max-width: 760px) {
   .tags {
     position: static;

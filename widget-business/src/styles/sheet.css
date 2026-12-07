@@ -1,17 +1,3 @@
-/* The sheet demo's stylesheet, used only by `vite build --mode sheet`
-   (backend/public/demo-sheet.html). Written from a blank file over the
-   product's own markup; global.css and the product bundle are untouched.
-   Not organised by scripts/organise-css.mjs.
-
-   The system: white paper, black ink, one face (Jokker) at two sizes, the
-   text and a caption; 1px ink rules; a link or a button is an underlined
-   word; the current thing is slanted, the active one red; a disclosure is a
-   row that ends in an arrow, down while shut and up while open; the chat
-   keeps to one centred column; anything long that is there to be copied
-   scrolls inside its own field. */
-
-/* ---------- Behaviour ---------- */
-
 .a11y-widget-biz [hidden] { display: none !important; }
 
 .a11y-widget-biz .a11y-sr-only,
@@ -66,8 +52,6 @@
   .a11y-widget-biz .a11y-chat-dock { display: none; }
 }
 
-/* ---------- The sheet ---------- */
-
 .a11y-widget-biz {
   --paper: #fff;
   --ink: #000;
@@ -120,10 +104,7 @@
 .a11y-widget-biz img { height: auto; }
 .a11y-widget-biz .a11y-icon { flex: none; vertical-align: -0.12em; }
 
-/* One paragraph space: a line. */
 .a11y-widget-biz :is(p, ul, ol, dl, pre, table, figure) + :is(p, ul, ol, dl, pre, table, figure) { margin-top: 1lh; }
-
-/* ---------- Words that act: links and buttons ---------- */
 
 .a11y-widget-biz a,
 .a11y-widget-biz button,
@@ -166,12 +147,9 @@
 }
 .a11y-widget-biz :is(input, textarea, select):focus-visible { outline-offset: 0; }
 
-/* A run of buttons is a run of words. */
 .a11y-widget-biz :is(.a11y-chat-actions, .a11y-acr-actions, .a11y-sim-controls, .a11y-sr-bar, .a11y-sr-foot, .a11y-sum-actions, .a11y-ra-body, .a11y-url-submit, .a11y-barrier-actions, .a11y-barrier-picks, .a11y-stmt-step, .a11y-blockflag, .a11y-undecided-ledger) {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--gap);
 }
-
-/* ---------- Fields ---------- */
 
 .a11y-widget-biz :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
   display: block; width: 100%;
@@ -198,7 +176,6 @@
 .a11y-widget-biz .a11y-login { margin-top: var(--gap); padding: var(--gap); border: 1px solid var(--ink); }
 .a11y-widget-biz .a11y-login-close { float: inline-end; text-decoration: none; min-width: 24px; text-align: center; }
 
-/* Anything to copy from is a field of its own; a long one scrolls inside. */
 .a11y-widget-biz :is(pre, .a11y-tech-field-value, .a11y-stmt-text, .a11y-alt-suggestion-value, .a11y-code-card-code, .a11y-codefix pre, .a11y-undecided-code) {
   display: block;
   max-height: 14lh;
@@ -216,8 +193,6 @@
 .a11y-widget-biz .a11y-stmt-text { white-space: normal; max-height: 22lh; }
 .a11y-widget-biz pre pre,
 .a11y-widget-biz .a11y-tech-field-value pre { max-height: none; padding: 0; border: 0; overflow: visible; }
-
-/* ---------- The chat page: a bar of words, one centred column ---------- */
 
 .a11y-widget-biz .a11y-chats {
   position: sticky; top: 0; z-index: 5;
@@ -289,7 +264,6 @@
 .a11y-widget-biz .a11y-code-card > button,
 .a11y-widget-biz .a11y-code-card-bar { display: flex; justify-content: flex-end; font-size: var(--small); margin-bottom: 4px; }
 
-/* The box you write in, pinned to the foot of the column. */
 .a11y-widget-biz .a11y-chat-dock {
   position: sticky; bottom: 0; z-index: 4;
   padding: 12px 0 16px;
@@ -314,7 +288,6 @@
 .a11y-widget-biz .a11y-chat-box-row > button[type="submit"] > .a11y-icon { display: inline; transform: rotate(0); }
 .a11y-widget-biz .a11y-chat-tab { flex: 0 0 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* The report's sections, as a line of words under the box. */
 .a11y-widget-biz .a11y-chat-suggest {
   display: flex; flex-wrap: wrap; gap: 2px 0;
   margin-top: 8px;
@@ -323,7 +296,6 @@
 .a11y-widget-biz .a11y-chat-suggest > button:not(:last-child)::after { content: ",\00a0" / ""; display: inline-block; text-decoration: none; }
 .a11y-widget-biz .a11y-chat-suggest > button { text-decoration: none; }
 
-/* The opening questions: an index, the criterion at the row's end. */
 .a11y-widget-biz .a11y-prompts { margin-bottom: 2lh; }
 .a11y-widget-biz .a11y-prompt-grid,
 .a11y-widget-biz .a11y-prompts > ul { border-bottom: 1px solid var(--ink); }
@@ -338,8 +310,6 @@
 .a11y-widget-biz .a11y-prompt-go { display: none; }
 .a11y-widget-biz .a11y-prompt-wcag { font-size: var(--small); white-space: nowrap; }
 .a11y-widget-biz .a11y-prompt-more { margin-top: 8px; }
-
-/* ---------- The report ---------- */
 
 .a11y-widget-biz .a11y-widget-inner:not(:has(.a11y-chat-layout)) {
   max-width: calc(var(--col) + 2 * var(--gap));
@@ -361,7 +331,6 @@
 .a11y-widget-biz .a11y-shell-nav-meta { margin-top: 8px; font-size: var(--small); }
 .a11y-widget-biz .a11y-shell-nav > .a11y-settings-row { display: none; }
 
-/* A section opens on a rule, its title a caption over the content. */
 .a11y-widget-biz :is(.a11y-section, .a11y-score, .a11y-report-actions, .a11y-url-form, .a11y-settings, .a11y-note, .a11y-blockflag, .a11y-barrier) {
   margin-top: 3lh;
   padding-top: 6px;
@@ -383,7 +352,6 @@
 .a11y-widget-biz .a11y-blockflag > p { flex: 0 0 100%; margin: 0; }
 .a11y-widget-biz .a11y-blockflag-body { color: var(--ink); }
 
-/* The score: the drawing at the left, its sentence and the issues beside. */
 .a11y-widget-biz .a11y-sum-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1lh 32px; }
 .a11y-widget-biz .a11y-sum-grid > * { grid-column: 2; }
 .a11y-widget-biz .a11y-sum-grid > .a11y-sum-run { grid-column: 1; grid-row: 1 / span 3; }
@@ -405,11 +373,8 @@
   .a11y-widget-biz .a11y-sum-grid > * + * { margin-top: 1lh; }
 }
 
-/* Severity and status are words; the worst is red. */
 .a11y-widget-biz :is(.a11y-sev, .a11y-method-badge, .a11y-level-badge, .a11y-count-badge, .a11y-status-chip, .a11y-legal-mark, .a11y-next-status, .a11y-conf-status, .a11y-fact-tag) { font-size: var(--small); white-space: nowrap; }
 .a11y-widget-biz :is(.a11y-sev-critical, .a11y-legal-mark-critical, .a11y-status-chip-critical, .a11y-next-status[data-status="fails"], .a11y-conf-failed .a11y-conf-status) { color: var(--red); }
-
-/* ---------- Rows that open ---------- */
 
 .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-undecided-q, .a11y-dn-bar, .a11y-accordion-head, .a11y-stmt-toggle, .a11y-w22-head, .a11y-finding-header) {
   display: flex; align-items: baseline; gap: 4px var(--gap);
@@ -420,7 +385,6 @@
 .a11y-widget-biz :is(.a11y-legal-caret, .a11y-w22-row, .a11y-undecided-cell, .a11y-dn-caret) { border-top: 1px solid var(--ink); }
 .a11y-widget-biz :is(.a11y-legal-carets, .a11y-w22-list, .a11y-undecided-table, .a11y-dn-carets) { border-bottom: 1px solid var(--ink); }
 
-/* The arrow: down while shut, up while open. */
 .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-dn-bar, .a11y-stmt-toggle, .a11y-w22-head, .a11y-tech-details > summary)::after {
   content: "";
   flex: none;
@@ -443,7 +407,6 @@
 .a11y-widget-biz .a11y-stmt-toggle { display: inline-flex; width: auto; gap: 0.4em; }
 .a11y-widget-biz :is(.a11y-w22-head, .a11y-stmt-toggle)::after { margin-inline-start: 0; }
 
-/* What an opened row holds: captions over words, on the row's own edge. */
 .a11y-widget-biz :is(.a11y-legal-group, .a11y-w22-detail, .a11y-undecided-answer, .a11y-dn-detail) { padding: 4px 0 1lh; }
 .a11y-widget-biz .a11y-w22-count { display: block; font-size: var(--small); padding-bottom: 8px; }
 .a11y-widget-biz .a11y-w22-toggle > .a11y-w22-q,
@@ -482,7 +445,6 @@
 .a11y-widget-biz .a11y-principle-group + .a11y-principle-group { margin-top: 2lh; }
 .a11y-widget-biz .a11y-principle-title { margin-bottom: 4px; }
 
-/* The findings: a table set as rows, the severity and the arrow at the end. */
 .a11y-widget-biz .a11y-datatable-schedule,
 .a11y-widget-biz .a11y-datatable-schedule > tbody,
 .a11y-widget-biz .a11y-datatable-schedule > tbody > tr > td { display: block; }
@@ -530,12 +492,9 @@
 .a11y-widget-biz .a11y-occurrence-caption { display: block; font-size: var(--small); margin-top: 4px; }
 .a11y-widget-biz .a11y-finding-steps > * + * { margin-top: 4px; }
 
-/* Generic tables: the conformance draft, the professional findings. */
 .a11y-widget-biz table:not(.a11y-datatable-schedule) { width: 100%; border-collapse: collapse; font-size: var(--small); }
 .a11y-widget-biz table:not(.a11y-datatable-schedule) :is(th, td) { padding: 6px 12px 6px 0; border-top: 1px solid var(--ink); text-align: start; vertical-align: top; }
 .a11y-widget-biz .a11y-findings-table { overflow-x: auto; }
-
-/* ---------- The other sections ---------- */
 
 .a11y-widget-biz .a11y-hist-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1lh 32px; }
 .a11y-widget-biz :is(.a11y-hist-run, .a11y-hist-fact) { display: flex; gap: 12px; }
@@ -594,8 +553,6 @@
   .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-dn-bar, .a11y-stmt-toggle, .a11y-w22-head, .a11y-tech-details > summary)::after { background: CanvasText; }
 }
 
-/* ---------- Small corrections ---------- */
-
 .a11y-widget-biz .a11y-ra-send-words { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .a11y-widget-biz .a11y-shell-nav-group:last-child li:last-child::after { content: none; }
 .a11y-widget-biz .a11y-undecided-answer > p + * ,
@@ -611,7 +568,6 @@
 .a11y-widget-biz .a11y-hist-card + .a11y-hist-card { margin-top: 1lh; }
 .a11y-widget-biz .a11y-hist-promise { font-size: var(--small); }
 
-/* The design notes, the AI fix, the professional reading, the barrier report. */
 .a11y-widget-biz .a11y-dn-bar-title { flex: 1; }
 .a11y-widget-biz .a11y-dn-bar-count { font-size: var(--small); white-space: nowrap; }
 .a11y-widget-biz .a11y-code-fix { margin-top: 1lh; }
@@ -638,20 +594,12 @@
 .a11y-widget-biz .a11y-rule-chip { font-size: var(--small); white-space: nowrap; }
 .a11y-widget-biz .a11y-tabpanel { margin-top: 1lh; }
 
-/* On a phone the sections are one line that scrolls sideways, so the box
-   and its line leave the conversation most of the screen. */
 @media (max-width: 671px) {
   .a11y-widget-biz .a11y-chat-suggest { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .a11y-widget-biz .a11y-chat-box-row > button[type="submit"] { margin-inline-start: auto; }
   .a11y-widget-biz .a11y-chats { gap: 4px 20px; }
 }
 .a11y-widget-biz .a11y-stmt > .a11y-conf-caveat { margin-top: 1lh; }
-
-/* ---------- Nothing kept from the product's design ----------
-   (user's instruction, 5 Dec 2026, "do not use any referenses of previous
-   design"). The score's drawing is gone: the score is words, a caption over
-   the number. Every icon is gone but the arrows; a button is its word. The
-   bin beside a past conversation is a cross. */
 
 .a11y-widget-biz .a11y-icon,
 .a11y-widget-biz .a11y-sum-poster > svg,
@@ -670,16 +618,6 @@
 .a11y-widget-biz .a11y-chats-delete { min-width: 24px; text-align: center; }
 .a11y-widget-biz .a11y-chats-delete::before { content: "×" / ""; }
 
-/* ---------- Nor its layout ----------
-   (user's instruction, the same day, "and layout"). Nothing is set as the
-   product sets it: no row with a severity and an arrow at its far end, no
-   two-track score, no bordered chat box with the sections under it, no
-   rule between rows. Everything is a left-hung stack, as the reference:
-   the bar is a grid of words with the report's sections as a second line
-   under it; a row that opens starts with its arrow; a small caption stands
-   over its words; short facts stand in columns; rules only open sections. */
-
-/* The bar: four columns of words, the sections as its second line. */
 .a11y-widget-biz .a11y-chats {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
@@ -703,7 +641,6 @@
   .a11y-widget-biz .a11y-chat:has(.a11y-chat-suggest) :is(.a11y-chat-turn, .a11y-section, .a11y-score) { scroll-margin-top: 96px; }
 }
 
-/* The line you write on: a rule over it, no box. */
 .a11y-widget-biz .a11y-chat-dock { padding-top: 0; }
 .a11y-widget-biz .a11y-chat-box { padding: 8px 0 0; border: 0; border-top: 1px solid var(--ink); }
 .a11y-widget-biz .a11y-chat-box:focus-within { outline: 0; border-top-width: 3px; padding-top: 6px; }
@@ -711,13 +648,11 @@
 .a11y-widget-biz .a11y-chat-box-start { margin-inline-end: 0; order: 2; }
 .a11y-widget-biz .a11y-chat-box-row > button[type="submit"] { order: 1; margin-inline-start: 0; }
 
-/* The opening questions: a caption over each, the criterion after it. */
 .a11y-widget-biz .a11y-prompt-grid,
 .a11y-widget-biz .a11y-prompts > ul { border: 0; }
 .a11y-widget-biz .a11y-prompt { display: block; padding: 0; border: 0; margin-bottom: 1lh; }
 .a11y-widget-biz .a11y-prompt-wcag { margin-inline-start: 0.6em; }
 
-/* The score: words, then the issues as a plain list. */
 .a11y-widget-biz .a11y-sum-grid { display: block; }
 .a11y-widget-biz .a11y-sum-grid > * + * { margin-top: 1lh; }
 .a11y-widget-biz .a11y-sum-spec { padding: 0; border: 0; }
@@ -728,7 +663,6 @@
 .a11y-widget-biz .a11y-sum-grid > .a11y-sum-plains { margin-top: 2lh; }
 .a11y-widget-biz .a11y-sum-plain { padding: 0; border: 0; }
 
-/* A row that opens: the arrow first, then the words; no rule between rows. */
 .a11y-widget-biz :is(.a11y-legal-caret, .a11y-w22-row, .a11y-undecided-cell, .a11y-dn-caret, .a11y-sr-list > li, .a11y-conf-row, .a11y-pro-rows > li, .a11y-settings-row),
 .a11y-widget-biz :is(.a11y-legal-carets, .a11y-w22-list, .a11y-undecided-table, .a11y-dn-carets, .a11y-sr-list, .a11y-datatable-schedule) { border: 0; }
 .a11y-widget-biz :is(.a11y-legal-row, .a11y-w22-toggle, .a11y-undecided-q, .a11y-dn-bar) { padding: 2px 0; justify-content: flex-start; gap: 0 8px; }
@@ -751,7 +685,6 @@
 .a11y-widget-biz .a11y-conf-name { display: inline; margin-inline-start: 0.6em; }
 .a11y-widget-biz .a11y-conf-status { margin-inline-start: 0.6em; }
 
-/* The findings: the severity a caption, the arrow before the title. */
 .a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) {
   display: grid; grid-template-columns: 1em minmax(0, 1fr); gap: 0 8px;
   padding: 0; border: 0; margin-top: 1lh;
@@ -762,7 +695,6 @@
 .a11y-widget-biz .a11y-dt-toggle { min-width: 0; justify-content: flex-start; }
 .a11y-widget-biz .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row > td { padding: 4px 0 1lh calc(1em + 8px); }
 
-/* An opened finding: its short parts in two columns, the long ones full. */
 .a11y-widget-biz .a11y-fd-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .a11y-widget-biz .a11y-fd-col > :is(.a11y-finding-steps, .a11y-affected, .a11y-finding-research) { grid-column: 1 / -1; }
 .a11y-widget-biz :is(.a11y-fd-body, .a11y-fd-points) { font-size: var(--text); }
@@ -781,7 +713,6 @@
   .a11y-widget-biz .a11y-voice { display: contents; }
 }
 
-/* The error and blocked messages, and the barrier report's summary and draft. */
 .a11y-widget-biz :is(.a11y-error, .a11y-blocked) { margin-top: 1lh; }
 .a11y-widget-biz .a11y-blocked > * + * { margin-top: 1lh; }
 .a11y-widget-biz .a11y-blocked-list { list-style: none; margin-bottom: 0; padding: 0; }

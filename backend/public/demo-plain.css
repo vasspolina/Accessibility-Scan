@@ -1,14 +1,3 @@
-/* demo-plain.css: the plain demo's one stylesheet. demo-plain.js links it in
-   the page head and inside the widget's shadow root, after removing the
-   widget's own CSS. Nothing here adds content: it only sets how the
-   widget's existing markup looks.
-
-   The look: warm stone bars with fine rules and centred lowercase labels,
-   regular weight throughout, small even type. The conversation is a
-   centred column, your words in a rounded bubble at the right, the replies
-   as plain text, a rounded box to type in with a square send button.
-   PP Telegraf, the widget's face. */
-
 @font-face {
   font-family: "PP Telegraf";
   src: url("./fonts/PPTelegraf-Regular.otf") format("opentype");
@@ -22,11 +11,6 @@
   font-display: swap;
 }
 
-/* ── Tokens ────────────────────────────────────────────────────────────
-   Measured on white: ink 21:1; ink on stone 15.9:1; muted 5.6:1 (on stone
-   4.4:1, so muted is only used on paper); edge 3.6:1, the line that has to
-   show where a field or a control is; rule 2.3:1, decoration between bars
-   only; white on the send button 4.6:1. */
 :root,
 :host,
 .a11y-widget-biz {
@@ -60,7 +44,6 @@
   }
 }
 
-/* ── The page ─────────────────────────────────────────────────────────── */
 html { background: var(--paper); }
 body {
   margin: 0;
@@ -68,7 +51,6 @@ body {
   color: var(--ink);
   font-family: var(--sans);
 }
-/* The page's h1 is for assistive technology only, as on demo.html. */
 main > h1 {
   position: absolute;
   width: 1px; height: 1px;
@@ -78,7 +60,6 @@ main > h1 {
   white-space: nowrap;
 }
 
-/* ── Behaviour the widget needs (carried over from its own sheet) ───────── */
 .a11y-widget-biz [hidden] { display: none !important; }
 .a11y-widget-biz .a11y-sr-only,
 .a11y-widget-biz .a11y-conf-filter legend,
@@ -95,7 +76,6 @@ main > h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Copies kept for print or for narrow screens, never shown twice. */
 .a11y-widget-biz .a11y-print-cards,
 .a11y-widget-biz .a11y-finding-sev-fold,
 .a11y-widget-biz .a11y-finding-level-fold,
@@ -137,7 +117,6 @@ main > h1 {
   color: var(--ink);
 }
 
-/* ── Type ─────────────────────────────────────────────────────────────── */
 .a11y-widget-biz {
   font-family: var(--sans);
   font-size: 16px;
@@ -178,11 +157,9 @@ main > h1 {
 .a11y-widget-biz figure { margin: 0 0 0.75em; }
 .a11y-widget-biz figcaption { font-size: 15px; color: var(--muted); }
 
-/* Focus: one green line, square, every control. */
 .a11y-widget-biz :focus { outline: none; }
 .a11y-widget-biz :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* ── Bars: section titles, folds, accordions ──────────────────────────── */
 .a11y-widget-biz .a11y-report h2,
 .a11y-widget-biz .a11y-section-title,
 .a11y-widget-biz .a11y-accordion-head,
@@ -210,7 +187,6 @@ main > h1 {
 .a11y-widget-biz .a11y-report h2,
 .a11y-widget-biz .a11y-section-title { cursor: auto; margin-block-end: 16px; }
 .a11y-widget-biz summary::-webkit-details-marker { display: none; }
-/* The fold's chevron, the icon set's chevron--down as a mask. */
 .a11y-widget-biz .a11y-accordion-head::after,
 .a11y-widget-biz summary::after {
   content: "";
@@ -233,7 +209,6 @@ main > h1 {
 .a11y-widget-biz details { margin: 0 0 12px; }
 .a11y-widget-biz details[open] > summary { margin-block-end: 12px; }
 
-/* A heading inside a section: a narrow stone band, centred. */
 .a11y-widget-biz .a11y-section h3,
 .a11y-widget-biz .a11y-report h3,
 .a11y-widget-biz .a11y-principle-title,
@@ -249,7 +224,6 @@ main > h1 {
   text-transform: lowercase;
 }
 
-/* ── Controls ─────────────────────────────────────────────────────────── */
 .a11y-widget-biz button,
 .a11y-widget-biz input,
 .a11y-widget-biz select,
@@ -312,7 +286,6 @@ main > h1 {
 .a11y-widget-biz .a11y-switch-track[aria-checked="true"] { background: var(--ink); border-color: var(--ink); }
 .a11y-widget-biz .a11y-switch-track[aria-checked="true"] .a11y-switch-knob { left: 20px; background: var(--paper); }
 
-/* ── The two-column shell: sidebar and content ────────────────────────── */
 .a11y-widget-biz .a11y-chat-layout,
 .a11y-widget-biz .a11y-shell-with-nav > .a11y-shell-main {
   display: grid;
@@ -329,7 +302,6 @@ main > h1 {
   background: var(--paper);
 }
 
-/* Sidebar rows are bars, the open one deeper. */
 .a11y-widget-biz .a11y-chats-new,
 .a11y-widget-biz .a11y-shell-nav-toggle,
 .a11y-widget-biz .a11y-shell-nav-link {
@@ -380,7 +352,6 @@ main > h1 {
 .a11y-widget-biz .a11y-lang-list button { width: 100%; padding: 4px 8px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; text-align: start; font-size: 15px; }
 .a11y-widget-biz .a11y-lang-list button:hover { background: var(--stone); }
 
-/* ── The conversation ────────────────────────────────────────────────── */
 .a11y-widget-biz .a11y-chat {
   display: flex;
   flex-direction: column;
@@ -399,7 +370,6 @@ main > h1 {
 .a11y-widget-biz .a11y-chat-turn { margin: 0 0 24px; }
 .a11y-widget-biz .a11y-chat-text { font-size: 16px; line-height: 1.6; }
 .a11y-widget-biz .a11y-chat-text > :last-child { margin-bottom: 0; }
-/* Your words: a rounded stone bubble at the right. */
 .a11y-widget-biz .a11y-chat-you { display: flex; justify-content: flex-end; }
 .a11y-widget-biz .a11y-chat-you .a11y-chat-text {
   max-width: 85%;
@@ -408,7 +378,6 @@ main > h1 {
   background: var(--stone);
 }
 
-/* The opening questions: a grid of quiet cards above the box. */
 .a11y-widget-biz .a11y-prompts { margin-top: auto; padding-block: 24px 12px; }
 .a11y-widget-biz .a11y-prompt-grid {
   display: grid;
@@ -455,7 +424,6 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-prompt-more { margin: 10px 0 0; text-align: center; }
 
-/* The box you type in. */
 .a11y-widget-biz .a11y-chat-dock {
   position: sticky;
   bottom: 0;
@@ -497,7 +465,6 @@ main > h1 {
 .a11y-widget-biz .a11y-chat-box-row .a11y-btn-ghost { border-color: transparent; min-height: 30px; padding-inline: 8px; }
 .a11y-widget-biz .a11y-chat-box-row .a11y-btn-ghost:hover:not(:disabled) { border-color: var(--edge); }
 .a11y-widget-biz .a11y-voice-note:empty { display: none; }
-/* Send: a square orange button with the arrow. */
 .a11y-widget-biz .a11y-chat-box-row > .a11y-btn-primary {
   justify-content: center;
   width: 32px;
@@ -516,10 +483,8 @@ main > h1 {
 .a11y-widget-biz .a11y-chat-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .a11y-widget-biz .a11y-chat-chip { min-height: 28px; padding: 2px 10px; border-radius: 999px; }
 
-/* Report blocks shown in the thread stand on the reply's left edge. */
 .a11y-widget-biz .a11y-chat-turn :is(section, .a11y-section) { margin-block: 12px; }
 
-/* ── The report ───────────────────────────────────────────────────────── */
 .a11y-widget-biz .a11y-shell-content { min-width: 0; }
 .a11y-widget-biz .a11y-shell-with-nav .a11y-shell-content > * { max-width: 960px; margin-inline: auto; padding-inline: 20px; }
 .a11y-widget-biz .a11y-report { padding-block: 0 48px; }
@@ -529,10 +494,8 @@ main > h1 {
   font-size: 15px;
   color: var(--muted);
 }
-/* Small print hangs under its title, as a date under a name. */
 .a11y-widget-biz :is(.a11y-finding-meta, .a11y-next-meta, .a11y-sum-row-marks) { display: block; padding-inline-start: 20px; }
 
-/* Tables: ruled rows, no boxes. */
 .a11y-widget-biz table { width: 100%; max-width: 100%; border-collapse: collapse; margin: 0 0 16px; }
 .a11y-widget-biz caption { padding: 0 0 6px; font-size: 15px; text-align: start; color: var(--muted); }
 .a11y-widget-biz :is(th, td) { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; }
@@ -540,7 +503,6 @@ main > h1 {
 .a11y-widget-biz .a11y-dt-toggle { padding: 2px 6px; border: 0; background: none; text-align: start; }
 .a11y-widget-biz .a11y-dt-toggle-cell { width: 2em; }
 
-/* Lists of parallel items: a rule under each. */
 .a11y-widget-biz :is(.a11y-sum-rows, .a11y-top-list, .a11y-next-list, .a11y-undecided-table, .a11y-sr-list, .a11y-conf-list, .a11y-dn-list, .a11y-occurrence-list, .a11y-legal-questions, .a11y-hist-runs) {
   list-style: none;
   margin: 0 0 16px;
@@ -563,7 +525,6 @@ main > h1 {
 .a11y-widget-biz :is(.a11y-top-card, .a11y-dn-link, .a11y-sum-row-link):hover :is(.a11y-top-card-title, .a11y-dn-link-text, .a11y-sum-row-title) { text-decoration: underline; text-underline-offset: 3px; }
 .a11y-widget-biz .a11y-top-card-small { display: block; font-size: 15px; color: var(--muted); }
 
-/* Groups of columns sit side by side and fold to one under a phone. */
 .a11y-widget-biz :is(.a11y-sum-grid, .a11y-spec-grid, .a11y-hist-cols, .a11y-legal-grid, .a11y-stmt-fields, .a11y-report-actions, .a11y-fd-body) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -583,7 +544,6 @@ main > h1 {
   text-transform: lowercase;
 }
 
-/* The score. */
 .a11y-widget-biz .a11y-sum-dial { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; }
 .a11y-widget-biz .a11y-sum-dial-face { width: 120px; height: 120px; flex: none; }
 .a11y-widget-biz .a11y-sum-dial-face circle { fill: none; stroke: var(--ink); }
@@ -591,7 +551,6 @@ main > h1 {
 .a11y-widget-biz .a11y-sum-dial-of { font-size: 15px; color: var(--muted); }
 .a11y-widget-biz .a11y-sum-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding-top: 8px; border-top: 1px solid var(--ink); font-size: 15px; }
 
-/* Severity said by shape: solid, edge, dashed, dotted. */
 .a11y-widget-biz :is(.a11y-sev, .a11y-legal-mark, .a11y-status-chip, .a11y-level-badge, .a11y-method-badge) {
   display: inline-block;
   padding: 0 6px;
@@ -608,13 +567,11 @@ main > h1 {
 .a11y-widget-biz .a11y-legal-mark-pass { background: var(--stone); border-color: var(--stone); }
 .a11y-widget-biz :is(.a11y-level-badge, .a11y-method-badge) { border-color: var(--edge); }
 
-/* The expanded finding. */
 .a11y-widget-biz .a11y-fd { padding: 12px 0 16px; }
 .a11y-widget-biz .a11y-fd-title { font-size: 16px; }
 .a11y-widget-biz .a11y-affected { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0; }
 .a11y-widget-biz .a11y-affected > li { margin: 0; padding-top: 6px; border-top: 1px solid var(--rule); }
 
-/* Pictures of the page and the box drawn on them. */
 .a11y-widget-biz .a11y-shot-frame { position: relative; display: inline-block; max-width: 100%; border: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-shot-img { display: block; }
 .a11y-widget-biz .a11y-shot-box { position: absolute; border: 2px solid var(--send); pointer-events: none; }
@@ -623,7 +580,6 @@ main > h1 {
 .a11y-widget-biz .a11y-progress { height: 4px; background: var(--stone); }
 .a11y-widget-biz .a11y-progress-fill { height: 100%; background: var(--ink); }
 
-/* The scan form. */
 .a11y-widget-biz .a11y-url-form { max-width: 640px; margin: 24px auto; padding-inline: 16px; }
 .a11y-widget-biz .a11y-url-form > * + * { margin-top: 16px; }
 .a11y-widget-biz .a11y-radio-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 16px; }
@@ -642,11 +598,9 @@ main > h1 {
 .a11y-widget-biz .a11y-notice,
 .a11y-widget-biz .a11y-note { padding: 8px 12px; border-block: 1px solid var(--rule); }
 
-/* Settings: label left, state right. */
 .a11y-widget-biz .a11y-settings-row { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-settings-label { border: 0; padding: 0; }
 
-/* ── Phone ────────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .a11y-widget-biz .a11y-chat-layout,
   .a11y-widget-biz .a11y-shell-with-nav > .a11y-shell-main { grid-template-columns: minmax(0, 1fr); }
@@ -670,7 +624,6 @@ main > h1 {
   .a11y-widget-biz .a11y-shell-with-nav .a11y-shell-content > * { padding-inline: 16px; }
 }
 
-/* ── Rows that pair a number or a mark with words ─────────────────────── */
 .a11y-widget-biz .a11y-sum-row-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
 .a11y-widget-biz .a11y-sum-cell-no { display: inline-block; min-width: 1.6em; font-variant-numeric: tabular-nums; }
 .a11y-widget-biz .a11y-sum-chip { margin-inline-end: 6px; }
@@ -682,18 +635,6 @@ main > h1 {
 .a11y-widget-biz :is(.a11y-report, .a11y-chat-turn) h4 { margin: 8px 0 4px; font-size: 16px; font-weight: 500; }
 .a11y-widget-biz :is(.a11y-ra-field, .a11y-ra-cell) { margin: 0 0 16px; }
 
-/* ══ TYPOGRAPHY ════════════════════════════════════════════════════════════
-   One size and one line for nearly everything: 15px on a 19px line, regular
-   weight, no tracking, set in PP Telegraf. Space is counted in that line:
-   paragraphs one line apart (19px), sections two (38px). What follows a
-   name (a date, a criterion, a count) sits on the next line, indented 20px.
-   Labels over a group are stone bands 15px high, centred. Bars that open,
-   close or navigate are 30px with the words on a 30px line. Only display
-   numbers step up, to 28px on a 32px line. Captions are 14px, the floor.
-   Lists hang an en dash 15px into the margin. Rules are #787878 (4.4:1).
-   The face has no italic, so where titles would be italic they stay roman;
-   Medium (500) keeps carrying emphasis. This block comes last and overrides
-   the sizes above. */
 :root,
 :host,
 .a11y-widget-biz {
@@ -714,7 +655,6 @@ main > h1 {
   .a11y-widget-biz { --rule: #8e8b84; --edge: #8e8b84; }
 }
 
-/* The base: every element on the 15/19 grid unless it says otherwise. */
 .a11y-widget-biz,
 .a11y-widget-biz :is(p, li, dd, dt, td, th, caption, label, legend, button, input, select, textarea, summary, h2, h3, h4, span, a, code) {
   font-size: var(--t);
@@ -730,12 +670,10 @@ main > h1 {
 .a11y-widget-biz dd { margin: 0 0 0 var(--indent); }
 .a11y-widget-biz figcaption { font-size: 14px; line-height: var(--lh); color: var(--ink); padding: 3px 0 0 var(--indent); }
 
-/* A plain list hangs an en dash in the margin. */
 .a11y-widget-biz ul:not([class]) { list-style: none; padding-inline-start: var(--dash); }
 .a11y-widget-biz ul:not([class]) > li { position: relative; }
 .a11y-widget-biz ul:not([class]) > li::before { content: "–"; position: absolute; inset-inline-start: calc(-1 * var(--dash)); }
 
-/* Bars: 30px, the words on a 30px line, one rule beneath. */
 .a11y-widget-biz .a11y-report h2,
 .a11y-widget-biz .a11y-section-title,
 .a11y-widget-biz .a11y-accordion-head,
@@ -755,7 +693,6 @@ main > h1 {
 .a11y-widget-biz details,
 .a11y-widget-biz details[open] > summary { margin-block-end: var(--lh); }
 
-/* Bands: a label over a group, 15px high, centred. */
 .a11y-widget-biz .a11y-section h3,
 .a11y-widget-biz .a11y-report h3,
 .a11y-widget-biz .a11y-principle-title,
@@ -778,7 +715,6 @@ main > h1 {
 .a11y-widget-biz .a11y-report section > h3:first-child,
 .a11y-widget-biz :is(.a11y-sum-col, .a11y-spec-card, .a11y-legal-panel, .a11y-ra-cell) > :first-child { margin-top: 0; }
 
-/* What follows a name sits under it, indented, in the same ink. */
 .a11y-widget-biz :is(.a11y-section-desc, .a11y-section-count, .a11y-finding-meta, .a11y-finding-criterion, .a11y-next-meta, .a11y-hist-facts, .a11y-legal-row-meaning, .a11y-conf-caveat, .a11y-sr-note, .a11y-sim-note, .a11y-sim-caption, .a11y-ra-note, .a11y-login-note, .a11y-url-submit-note, .a11y-method-hint, .a11y-top-card-small, .a11y-shell-nav-meta, .a11y-chats-foot) {
   font-size: var(--t);
   line-height: var(--lh);
@@ -786,7 +722,6 @@ main > h1 {
 }
 .a11y-widget-biz :is(.a11y-finding-meta, .a11y-next-meta, .a11y-sum-row-marks, .a11y-top-card-small) { display: block; padding-inline-start: var(--indent); }
 
-/* Lists of items: no rules and no gaps; the indented line parts them. */
 .a11y-widget-biz :is(.a11y-sum-rows, .a11y-top-list, .a11y-next-list, .a11y-undecided-table, .a11y-sr-list, .a11y-conf-list, .a11y-dn-list, .a11y-occurrence-list, .a11y-legal-questions, .a11y-hist-runs) { margin-bottom: var(--lh); }
 .a11y-widget-biz :is(.a11y-sum-rows, .a11y-top-list, .a11y-next-list, .a11y-undecided-table, .a11y-sr-list, .a11y-conf-list, .a11y-dn-list, .a11y-occurrence-list, .a11y-legal-questions, .a11y-hist-runs) > li {
   padding: 0;
@@ -794,24 +729,20 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-undecided-cell { margin-bottom: var(--lh); }
 
-/* Tables keep one rule a row, on the line. */
 .a11y-widget-biz :is(th, td) { padding: 4px 8px 4px 0; font-size: var(--t); line-height: var(--lh); }
 .a11y-widget-biz th { color: var(--ink); }
 .a11y-widget-biz caption { color: var(--ink); }
 
-/* Sections: two lines apart, the page's 16px padding at the sides. */
 .a11y-widget-biz .a11y-section { margin-bottom: calc(2 * var(--lh)); }
 .a11y-widget-biz .a11y-section-head { margin-bottom: var(--lh); }
 .a11y-widget-biz .a11y-shell-with-nav .a11y-shell-content > * { padding-inline: var(--pad); }
 .a11y-widget-biz :is(.a11y-sum-grid, .a11y-spec-grid, .a11y-hist-cols, .a11y-legal-grid, .a11y-stmt-fields, .a11y-report-actions, .a11y-fd-body, .a11y-affected) { gap: var(--lh) var(--pad); margin-bottom: var(--lh); }
 .a11y-widget-biz .a11y-affected > li { padding-top: 0; border-top: 0; }
 
-/* Display numbers: 28 on 32. */
 .a11y-widget-biz :is(.a11y-sum-dial-num, .a11y-legal-count) { font-size: var(--big); line-height: var(--big-lh); }
 .a11y-widget-biz .a11y-sum-dial-of { font-size: var(--t); line-height: var(--lh); color: var(--ink); }
 .a11y-widget-biz .a11y-sum-key { gap: var(--lh) var(--pad); padding-top: var(--lh); font-size: var(--t); line-height: var(--lh); }
 
-/* Marks and controls on the same line as the words. */
 .a11y-widget-biz :is(.a11y-sev, .a11y-legal-mark, .a11y-status-chip, .a11y-level-badge, .a11y-method-badge) { line-height: 17px; }
 .a11y-widget-biz :is(.a11y-btn, .a11y-chat-chip, .a11y-copy-btn, .a11y-danger-btn, .a11y-sim-btn, .a11y-lang-toggle, .a11y-show-all, .a11y-show-checklist, .a11y-w22-toggle, .a11y-next-toggle, .a11y-login-toggle, .a11y-login-close, .a11y-sr-play) {
   min-height: 30px;
@@ -828,7 +759,6 @@ main > h1 {
 }
 .a11y-widget-biz :is(.a11y-seg, .a11y-radio, .a11y-switch-label) { font-size: var(--t); line-height: var(--lh); }
 
-/* The conversation on the same grid: 15/19, turns two lines apart. */
 .a11y-widget-biz .a11y-chat-thread { padding-block: calc(2 * var(--lh)); }
 .a11y-widget-biz .a11y-chat-turn { margin-bottom: calc(2 * var(--lh)); }
 .a11y-widget-biz .a11y-chat-text,
@@ -844,8 +774,6 @@ main > h1 {
 .a11y-widget-biz .a11y-prompt-wcag { margin-top: auto; }
 .a11y-widget-biz .a11y-chat-chip { min-height: 26px; padding: 3px 10px; }
 
-/* Fixes on the grid: the Sections list takes no dashes, the rail's count
-   sits on the bar's line, the score's dial keeps to 120px. */
 .a11y-widget-biz .a11y-shell-nav ul { padding-inline-start: 0; }
 .a11y-widget-biz .a11y-shell-nav ul > li::before { content: none; }
 .a11y-widget-biz .a11y-shell-nav-toggle > * { line-height: var(--bar); }
@@ -857,8 +785,6 @@ main > h1 {
 .a11y-widget-biz .a11y-finding-meta > * + *,
 .a11y-widget-biz .a11y-next-meta > * + * { margin-inline-start: 8px; }
 .a11y-widget-biz :is(.a11y-btn, .a11y-show-all, .a11y-show-checklist, .a11y-copy-btn, .a11y-undecided-export) + :is(.a11y-btn, .a11y-show-all, .a11y-show-checklist, .a11y-copy-btn, .a11y-undecided-export) { margin-inline-start: 8px; }
-/* The score ring: its strokes name the widget's colour variables, which
-   went with its sheet. Track in stone, arc in ink, the number inside. */
 .a11y-widget-biz { --orange-20: var(--stone); --orange-50: var(--ink); }
 .a11y-widget-biz .a11y-sum-dial { position: relative; display: block; width: 120px; height: 120px; margin: 0 auto var(--lh); }
 .a11y-widget-biz .a11y-sum-dial svg { display: block; width: 120px; height: 120px; }

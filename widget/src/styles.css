@@ -229,9 +229,6 @@
 .a11y-finding-header {
   width: 100%;
   display: flex;
-  /* Wraps rather than clipping: on a 320px screen the severity badge, title
-     and source label don't fit on one line, and without this the source
-     label was cut off at the card edge. */
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
@@ -241,8 +238,6 @@
   cursor: pointer;
   text-align: left;
   font-size: 13px;
-  /* Buttons don't inherit colour; without this the UA paints them black,
-     which breaks in the dark scheme. */
   color: var(--a11y-text);
 }
 
@@ -334,9 +329,6 @@
   cursor: pointer;
 }
 
-/* Hidden from view, available to screen readers. Not display:none or
-   visibility:hidden — both remove the element from the accessibility tree,
-   so a live region using them announces nothing at all. */
 .a11y-sr-only {
   position: absolute;
   width: 1px;
@@ -349,16 +341,11 @@
   border: 0;
 }
 
-/* Every focusable thing gets a visible ring, whatever it is. Specific rules
-   above may tighten the offset; nothing may remove the ring. 2px solid accent
-   clears 3:1 against both the white background and the grey surfaces. */
 .a11y-widget :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--a11y-accent);
   outline-offset: 2px;
 }
 
-/* Touch targets: the submit button reaches 44px; the checkbox itself stays
-   16px but sits inside its clickable label, which is the real target. */
 .a11y-url-row button {
   min-height: 44px;
 }
@@ -370,10 +357,6 @@
   accent-color: var(--a11y-accent);
 }
 
-/* Dark scheme. Tokens only — component rules read the vars. The handful of
-   hard-coded tints below are re-stated. Badge fills are pinned to their
-   light-scheme values: they keep white text, so their background must not
-   follow the theme. Every pairing here clears 4.5:1. */
 @media (prefers-color-scheme: dark) {
   .a11y-widget {
     --a11y-border: #444c56;
@@ -386,9 +369,6 @@
     --a11y-score-bad: #f85149;
   }
 
-  /* The accent brightens to #58a6ff in the dark scheme so *links* stay
-     readable on the dark page — but white text on that light blue would be
-     2.5:1. Solid button fills keep the deeper blue. */
   .a11y-url-row button {
     background: #0969da;
   }
@@ -413,8 +393,6 @@
     background: #161b22;
   }
 
-  /* White-on-colour badges keep their light-scheme fills — the dark-scheme
-     vars would put white text on light grey. */
   .a11y-severity-critical .a11y-severity-badge {
     background: #cf222e;
   }
@@ -426,9 +404,6 @@
   }
 }
 
-/* Windows High Contrast / forced colors: backgrounds are dropped by the
-   system, so anything that only a fill distinguishes gets a border. Severity
-   is already text ("Critical"), never colour alone. */
 @media (forced-colors: active) {
   .a11y-severity-badge,
   .a11y-finding-source {

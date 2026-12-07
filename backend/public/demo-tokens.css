@@ -1,20 +1,3 @@
-/* demo-tokens.css: this demo's one stylesheet. demo-tokens.js
-   links it in the page head and inside the widget's shadow root, after
-   removing the widget's own CSS. Nothing here adds content: it sets how the
-   widget's existing markup looks.
-
-   Why tokens and not ready-made web components: the widget renders its own
-   React markup inside a shadow root, so custom button elements and the rest
-   cannot be swapped in without rebuilding the widget. Instead one token
-   system is applied to that markup: a colour scheme (light and dark),
-   a type scale, a shape scale, elevation and state layers, under the
-   token names --d-sys-*. Roboto is served from ./fonts (SIL OFL),
-   because the service sends default-src 'self' and a font host would be
-   refused.
-
-   Nothing is set below 14px. The type scale's label-medium, label-small
-   and body-small are 14px, the floor this product holds every page to. */
-
 @font-face {
   font-family: "Roboto";
   src: url("./fonts/Roboto-Regular-latin.woff2") format("woff2");
@@ -28,7 +11,6 @@
   font-display: swap;
 }
 
-/* ── Tokens: the baseline scheme ───────────────────────────────────── */
 :root,
 :host,
 .a11y-widget-biz {
@@ -78,7 +60,6 @@
   --d-ref-typeface-plain: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --d-mono: ui-monospace, "Roboto Mono", "SF Mono", Menlo, monospace;
 
-  /* The score ring names the widget's own colour variables. */
   --orange-20: var(--d-sys-color-secondary-container);
   --orange-50: var(--d-sys-color-primary);
 }
@@ -116,7 +97,6 @@
   }
 }
 
-/* ── The page ─────────────────────────────────────────────────────────── */
 html { background: var(--d-sys-color-surface); }
 body {
   margin: 0;
@@ -124,7 +104,6 @@ body {
   color: var(--d-sys-color-on-surface);
   font-family: var(--d-ref-typeface-plain);
 }
-/* The page's one h1, for assistive technology only. */
 main > h1 {
   position: absolute;
   width: 1px; height: 1px;
@@ -134,7 +113,6 @@ main > h1 {
   white-space: nowrap;
 }
 
-/* ── Behaviour the widget needs (carried over from its own sheet) ───────── */
 .a11y-widget-biz [hidden] { display: none !important; }
 .a11y-widget-biz .a11y-sr-only,
 .a11y-widget-biz .a11y-conf-filter legend,
@@ -151,7 +129,6 @@ main > h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Copies kept for print or for narrow screens, never shown twice. */
 .a11y-widget-biz .a11y-print-cards,
 .a11y-widget-biz .a11y-finding-sev-fold,
 .a11y-widget-biz .a11y-finding-level-fold,
@@ -179,7 +156,6 @@ main > h1 {
   .a11y-widget-biz .a11y-undecided-table .a11y-undecided-folded { display: grid; }
 }
 
-/* Dialog: a basic dialog. */
 .a11y-widget-biz .a11y-dialog-scrim {
   position: fixed; inset: 0; z-index: 50;
   display: grid; place-items: center;
@@ -197,10 +173,8 @@ main > h1 {
   box-shadow: var(--d-sys-elevation-3);
 }
 
-/* ── Type: the type scale ──────────────────────────────────────────── */
 .a11y-widget-biz {
   font-family: var(--d-ref-typeface-plain);
-  /* body-large */
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
@@ -240,14 +214,12 @@ main > h1 {
 .a11y-widget-biz figure { margin: 0 0 12px; }
 .a11y-widget-biz figcaption { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; color: var(--d-sys-color-on-surface-variant); }
 
-/* Focus: a 3px ring in secondary, outside the control. */
 .a11y-widget-biz :focus { outline: none; }
 .a11y-widget-biz :focus-visible {
   outline: 3px solid var(--d-sys-color-secondary);
   outline-offset: 2px;
 }
 
-/* ── Section titles: headline-small ───────────────────────────────────── */
 .a11y-widget-biz .a11y-report h2,
 .a11y-widget-biz .a11y-section-title {
   display: flex;
@@ -265,7 +237,6 @@ main > h1 {
 .a11y-widget-biz .a11y-hist-title,
 .a11y-widget-biz .a11y-w22-panel-title,
 .a11y-widget-biz .a11y-dn-detail-title {
-  /* title-medium */
   margin: 16px 0 8px;
   font-size: 16px;
   line-height: 24px;
@@ -280,7 +251,6 @@ main > h1 {
   letter-spacing: 0.1px;
 }
 
-/* Overlines over a group: label-large in on-surface-variant. */
 .a11y-widget-biz :is(.a11y-spec-label, .a11y-sum-eyebrow, .a11y-legal-eyebrow, .a11y-ra-field-label, .a11y-affected-label, .a11y-occurrence-label, .a11y-code-fix-label, .a11y-alt-suggestion-label, .a11y-settings-label) {
   display: block;
   margin: 0 0 4px;
@@ -291,7 +261,6 @@ main > h1 {
   color: var(--d-sys-color-on-surface-variant);
 }
 
-/* Secondary text: body-medium on-surface-variant. */
 .a11y-widget-biz :is(.a11y-section-desc, .a11y-section-count, .a11y-finding-meta, .a11y-finding-criterion, .a11y-next-meta, .a11y-hist-facts, .a11y-legal-row-meaning, .a11y-conf-caveat, .a11y-sr-note, .a11y-sim-note, .a11y-sim-caption, .a11y-ra-note, .a11y-login-note, .a11y-url-submit-note, .a11y-method-hint, .a11y-top-card-small, .a11y-shell-nav-meta, .a11y-chats-foot) {
   font-size: 14px;
   line-height: 20px;
@@ -302,7 +271,6 @@ main > h1 {
 .a11y-widget-biz .a11y-finding-meta > * + *,
 .a11y-widget-biz .a11y-next-meta > * + * { margin-inline-start: 8px; }
 
-/* ── Expansion panels: details, accordions ────────────────────────────── */
 .a11y-widget-biz details {
   margin: 0 0 8px;
   border-radius: var(--d-sys-shape-corner-medium);
@@ -325,7 +293,6 @@ main > h1 {
   background: transparent;
   color: var(--d-sys-color-on-surface);
   font: inherit;
-  /* title-medium */
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
@@ -345,7 +312,6 @@ main > h1 {
   width: 24px; height: 24px;
   margin-top: -12px;
   background: var(--d-sys-color-on-surface-variant);
-  /* Material Symbols "expand_more" (Apache-2.0), as a mask. */
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
@@ -360,14 +326,12 @@ main > h1 {
 .a11y-widget-biz .a11y-accordion-chevron,
 .a11y-widget-biz summary .a11y-chat-fold { display: none; }
 
-/* ── Buttons ──────────────────────────────────────────────────────────── */
 .a11y-widget-biz button,
 .a11y-widget-biz input,
 .a11y-widget-biz select,
 .a11y-widget-biz textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 .a11y-widget-biz button { cursor: pointer; }
 
-/* Outlined button: the default. */
 .a11y-widget-biz :is(.a11y-btn, .a11y-copy-btn, .a11y-danger-btn, .a11y-sim-btn, .a11y-lang-toggle, .a11y-show-all, .a11y-show-checklist, .a11y-w22-toggle, .a11y-next-toggle, .a11y-login-toggle, .a11y-login-close, .a11y-sr-play, .a11y-undecided-export) {
   display: inline-flex;
   align-items: center;
@@ -380,7 +344,6 @@ main > h1 {
   border-radius: var(--d-sys-shape-corner-full);
   background: transparent;
   color: var(--d-sys-color-primary);
-  /* label-large */
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
@@ -396,7 +359,6 @@ main > h1 {
 }
 .a11y-widget-biz :is(.a11y-btn, .a11y-show-all, .a11y-show-checklist, .a11y-copy-btn, .a11y-undecided-export) + :is(.a11y-btn, .a11y-show-all, .a11y-show-checklist, .a11y-copy-btn, .a11y-undecided-export) { margin-inline-start: 8px; }
 
-/* Filled button: the primary action, and a chosen simulator. */
 .a11y-widget-biz .a11y-btn-primary,
 .a11y-widget-biz .a11y-sim-btn-active {
   border-color: transparent;
@@ -408,12 +370,10 @@ main > h1 {
   background: color-mix(in srgb, var(--d-sys-color-on-primary) var(--d-sys-state-hover), var(--d-sys-color-primary));
   box-shadow: var(--d-sys-elevation-1);
 }
-/* Text button: the ghost buttons. */
 .a11y-widget-biz .a11y-btn-ghost {
   padding-inline: 12px;
   border-color: transparent;
 }
-/* Error: delete and other destructive actions. */
 .a11y-widget-biz .a11y-danger-btn {
   border-color: var(--d-sys-color-outline);
   color: var(--d-sys-color-error);
@@ -421,8 +381,6 @@ main > h1 {
 .a11y-widget-biz .a11y-danger-btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--d-sys-color-error) var(--d-sys-state-hover), transparent);
 }
-/* Disabled: on-surface at 12% / 38%, mixed rather than faded so text
-   stays an opaque colour. */
 .a11y-widget-biz button:disabled {
   cursor: not-allowed;
   box-shadow: none;
@@ -433,7 +391,6 @@ main > h1 {
   background: color-mix(in srgb, var(--d-sys-color-on-surface) 12%, var(--d-sys-color-surface));
 }
 
-/* Suggestion chips. */
 .a11y-widget-biz .a11y-chat-chip {
   display: inline-flex;
   align-items: center;
@@ -455,7 +412,6 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-chat-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-/* ── Text fields: outlined ─────────────────────────────────────────── */
 .a11y-widget-biz :is(input[type="text"], input[type="url"], input[type="email"], input[type="password"], input[type="search"], input:not([type]), select, textarea) {
   width: 100%;
   max-width: 100%;
@@ -493,7 +449,6 @@ main > h1 {
 .a11y-widget-biz label { display: inline-block; margin-bottom: 4px; }
 .a11y-widget-biz fieldset { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
 
-/* Radio and checkbox: the native controls in primary, at 20px. */
 .a11y-widget-biz :is(input[type="radio"], input[type="checkbox"]) {
   accent-color: var(--d-sys-color-primary);
   width: 20px; height: 20px;
@@ -501,7 +456,6 @@ main > h1 {
   flex: none;
 }
 
-/* Switch: 52 x 32. */
 .a11y-widget-biz .a11y-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .a11y-widget-biz .a11y-switch-label { font-size: 16px; line-height: 24px; color: var(--d-sys-color-on-surface); }
 .a11y-widget-biz .a11y-switch-controls { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--d-sys-color-on-surface-variant); }
@@ -535,7 +489,6 @@ main > h1 {
   background: var(--d-sys-color-on-primary);
 }
 
-/* ── The shell: navigation drawer and content ─────────────────────────── */
 .a11y-widget-biz .a11y-chat-layout,
 .a11y-widget-biz .a11y-shell-with-nav > .a11y-shell-main {
   display: grid;
@@ -554,7 +507,6 @@ main > h1 {
   min-height: 100vh;
 }
 
-/* Drawer items: 56px, full corners, the active one on secondary-container. */
 .a11y-widget-biz .a11y-chats-new,
 .a11y-widget-biz .a11y-shell-nav-toggle,
 .a11y-widget-biz .a11y-shell-nav-link {
@@ -576,7 +528,6 @@ main > h1 {
   text-align: start;
   text-decoration: none;
 }
-/* New chat: a FAB-like extended button at the top of the drawer. */
 .a11y-widget-biz .a11y-chats-new {
   width: auto;
   margin-bottom: 12px;
@@ -603,7 +554,6 @@ main > h1 {
 .a11y-widget-biz .a11y-shell-nav-group-label { display: block; }
 .a11y-widget-biz :is(.a11y-chats-head, .a11y-shell-nav-group-label, .a11y-shell-nav-heading) {
   margin: 16px 16px 8px;
-  /* title-small */
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
@@ -639,7 +589,6 @@ main > h1 {
   text-align: start;
 }
 .a11y-widget-biz .a11y-chats-list li button:first-child { flex: 1; min-width: 0; }
-/* The row's delete: a standard icon button. */
 .a11y-widget-biz .a11y-chats-list li button:not(:first-child) {
   width: 40px; min-height: 40px; padding: 0;
   display: inline-grid; place-items: center;
@@ -648,7 +597,6 @@ main > h1 {
 .a11y-widget-biz .a11y-shell-nav-meta,
 .a11y-widget-biz .a11y-chats-foot { padding: 16px; }
 
-/* The language menu: a menu. */
 .a11y-widget-biz .a11y-lang-list {
   list-style: none;
   margin: 4px 0 0;
@@ -673,7 +621,6 @@ main > h1 {
 .a11y-widget-biz .a11y-lang-list button:hover { background: color-mix(in srgb, var(--d-sys-color-on-surface) var(--d-sys-state-hover), transparent); }
 .a11y-widget-biz .a11y-lang-pin { display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 3; padding-block: 12px; }
 
-/* ── The conversation ────────────────────────────────────────────────── */
 .a11y-widget-biz .a11y-chat {
   display: flex;
   flex-direction: column;
@@ -692,7 +639,6 @@ main > h1 {
 .a11y-widget-biz .a11y-chat-turn { margin: 0 0 24px; }
 .a11y-widget-biz .a11y-chat-text { font-size: 16px; line-height: 24px; letter-spacing: 0.5px; }
 .a11y-widget-biz .a11y-chat-text > :last-child { margin-bottom: 0; }
-/* Your words: a primary-container bubble at the right. */
 .a11y-widget-biz .a11y-chat-you { display: flex; justify-content: flex-end; }
 .a11y-widget-biz .a11y-chat-you .a11y-chat-text {
   max-width: 80%;
@@ -702,7 +648,6 @@ main > h1 {
   color: var(--d-sys-color-on-primary-container);
 }
 
-/* The opening questions: filled cards. */
 .a11y-widget-biz .a11y-prompts { margin-top: auto; padding-block: 24px 12px; }
 .a11y-widget-biz .a11y-prompt-grid {
   display: grid;
@@ -725,7 +670,6 @@ main > h1 {
   background: color-mix(in srgb, var(--d-sys-color-on-surface) var(--d-sys-state-hover), var(--d-sys-color-surface-container-highest));
   box-shadow: var(--d-sys-elevation-1);
 }
-/* Report a barrier: the tertiary card. */
 .a11y-widget-biz .a11y-prompt-barrier {
   background: var(--d-sys-color-tertiary-container);
   color: var(--d-sys-color-on-tertiary-container);
@@ -765,7 +709,6 @@ main > h1 {
 .a11y-widget-biz .a11y-prompt-barrier .a11y-prompt-wcag { color: inherit; }
 .a11y-widget-biz .a11y-prompt-more { margin: 12px 0 0; text-align: center; }
 
-/* The box you type in: a filled search-bar shape. */
 .a11y-widget-biz .a11y-chat-dock {
   position: sticky;
   bottom: 0;
@@ -804,7 +747,6 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-chat-box-start { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .a11y-widget-biz .a11y-voice-note:empty { display: none; }
-/* Send: a filled icon button. */
 .a11y-widget-biz .a11y-chat-box-row > .a11y-btn-primary {
   width: 48px;
   min-height: 48px;
@@ -814,14 +756,11 @@ main > h1 {
   font-size: 20px;
 }
 
-/* Report blocks shown in the thread. */
 .a11y-widget-biz .a11y-chat-turn :is(section, .a11y-section) { margin-block: 16px; }
 
-/* ── The report ───────────────────────────────────────────────────────── */
 .a11y-widget-biz .a11y-shell-content { min-width: 0; }
 .a11y-widget-biz .a11y-shell-with-nav .a11y-shell-content > * { max-width: 1040px; margin-inline: auto; padding-inline: 24px; }
 .a11y-widget-biz .a11y-report { padding-block: 24px 64px; }
-/* Each section an outlined card. */
 .a11y-widget-biz .a11y-report > .a11y-section,
 .a11y-widget-biz .a11y-report > section {
   margin: 0 0 24px;
@@ -834,7 +773,6 @@ main > h1 {
 .a11y-widget-biz .a11y-section-head { margin: 0 0 16px; }
 .a11y-widget-biz .a11y-section-title .a11y-section-count { margin-inline-start: 0; }
 
-/* Data tables. */
 .a11y-widget-biz table { width: 100%; max-width: 100%; border-collapse: collapse; margin: 0 0 16px; }
 .a11y-widget-biz caption { padding: 0 0 8px; font-size: 14px; line-height: 20px; text-align: start; color: var(--d-sys-color-on-surface-variant); }
 .a11y-widget-biz :is(th, td) {
@@ -858,7 +796,6 @@ main > h1 {
 .a11y-widget-biz .a11y-dt-toggle:hover { background: color-mix(in srgb, var(--d-sys-color-on-surface) var(--d-sys-state-hover), transparent); }
 .a11y-widget-biz .a11y-dt-toggle-cell { width: 48px; }
 
-/* Lists: list items with dividers. */
 .a11y-widget-biz :is(.a11y-sum-rows, .a11y-top-list, .a11y-next-list, .a11y-undecided-table, .a11y-sr-list, .a11y-conf-list, .a11y-dn-list, .a11y-occurrence-list, .a11y-legal-questions, .a11y-hist-runs) {
   list-style: none;
   margin: 0 0 16px;
@@ -890,20 +827,17 @@ main > h1 {
 .a11y-widget-biz :is(.a11y-legal-q, .a11y-undecided-cell, .a11y-sr-row) { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 4px 8px; align-items: baseline; }
 .a11y-widget-biz .a11y-undecided-cell > :not(.a11y-undecided-no) { grid-column: 2; margin: 0; }
 
-/* Groups of columns side by side, one column on a phone. */
 .a11y-widget-biz :is(.a11y-sum-grid, .a11y-spec-grid, .a11y-hist-cols, .a11y-legal-grid, .a11y-stmt-fields, .a11y-report-actions, .a11y-fd-body) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
   margin: 0 0 16px;
 }
-/* The parts inside those groups: filled cards. */
 .a11y-widget-biz :is(.a11y-sum-col, .a11y-spec-card, .a11y-legal-panel, .a11y-ra-cell, .a11y-hist-col) {
   padding: 16px;
   border-radius: var(--d-sys-shape-corner-medium);
   background: var(--d-sys-color-surface-container);
 }
-/* The legal counts: elevated cards with a display number. */
 .a11y-widget-biz .a11y-legal-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 16px; }
 .a11y-widget-biz .a11y-legal-row {
   padding: 16px;
@@ -913,7 +847,6 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-legal-count { display: block; margin-top: 8px; font-size: 45px; line-height: 52px; font-variant-numeric: tabular-nums; }
 
-/* The score: a circular progress indicator with display-medium inside. */
 .a11y-widget-biz .a11y-sum-dial { position: relative; display: block; width: 140px; height: 140px; margin: 0 auto 16px; }
 .a11y-widget-biz .a11y-sum-dial svg { display: block; width: 140px; height: 140px; }
 .a11y-widget-biz .a11y-sum-dial .a11y-sum-dial-face {
@@ -932,8 +865,6 @@ main > h1 {
   line-height: 20px;
 }
 
-/* Severity and status: assist chips on the colour roles. Each carries
-   its word; the role says how urgent. */
 .a11y-widget-biz :is(.a11y-sev, .a11y-legal-mark, .a11y-status-chip, .a11y-level-badge, .a11y-method-badge) {
   display: inline-flex;
   align-items: center;
@@ -972,7 +903,6 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-sum-row-marks .a11y-sev { margin-inline: 8px 0; }
 
-/* The expanded finding. */
 .a11y-widget-biz .a11y-fd { padding: 16px 0 24px; }
 .a11y-widget-biz .a11y-fd-title { font-size: 16px; line-height: 24px; font-weight: 500; }
 .a11y-widget-biz .a11y-affected { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 0; margin: 0 0 16px; }
@@ -984,17 +914,14 @@ main > h1 {
 }
 .a11y-widget-biz :is(.a11y-ra-field, .a11y-ra-cell) { margin: 0 0 16px; }
 
-/* Pictures of the page and the box drawn on them. */
 .a11y-widget-biz .a11y-shot-frame { position: relative; display: inline-block; max-width: 100%; overflow: hidden; border-radius: var(--d-sys-shape-corner-small); border: 1px solid var(--d-sys-color-outline-variant); }
 .a11y-widget-biz .a11y-shot-img { display: block; }
 .a11y-widget-biz .a11y-shot-box { position: absolute; border: 3px solid var(--d-sys-color-error); pointer-events: none; }
 .a11y-widget-biz .a11y-swatch { display: inline-block; width: 1em; height: 1em; margin-inline-end: 4px; border: 1px solid var(--d-sys-color-outline); border-radius: 4px; vertical-align: -0.15em; }
 .a11y-widget-biz .a11y-sim-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-/* Linear progress. */
 .a11y-widget-biz .a11y-progress { height: 4px; overflow: hidden; border-radius: 2px; background: var(--d-sys-color-surface-container-highest); }
 .a11y-widget-biz .a11y-progress-fill { height: 100%; border-radius: 2px; background: var(--d-sys-color-primary); }
 
-/* ── The scan form ────────────────────────────────────────────────────── */
 .a11y-widget-biz .a11y-url-form {
   max-width: 640px;
   margin: 32px auto;
@@ -1010,7 +937,6 @@ main > h1 {
   gap: 8px;
 }
 .a11y-widget-biz .a11y-radio { display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--d-sys-color-on-surface); }
-/* A choice: a segmented-button cell. */
 .a11y-widget-biz .a11y-seg {
   display: flex;
   align-items: center;
@@ -1036,7 +962,6 @@ main > h1 {
 .a11y-widget-biz .a11y-ra-send > .a11y-ra-send-word[data-off] { visibility: hidden; }
 .a11y-widget-biz .a11y-url-submit { width: 100%; min-height: 56px; font-size: 16px; border-radius: var(--d-sys-shape-corner-large); }
 
-/* Errors and notices: banners on the colour roles. */
 .a11y-widget-biz .a11y-error,
 .a11y-widget-biz .a11y-url-error {
   padding: 12px 16px;
@@ -1053,7 +978,6 @@ main > h1 {
 }
 .a11y-widget-biz :is(.a11y-error, .a11y-url-error, .a11y-notice, .a11y-note):empty { display: none; }
 
-/* Settings: label left, state right, a divider between. */
 .a11y-widget-biz .a11y-settings-row {
   display: grid;
   grid-template-columns: 9em minmax(0, 1fr);
@@ -1063,7 +987,6 @@ main > h1 {
 }
 .a11y-widget-biz .a11y-settings-label { margin: 0; }
 
-/* ── Phone: the drawer becomes a top sheet ────────────────────────────── */
 @media (max-width: 640px) {
   .a11y-widget-biz .a11y-chat-layout,
   .a11y-widget-biz .a11y-shell-with-nav > .a11y-shell-main { grid-template-columns: minmax(0, 1fr); }
@@ -1098,12 +1021,10 @@ main > h1 {
   .a11y-widget-biz .a11y-url-form { margin: 16px; padding: 16px; }
 }
 
-/* Forced colours: let the system draw the controls and edges. */
 @media (forced-colors: active) {
   .a11y-widget-biz :is(.a11y-btn, .a11y-chat-chip, .a11y-prompt, .a11y-chat-box, .a11y-seg, .a11y-sev, .a11y-legal-mark, .a11y-switch-track) { border: 1px solid CanvasText; }
 }
 
-/* The conversation's heading: headline-large on the column's own edge. */
 .a11y-widget-biz .a11y-newscan-head {
   width: 100%;
   max-width: 840px;
@@ -1114,8 +1035,6 @@ main > h1 {
   .a11y-widget-biz .a11y-newscan-head { padding-inline: 16px; }
 }
 
-/* Drawer section headers: a divider above, the label in the outline's
-   quieter voice, so a group's name is not read as one of its links. */
 .a11y-widget-biz .a11y-shell-nav-group-label {
   margin: 12px 16px 4px;
   padding-top: 16px;
@@ -1126,8 +1045,6 @@ main > h1 {
 .a11y-widget-biz .a11y-shell-nav li:first-child > .a11y-shell-nav-group-label { border-top: 0; padding-top: 0; }
 .a11y-widget-biz .a11y-shell-nav-link { min-height: 48px; color: var(--d-sys-color-on-surface); }
 
-/* A button with no style of its own starts bare (the browser's grey bevel
-   has no place here); the classes above and below dress each kind. */
 .a11y-widget-biz button {
   padding: 0;
   border: 0;
@@ -1135,7 +1052,6 @@ main > h1 {
   color: inherit;
   text-align: start;
 }
-/* More outlined buttons, and the email form's send as filled. */
 .a11y-widget-biz :is(.a11y-blockflag-jump, .a11y-ra-send, .a11y-ra-pdf, .a11y-findings-csv, .a11y-alt-copy) {
   display: inline-flex;
   align-items: center;
@@ -1164,8 +1080,6 @@ main > h1 {
 .a11y-widget-biz .a11y-findings-head :is(h2, h3) { margin: 0; }
 .a11y-widget-biz .a11y-blockflag { margin: 0 0 16px; }
 
-/* A finding's header and a screen-reader row: list items, the whole row
-   the target, with a state layer on hover. */
 .a11y-widget-biz :is(.a11y-finding-header, .a11y-sr-row) {
   width: 100%;
   min-height: 48px;
@@ -1177,7 +1091,6 @@ main > h1 {
   background: color-mix(in srgb, var(--d-sys-color-on-surface) var(--d-sys-state-hover), transparent);
 }
 .a11y-widget-biz .a11y-finding { border-bottom: 1px solid var(--d-sys-color-outline-variant); }
-/* Design-note kinds: filter-chip shape. */
 .a11y-widget-biz .a11y-dn-kind {
   display: inline-flex;
   align-items: center;
@@ -1198,8 +1111,6 @@ main > h1 {
 .a11y-widget-biz .a11y-legal-row { display: block; width: 100%; text-align: start; }
 .a11y-widget-biz button.a11y-legal-row:hover { box-shadow: var(--d-sys-elevation-2); }
 
-/* Severity as a ladder in the colour roles: error filled, error container,
-   secondary container, outlined. The word on each chip says which. */
 .a11y-widget-biz :is(.a11y-sev-critical, .a11y-legal-mark-critical, .a11y-status-chip-critical) {
   background: var(--d-sys-color-error);
   color: var(--d-sys-color-on-error);
