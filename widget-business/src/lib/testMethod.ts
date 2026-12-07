@@ -165,13 +165,13 @@ export function fixKindForRule(ruleId: string | undefined): FixKind {
  * translated through t() at render time like the desk sentences.
  */
 const LINK_WORDS =
-  "Your content editor. Each link says where it goes: ‘Opening hours’, not ‘Read more’.";
+  "Your content editor.";
 const VIDEO_CAPTIONS =
   "The video account's owner, such as on YouTube or Vimeo. Captions go there, not in your site.";
 const CONSENT_BANNER_SETTINGS =
-  "Your cookie banner's owner. Refusing should be as easy as accepting.";
+  "Your cookie banner's owner.";
 const PRESSURE_WARNING =
-  "Your marketing team. Remove the stock or time warning, or make it true.";
+  "Your marketing team.";
 const FOCUS_OUTLINE =
   "Your designer draws the keyboard outline. Your developer adds it.";
 const TARGET_SIZE =
@@ -185,33 +185,33 @@ export const RULE_HINTS: Record<string, string> = {
   "link-text-vague": LINK_WORDS,
   "sr-vague-link-name": LINK_WORDS,
   "sr-vague-button-name":
-    "Your content editor. The button says what it does, such as ‘Book a table’.",
+    "Your content editor.",
   "sr-filename-alt":
-    "Your content editor. Replace the file name in the alt text with what the picture shows.",
+    "Your content editor.",
   "video-caption": VIDEO_CAPTIONS,
   "media-video-captions": VIDEO_CAPTIONS,
   "media-embedded-player": VIDEO_CAPTIONS,
   "media-audio-transcript":
-    "The recording's author. Write out what is said and put it beside the audio.",
+    "The recording's author.",
   "media-video-descriptions":
-    "The video's author. Add a spoken description, or a text version beside it.",
+    "The video's author.",
   "component-submit-clarity":
-    "Your content editor. The button says what it does, such as ‘Send my booking’.",
+    "Your content editor.",
   "readability-dense-prose":
-    "Your content editor. Use shorter sentences and paragraphs. No code change is needed.",
+    "Your content editor.",
   "dark-consent-no-reject":
-    "Your cookie banner's owner. Add a ‘Reject all’ button as plain as ‘Accept all’.",
+    "Your cookie banner's owner.",
   "dark-consent-asymmetry": CONSENT_BANNER_SETTINGS,
   "dark-preselected-optin":
-    "The form's owner. Untick the sign-up boxes so each visitor chooses.",
+    "The form's owner.",
   "dark-confirmshaming":
-    "Your marketing team. Let people decline plainly, such as ‘No thanks’.",
+    "Your marketing team.",
   "dark-fake-scarcity": PRESSURE_WARNING,
   "dark-fake-urgency": PRESSURE_WARNING,
   "color-contrast":
     "Your designer picks a stronger colour. Your developer swaps it in.",
   "link-in-text-block":
-    "Your designer marks links without relying on colour, such as an underline. Your developer adds it.",
+    "Your designer marks links without relying on colour. Your developer adds it.",
   "keyboard-faint-focus": FOCUS_OUTLINE,
   "keyboard-no-visible-focus": FOCUS_OUTLINE,
   "mobile-tap-target": TARGET_SIZE,
@@ -219,7 +219,7 @@ export const RULE_HINTS: Record<string, string> = {
   "mobile-sticky-coverage":
     "Your designer decides how much of the screen the fixed bar may cover. Your developer shrinks it.",
   "component-required-cue":
-    "Your designer marks required fields, such as with the word ‘required’. Your developer adds it.",
+    "Your designer marks required fields. Your developer adds it.",
 };
 
 /** The "Who fixes this" sentence for a finding, in the reader's language:

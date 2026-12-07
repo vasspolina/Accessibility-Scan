@@ -91,11 +91,6 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
           >
             {countTitle((audit.consistency ?? []).length, "The pages differ in 1 way", "The pages differ in {count} ways")}
           </h2>
-          <p className="a11y-section-desc">
-            {t(
-              "Found by comparing your pages against each other."
-            )}
-          </p>
           <ul className="a11y-audit-list">
             {(audit.consistency ?? []).map((issue) => {
               // The backend writes these in English, naming the pages and

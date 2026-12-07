@@ -23,12 +23,12 @@ export function BlockedNotice({ message, onSignIn }: { message: string; onSignIn
     <section className="a11y-blocked">
       <p id="a11y-blocked-lead" className="a11y-blocked-lead">{message}</p>
       <p className="a11y-blocked-body">
-        {t("The site blocks automated visitors on purpose, and we don't work around that. You have three options:")}
+        {t("The site blocks automated visitors, and we don't work around that. You have three options:")}
       </p>
       <ul className="a11y-blocked-list">
         <li>
           <strong>{t("Scan your staging site.")}</strong>{" "}
-          {t("Most sites have a staging copy without bot protection. It runs the same code, so the report is the same.")}
+          {t("A staging copy usually has no bot protection and runs the same code.")}
         </li>
         <li>
           <strong>{t("Allow the scanner through.")}</strong> {agentBefore}
@@ -37,7 +37,7 @@ export function BlockedNotice({ message, onSignIn }: { message: string; onSignIn
         </li>
         <li>
           <strong>{t("Let the scanner sign in.")}</strong>{" "}
-          {t("If you can already reach the page in your own browser, use the form's login option. The scanner signs in with access you already have.")}
+          {t("Use the form's login option to sign the scanner in with access you already have.")}
         </li>
       </ul>
       {onSignIn && (

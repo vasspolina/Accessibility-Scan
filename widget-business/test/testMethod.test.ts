@@ -200,13 +200,13 @@ describe("fixKindForRule: the undecided checks", () => {
 });
 
 describe("fixHint", () => {
-  // Reported on a content card reading "It belongs with whoever writes the
-  // page rather than with a developer": true, and no help in deciding who
-  // to send it to or what they should change. The sentence names both.
-  it("names the person and the change for a rule narrower than its desk", () => {
-    expect(fixHint(finding({ ruleId: "link-text-vague" }))).toMatch(/Read more/);
+  // Names the person. The change itself is under What to do in the same
+  // finding, so the line does not say it again (user, 7 Dec 2026, "the text
+  // is overexplaining").
+  it("names the person for a rule narrower than its desk", () => {
+    expect(fixHint(finding({ ruleId: "link-text-vague" }))).toBe("Your content editor.");
     expect(fixHint(finding({ ruleId: "media-video-captions" }))).toMatch(/YouTube or Vimeo/);
-    expect(fixHint(finding({ ruleId: "dark-consent-no-reject" }))).toMatch(/Reject all/);
+    expect(fixHint(finding({ ruleId: "dark-consent-no-reject" }))).toBe("Your cookie banner’s owner.");
     expect(fixHint(finding({ ruleId: "typo-leading-tight" }))).toMatch(/line spacing/);
   });
 

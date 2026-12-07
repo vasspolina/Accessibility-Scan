@@ -1597,7 +1597,7 @@ function AltTextSuggestion({ value }: { value: string }) {
         <strong>{t("Suggested alt text:")}</strong>{" "}
         <Sentence
           text={t(
-            "This image looks decorative, so give it an <em>empty</em> alt text ({code}). That tells screen readers to skip it."
+            "This image looks decorative. Give it an <em>empty</em> alt text ({code}) so screen readers skip it."
           )}
           parts={{ code: <code>alt=""</code> }}
         />

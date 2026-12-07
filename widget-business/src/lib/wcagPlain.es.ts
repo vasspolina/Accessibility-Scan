@@ -6,7 +6,7 @@ import type { PlainRule } from "./wcagPlain";
 export const PLAIN_ES: Record<string, PlainRule> = {
   "reflow-height-unreachable": {
     plain: "Panel fijo oculta sus botones",
-    impact: "Quien amplía la página para leer no llega a estos botones. Desplazarse no sirve, porque el panel no se mueve.",
+    impact: "Quien amplía la página para leer no llega a estos botones, ni siquiera desplazándose.",
   },
   "reflow-height-pinned": {
     plain: "Barras fijas sin sitio para leer",
@@ -22,25 +22,25 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "form-error-silent": {
     plain: "Formulario rechaza sin decir por qué",
-    impact: "Quien se salta un campo pulsa el botón y no pasa nada. No sabe qué falta, y muchos lo dejan.",
+    impact: "Quien se salta un campo pulsa el botón y no pasa nada. Muchos lo dejan.",
   },
   "timing-meta-refresh": {
     found: (n) => (n === 1 ? "La página se recarga sola, o salta a otra página, tras un tiempo fijo de espera. Nada ofrece una forma de detenerlo." : "{n} instrucciones del código recargan la página, o saltan a otra, tras un tiempo fijo de espera. Ninguna se puede detener.".replace("{n}", String(n))),
     plain: "La página se recarga sola",
     impact:
-      "Quien siga leyendo, o esté a mitad del formulario, vuelve al principio sin aviso. Es peor para quien lee despacio.",
+      "Quien siga leyendo, o esté a mitad del formulario, vuelve al principio sin aviso.",
   },
   "aria-allowed-role": {
     plain: "Un rol que el elemento no puede tener",
     found: (n) =>
       `${n} ${n === 1 ? "elemento está etiquetado" : "elementos están etiquetados"} en el código como algo que no ${n === 1 ? "puede" : "pueden"} ser.`,
     impact:
-      "Los lectores de pantalla anuncian algo equivocado. A la gente se le dice que llegó a un botón cuando es un enlace, o a un encabezado cuando es una lista.",
+      "Los lectores de pantalla anuncian algo equivocado, como un botón que en realidad es un enlace.",
   },
   "aria-allowed-attr": {
     plain: "Un ajuste de lector de pantalla en el elemento equivocado",
     found: (n) =>
-      `${n} ${n === 1 ? "elemento lleva ajustes" : "elementos llevan ajustes"} que su tipo de elemento no puede tener. El navegador y el lector de pantalla no coinciden en qué ${n === 1 ? "es" : "son"}.`,
+      `${n} ${n === 1 ? "elemento lleva ajustes" : "elementos llevan ajustes"} que su tipo de elemento no puede tener.`,
     impact: "Los lectores de pantalla pueden anunciar palabras equivocadas, o saltarse el elemento.",
   },
   "aria-prohibited-attr": {
@@ -53,7 +53,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "aria-required-children": {
     plain: "Menús o listas sin sus elementos",
     found: (n) =>
-      `${n} ${n === 1 ? "control está etiquetado en el código como menú o lista, pero no contiene" : "controles están etiquetados en el código como menús o listas, pero no contienen"} ninguno de los elementos que ${n === 1 ? "necesita" : "necesitan"}. Se ${n === 1 ? "anuncia" : "anuncian"} como si ${n === 1 ? "estuviera vacío" : "estuvieran vacíos"}.`,
+      `${n} ${n === 1 ? "control está etiquetado en el código como menú o lista, pero no contiene" : "controles están etiquetados en el código como menús o listas, pero no contienen"} ninguno de los elementos que ${n === 1 ? "necesita" : "necesitan"}.`,
     impact: "Los lectores de pantalla no pueden deducir su estructura, así que nadie puede recorrerla.",
   },
   "aria-required-parent": {
@@ -142,7 +142,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "icono está marcado" : "iconos están marcados"} en el código como ${n === 1 ? "imagen" : "imágenes"}, pero no ${n === 1 ? "lleva" : "llevan"} palabras que digan qué ${n === 1 ? "muestra" : "muestran"}.`,
     impact:
-      "A menudo el icono es la única etiqueta de un control, como una lupa para buscar. El lector de pantalla no tiene nada que anunciar.",
+      "Si el icono es la única etiqueta de un control, el lector de pantalla no tiene nada que anunciar.",
   },
   "input-image-alt": {
     plain: "Botón de imagen sin descripción",
@@ -155,28 +155,28 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Los enlaces vacíos están entre los fallos más comunes de la revisión anual que WebAIM hace de un millón de páginas de inicio.",
     plain: "Enlaces sin texto legible",
     found: (n) =>
-      `${n} ${n === 1 ? "enlace no tiene" : "enlaces no tienen"} ni palabras ni nombre. ${n === 1 ? "Casi siempre es un icono, una flecha o una imagen usada como enlace." : "Casi siempre son iconos, flechas o imágenes usadas como enlace."}`,
+      `${n} ${n === 1 ? "enlace no tiene" : "enlaces no tienen"} ni palabras ni nombre.`,
     impact:
-      "Quien usa un lector de pantalla suele elegir de una lista con todos los enlaces. Un enlace sin texto aparece ahí como la palabra suelta «enlace».",
+      "En la lista de enlaces de un lector de pantalla, aparece como la palabra suelta «enlace».",
   },
   "link-text-vague": {
     found: (n) => (n === 1 ? "Un enlace solo dice algo como «leer más» o «aquí». Leído por sí solo, no dice adónde lleva." : "{n} enlaces solo dicen algo como «leer más» o «aquí». Leído por sí solo, ninguno dice adónde lleva.".replace("{n}", String(n))),
     plain: "Enlaces que solo dicen «leer más»",
     impact:
-      "Quien usa un lector de pantalla puede sacar una lista con todos los enlaces de la página. Si todos dicen lo mismo, la lista no sirve de nada.",
+      "En la lista de enlaces de un lector de pantalla, todos dicen lo mismo.",
   },
   "label-content-name-mismatch": {
     plain: "El nombre leído no coincide",
     found: (n) =>
-      `${n} ${n === 1 ? "control muestra" : "controles muestran"} unas palabras y ${n === 1 ? "lleva" : "llevan"} otro nombre en el código. El nombre que lee un lector de pantalla deja fuera las palabras que se ven.`,
-    impact: "Quien maneja el sitio por voz dice las palabras que ve. «Pulsa Enviar mensaje» no hace nada si el botón se llama de otro modo en el código. Quien usa un lector de pantalla y ve la página oye una cosa y lee otra.",
+      `${n} ${n === 1 ? "control muestra" : "controles muestran"} unas palabras y ${n === 1 ? "lleva" : "llevan"} otro nombre en el código.`,
+    impact: "Quien maneja el sitio por voz dice las palabras que ve, y el control no responde. Quien usa un lector de pantalla oye una cosa y lee otra.",
   },
   "button-name": {
     research:
       "Los botones sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio.",
     plain: "Los botones no tienen etiqueta",
     found: (n) =>
-      `${n} ${n === 1 ? "botón no tiene" : "botones no tienen"} etiqueta de ningún tipo: ni palabras dentro ni nombre en el código. Casi siempre se trata de botones de icono.`,
+      `${n} ${n === 1 ? "botón no tiene" : "botones no tienen"} etiqueta de ningún tipo: ni palabras dentro ni nombre en el código.`,
     impact: "Quien usa un lector de pantalla no sabe qué hace antes de pulsarlo.",
   },
   label: {
@@ -184,7 +184,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Los campos de formulario sin etiqueta están cerca de lo más alto de la revisión anual que WebAIM hace de un millón de páginas de inicio. En el estudio británico Click-Away Pound, la mayor parte de la clientela que se topó con una barrera así se marchó sin quejarse. Compró en otra parte.",
     plain: "Los campos del formulario no tienen etiqueta",
     found: (n) =>
-      `${n} ${n === 1 ? "campo del formulario no está unido" : "campos del formulario no están unidos"} a una etiqueta en el código. Las palabras pueden estar justo al lado del campo en pantalla, pero nada une las dos cosas.`,
+      `${n} ${n === 1 ? "campo del formulario no está unido" : "campos del formulario no están unidos"} a una etiqueta en el código.`,
     impact:
       "Quien usa un lector de pantalla no sabe qué va en cada casilla. Abandona el formulario, también el de compra.",
   },
@@ -202,7 +202,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "El idioma del documento sin declarar es uno de los pocos fallos que WebAIM encuentra en la mayor parte de la web. Sigue siendo común porque la página se ve bien.",
+      "El idioma del documento sin declarar es uno de los pocos fallos que WebAIM encuentra en la mayor parte de la web.",
     plain: "La página no declara su idioma",
     found: () => `La página no declara en qué idioma está escrita.`,
     impact: "La gente oye su contenido con el acento equivocado, y cuesta seguirlo.",
@@ -227,7 +227,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "empty-heading": {
     plain: "Un encabezado vacío",
     found: (n) =>
-      `${n} ${n === 1 ? "encabezado está vacío" : "encabezados están vacíos"}: la etiqueta de encabezado no contiene palabras.`,
+      `${n} ${n === 1 ? "encabezado está vacío" : "encabezados están vacíos"}, sin palabras dentro.`,
     impact: "Quien se mueve por los encabezados aterriza en una entrada que no dice nada.",
   },
   "link-in-text-block": {
@@ -238,7 +238,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "meta-viewport": {
     plain: "La ampliación está bloqueada",
-    found: () => `La página bloquea la ampliación, así que quien necesita agrandarla en el móvil no puede.`,
+    found: () => `La página bloquea la ampliación en el móvil.`,
     impact: "Quien necesita el texto más grande no puede tenerlo.",
   },
   "meta-viewport-large": {
@@ -263,13 +263,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   list: {
     plain: "Una lista que no está hecha como tal",
     found: (n) =>
-      `${n} ${n === 1 ? "lista está construida" : "listas están construidas"} con algo que no son elementos de lista dentro. La agrupación existe en pantalla y no en el código.`,
+      `${n} ${n === 1 ? "lista está construida" : "listas están construidas"} con algo que no son elementos de lista dentro.`,
     impact: "A quien usa un lector de pantalla no se le dice cuántos elementos hay, y no puede saltar de uno a otro.",
   },
   listitem: {
     plain: "Elementos de lista fuera de toda lista",
     found: (n) =>
-      `${n} ${n === 1 ? "elemento de lista está" : "elementos de lista están"} fuera de cualquier lista. El lector de pantalla nunca anuncia cuántos hay ni dónde empieza el grupo.`,
+      `${n} ${n === 1 ? "elemento de lista está" : "elementos de lista están"} fuera de cualquier lista.`,
     impact: "A quien usa un lector de pantalla no se le indica que los elementos van juntos.",
   },
   "aria-required-attr": {
@@ -296,14 +296,14 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "control contiene otro control" : "controles contienen cada uno otro control"}.`,
     impact:
-      "Los lectores de pantalla anuncian el de fuera y esconden lo de dentro, así que el control interior queda fuera de alcance. Al pulsar o al teclear puede activarse cualquiera de los dos.",
+      "Los lectores de pantalla anuncian el de fuera, así que el control interior queda fuera de alcance.",
   },
   "presentation-role-conflict": {
     plain: "Un control activo marcado como decoración",
     found: (n) =>
       `${n} ${n === 1 ? "elemento está marcado" : "elementos están marcados"} para que se ignore y aun así se ${n === 1 ? "alcanza y se usa" : "alcanzan y se usan"}.`,
     impact:
-      "El código lo marca como decoración, pero funciona como control. Los lectores de pantalla resuelven eso de formas distintas, así que hay quien nunca lo encuentra.",
+      "Los lectores de pantalla lo tratan de formas distintas, así que hay quien nunca lo encuentra.",
   },
   region: {
     plain: "Zonas de la página sin nombre en el código",
@@ -342,7 +342,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al recorrer la página con el tabulador, hay controles que no cambian a la vista. Ni contorno ni resalte muestran dónde se está." : "{n} controles no cambian a la vista cuando el tabulador llega a ellos. Ni contorno ni resalte muestran dónde se está.".replace("{n}", String(n))),
     plain: "Nada muestra dónde está el teclado",
     impact:
-      "Mucha gente usa solo el teclado. Sin un resalte visible no saben dónde están, y acaban rindiéndose.",
+      "Quien usa el teclado no sabe en qué punto de la página está.",
   },
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "El texto de esta página exige más o menos nivel universitario. Se mide por la longitud de frases y palabras." : "{n} textos de esta página exigen más o menos nivel universitario. Se mide por la longitud de frases y palabras.".replace("{n}", String(n))),
@@ -354,32 +354,32 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Hay texto en esta página con poco interlineado para la longitud de sus líneas y su tamaño de letra." : "{n} bloques de texto tienen poco interlineado para la longitud de sus líneas y su tamaño de letra.".replace("{n}", String(n))),
     plain: "Líneas demasiado juntas",
     impact:
-      "El salto más difícil para el ojo es volver al principio de la línea siguiente. Cuanto más larga la línea, más fácil es caer en la equivocada.",
+      "En líneas largas y muy juntas, el ojo vuelve a la línea equivocada.",
   },
   "reading-order-mismatch": {
     found: (n) => (n === 1 ? "En una fila de controles uno junto a otro, el tabulador no sigue el orden de la pantalla. El diseño los reordena, el código no." : "En {n} filas de controles uno junto a otro, el tabulador no sigue el orden de la pantalla. El diseño los reordena, el código no.".replace("{n}", String(n))),
     plain: "El orden de tabulación contradice el visible",
     impact:
-      "La página movió cosas en pantalla sin moverlas en su propio código, y la tecla Tab sigue al código. En un par como Cancelar y Enviar, el botón que hay bajo el cursor no es aquel en el que está el teclado.",
+      "La tecla Tab sigue al código, no a la pantalla. En un par como Cancelar y Enviar, el teclado puede estar en el otro botón.",
   },
 
   "forced-colors-focus-lost": {
     found: (n) => (n === 1 ? "En al menos un control, la marca del foco es solo una sombra o un cambio de color. Por eso desaparece en el modo de alto contraste de Windows." : "En {n} controles, la marca del foco es solo una sombra o un cambio de color. Por eso desaparece en el modo de alto contraste de Windows.".replace("{n}", String(n))),
     plain: "La marca del foco desaparece en Alto contraste",
     impact:
-      "El modo de alto contraste quita las sombras y los colores con los que se dibuja la mayoría de los resaltes de foco. Quien depende de ese modo no ve dónde está el teclado. El fallo solo aparece con ese modo activado.",
+      "El modo de alto contraste quita las sombras y los colores con los que se dibuja este resalte de foco. Quien usa ese modo no ve dónde está el teclado.",
   },
   "forced-colors-icon-lost": {
     found: (n) => (n === 1 ? "Un control sin texto es solo una imagen de fondo. En el modo de alto contraste de Windows la imagen desaparece y queda una caja vacía." : "{n} controles sin texto son solo una imagen de fondo. En el modo de alto contraste de Windows la imagen desaparece y quedan cajas vacías.".replace("{n}", String(n))),
     plain: "El botón de icono desaparece en Alto contraste",
     impact:
-      "El icono está dibujado como imagen de fondo, y ese modo quita las imágenes de fondo. El botón sigue funcionando, pero se dibuja como una caja vacía.",
+      "Ese modo quita el icono, una imagen de fondo, y deja una caja vacía.",
   },
   "keyboard-faint-focus": {
     found: (n) => (n === 1 ? "En al menos un control, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG." : "En {n} controles, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG.".replace("{n}", String(n))),
     plain: "La marca del teclado apenas se ve",
     impact:
-      "El contorno es lo único que muestra dónde está el teclado. Si es demasiado tenue, quien usa el teclado no sabe qué está a punto de activar.",
+      "Quien usa el teclado no sabe qué está a punto de activar.",
   },
   "keyboard-focus-order": {
     plain: "El orden de tabulación salta hacia atrás",
@@ -400,13 +400,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos una imagen lleva su nombre de archivo como descripción." : "{n} imágenes llevan su nombre de archivo como descripción.".replace("{n}", String(n))),
     plain: "Imágenes descritas con su nombre de archivo",
     impact:
-      "El lector de pantalla lee el nombre del archivo en voz alta, con cifras y signos incluidos. Quien escucha no sabe nada de la imagen.",
+      "El lector de pantalla lee el nombre del archivo en voz alta, con cifras y signos incluidos.",
   },
   "sr-vague-link-name": {
     found: (n) => (n === 1 ? "Al menos un enlace se anuncia solo con un símbolo como «→» o con una dirección web a secas. Un símbolo no dice adónde lleva, y una dirección se oye como una ristra de letras y signos." : "{n} enlaces se anuncian solo con un símbolo como «→» o con una dirección web a secas. Un símbolo no dice adónde lleva, y una dirección se oye como una ristra de letras y signos.".replace("{n}", String(n))),
     plain: "Enlaces llamados «haga clic aquí»",
     impact:
-      "Quien usa un lector de pantalla saca todos los enlaces en una lista. Una lista de «haga clic aquí» y «leer más» no le da nada para elegir.",
+      "En la lista de enlaces de un lector de pantalla, «haga clic aquí» y «leer más» no dan nada para elegir.",
   },
   "sr-symbol-button-name": {
     found: (n) => (n === 1 ? "Al menos un botón tiene por nombre solo un símbolo como «×» o «>», sin ninguna palabra." : "{n} botones tienen por nombre solo un símbolo como «×» o «>», sin ninguna palabra.".replace("{n}", String(n))),
@@ -424,19 +424,19 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un campo del formulario solo tiene como etiqueta su texto de ejemplo. No hay otra etiqueta ni al lado ni en el código." : "{n} campos del formulario solo tienen como etiqueta su texto de ejemplo. No hay otra etiqueta ni al lado ni en el código.".replace("{n}", String(n))),
     plain: "Campos etiquetados solo con texto de ejemplo",
     impact:
-      "La pista desaparece en cuanto se empieza a escribir. Quien se para a medio formulario vuelve a unas casillas llenas sin poder comprobar qué va en cada una.",
+      "La pista desaparece en cuanto se empieza a escribir, así que no se puede comprobar qué va en cada casilla.",
   },
   "component-form-autocomplete": {
     found: (n) => (n === 1 ? "Al menos un campo de datos personales, como el nombre o el correo, no indica al navegador qué pide. Navegadores y gestores de contraseñas tienen que adivinarlo." : "{n} campos de datos personales, como el nombre o el correo, no indican al navegador qué piden. Navegadores y gestores de contraseñas tienen que adivinarlo.".replace("{n}", String(n))),
     plain: "Los campos impiden el autorrelleno",
     impact:
-      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono. Es lento, y algunas personas no pueden hacerlo.",
+      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono, y algunas personas no pueden.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Al menos un campo que parece pedir un correo o un teléfono no está definido como tal en el código." : "{n} campos que parecen pedir un correo o un teléfono no están definidos como tales en el código.".replace("{n}", String(n))),
     plain: "Campos de correo definidos como texto simple",
     impact:
-      "En el móvil, la gente recibe el teclado genérico en vez de uno con «@» o con teclas numéricas. Hacen falta más toques y se cometen más errores.",
+      "En el móvil, la gente recibe el teclado genérico en vez de uno con «@» o con teclas numéricas.",
   },
   "component-required-cue": {
     found: (n) => (n === 1 ? "Al menos un campo obligatorio solo está marcado como tal en el código. Su etiqueta no dice «obligatorio» ni lleva asterisco." : "{n} campos obligatorios solo están marcados como tales en el código. Sus etiquetas no dicen «obligatorio» ni llevan asterisco.".replace("{n}", String(n))),
@@ -453,7 +453,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "component-table-no-headers": {
     found: (n) => (n === 1 ? "Al menos una tabla con varias filas y columnas no tiene ni una sola celda de encabezado." : "{n} tablas con varias filas y columnas no tienen ni una sola celda de encabezado.".replace("{n}", String(n))),
     plain: "Una tabla sin celdas de encabezado",
-    impact: "Un lector de pantalla lee cada celda como un valor suelto, sin el nombre de su columna o fila. Quien escucha oye los números y las palabras sin saber a qué se refieren.",
+    impact: "Un lector de pantalla lee cada celda sin el nombre de su columna o fila, así que los valores no significan nada.",
   },
   "component-nav-labels": {
     found: (n) => (n === 1 ? "La página tiene varios menús de navegación, y al menos uno de ellos no tiene nombre." : "La página tiene varios menús de navegación, y {n} de ellos no tienen nombre.".replace("{n}", String(n))),
@@ -465,7 +465,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Entre los primeros enlaces de la página no hay ninguno para saltar al contenido." : "Entre los primeros enlaces de la página no hay ninguno para saltar al contenido. La comprobación lo ha señalado {n} veces.".replace("{n}", String(n))),
     plain: "No hay enlace para saltar al contenido",
     impact:
-      "Quien usa el teclado recorre su menú entero en cada página. Pueden ser decenas de pulsaciones de más en cada visita.",
+      "Quien usa el teclado recorre su menú entero en cada página.",
   },
 
   "mobile-target-spacing": {
@@ -473,7 +473,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "par de controles está" : "pares de controles están"} a menos de 8 px en ancho de móvil. Cada uno es bastante grande por separado.`,
     impact:
-      "Un dedo que apunta a un control y cae en el vecino pulsa o compra lo que no era. Quien tiene temblores o dedos más grandes se lo encuentra primero.",
+      "Un dedo que apunta a un control y cae en el vecino pulsa o compra lo que no era.",
   },
   "consent-blocks-reader": {
     plain: "El aviso de cookies bloquea los lectores de pantalla",
@@ -487,7 +487,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: () =>
       `Las cabeceras, avisos o barras de herramientas fijas ocupan más de un tercio de la pantalla en ancho de móvil.`,
     impact:
-      "Las barras fijas tapan parte de la página que se está leyendo. Lo que reciba el foco del teclado puede acabar escondido tras las barras. Las WCAG 2.2 lo exigen; la ley todavía no exige las WCAG 2.2.",
+      "Las barras tapan parte de la página, y pueden esconder lo que reciba el foco del teclado.",
   },
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "En ancho de móvil, un elemento sobresale del borde de la pantalla. Toda la página se desplaza de lado." : "En ancho de móvil, {n} elementos sobresalen del borde de la pantalla. Toda la página se desplaza de lado.".replace("{n}", String(n))),
@@ -499,7 +499,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "A 320 px de ancho, un texto sobresale del borde y queda cortado. La página no se desplaza hasta él." : "A 320 px de ancho, {n} textos sobresalen del borde y quedan cortados. La página no se desplaza hasta ellos.".replace("{n}", String(n))),
     plain: "El texto se corta en pantallas estrechas",
     impact:
-      "En un móvil pequeño, o con el ordenador al 400 % de zoom, el final del texto queda oculto. La página no se desplaza hasta él. Esas palabras no se pueden leer.",
+      "En un móvil pequeño, o al 400 % de zoom, el final del texto queda oculto y no se puede llegar a él desplazándose.",
   },
   "mobile-tap-target": {
     found: (n) => (n === 1 ? "En ancho de móvil, una zona de pulsación mide menos de 24 px de ancho o de alto. Otra está justo a su lado. Un toque que falla por poco cae fácilmente en la vecina." : "En ancho de móvil, {n} zonas de pulsación miden menos de 24 px de ancho o de alto. Cada una tiene otra justo al lado. Un toque que falla por poco cae fácilmente en la vecina.".replace("{n}", String(n))),
@@ -518,7 +518,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Con la letra al doble de tamaño, esta página corta parte del texto. Las palabras se salen del borde de su caja y desaparecen." : "{n} elementos cortan el texto con la letra al doble de tamaño. Las palabras se salen del borde de su caja y desaparecen.".replace("{n}", String(n))),
     plain: "El texto se corta a tamaños mayores",
     impact:
-      "Agrandar la letra es el remedio más común para la vista débil, mucho más que el lector de pantalla. Las cajas no cambian de tamaño, así que las palabras quedan cortadas.",
+      "Las personas con la vista débil agrandan la letra. Las cajas no cambian de tamaño, así que las palabras quedan cortadas.",
   },
   "text-zoom-horizontal-scroll": {
     found: (n) => (n === 1 ? "Con la letra al doble de tamaño, la página se vuelve más ancha que la ventana. Para leer hay que desplazarse de lado." : "En {n} puntos, la página se sale de la ventana con la letra al doble de tamaño. Para leer hay que desplazarse de lado.".replace("{n}", String(n))),
@@ -568,19 +568,19 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "En al menos una ventana emergente, el botón de cerrar es solo una cruz, sin nombre en el código. Un lector de pantalla no puede anunciar que cierra." : "En {n} ventanas emergentes, el botón de cerrar es solo una cruz, sin nombre en el código. Un lector de pantalla no puede anunciar que cierra.".replace("{n}", String(n))),
     plain: "Botón de cerrar sin etiqueta",
     impact:
-      "Quien usa un lector de pantalla solo oye «botón» y no sabe cómo cerrar la ventana emergente. Puede que no consiga cerrarla.",
+      "Quien usa un lector de pantalla solo oye «botón» y no sabe cómo cerrar la ventana emergente.",
   },
   "dialog-keyboard-trap": {
     found: (n) => (n === 1 ? "Una ventana emergente no deja salir con el teclado. Escape no la cierra, y tras quince pulsaciones del tabulador el foco sigue dentro." : "{n} ventanas emergentes no dejan salir con el teclado. Escape no las cierra, y tras quince pulsaciones del tabulador el foco sigue dentro.".replace("{n}", String(n))),
     plain: "Una ventana emergente atrapa el teclado",
     impact:
-      "Escape no cierra esta ventana, y el tabulador solo da vueltas dentro. Cerrar la pestaña es la única salida. En un aviso de cookies, eso pasa antes de haber visto nada.",
+      "Escape no la cierra y el tabulador solo da vueltas dentro, así que quien usa el teclado no puede salir. En un aviso de cookies, eso pasa antes de haber visto nada.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Una ventana emergente siguió abierta al pulsar Escape. Con el tabulador sí se puede salir de ella." : "{n} ventanas emergentes siguieron abiertas al pulsar Escape. Con el tabulador sí se puede salir de ellas.".replace("{n}", String(n))),
     plain: "La ventana emergente ignora la tecla Escape",
     impact:
-      "Quien usa el teclado prueba primero Escape, y no pasa nada. Nadie se queda sin salida, porque aún se puede salir con el tabulador.",
+      "Quien usa el teclado prueba primero Escape, y no pasa nada. El tabulador todavía saca el foco.",
   },
   "dialog-focus-not-moved": {
     found: (n) => (n === 1 ? "Apareció una ventana emergente, pero el foco del teclado no entró en ella. Se quedó fuera, en la página." : "Aparecieron {n} ventanas emergentes, pero el foco del teclado no entró en ninguna. Se quedó fuera, en la página.".replace("{n}", String(n))),
@@ -643,7 +643,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Hay texto en mayúsculas con poco o ningún espacio extra entre las letras." : "En {n} lugares hay texto en mayúsculas con poco o ningún espacio extra entre las letras.".replace("{n}", String(n))),
     plain: "Mayúsculas sin espacio entre letras",
     impact:
-      "Las mayúsculas forman bloques uniformes; sin un poco de espacio de más entre ellas, los titulares y las etiquetas cuestan de recorrer con la vista.",
+      "Sin un poco de espacio de más, las mayúsculas se juntan y los titulares cuestan de recorrer con la vista.",
   },
   "typo-lowercase-letterspaced": {
     found: (n) => (n === 1 ? "Parte del texto corrido tiene espacio de más forzado entre las minúsculas." : "{n} bloques de texto corrido tienen espacio de más forzado entre las minúsculas.".replace("{n}", String(n))),
@@ -671,7 +671,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura justificado, sin partición automática de palabras. Para llenar cada línea, el navegador estira los espacios entre palabras." : "En {n} lugares de esta página hay texto de lectura justificado, sin partición automática de palabras. Para llenar cada línea, el navegador estira los espacios entre palabras.".replace("{n}", String(n))),
     plain: "Texto justificado sin partición de palabras",
     impact:
-      "El texto justificado estira los espacios entre palabras para llenar cada línea. Los huecos desiguales forman «ríos» de blanco que distraen a lo largo de la página.",
+      "Sin partición de palabras, el texto justificado deja huecos desiguales entre palabras.",
   },
   "typo-font-size-small": {
     found: (n) => (n === 1 ? "En esta página hay texto de lectura de menos de 13 px." : "En {n} lugares de esta página hay texto de lectura de menos de 13 px.".replace("{n}", String(n))),
@@ -710,17 +710,17 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "nav-name-inconsistent": {
     plain: "El mismo enlace con nombres distintos",
-    impact: "Quien aprendió un nombre tiene que averiguar que el otro es lo mismo. Quien busca la palabra de siempre en la lista de enlaces del lector de pantalla no la encuentra allí.",
+    impact: "Quien aprendió un nombre no encuentra el enlace con el otro.",
     found: (n) => (n === 1 ? "Un enlace del menú cambia de nombre según la página analizada, aunque siempre lleva al mismo destino. No se contaron las diferencias solo de mayúsculas o espacios." : "{n} enlaces del menú cambian de nombre según la página analizada, aunque cada uno lleva al mismo destino. No se contaron las diferencias solo de mayúsculas o espacios.".replace("{n}", String(n))),
   },
   "color-contrast-mobile": {
     plain: "Texto demasiado claro en ancho de móvil",
-    impact: "En un móvil a plena luz del día, el texto pálido cuesta de leer incluso con buena vista. Una comprobación en escritorio no lo ve, porque los colores solo cambian en el ancho estrecho.",
+    impact: "En un móvil a plena luz del día, el texto pálido cuesta de leer incluso con buena vista.",
     found: () => "En ancho de móvil, hay texto en esta página por debajo del contraste exigido, y en escritorio no. La comprobación en escritorio por sí sola no lo habría detectado.",
   },
   "color-contrast-dark": {
     plain: "Texto demasiado claro en modo oscuro",
-    impact: "Quien pone su dispositivo en modo oscuro, a menudo por los reflejos o la vista cansada, recibe la versión pálida. Que el tema claro apruebe no cubre el oscuro.",
+    impact: "Quien usa el modo oscuro recibe la versión pálida.",
     found: () => "En el tema oscuro de la página hay texto por debajo del contraste exigido, y en el claro no. La comprobación del tema claro por sí sola no lo habría detectado.",
   },
   "nav-order-inconsistent": {
@@ -730,7 +730,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "keyboard-positive-tabindex-advisory": {
     plain: "Orden de tabulación fijado con números",
-    impact: "Cada control que se añada después a la página se pone detrás de los numerados. Quien usa el teclado acaba saltando por la página en un orden sin sentido.",
+    impact: "Quien usa el teclado salta por la página en un orden sin sentido.",
     found: (n) => (n === 1 ? "Al menos un control tiene su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el foco no saltó hacia atrás." : "{n} controles tienen su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el foco no saltó hacia atrás.".replace("{n}", String(n))),
   },
   "activation-stale-state": {
@@ -740,7 +740,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "control-faint-boundary": {
     plain: "Bordes de los controles demasiado tenues",
-    impact: "Con poca vista, o a pleno sol, no se ve dónde empiezan y acaban los campos. No queda claro dónde pulsar y escribir.",
+    impact: "Con poca vista, o a pleno sol, no se ve dónde empiezan y acaban los campos.",
     found: (n) => (n === 1 ? "Al menos un control tiene un borde demasiado tenue frente a lo que lo rodea. El análisis midió un contraste por debajo del mínimo de 3:1." : "Los bordes de {n} controles son demasiado tenues frente a lo que los rodea. El análisis midió un contraste por debajo del mínimo de 3:1.".replace("{n}", String(n))),
   },
 };
@@ -752,11 +752,11 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "contrast-over-image": ["Ponga un fondo sólido o semitransparente detrás del texto.", "O oscurezca la imagen donde está el texto, o saque el texto de la imagen."],
   "form-error-silent": ["Diga con palabras, junto a cada campo, qué falta.", "Marque el campo como no válido, enlace el mensaje con él y lleve el foco al primer error."],
   "keyboard-mouse-only": [
-    "Conviértalo en un botón o un enlace de verdad, para que el teclado llegue a él como a todo lo demás.",
+    "Conviértalo en un botón o un enlace de verdad.",
     "Compruébelo apartando el ratón y recorriendo la página con el tabulador.",
   ],
   "keyboard-faint-focus": [
-    "Haga el contorno del teclado más oscuro y más grueso, para que destaque sobre la página que tiene detrás.",
+    "Haga el contorno del teclado más oscuro y más grueso.",
     "Compruébelo sobre todos los fondos en los que caiga.",
   ],
   "timing-meta-refresh": [
@@ -782,15 +782,12 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Quite el ajuste que limita la ampliación.",
     "Deje que la página crezca hasta al menos cinco veces su tamaño normal.",
   ],
-  "aria-dialog-name": "Dé a la ventana emergente un nombre que diga para qué es, para que se anuncie al abrirse.",
+  "aria-dialog-name": "Dé a la ventana emergente un nombre que diga para qué es.",
   "nested-interactive": [
     "Saque el control de dentro, para que se pulse una cosa y no dos.",
     "Cuando hagan falta los dos, póngalos uno al lado del otro en vez de uno dentro del otro.",
   ],
-  "presentation-role-conflict": [
-    "Quite la marca que lo llama decoración.",
-    "Es un control que funciona, así que deje que se anuncie como tal.",
-  ],
+  "presentation-role-conflict": "Quite la marca que lo llama decoración.",
   "keyboard-no-visible-focus": [
     "Muestre un contorno claro alrededor de aquello en lo que esté el teclado.",
     "Hágalo lo bastante grueso y lo bastante vivo como para encontrarlo en una página cargada.",
@@ -898,7 +895,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Ponga cuentas atrás solo donde el plazo sea real.",
     "Retire cualquier temporizador que se reinicie al recargar la página.",
   ],
-  "dialog-close-unlabeled": "Dé un nombre al botón de cerrar, para que se anuncie como «Cerrar» y no como una simple cruz.",
+  "dialog-close-unlabeled": "Dé un nombre al botón de cerrar, como «Cerrar».",
   "dialog-keyboard-trap": [
     "Deje que el tabulador dé vueltas dentro de la ventana emergente mientras esté abierta.",
     "Deje que Escape la cierre y devuelva a la página.",
@@ -930,12 +927,12 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Las animaciones deben pararse, o quedarse en un fundido simple, cuando esté activado.",
   ],
   "typo-caps-letterspacing":
-    "Añada un poco de espacio entre letras en los titulares en mayúsculas, para que las palabras guarden su forma.",
+    "Añada un poco de espacio entre letras en los titulares en mayúsculas.",
   "typo-lowercase-letterspaced": "Quite el espacio de más entre las letras del texto normal.",
   "typo-negative-letterspacing": "Deje de apretar las letras unas contra otras.",
   "typo-justified-no-hyphens": [
     "Componga el texto alineado a la izquierda en vez de justificado.",
-    "Si tiene que ir justificado, active la partición de palabras para que los huecos queden parejos.",
+    "Si tiene que ir justificado, active la partición de palabras.",
   ],
   "typo-typeface-count": [
     "Quédese con dos tipografías, o tres como mucho.",
@@ -995,7 +992,6 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Ponga palabras legibles dentro de cada enlace.",
     "En un enlace de icono, añada un nombre que diga adónde lleva, no qué aspecto tiene.",
     "Cuando el enlace ya muestre palabras, conserve esas mismas palabras en el nombre.",
-    "Quien maneja el sitio por voz dice lo que ve, así que los dos tienen que coincidir.",
   ],
   "link-text-vague": [
     "Escriba textos de enlace que se entiendan por sí solos.",
@@ -1005,13 +1001,11 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "label-content-name-mismatch": [
     "Conserve las palabras que muestra el control dentro de su nombre en el código.",
     "Empiece el nombre por esas mismas palabras y añada después lo demás.",
-    "Quien maneja el sitio por voz dice lo que ve, así que los dos tienen que coincidir.",
   ],
   "button-name": [
     "Dé a cada botón palabras que digan lo que hace.",
     "En un botón de icono, añada un nombre que describa la acción.",
     "Cuando el botón ya muestre palabras, conserve esas mismas palabras en el nombre.",
-    "Quien maneja el sitio por voz dice lo que ve, así que los dos tienen que coincidir.",
   ],
   label: [
     "Dé a cada campo una etiqueta visible que diga qué va en él.",
@@ -1021,14 +1015,14 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Dé al desplegable una etiqueta visible que diga qué se elige.",
     "Cuando no haya sitio para una, añada un nombre para los lectores de pantalla.",
   ],
-  "document-title": "Dé a la página un título que la describa. Es lo que sale en la pestaña del navegador y en los resultados de búsqueda.",
-  "html-has-lang": "Diga a la página en qué idioma está escrita, para que los lectores de pantalla usen la voz correcta.",
+  "document-title": "Dé a la página un título que la describa.",
+  "html-has-lang": "Diga a la página en qué idioma está escrita.",
   "html-lang-valid": "Corrija el ajuste de idioma de la página con un código de idioma real, como es para el español o de para el alemán.",
   "heading-order": "Use los encabezados en orden, sin saltarse ningún nivel.",
   "page-has-heading-one": "Añada un <h1> cerca de arriba que diga de qué trata la página.",
   "empty-heading": "Ponga texto en el encabezado, o quite la etiqueta de encabezado vacía.",
   "link-in-text-block": "Dé a los enlaces dentro del texto una segunda señal visual además del color, normalmente el subrayado.",
-  "meta-viewport": "Quite el ajuste que bloquea la ampliación, para que la página crezca hasta donde lo necesite quien lee.",
+  "meta-viewport": "Quite el ajuste que bloquea la ampliación.",
   "frame-title": "Dé a cada marco incrustado un nombre que diga qué contiene, como «Mapa de la ubicación».",
   "duplicate-id-active": "Haga único cada id de la página.",
   list: "Marque como listas las listas de verdad, con cada elemento dentro de la misma lista.",
@@ -1039,14 +1033,11 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Un control que informa de un valor en una escala también debe indicar el valor.",
   ],
   "aria-hidden-focus": "O deje de esconderlo, o sáquelo también del orden de tabulación.",
-  region: [
-    "Ponga cada parte de la página dentro de una zona con nombre: cabecera, navegación, contenido principal, pie.",
-    "El contenido que queda fuera se lo salta quien va dando saltos de sección en sección.",
-  ],
+  region: "Ponga cada parte de la página dentro de una zona con nombre: cabecera, navegación, contenido principal, pie.",
   "landmark-one-main": "Marque el contenido principal de la página como su zona principal, y use solo una por página.",
   tabindex: 'Quite los valores positivos de tabindex (tabindex="1" o mayores) y deje que el orden natural de la página fije el orden del foco.',
-  "scrollable-region-focusable": 'Añada tabindex="0" al contenedor desplazable para que quien usa el teclado pueda desplazarlo.',
-  "keyboard-positive-tabindex-advisory": "Pida a su equipo de desarrollo que quite los números que fijan a mano el orden de tabulación. Así el teclado sigue el orden de la página, también en todo lo que se añada después.",
+  "scrollable-region-focusable": 'Añada tabindex="0" al contenedor desplazable.',
+  "keyboard-positive-tabindex-advisory": "Pida a su equipo de desarrollo que quite los números que fijan a mano el orden de tabulación.",
   "nav-name-inconsistent": "Dé a cada enlace del menú un solo nombre, «Cesta» o «Carrito», y úselo en todas las páginas.",
   "color-contrast-mobile": [
     "Busque la media query de ancho de móvil que cambia el color del texto o del fondo.",
@@ -1057,7 +1048,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "El texto normal necesita al menos 4,5:1 en los dos temas.",
   ],
   "nav-order-inconsistent": "Mantenga los enlaces del menú en el mismo orden en todas las páginas. Una página puede mostrar menos enlaces, pero los que tenga deben conservar su orden.",
-  "activation-stale-state": "Haga que cada control anuncie su nuevo estado en cuanto cambie: desplegado o contraído, activado o desactivado. Su equipo de desarrollo lo hace en el mismo código que abre o acciona el control.",
+  "activation-stale-state": "Haga que cada control anuncie su nuevo estado en cuanto cambie: desplegado o contraído, activado o desactivado.",
   "control-faint-boundary": "Haga más visibles los bordes de campos y botones. Necesitan una proporción de contraste de al menos 3:1 con lo que tienen detrás. Su equipo de diseño suele poder corregirlos todos con un solo cambio en el estilo común.",
 };
 
@@ -1091,16 +1082,16 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
     ask: "Reprodúzcalo con los subtítulos activados. Si alguien habla, debe aparecer cada palabra, revisada por una persona. Los subtítulos automáticos por sí solos no cuentan.",
   },
   "media-video-captions": {
-    what: "Un vídeo sin archivo de subtítulos. Un clip sin sonido no lo necesita, y los subtítulos incrustados en la imagen no dejan archivo, así que aún no es un fallo.",
+    what: "Un vídeo sin archivo de subtítulos. Un clip sin sonido no lo necesita, y los subtítulos incrustados en la imagen no dejan archivo.",
     ask: "Reproduzca cada vídeo. Si alguien habla y no aparecen subtítulos, pida a quien lo hizo que los añada, revisados por una persona. Los automáticos por sí solos no cuentan.",
   },
   "media-video-descriptions": {
-    what: "Un vídeo subtitulado sin nada que describa lo que se ve. Los subtítulos llevan las palabras, no la imagen, como un gráfico o un texto en pantalla.",
+    what: "Un vídeo subtitulado sin nada que describa lo que se ve. Los subtítulos llevan las palabras, no la imagen.",
     ask: "Vea cada vídeo con los ojos cerrados. Si se pierde algo, como un gráfico, una demostración o un texto en pantalla, el audio tiene que describirlo. Una versión escrita en la página solo cumple el nivel A.",
   },
   "form-error-association": {
     what: "Mensajes de error de formulario que no están unidos a su campo en el código. El lector de pantalla anuncia el campo, pero no el error que está al lado.",
-    ask: "Pida a su equipo de desarrollo que una cada mensaje con su campo mediante aria-describedby. Quien usa un lector de pantalla oye entonces el problema en el mismo momento en que oye el campo.",
+    ask: "Pida a su equipo de desarrollo que una cada mensaje con su campo mediante aria-describedby.",
   },
   "media-audio-transcript": {
     what: "Audio en la página. Una transcripción sería texto normal, así que la comprobación no puede saber si existe.",
@@ -1120,7 +1111,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "office-linked-not-checked": {
     what: "Archivos de Word, Excel o PowerPoint a los que enlaza esta página. La comprobación los cuenta y nunca los abre.",
-    ask: "Abra cada uno y ejecute el comprobador de accesibilidad incluido en Office, en la pestaña Revisar. Mejor aún, ponga su contenido en una página web, que todo el mundo puede leer.",
+    ask: "Abra cada uno y ejecute el comprobador de accesibilidad incluido en Office, en la pestaña Revisar. Mejor aún, ponga su contenido en una página web.",
   },
   "consent-layer-in-frame": {
     what: "El banner de cookies se carga desde el sitio de otra empresa dentro de un marco, así que el análisis no puede comprobar qué oye en él un lector de pantalla.",
@@ -1136,7 +1127,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-motion-actuation": {
     what: "La página responde a inclinar o agitar el teléfono. Quien lo tiene en un soporte, o a quien le tiemblan las manos, no puede hacerlo.",
-    ask: "Pregunte a su equipo de desarrollo si toda acción de inclinar o agitar se puede hacer también pulsando algo en pantalla. Después pregunte si la respuesta al movimiento se puede apagar, para que una mano que tiembla no la dispare sin querer.",
+    ask: "Pregunte a su equipo de desarrollo si toda acción de inclinar o agitar se puede hacer también pulsando algo en pantalla. Después pregunte si la respuesta al movimiento se puede apagar.",
   },
   "interaction-gesture-listeners": {
     what: "La página espera deslizamientos o arrastres. Las personas con temblor, o que usan control por voz o por pulsador, quizá no puedan hacerlos.",
@@ -1147,7 +1138,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
     ask: "Pregunte a su equipo de desarrollo si algún atajo es una sola letra o un solo número. Cada uno tiene que poder apagarse, cambiarse, o funcionar solo mientras el control tenga el foco.",
   },
   "interaction-unmarked-language": {
-    what: "Pasajes escritos en un alfabeto distinto del resto de la página, sin nada que marque en qué idioma están. El lector de pantalla los lee con la pronunciación equivocada, y pueden volverse ininteligibles.",
+    what: "Pasajes escritos en un alfabeto distinto del resto de la página, sin nada que marque en qué idioma están. El lector de pantalla los lee con la pronunciación equivocada.",
     ask: "Pida a su equipo de desarrollo que marque cada pasaje con su idioma. Solo un cambio de alfabeto se puede detectar automáticamente, así que pregunte también por los pasajes en otro idioma con el mismo alfabeto que la página.",
   },
   "interaction-title-tooltip": {
@@ -1155,8 +1146,8 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
     ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página, o pida a su equipo de desarrollo una que también se abra con el foco y se cierre con Escape.",
   },
   "interaction-orientation-lock": {
-    what: "Los estilos de la página la giran de vuelta o la ocultan cuando se gira el móvil. Suele significar que está bloqueada en una orientación, salvo que una vista ancha sea solo para horizontal a propósito.",
-    ask: "Abra la página en un móvil y gírelo en los dos sentidos. Todo debe seguir funcionando, para quien tiene el móvil fijo en una silla de ruedas o un soporte.",
+    what: "Los estilos de la página la giran de vuelta o la ocultan cuando se gira el móvil. Probablemente está bloqueada en una orientación.",
+    ask: "Abra la página en un móvil y gírelo en los dos sentidos. Todo debe seguir funcionando.",
   },
   "interaction-no-status-region": {
     what: "La página tiene botones o formularios, pero nada preparado para leer los cambios en voz alta. Si una lista se filtra o aparece «Guardado» sin recargar, un lector de pantalla no dice nada.",
@@ -1168,7 +1159,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-pointer-cancellation": {
     what: "Controles que actúan en cuanto se pulsan, y no al soltar. Si se pulsa uno por error, no hay forma de deslizar el dedo fuera y soltar.",
-    ask: "Pida a su equipo de desarrollo que estos actúen al soltar. Quien tenga un resbalón, o quien tarde un momento en apuntar, puede entonces apartarse antes de levantar el dedo.",
+    ask: "Pida a su equipo de desarrollo que estos actúen al soltar.",
   },
   "aria-valid-attr-value": {
     what: "Etiquetas del código que señalan otra parte de la página por su id. La comprobación no pudo confirmar que esa parte esté ahí.",
@@ -1184,7 +1175,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "css-orientation-lock": {
     what: "Estilos que quizá bloquean la página en vertical u horizontal. La comprobación que lo encontró aún es experimental, así que puede equivocarse.",
-    ask: "Abra la página en un móvil y gírelo en los dos sentidos. Todo debe seguir funcionando, para quien tiene el móvil o la tableta fijos en una posición.",
+    ask: "Abra la página en un móvil y gírelo en los dos sentidos. Todo debe seguir funcionando.",
   },
   "label-content-name-mismatch": {
     what: "Controles cuyo nombre en el código quizá no contiene las palabras que muestran. La comprobación no pudo decidirlo, casi siempre porque el control toma el nombre de su valor actual.",

@@ -97,7 +97,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
       </h2>
 
       <p className="a11y-section-desc">
-        {t("Public sector buyers and some large companies ask for this report before they sign a contract.")}
+        {t("Public sector buyers ask for this report before they sign a contract.")}
       </p>
       </div>
 
@@ -218,8 +218,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
             <div className="a11y-conf-caveat">
               <p>
                 {t("The scan fills in the rows where it found failures.")}{" "}
-                {t("Fill in the rest yourself, and write “Supports” only for a row a person has checked.")}{" "}
-                {t("In a procurement, you answer for every “Supports” in the report.")}
+                {t("Fill in the rest yourself, and write “Supports” only for a row a person has checked.")}
               </p>
             </div>
 

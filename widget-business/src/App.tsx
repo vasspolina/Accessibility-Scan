@@ -105,7 +105,7 @@ export function waitingMessage(mode: ScanMode, aiRequested: boolean, elapsed: nu
     });
   }
   if (elapsed >= 60) {
-    return t("Still running. A page of large images can take a while to load and measure.");
+    return t("Still running. A page of large images takes a while to load.");
   }
   if (elapsed >= 25) {
     return aiRequested
@@ -745,7 +745,7 @@ export function App({
            first said the headings twice. Translated whole; the link sits
            where its placeholder does, so word order follows the language. */
         const [sectionDescBefore, sectionDescAfter] = t(
-          "What a screen reader can't read aloud in this document, grouped by the four questions the standard asks. More at {link}."
+          "What a screen reader can't read aloud in this document. More at {link}."
         ).split("{link}");
         /* Shown only when something was found: an empty "Nothing found
            here." section is a heading with nothing under it (user's

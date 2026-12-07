@@ -365,7 +365,7 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
         )}
         {!supported && (
           <p className="a11y-sr-status">
-            {t("Your browser can't play audio for this, so read the transcript below instead.")}
+            {t("Your browser can't play this aloud. Read the transcript below.")}
           </p>
         )}
       </div>

@@ -119,10 +119,10 @@ export function ManualChecks({
           </span>
         </h2>
         <p className="a11y-section-desc">
-          {t("Each question is about the whole site. An answer holds for every later scan until you change it.")}
+          {t("An answer covers the whole site and holds until you change it.")}
         </p>
         <p className="a11y-section-desc">
-          {t("Each answer is signed and kept with its history. Answers fill in the conformance report for buyers.")}
+          {t("Answers fill in the conformance report for buyers.")}
         </p>
       </div>
       <ul className="a11y-manual-list">

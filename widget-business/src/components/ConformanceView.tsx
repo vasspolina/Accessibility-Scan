@@ -253,7 +253,7 @@ export function ConformanceView({
           </h3>
           <div className="a11y-legal-card">
             <p className="a11y-legal-lead">
-              {t("The scan saw no failure, but software can't confirm a pass. To meet the standard, every A and AA item has to pass.")}
+              {t("The scan saw no failure, but software can't confirm a pass.")}
             </p>
           </div>
         </div>

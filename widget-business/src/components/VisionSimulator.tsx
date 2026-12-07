@@ -53,7 +53,7 @@ const CONDITIONS: Condition[] = [
     id: "deuteranopia",
     label: "Deuteranopia",
     prevalence: "~6% of men",
-    note: "Reduced sensitivity to green, the most common form of colour blindness. Red and green become hard to tell apart.",
+    note: "Red and green become hard to tell apart.",
     alt: "Top of {url} simulated as seen with deuteranopia",
     matrix: "0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0",
   },
@@ -61,7 +61,7 @@ const CONDITIONS: Condition[] = [
     id: "protanopia",
     label: "Protanopia",
     prevalence: "~1% of men",
-    note: "Reduced sensitivity to red. Reds darken and can disappear against dark backgrounds.",
+    note: "Reds darken and can disappear on dark backgrounds.",
     alt: "Top of {url} simulated as seen with protanopia",
     matrix: "0.152 1.053 -0.205 0 0  0.115 0.786 0.099 0 0  -0.004 -0.048 1.052 0 0  0 0 0 1 0",
   },
@@ -69,7 +69,7 @@ const CONDITIONS: Condition[] = [
     id: "tritanopia",
     label: "Tritanopia",
     prevalence: "rare",
-    note: "Reduced sensitivity to blue. Blues and yellows become hard to tell apart.",
+    note: "Blues and yellows become hard to tell apart.",
     alt: "Top of {url} simulated as seen with tritanopia",
     matrix: "1.256 -0.077 -0.179 0 0  -0.078 0.931 0.148 0 0  0.005 0.691 0.304 0 0  0 0 0 1 0",
   },
@@ -77,7 +77,7 @@ const CONDITIONS: Condition[] = [
     id: "achromatopsia",
     label: "No colour vision",
     prevalence: "very rare",
-    note: "No colour. Anything that relies on colour alone disappears.",
+    note: "Anything shown by colour alone disappears.",
     alt: "Top of {url} simulated as seen with no colour vision",
     cssFilter: "grayscale(1)",
   },
@@ -85,7 +85,7 @@ const CONDITIONS: Condition[] = [
     id: "lowvision",
     label: "Low vision",
     prevalence: "~1 in 30 people",
-    note: "Reduced sharpness of sight, more common than blindness. Small text and thin type blur.",
+    note: "Small text and thin type blur.",
     alt: "Top of {url} simulated as seen with low vision",
     cssFilter: "blur(2.2px)",
   },
@@ -93,7 +93,7 @@ const CONDITIONS: Condition[] = [
     id: "cataracts",
     label: "Cataracts",
     prevalence: "common over 60",
-    note: "Clouded vision and faded contrast. Low-contrast text becomes unreadable first.",
+    note: "Contrast fades, and faint text goes first.",
     alt: "Top of {url} simulated as seen with cataracts",
     cssFilter: "blur(1.6px) contrast(0.68) brightness(1.12)",
   },
@@ -130,13 +130,6 @@ export function VisionSimulator({
         ))}
       </div>
 
-      {/* Under the buttons, in the serif (user's instruction, 29 Nov 2026,
-          "change to serrriff and put underneath this buttons"). */}
-      <p className="a11y-section-desc a11y-sim-desc">
-        {t(
-          "Switch views to see what becomes harder to see."
-        )}
-      </p>
 
       {/* aria-pressed changing on the button pressed is the only feedback a
           screen reader gets by default — the note that actually explains the

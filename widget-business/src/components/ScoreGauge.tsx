@@ -93,9 +93,9 @@ export function scoreSummary(score: number, seed: string): string {
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
-  "Issues cost points based on their impact on visitors. Each severity level has a maximum deduction.",
+  "Issues cost points by severity, up to a cap for each level.",
   "The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.",
-  "A scan finds roughly a third to half of accessibility issues. A person needs to check for other barriers and verify AI findings. The score alone can't establish legal compliance.",
+  "A scan finds a third to half of accessibility issues, so a person has to check the rest. The score does not prove legal compliance.",
 ];
 
 /* A heading in the plain-text summary takes a colon, and French sets a
@@ -434,8 +434,7 @@ export function ScoreGauge({
             <section className="a11y-sum-plain a11y-sum-hand" aria-labelledby={handId}>
               <h3 className="a11y-sum-plain-title" id={handId}>{t("Checks by hand")}</h3>
               <p className="a11y-sum-plain-text">
-                {t("Tests a person makes by hand, written for this page.")}{" "}
-                {t("Each one names the elements to test, gives the steps, and says what a pass and a fail look like.")}
+                {t("Tests a person makes by hand, written for this page.")}
               </p>
               <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
                 {t("See the checks")}

@@ -251,7 +251,7 @@ export function ScanHistory({
               it inside the same card, under the words that promise it. */}
           <div className="a11y-hist-card">
           <h3 className="a11y-hist-head">{t("Where this is kept")}</h3>
-          <p className="a11y-hist-promise">{t("Kept in this browser only, never sent anywhere.")}</p>
+          <p className="a11y-hist-promise">{t("Kept in this browser only.")}</p>
           {/* The design writes "Delete this history at any time" as a line
               of prose. It is the one genuinely destructive action here, so
               it stays a real control with its confirmation, sitting under
@@ -294,7 +294,7 @@ export function ScanHistory({
             }}
           >
             {t(
-              "You can’t undo this. Every past scan of this page will be gone, including the comparison above."
+              "You can’t undo this. Every past scan of this page will be gone."
             )}
           </Dialog>,
           portalTarget

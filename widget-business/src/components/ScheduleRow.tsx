@@ -146,7 +146,7 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
             {mine.lastError ? ` ${t("Last run failed:")} ${mine.lastError}` : ""}
             {mine.notifyEmail ? ` ${t("Emails")} ${mine.notifyEmail} ${t("if the score drops or a new finding appears.")}` : ""}
           </span>
-          {status && !status.enabled && <span className="a11y-settings-state">{t("The scheduler is off on this server. This schedule will not run until it is turned on.")}</span>}
+          {status && !status.enabled && <span className="a11y-settings-state">{t("The scheduler is off on this server, so this schedule will not run.")}</span>}
           {status && mine.notifyEmail && !status.mail && <span className="a11y-settings-state">{t("Mail is not set up on this server. No email will be sent.")}</span>}
           <div className="a11y-manual-form-actions">
             <Button variant="secondary" size="sm" onClick={toggle} disabled={busy}>
