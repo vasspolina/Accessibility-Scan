@@ -2160,15 +2160,16 @@ main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; 
    contact shadow and a soft one in the hue. No slide into a dark shade: the words stay on their own colour.
    Each tag sets --h-mid (the hue) and --h-ink (its words). */
 .helper__item {
-  --h-light: color-mix(in oklab, var(--h-mid), #fff 45%); --h-edge: color-mix(in oklab, var(--h-mid), var(--h-ink) 22%);
+  --h-light: color-mix(in oklch, var(--h-mid), #fff 30%); --h-edge: color-mix(in oklch, var(--h-mid), #000 16%);
+  --h-ring: color-mix(in srgb, color-mix(in oklch, var(--h-mid), #000 32%) 55%, transparent);
   --h-fill: linear-gradient(180deg, var(--h-light), var(--h-mid) 60%, var(--h-edge));
   --h-dark: var(--h-ink); --h-hi: rgb(255 255 255 / 0.8);
 }
 /* The title's two keep their first colours (user, 7 Dec 2026, "use these colors for first two"): cream
    with dark olive words, olive with white words; in the dark, dark olive with pale yellow words and pale
    yellow with dark words. The olive is never lightened, since white words on it measure 5.7:1. */
-.helper--send > .helper__item { --h-mid: #c6f4f9; --h-ink: #063a44; --h-shadow: rgb(20 150 170 / 0.28); }
-.helper--send > .helper__item--solid { --h-mid: #0b4a5e; --h-ink: #fff; --h-fill: linear-gradient(180deg, #0b4a5e 55%, #083a4a); --h-edge: #062c38; --h-hi: rgb(255 255 255 / 0.22); --h-shadow: rgb(11 74 94 / 0.32); }
+.helper--send > .helper__item { --h-mid: #fffef0; --h-ink: #2b2a00; --h-fill: linear-gradient(180deg, #fff, #fffef0 60%, #ebe8b8); --h-edge: #dcd9a4; --h-shadow: rgb(107 106 20 / 0.3); }
+.helper--send > .helper__item--solid { --h-mid: #6b6a14; --h-ink: #fff; --h-fill: linear-gradient(180deg, #6b6a14 55%, #5a5908); --h-edge: #3c3b04; --h-hi: rgb(255 255 255 / 0.22); --h-shadow: rgb(107 106 20 / 0.32); }
 :root[data-theme="dark"] .helper--send > .helper__item { --h-mid: #3a3814; --h-ink: #fcfb9e; --h-fill: linear-gradient(180deg, #46441c, #3a3814 60%, #2e2c0c); --h-edge: #23220c; --h-hi: rgb(255 255 255 / 0.14); --h-shadow: rgb(0 0 0 / 0.5); }
 :root[data-theme="dark"] .helper--send > .helper__item--solid { --h-mid: #fcfb9e; --h-ink: #23220c; --h-fill: linear-gradient(180deg, #fefdd6, #fcfb9e 60%, #eeec80); --h-edge: #cfcc58; --h-hi: rgb(255 255 255 / 0.8); }
 @media (prefers-color-scheme: dark) {
@@ -2179,26 +2180,18 @@ main.wrap, .plates, main.wrap > .content, .chat, .related { position: relative; 
    coral by the statements, aqua by the EAA, periwinkle blue by the scanner, sunflower in What we offer.
    Words on the hue measure 8:1 or more, 5.4:1 on the edge at the very foot. */
 /* On light, the palette's custom-page colours (user, 7 Dec 2026, "use this colors for floating elements on
-   light", on its type panels and buttons): cyan and deep teal over the title, peach with the teal words and
+   light", on its type panels and buttons): peach with the teal words and
    orange by the statements, mint in the EAA block, violet by the scanner, lime in What we offer. Black words
-   on the orange and violet (white on them is under 3:1). Dark mode keeps the colours below. */
-.helper--plates > :nth-child(1) { --h-mid: #f0c2b3; --h-ink: #073a4a; --h-shadow: rgb(200 110 80 / 0.28); }
-.helper--plates > :nth-child(2) { --h-mid: #ff7a00; --h-ink: #000; --h-shadow: rgb(255 122 0 / 0.3); }
-.helper--eaa { --h-mid: #d9f6e4; --h-ink: #0b3d2a; --h-shadow: rgb(40 160 100 / 0.24); }
+   on the orange and violet (white on them is under 3:1). Fine-tuned the same day ("change these colors",
+   "finetune"): both tags by the statements are the palette's peach with its deep teal words ("use these colors",
+   on its Understood Sans panel), What we offer is the orange, and dark mode takes the same colours (only the title pair has its own). */
+.helper--plates { --h-mid: #e8c3b4; --h-ink: #1a4153; --h-shadow: rgb(190 110 80 / 0.28); }
+.helper--eaa { --h-mid: #bdf3d2; --h-ink: #0b3d2a; --h-shadow: rgb(40 160 100 / 0.24); }
 .helper--scan { --h-mid: #a487f7; --h-ink: #000; --h-shadow: rgb(110 70 230 / 0.3); }
-.helper--offers { --h-mid: #dcf8ad; --h-ink: #2a3a00; --h-shadow: rgb(120 170 30 / 0.28); }
-:root[data-theme="dark"] .helper--plates > :nth-child(1) { --h-mid: #cdbdff; --h-ink: #2a1380; --h-shadow: rgb(82 38 230 / 0.26); }
-:root[data-theme="dark"] .helper--plates > :nth-child(2) { --h-mid: #ffb59e; --h-ink: #5a1604; --h-shadow: rgb(224 58 12 / 0.24); }
-:root[data-theme="dark"] .helper--eaa { --h-mid: #9ff0cf; --h-ink: #0b3d2a; --h-shadow: rgb(20 150 100 / 0.26); }
-:root[data-theme="dark"] .helper--scan { --h-mid: #b3c3ff; --h-ink: #14246a; --h-shadow: rgb(40 72 200 / 0.26); }
-:root[data-theme="dark"] .helper--offers { --h-mid: #ffe14d; --h-ink: #3d3000; --h-shadow: rgb(190 150 0 / 0.3); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .helper--plates > :nth-child(1) { --h-mid: #cdbdff; --h-ink: #2a1380; --h-shadow: rgb(82 38 230 / 0.26); }
-  :root:not([data-theme="light"]) .helper--plates > :nth-child(2) { --h-mid: #ffb59e; --h-ink: #5a1604; --h-shadow: rgb(224 58 12 / 0.24); }
-  :root:not([data-theme="light"]) .helper--eaa { --h-mid: #9ff0cf; --h-ink: #0b3d2a; --h-shadow: rgb(20 150 100 / 0.26); }
-  :root:not([data-theme="light"]) .helper--scan { --h-mid: #b3c3ff; --h-ink: #14246a; --h-shadow: rgb(40 72 200 / 0.26); }
-  :root:not([data-theme="light"]) .helper--offers { --h-mid: #ffe14d; --h-ink: #3d3000; --h-shadow: rgb(190 150 0 / 0.3); }
-}
+.helper--offers { --h-mid: #e6dffc; --h-ink: #2b1a70; --h-shadow: rgb(155 132 238 / 0.3); }
+.helper--offers > .helper__item { --h-fill: #ebe5fd; --h-ink: #26107a; --h-shadow: rgb(82 38 230 / 0.2); justify-content: center; padding: var(--s03) var(--s06); border-radius: 999px; box-shadow: 0 8px 22px var(--h-shadow); }
+:root[data-theme="dark"] .helper--offers > .helper__item { --h-fill: #28166b; --h-ink: #e6defe; --h-shadow: rgb(0 0 0 / 0.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .helper--offers > .helper__item { --h-fill: #28166b; --h-ink: #e6defe; --h-shadow: rgb(0 0 0 / 0.5); } }
 main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
 .chat > .helper { grid-column: 1 / -1; grid-row: 1 / span 4; }
 .offers:has(.acc__btn[aria-expanded="true"]) > .helper,
@@ -2210,7 +2203,7 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s03);
   min-height: 40px; padding: var(--s03) var(--s06); white-space: nowrap;
   border-radius: 999px; background: var(--h-fill); color: var(--h-dark);
-  box-shadow: 0 14px 26px -10px var(--h-shadow), 0 1px 2px color-mix(in srgb, var(--h-edge) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--h-edge) 70%, transparent), inset 0 1px 0 var(--h-hi), inset 0 -1px 0 color-mix(in srgb, var(--h-edge) 35%, transparent);
+  box-shadow: 0 14px 26px -10px var(--h-shadow), 0 1px 2px color-mix(in srgb, var(--h-edge) 45%, transparent), 0 0 0 1px var(--h-ring), inset 0 1px 0 var(--h-hi), inset 0 -1px 0 color-mix(in srgb, var(--h-edge) 35%, transparent);
 }
 /* The tags (user, 7 Dec 2026, "make them look like these", on two tilted select bars, Yes and No):
    12px corners, the words at the left. No caret: a caret only marks a drop-down of questions and links
@@ -2225,9 +2218,8 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
    Real people with real disabilities test your site. (under 1300px) the guard leaves it out. */
 .helper--send > :nth-child(1) { --x: 40%; --y: 14%; --r: -2deg; }
 .helper--send > :nth-child(2) { --x: 70%; --y: 84%; --r: 2deg; }
-.helper--send > .helper__item { box-shadow: 0 10px 20px -8px var(--h-shadow), 0 1px 2px color-mix(in srgb, var(--h-edge) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--h-edge) 70%, transparent), inset 0 1px 0 var(--h-hi), inset 0 -1px 0 color-mix(in srgb, var(--h-edge) 35%, transparent); }
-.helper--plates > :nth-child(1) { --x: 22%; --y: 107%; --r: -2deg; }
-.helper--plates > :nth-child(2) { --x: 80%; --y: 105%; --r: 2deg; }
+.helper--send > .helper__item { box-shadow: 0 10px 20px -8px var(--h-shadow), 0 1px 2px color-mix(in srgb, var(--h-edge) 45%, transparent), 0 0 0 1px var(--h-ring), inset 0 1px 0 var(--h-hi), inset 0 -1px 0 color-mix(in srgb, var(--h-edge) 35%, transparent); }
+.helper--plates > :nth-child(1) { --x: 80%; --y: 105%; --r: 2deg; }
 
 .helper--eaa > :nth-child(1) { --x: 54%; --y: 80%; --r: -3deg; }
 .helper--eaa > :nth-child(2) { --x: 81%; --y: 84%; --r: 4deg; }
@@ -2408,3 +2400,29 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   .chat { --chat-title-drop: calc(16px * 1.2 + var(--s06)); }
 }
 :root:not([data-helper-guard]) .helper, .helper__item[data-off] { display: none; }
+:root.helpers-type .helper { font-size: 22px; line-height: 1.1; letter-spacing: 0; }
+:root.helpers-type .helper__item:nth-child(n) {
+  min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--ink); --r: 0deg; --dr: 0deg;
+}
+@media (max-width: 671px) { :root.helpers-type .helper { font-size: 18px; } }
+:root.helpers-type .helper--offers { font-size: clamp(30px, 4.8vw, 84px); line-height: 1; }
+:root.helpers-type .helper--offers > .helper__item:nth-child(n) { white-space: normal; width: max-content; max-width: 7em; text-wrap: balance; }
+@media (max-width: 671px) { :root.helpers-type .helper--offers { font-size: 28px; } }
+:root.helpers-curve .helper:not(.helper--offers) { font-size: 24px; line-height: 1; letter-spacing: 0.01em; }
+:root.helpers-curve .helper:not(.helper--offers) > .helper__item:nth-child(n) {
+  min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--ink); --r: 0deg; --dr: 0deg;
+}
+@media (max-width: 671px) { :root.helpers-curve .helper:not(.helper--offers) { font-size: 18px; } }
+.helper__curve { display: block; overflow: visible; }
+.helper__curve text { fill: currentColor; font: inherit; letter-spacing: inherit; font-variation-settings: inherit; }
+.acc__panel .acc__body > .terms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+:root:not(.helpers-type) .helper > .helper__item:nth-child(n) {
+  --h-fill: #ebe5fd; --h-ink: #26107a; --h-shadow: rgb(82 38 230 / 0.2);
+  justify-content: center; padding: var(--s03) var(--s06); border-radius: 999px; box-shadow: 0 8px 22px var(--h-shadow);
+}
+:root[data-theme="dark"]:not(.helpers-type) .helper > .helper__item:nth-child(n) { --h-fill: #28166b; --h-ink: #e6defe; --h-shadow: rgb(0 0 0 / 0.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not(.helpers-type) .helper > .helper__item:nth-child(n) { --h-fill: #28166b; --h-ink: #e6defe; --h-shadow: rgb(0 0 0 / 0.5); } }
+@media (max-width: 671px) { :root:not(.helpers-type) .helper > .helper__item:nth-child(n) { padding: var(--s02) var(--s05); } }
+.helper--plates > .helper__item:nth-child(n) { --t: 6.5s; --dx: -14px; --dy: 13px; --dr: -6deg; }

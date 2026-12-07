@@ -442,6 +442,133 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
   layers.forEach((layer) => seen.observe(layer));
 })();
 
+// On the home page the notes run on waves (user, 7 Dec 2026, "make the text
+// notes run on curves like thise exept violet ones on servises section",
+// "font size can be 24", "make it vavier", "animate those", "make it wawe
+// only on load"): each note's
+// words are set along a sine wave in an SVG textPath, the wave as long as the
+// words measure, and the wave travels along the line so the words rise and
+// fall as it passes, once, over 3s as the chapter comes in, and then the
+// wave holds still. A note with data-lines is set on that many waves, one
+// under another, each shallower. What we offer's pills are left as they are.
+// Runs before the guard below, which measures the box the waves fill; the
+// wave keeps its height while it travels, so that box never changes. No
+// travel under reduced motion; Pause motion holds it.
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains("helpers-curve")) return;
+  const items = [...document.querySelectorAll(".helper:not(.helper--offers) > .helper__item")];
+  if (!items.length) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const FRAMES = 12, STEPS = 72;
+  const wave = (chord, amp, len, phase) => {
+    const pts = [];
+    for (let i = 0; i <= STEPS; i += 1) {
+      const x = (chord * i) / STEPS;
+      pts.push([x, amp * Math.sin((2 * Math.PI * x) / len + phase)]);
+    }
+    return pts;
+  };
+  const draw = (pts) => `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L")}`;
+  const length = (pts) => pts.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
+  const ctx = document.createElement("canvas").getContext("2d");
+  let built = "";
+
+  const hold = () => {
+    for (const svg of document.querySelectorAll(".helper__curve")) {
+      if (root.dataset.motion === "paused") svg.pauseAnimations(); else svg.unpauseAnimations();
+    }
+  };
+
+  // The wave runs once, when its chapter comes in (data-seen from the block
+  // above), or at once where that block does not watch.
+  // An SVG timeline drops a begin asked for before the page has loaded.
+  const begin = (go) => {
+    const run = () => requestAnimationFrame(() => { if (go.isConnected) go.beginElement(); });
+    if (document.readyState === "complete") run(); else addEventListener("load", run, { once: true });
+  };
+  const once = (layer, run) => {
+    if (root.dataset.helpers !== "watch" || "seen" in layer.dataset) { run(); return; }
+    const watch = new MutationObserver(() => {
+      if (!("seen" in layer.dataset)) return;
+      watch.disconnect();
+      run();
+    });
+    watch.observe(layer, { attributes: true, attributeFilter: ["data-seen"] });
+  };
+
+  const build = () => {
+    const s = getComputedStyle(items[0].parentElement);
+    const key = `${s.fontSize}|${document.fonts ? document.fonts.status : ""}|${still.matches}`;
+    if (key === built) return;
+    built = key;
+    items.forEach((item, n) => {
+      const words = (item.dataset.words ||= item.textContent.trim());
+      const lines = item.dataset.lines ? item.dataset.lines.split("|") : [words];
+      const cs = getComputedStyle(item.parentElement);
+      const fs = parseFloat(cs.fontSize);
+      ctx.font = `400 ${fs}px ${cs.fontFamily}`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+      const tw = Math.max(...lines.map((l) => ctx.measureText(l).width));
+      const need = tw + fs * 0.6;
+      const amp = (fs * 0.55) / lines.length, len = fs * 11;
+      const dir = n % 2 ? -1 : 1, start = n * 1.3;
+      const phases = Array.from({ length: FRAMES + 1 }, (_, i) => start - (dir * 2 * Math.PI * i) / FRAMES);
+      // The wave is long enough for the words at its shortest moment.
+      let chord = need;
+      for (let i = 0; i < 4; i += 1) chord *= need / Math.min(...phases.map((p) => length(wave(chord, amp, len, p))));
+      const lh = fs * 1.05;
+      const top = -amp - fs * 1.05, bottom = amp + (lines.length - 1) * lh + fs * 0.4;
+      const left = -fs * 0.3, right = chord + fs * 0.3;
+      const w = right - left, h = bottom - top;
+      const id = `helper-curve-${n}`;
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "helper__curve");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      svg.setAttribute("width", w.toFixed(1));
+      svg.setAttribute("height", h.toFixed(1));
+      svg.setAttribute("viewBox", `${left.toFixed(1)} ${top.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("id", id);
+      path.setAttribute("d", draw(wave(chord, amp, len, phases[0])));
+      path.setAttribute("fill", "none");
+      let go = null;
+      if (!still.matches && !("waved" in item.dataset)) {
+        go = document.createElementNS(NS, "animate");
+        go.setAttribute("attributeName", "d");
+        go.setAttribute("values", phases.map((p) => draw(wave(chord, amp, len, p))).join(";"));
+        go.setAttribute("dur", "3s");
+        go.setAttribute("begin", "indefinite");
+        go.setAttribute("fill", "freeze");
+        go.addEventListener("endEvent", () => { item.dataset.waved = ""; });
+        path.append(go);
+      }
+      svg.append(path);
+      lines.forEach((line, i) => {
+        const text = document.createElementNS(NS, "text");
+        if (i) text.setAttribute("transform", `translate(0 ${(i * lh).toFixed(1)})`);
+        const tp = document.createElementNS(NS, "textPath");
+        tp.setAttribute("href", `#${id}`);
+        tp.setAttribute("startOffset", "50%");
+        tp.setAttribute("text-anchor", "middle");
+        tp.textContent = line;
+        text.append(tp);
+        svg.append(text);
+      });
+      item.replaceChildren(svg);
+      if (go) once(item.parentElement, () => begin(go));
+    });
+    hold();
+  };
+  build();
+  if (document.fonts) document.fonts.ready.then(build);
+  addEventListener("resize", build);
+  still.addEventListener("change", build);
+  new MutationObserver(hold).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+})();
+
 // The helpers keep their distance (user's instruction, 7 Dec 2026, "do not
 // keep it close to other elements"). An item is drawn only where the whole
 // box it can cover keeps CLEAR px from every word, control, line, coloured
@@ -555,8 +682,11 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
         // What we offer's tags float on the rows (user, 7 Dec 2026, "like it was"): only words count there.
         const over = layer.matches(".helper--offers");
         const close = fixed.filter((o) => !over || o.word).concat(drawn).filter((o) => meets(o, zone));
+        // and stay inside their section, so a large word never runs into the band under it.
+        const own = over ? box(layer.getBoundingClientRect()) : null;
         const spot = spots.find(([x, y]) => {
           const a = shift(area, x, y);
+          if (own && (a.t < own.t || a.b > own.b)) return false;
           return a.l >= CLEAR && a.r <= width - CLEAR && !close.some((o) => near(a, o));
         });
         if (!spot) { item.dataset.off = ""; continue; }
