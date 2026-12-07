@@ -483,7 +483,7 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
     const range = document.createRange();
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       range.selectNodeContents(n);
-      for (const r of range.getClientRects()) if (shown(r)) out.push(box(r));
+      for (const r of range.getClientRects()) if (shown(r)) out.push({ ...box(r), word: true });
     }
     for (const el of document.body.querySelectorAll("*")) {
       if (el.closest(skip)) continue;
@@ -552,7 +552,9 @@ How to answer: plain English, short paragraphs, no markdown, no headings, no bul
         if (getComputedStyle(item).display === "none") continue;
         const area = reach(item);
         const zone = grow(area, RANGE + CLEAR, RANGE + CLEAR, RANGE + CLEAR, RANGE + CLEAR);
-        const close = fixed.concat(drawn).filter((o) => meets(o, zone));
+        // What we offer's tags float on the rows (user, 7 Dec 2026, "like it was"): only words count there.
+        const over = layer.matches(".helper--offers");
+        const close = fixed.filter((o) => !over || o.word).concat(drawn).filter((o) => meets(o, zone));
         const spot = spots.find(([x, y]) => {
           const a = shift(area, x, y);
           return a.l >= CLEAR && a.r <= width - CLEAR && !close.some((o) => near(a, o));
