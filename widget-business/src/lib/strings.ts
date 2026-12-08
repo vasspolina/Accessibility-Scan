@@ -50,6 +50,22 @@ export function checkNames(checks: string[]): string {
   return checks.map((c) => t(c)).join(", ");
 }
 
+/** The notice for checks that did not finish: which ones, and what that
+ *  does to the score. One wording for both readings. */
+export function incompleteNotice(checks: string[]): { title: string; subtitle: string } {
+  const one = checks.length === 1;
+  return {
+    title: one
+      ? tf("The {check} check didn't finish.", { check: t(checks[0]) })
+      : tf("These checks didn't finish: {checks}.", { checks: checkNames(checks) }),
+    subtitle: t(
+      one
+        ? "The score leaves it out, so it may be too high. Scan the page again."
+        : "The score leaves them out, so it may be too high. Scan the page again."
+    ),
+  };
+}
+
 /**
  * Every chrome string the components route through t(), listed so the
  * translation files can be checked for parity in tests. The English value
@@ -838,18 +854,19 @@ export const CHROME_KEYS: string[] = [
   "Minor",
   "No issues found ({count})",
   "No check on this page finished with nothing found.",
-  "Some checks didn't finish: {checks}.",
-  "The score counts only what ran, so it may be too high. Run the scan again.",
-  "This check ran without the AI review",
-  "Not set up yet.",
-  "Temporarily unavailable.",
-  "These findings come from automated checks only.",
+  "The {check} check didn't finish.",
+  "These checks didn't finish: {checks}.",
+  "The score leaves it out, so it may be too high. Scan the page again.",
+  "The score leaves them out, so it may be too high. Scan the page again.",
+  "The AI review didn't run",
+  "It isn't set up on this server, so the findings come from the automated checks alone.",
+  "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it.",
   // The overlay note (components/OverlayNotes.tsx). States what the scan
   // saw and nothing about the product; "running" only when the vendor's
   // widget element was on the page.
-  "This page loads an accessibility overlay: {vendor}",
-  "It was running, so every finding was measured with it on.",
-  "Its script is on this page, and its widget had not started when we measured.",
+  "This page loads {vendor}, an accessibility overlay",
+  "It was running during the scan, so every finding was measured with it on.",
+  "Its script is on the page, but its widget hadn't started when we scanned.",
   "Loaded from {url}",
   "keyboard navigation",
   "mouse-only controls",

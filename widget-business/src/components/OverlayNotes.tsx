@@ -32,13 +32,13 @@ export function OverlayNotes({ overlays }: { overlays?: DetectedOverlay[] }) {
           key={o.vendor}
           kind="info"
           className="a11y-yellow-note"
-          title={tf("This page loads an accessibility overlay: {vendor}", { vendor: o.vendor })}
+          title={tf("This page loads {vendor}, an accessibility overlay", { vendor: o.vendor })}
           subtitle={
             <>
               {t(
                 o.widgetOnPage
-                  ? "It was running, so every finding was measured with it on."
-                  : "Its script is on this page, and its widget had not started when we measured."
+                  ? "It was running during the scan, so every finding was measured with it on."
+                  : "Its script is on the page, but its widget hadn't started when we scanned."
               )}
               {o.scriptUrl && (
                 <>

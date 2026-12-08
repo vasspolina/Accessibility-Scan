@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { checkNames, countTitle, t, tf } from "./lib/strings";
+import { countTitle, incompleteNotice, t, tf } from "./lib/strings";
 import type { RefObject } from "react";
 import { flushSync } from "react-dom";
 import { UrlForm, type ScanMode } from "./components/UrlForm";
@@ -579,10 +579,7 @@ export function App({
         const incomplete = report.meta.incompleteChecks;
         const incompleteWarning =
           !(professional && !isDocument) && incomplete && incomplete.length > 0
-            ? {
-                title: tf("Some checks didn't finish: {checks}.", { checks: checkNames(incomplete) }),
-                subtitle: t("The score counts only what ran, so it may be too high. Run the scan again."),
-              }
+            ? incompleteNotice(incomplete)
             : undefined;
         return (
           <>
@@ -638,10 +635,12 @@ export function App({
             {report.meta.aiReviewStatus !== "completed" && report.meta.aiReviewStatus !== "disabled_by_request" && (
               <Notification
                 kind="info"
-                title={t("This check ran without the AI review")}
-                subtitle={`${t(report.meta.aiReviewStatus === "skipped_no_key" ? "Not set up yet." : "Temporarily unavailable.")} ${t(
-                  "These findings come from automated checks only."
-                )}`}
+                title={t("The AI review didn't run")}
+                subtitle={t(
+                  report.meta.aiReviewStatus === "skipped_no_key"
+                    ? "It isn't set up on this server, so the findings come from the automated checks alone."
+                    : "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it."
+                )}
               />
             )}
             {/* The owner's reading says it in the score key's third column

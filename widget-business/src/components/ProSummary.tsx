@@ -1,5 +1,5 @@
 import type { AccessibilityReport, AccessibilityFinding } from "../api/scanClient";
-import { checkNames, t, tf } from "../lib/strings";
+import { incompleteNotice, t, tf } from "../lib/strings";
 import { statusWord } from "./ManualChecks";
 import { Notification } from "./Feedback";
 import { OverlayNotes } from "./OverlayNotes";
@@ -117,8 +117,7 @@ export function ProSummary({
           {incomplete.length > 0 && (
             <Notification
               kind="warning"
-              title={tf("Some checks didn't finish: {checks}.", { checks: checkNames(incomplete) })}
-              subtitle={t("The score counts only what ran, so it may be too high. Run the scan again.")}
+              {...incompleteNotice(incomplete)}
             />
           )}
           {/* What the score was measured with: an overlay on the page is one
