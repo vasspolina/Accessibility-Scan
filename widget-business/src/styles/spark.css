@@ -51,6 +51,7 @@
   --sp-lav: #e3e3e3;
   --sp-ring: #000;
   --sp-focus: #0a2aff;
+  --sp-brand: #0a2aff;
   --sp-row: #fff;
   --sp-chip: #f0f0ee;
   --sp-sky: #a2e3ff;
@@ -113,6 +114,7 @@
     --sp-lav: #1c1c1e;
     --sp-ring: #fff;
     --sp-focus: #ddf94e;
+    --sp-brand: #ddf94e;
     --sp-row: #2c2c2e;
     --sp-chip: #2c2c2e;
     --sp-sky: #0f3b57;
@@ -168,6 +170,7 @@
   --sp-lav: #1c1c1e;
   --sp-ring: #fff;
   --sp-focus: #ddf94e;
+  --sp-brand: #ddf94e;
   --sp-row: #2c2c2e;
   --sp-chip: #2c2c2e;
   --sp-sky: #0f3b57;
@@ -2703,7 +2706,7 @@
 }
 
 .a11y-widget-biz .a11y-chats-foot .a11y-lang-toggle {
-  background: var(--paper);
+  background: transparent;
   border-radius: 999px;
 }
 
@@ -3681,7 +3684,7 @@
 @media (hover: hover) {
   .a11y-widget-biz .a11y-chat-layout .a11y-chats-foot .a11y-lang-toggle:hover {
     --sp-lang-line: var(--sp-ink);
-    background: var(--paper);
+    background: transparent;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -4849,17 +4852,6 @@
   --sp-badge-note: #3a3a3c;
   --sp-badge-note-ink: #fff;
 }
-.a11y-widget-biz .a11y-chat-layout > .a11y-chats::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: -1;
-  height: var(--sp-bar-h);
-  background: var(--paper);
-  pointer-events: none;
-}
 .a11y-widget-biz {
   --sp-bar-h: 68px;
 }
@@ -4907,11 +4899,11 @@
     padding: 0;
     border-radius: 0;
     background: transparent;
+    color: var(--sp-brand);
     font-size: 16px;
     line-height: 44px;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 8px;
+    text-decoration: none;
+    text-transform: uppercase;
   }
   .a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-new {
     padding: 0 10px;
@@ -5488,4 +5480,15 @@
 .a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col > * + :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo, .a11y-finding-steps),
 .a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col + .a11y-fd-col {
   margin-top: 24px;
+}
+
+.a11y-widget-biz .a11y-chats > .a11y-chats-brand,
+.a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-new,
+.a11y-widget-biz .a11y-chat-layout .a11y-chats-foot .a11y-lang-toggle {
+  background: transparent;
+  text-shadow: 0 0 1px var(--paper), 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 4px var(--paper), 0 0 4px var(--paper), 0 0 6px var(--paper), 0 0 6px var(--paper), 0 0 8px var(--paper), 0 0 10px var(--paper), 0 0 14px var(--paper);
+}
+
+.a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col :is(.a11y-method-hint > strong, .a11y-fd-title, .a11y-affected-label > strong, .a11y-affected-label, .a11y-tech-field-label) {
+  color: var(--sp-brand);
 }
