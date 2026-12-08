@@ -2384,3 +2384,13 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   font-family: "Serrif", "EB Garamond", Georgia, serif; font-weight: 300; font-variation-settings: normal;
   font-size: 18px; line-height: 1.2; letter-spacing: 0.01em;
 }
+@media (max-width: 1279px) {
+  .helper--plates > .helper__item:nth-child(n) { max-width: 15em; white-space: normal; text-align: left; --x: calc(50% + 120px); --y: calc(100% - 54px); top: calc(var(--y) + var(--oy, 0px)); --r: 2deg; }
+}
+@media (max-width: 1055px) {
+  :root[data-helper-guard] .plates { margin-bottom: calc(var(--s12) + var(--s10)); }
+  .helper--plates > .helper__item:nth-child(n) { width: 15em; max-width: none; justify-content: center; text-align: center; --x: 50%; --y: calc(100% + var(--s06) + 1.5em); --r: -2deg; }
+}
+@media (max-width: 671px) {
+  :root:not(.helpers-type) .helper--plates:not(.helper--offers) > .helper__item:nth-child(n) { font-size: 16px; width: 14em; }
+}
