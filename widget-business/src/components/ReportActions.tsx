@@ -30,7 +30,7 @@ import { Icon } from "./Icon";
  * at render time, so a language switch reaches them too.
  */
 const RESULT_MESSAGE: Record<EmailReportResult, string> = {
-  sent: "Sent. Check your inbox. It may take a minute.",
+  sent: "Sent. It can take a minute to reach your inbox.",
   not_configured: "Email isn't set up on this scanner yet. Save as PDF instead.",
   rejected: "That address was refused. Check it and try again.",
   failed: "The report couldn't be sent. Please try again shortly.",

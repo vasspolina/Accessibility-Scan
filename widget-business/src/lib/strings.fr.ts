@@ -154,8 +154,7 @@ export const STRINGS_FR: Record<string, string> = {
   Findings: "Constats",
   Sections: "Sections",
   // The stop-press
-  "Start here: a screen reader can't get past your cookie banner":
-    "Commencez ici : un lecteur d'écran ne peut pas franchir votre bannière cookies",
+  "A screen reader can't get past your cookie banner": "Un lecteur d'écran ne peut pas franchir votre bannière cookies",
   "The banner hides the page and never takes keyboard focus.": "Le bandeau masque la page et ne prend jamais le focus du clavier.",
   "See the finding": "Voir le constat",
   // Common controls and labels
@@ -591,7 +590,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Report actions": "Actions sur le rapport",
   "you@example.com": "nom@example.com",
   "Sending…": "Envoi…",
-  "Sent. Check your inbox. It may take a minute.": "Envoyé. Consultez votre boîte de réception. Cela peut prendre une minute.",
+  "Sent. It can take a minute to reach your inbox.": "Envoyé. Le rapport peut mettre une minute à arriver dans votre boîte de réception.",
   "Email isn't set up on this scanner yet. Save as PDF instead.": "L’e-mail n’est pas encore configuré sur cet outil d’analyse. Enregistrez plutôt le rapport en PDF.",
   "That address was refused. Check it and try again.": "Cette adresse a été refusée. Vérifiez-la et réessayez.",
   "The report couldn't be sent. Please try again shortly.": "Le rapport n’a pas pu être envoyé. Réessayez dans un instant.",
@@ -793,7 +792,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Draft accessibility statement": "Projet de déclaration d’accessibilité",
   "Statement copied to the clipboard.": "Déclaration copiée dans le presse-papiers.",
   "Read it before you publish.": "Relisez-la avant de la publier.",
-  "Not legal advice.": "Ce n’est pas un conseil juridique.",
+  "It isn't legal advice.": "Ce n’est pas un conseil juridique.",
   "1 met": "1 satisfait",
   "{count} met": "{count} satisfaits",
   "1 partly met": "1 satisfait en partie",
@@ -855,7 +854,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Couldn't reach the scanner service. Please try again shortly.": "Impossible de joindre le service d’analyse. Réessayez dans un instant.",
   "The audit stopped responding. Please try again.": "L’audit ne répondait plus. Réessayez.",
   "You've started several checks in a short time. Wait a minute, then try again.": "Vous avez lancé plusieurs vérifications en peu de temps. Attendez une minute, puis réessayez.",
-  "The site blocks automated visitors, and we don't work around that. You have three options:": "Le site bloque les visiteurs automatisés, et nous ne contournons pas ce blocage. Vous avez trois possibilités :",
+  "We don't work around that. To scan it, do one of these:": "Nous ne contournons pas ce blocage. Pour l’analyser, choisissez l’une de ces solutions :",
   "Scan your staging site.": "Analysez votre site de préproduction.",
   "A staging copy usually has no bot protection and runs the same code.": "Une copie de préproduction n’a généralement pas de protection anti-robots et fait tourner le même code.",
   "Allow the scanner through.": "Laissez passer l’outil d’analyse.",

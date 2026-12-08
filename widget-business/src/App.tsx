@@ -553,7 +553,7 @@ export function App({
         return report.findings.some((f) => f.ruleId === "consent-blocks-reader") ? (
           <div className="a11y-blockflag" role="alert">
             <p className="a11y-blockflag-title">
-              {t("Start here: a screen reader can't get past your cookie banner")}
+              {t("A screen reader can't get past your cookie banner")}
             </p>
             <p className="a11y-blockflag-body">
               {t(

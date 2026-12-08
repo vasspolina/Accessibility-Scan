@@ -154,8 +154,7 @@ export const STRINGS_ES: Record<string, string> = {
   Findings: "Hallazgos",
   Sections: "Secciones",
   // The stop-press
-  "Start here: a screen reader can't get past your cookie banner":
-    "Empiece aquí: un lector de pantalla no puede pasar de su aviso de cookies",
+  "A screen reader can't get past your cookie banner": "Un lector de pantalla no puede pasar de su aviso de cookies",
   "The banner hides the page and never takes keyboard focus.": "El banner oculta la página y nunca recibe el foco del teclado.",
   "See the finding": "Ver el hallazgo",
   // Common controls and labels
@@ -591,7 +590,7 @@ export const STRINGS_ES: Record<string, string> = {
   "Report actions": "Acciones del informe",
   "you@example.com": "nombre@example.com",
   "Sending…": "Enviando…",
-  "Sent. Check your inbox. It may take a minute.": "Enviado. Revise su bandeja de entrada. Puede tardar un minuto.",
+  "Sent. It can take a minute to reach your inbox.": "Enviado. Puede tardar un minuto en llegar a su bandeja de entrada.",
   "Email isn't set up on this scanner yet. Save as PDF instead.": "El envío por correo aún no está configurado en esta herramienta. Guarde el informe como PDF en su lugar.",
   "That address was refused. Check it and try again.": "Esa dirección fue rechazada. Revísela e inténtelo de nuevo.",
   "The report couldn't be sent. Please try again shortly.": "El informe no se pudo enviar. Inténtelo de nuevo en breve.",
@@ -793,7 +792,7 @@ export const STRINGS_ES: Record<string, string> = {
   "Draft accessibility statement": "Borrador de la declaración de accesibilidad",
   "Statement copied to the clipboard.": "Declaración copiada al portapapeles.",
   "Read it before you publish.": "Léala antes de publicarla.",
-  "Not legal advice.": "No es asesoramiento jurídico.",
+  "It isn't legal advice.": "No es asesoramiento jurídico.",
   "1 met": "1 cumplido",
   "{count} met": "{count} cumplidos",
   "1 partly met": "1 cumplido en parte",
@@ -855,7 +854,7 @@ export const STRINGS_ES: Record<string, string> = {
   "Couldn't reach the scanner service. Please try again shortly.": "No se pudo contactar con el servicio de análisis. Inténtelo de nuevo en un momento.",
   "The audit stopped responding. Please try again.": "La auditoría dejó de responder. Inténtelo de nuevo.",
   "You've started several checks in a short time. Wait a minute, then try again.": "Ha iniciado varias comprobaciones en poco tiempo. Espere un minuto y vuelva a intentarlo.",
-  "The site blocks automated visitors, and we don't work around that. You have three options:": "El sitio bloquea a los visitantes automáticos, y no lo esquivamos. Tiene tres opciones:",
+  "We don't work around that. To scan it, do one of these:": "No lo esquivamos. Para analizarlo, haga una de estas cosas:",
   "Scan your staging site.": "Analice su sitio de pruebas.",
   "A staging copy usually has no bot protection and runs the same code.": "Una copia de pruebas no suele tener protección contra bots y ejecuta el mismo código.",
   "Allow the scanner through.": "Deje pasar la herramienta de análisis.",

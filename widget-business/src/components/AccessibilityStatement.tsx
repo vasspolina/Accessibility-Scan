@@ -482,7 +482,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
 
       <p className="a11y-conf-caveat">
         <strong>{t("Read it before you publish.")}</strong>{" "}
-        {t("Not legal advice.")}
+        {t("It isn't legal advice.")}
       </p>
     </section>
   );

@@ -23,7 +23,7 @@ export function BlockedNotice({ message, onSignIn }: { message: string; onSignIn
     <section className="a11y-blocked">
       <p id="a11y-blocked-lead" className="a11y-blocked-lead">{message}</p>
       <p className="a11y-blocked-body">
-        {t("The site blocks automated visitors, and we don't work around that. You have three options:")}
+        {t("We don't work around that. To scan it, do one of these:")}
       </p>
       <ul className="a11y-blocked-list">
         <li>
