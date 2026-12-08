@@ -4857,7 +4857,6 @@
   left: 0;
   z-index: -1;
   height: var(--sp-bar-h);
-  border-bottom: var(--sp-hair) solid var(--sp-ink);
   background: var(--paper);
   pointer-events: none;
 }
