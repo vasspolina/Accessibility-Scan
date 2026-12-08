@@ -8,6 +8,9 @@ import { plainForRule } from "../lib/wcagPlain";
 import { openFinding } from "../lib/openFinding";
 import { useReportView } from "./ReportViewContext";
 
+// The spark demo sets the issues as rows under column heads.
+const SPARK = import.meta.env.MODE === "spark";
+
 /* The way to the checks by hand, given by the chat, which owns the
    section. When set, How the score works gets a second column explaining
    the checks over a button that opens them. */
@@ -338,6 +341,16 @@ export function ScoreGauge({
             <h3 className="a11y-sum-label" id={issuesId}>
               {findings.length === 1 ? t("1 issue found") : tf("{count} issues found", { count: findings.length })}
             </h3>
+            {/* The heads repeat what each row already says (its number, its
+                words, its pills), so a screen reader skips them. */}
+            {SPARK && (
+              <div className="a11y-sum-spec-heads" aria-hidden="true">
+                <span>WCAG</span>
+                <span>{t("Issue")}</span>
+                <span>{t("Places")}</span>
+                <span>{t("Severity")}</span>
+              </div>
+            )}
             {/* role="list" said out loud: WebKit drops the list role from a
                 list drawn without markers. */}
             {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}

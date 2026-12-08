@@ -67,7 +67,7 @@
   --sp-on-badge: #fff;
   --sp-badge-2: #fc3930;
   --sp-on-badge-2: #000;
-  --sp-pill-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+  --sp-pill-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
   --sp-field: #ffffd6;
   --sp-field-edge: #000;
   --sp-field-label: #76756f;
@@ -110,8 +110,8 @@
     --sp-ring: #fff;
     --sp-row: #2c2c2e;
     --sp-chip: #2c2c2e;
-    --sp-sky: #a2e3ff;
-    --sp-sky-ink: #000;
+    --sp-sky: #0f3b57;
+    --sp-sky-ink: #d6f1ff;
     --sp-aqua: #1c1c1e;
     --sp-aqua-2: #2c2c2e;
     --sp-panel: #1c1c1e;
@@ -124,11 +124,11 @@
     --sp-card-green: #1e3320;
     --sp-box: #1c1c1e;
     --sp-box-edge: #4a4a4a;
-    --sp-badge: #fff;
-    --sp-on-badge: #000;
+    --sp-badge: #3a3a3c;
+    --sp-on-badge: #fff;
     --sp-badge-2: #fc3930;
     --sp-on-badge-2: #000;
-    --sp-pill-shadow: 0 6px 16px rgb(0 0 0 / 0.5);
+    --sp-pill-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
     --sp-field: #26261a;
     --sp-field-edge: #fff;
     --sp-field-label: #b5b4ad;
@@ -162,8 +162,8 @@
   --sp-ring: #fff;
   --sp-row: #2c2c2e;
   --sp-chip: #2c2c2e;
-  --sp-sky: #a2e3ff;
-  --sp-sky-ink: #000;
+  --sp-sky: #0f3b57;
+  --sp-sky-ink: #d6f1ff;
   --sp-aqua: #1c1c1e;
   --sp-aqua-2: #2c2c2e;
   --sp-panel: #1c1c1e;
@@ -176,11 +176,11 @@
   --sp-card-green: #1e3320;
   --sp-box: #1c1c1e;
   --sp-box-edge: #4a4a4a;
-  --sp-badge: #fff;
-  --sp-on-badge: #000;
+  --sp-badge: #3a3a3c;
+  --sp-on-badge: #fff;
   --sp-badge-2: #fc3930;
   --sp-on-badge-2: #000;
-  --sp-pill-shadow: 0 6px 16px rgb(0 0 0 / 0.5);
+  --sp-pill-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
   --sp-field: #26261a;
   --sp-field-edge: #fff;
   --sp-field-label: #b5b4ad;
@@ -4383,5 +4383,34 @@
   }
   .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec + .a11y-sum-spec {
     margin-top: 8px;
+  }
+}
+
+.a11y-widget-biz .a11y-chat .a11y-sum-spec-heads {
+  display: none;
+}
+@media (min-width: 672px) {
+  .a11y-widget-biz .a11y-chat .a11y-sum-issues > .a11y-sum-spec-heads,
+  .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 112px 128px;
+    column-gap: 16px;
+    align-items: center;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-sum-issues > .a11y-sum-spec-heads {
+    margin: 0 0 8px;
+    padding: 0 20px;
+    color: var(--sp-ink-2);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-sum-issues > .a11y-sum-spec-heads > :last-child {
+    justify-self: end;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word {
+    right: 48px;
+  }
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method) {
+    font-size: 15px;
   }
 }
