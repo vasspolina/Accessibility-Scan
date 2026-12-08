@@ -145,6 +145,8 @@ export interface ChatApi {
 // takes a placeholder in the box and tooltip words on the rail's icon
 // buttons. A build-time constant, so the product bundle is unchanged.
 const CHAT_APP = import.meta.env.MODE === "chat-app";
+// The spark demo names the tool in its top bar; the product does not.
+const SPARK = import.meta.env.MODE === "spark";
 
 const MAX_HISTORY_MESSAGES = 50;
 const MAX_HISTORY_CHARS = 300_000;
@@ -2016,6 +2018,7 @@ export function ScanChat({
           <Icon name="menu" size={20} />
           {t("Conversations")}
         </button>
+        {SPARK && <p className="a11y-chats-brand">{t("Accessibility scan")}</p>}
         {/* The language, the panel's first row, over New chat. Outside the
             folding body so it stays beside the Conversations toggle on a
             phone. */}
