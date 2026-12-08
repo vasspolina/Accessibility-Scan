@@ -80,7 +80,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-kerning: normal;
   font-feature-settings: "ss01", "ss04", "ss05", "tnum", "zero";
   font-variant-ligatures: common-ligatures no-contextual;
@@ -193,12 +193,18 @@
   --fs-16: 16px;
   --fs-22: 19px;
   --fs-26: 22px;
+  --ls-16: 0.01em;
+  --ls-22: 0;
+  --ls-26: -0.005em;
 }
 @media (min-width: 1584px) {
   :where(.a11y-widget-biz) {
     --fs-16: 16px;
     --fs-22: 21px;
     --fs-26: 25px;
+    --ls-16: 0.01em;
+    --ls-22: -0.005em;
+    --ls-26: -0.01em;
   }
 }
 @media (max-width: 1055px) {
@@ -206,6 +212,9 @@
     --fs-16: 16px;
     --fs-22: 17px;
     --fs-26: 20px;
+    --ls-16: 0.01em;
+    --ls-22: 0;
+    --ls-26: -0.005em;
   }
 }
 @media (max-width: 671px) {
@@ -213,6 +222,9 @@
     --fs-16: 16px;
     --fs-22: 16px;
     --fs-26: 17px;
+    --ls-16: 0.01em;
+    --ls-22: 0.01em;
+    --ls-26: 0;
   }
 }
 :where(.a11y-widget-biz img) {
@@ -720,10 +732,7 @@
 :where(.a11y-widget-biz .a11y-chat-text li)::marker {
   font-weight: 400;
 }
-:where(
-  .a11y-widget-biz .a11y-chat-text > p + p,
-  .a11y-widget-biz .a11y-chat-text > p + p *
-) {
+:where(.a11y-widget-biz .a11y-chat-text > p + p) {
   text-indent: 0;
 }
 :where(.a11y-widget-biz .a11y-chat-text ol > li)::before {
@@ -740,7 +749,7 @@
   background: var(--solid);
   color: var(--solid-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: inherit;
   font-variant-numeric: tabular-nums;
@@ -1599,7 +1608,7 @@
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz :is(small, .a11y-issue-row-meta, .a11y-conf-cap, .a11y-input-help, .a11y-input-label)) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz :is(.a11y-sum-spec-pill, .a11y-count-dot, .a11y-section-count, .a11y-fd-meta > *, .a11y-sev, .a11y-rule-chip, .a11y-level-badge, .a11y-conf-status, .a11y-next-count, .a11y-method-badge, .a11y-chats-open))::after {
@@ -1668,7 +1677,7 @@
 :where(.a11y-widget-biz :is(button, .a11y-btn)) {
   font: inherit;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   box-sizing: border-box;
   min-height: 32px;
@@ -1681,7 +1690,7 @@
 }
 :where(.a11y-widget-biz .a11y-switch-label) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-switch-track) {
   position: relative;
@@ -1731,7 +1740,7 @@
   min-width: 0;
   overflow: hidden;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-chat-tabhint-text) {
@@ -1748,7 +1757,7 @@
 }
 :where(.a11y-widget-biz .a11y-chat-who) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   margin: 0 0 var(--cds-spacing-02);
 }
@@ -1766,7 +1775,7 @@
 }
 :where(.a11y-widget-biz .a11y-chat-sources) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   margin: 0;
   overflow-wrap: anywhere;
@@ -1805,7 +1814,7 @@
   padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-05) 0;
   border-right: 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @media (max-width: 1055px) {
@@ -1902,13 +1911,13 @@
 }
 :where(.a11y-widget-biz .a11y-shell-nav-count) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz .a11y-shell-nav-group-label) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(
@@ -1916,7 +1925,7 @@
   .a11y-widget-biz .a11y-shell-nav-meta
 ) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Designer and developer list, design notes, continued ── */
@@ -1966,7 +1975,7 @@
 ) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-shot-frame) {
@@ -1980,13 +1989,13 @@
 :where(.a11y-widget-biz .a11y-shot-shows) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-shot-locator) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -2052,7 +2061,7 @@
 }
 :where(.a11y-widget-biz .a11y-sr-status) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz section.a11y-sr .a11y-sr-filter)::after {
   content: none;
@@ -2062,13 +2071,13 @@
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-spec-label) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz .a11y-spec-gloss) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-sum-spec-go) {
   position: absolute;
@@ -2119,7 +2128,7 @@
 }
 :where(.a11y-widget-biz .a11y-pro-count) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-stmt-toggle)::before {
   background: currentColor;
@@ -2142,7 +2151,7 @@
 :where(.a11y-widget-biz .a11y-conf-id) {
   margin-inline-end: var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(
@@ -2169,7 +2178,7 @@
 }
 :where(.a11y-widget-biz .a11y-select2-help) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-status-chip-critical) {
   background: var(--hl-orange);
@@ -2201,7 +2210,7 @@
 }
 :where(.a11y-widget-biz .a11y-url-submit-note) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-settings-row > *) {
@@ -2266,7 +2275,7 @@
   display: inline-block;
   margin-top: var(--cds-spacing-02);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   color: var(--hl-green-ink);
   background: var(--hl-green);
   padding: 0 var(--cds-spacing-02);
@@ -2322,7 +2331,7 @@
 }
 :where(.a11y-widget-biz .a11y-legal-row-meaning) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz :is(.a11y-legal-row-label, .a11y-legal-row-meaning)) {
   display: block;
@@ -2339,7 +2348,7 @@
 :where(.a11y-widget-biz .a11y-conf-plain) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-next-toggle) {
   display: flex;
@@ -2372,7 +2381,7 @@
 :where(.a11y-widget-biz .a11y-shell-nav-head) {
   margin: 0 0 var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-shell-nav-toggle) {
   display: flex;
@@ -2400,7 +2409,7 @@
 /* ── Tokens and base, continued ── */
 :where(.a11y-widget-biz .a11y-group-hint) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz button:disabled) {
@@ -2439,7 +2448,7 @@
 }
 :where(.a11y-widget-biz .a11y-switch-word) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   min-width: 2em;
 }
 :where(.a11y-widget-biz .a11y-switch-knob) {
@@ -2457,7 +2466,7 @@
 }
 :where(.a11y-widget-biz .a11y-note-sub) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-btn:enabled) {
   cursor: pointer;
@@ -2627,7 +2636,7 @@
 :where(.a11y-widget-biz .a11y-sr-issue) {
   grid-column: 2;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -2636,7 +2645,7 @@
   align-items: center;
   gap: var(--cds-spacing-04);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   margin: 0 0 var(--cds-spacing-05);
 }
 :where(.a11y-widget-biz .a11y-occurrence-head) {
@@ -2766,7 +2775,7 @@
 :where(.a11y-widget-biz .a11y-occurrence-count) {
   margin-inline-start: var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz .a11y-shot) {
@@ -2795,7 +2804,7 @@
   background: var(--tile);
   color: var(--tile-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -2821,7 +2830,7 @@
   padding-bottom: var(--cds-spacing-04);
   border-bottom: 1px solid var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-code-fix-note) {
   margin: 0 0 var(--cds-spacing-08);
@@ -2831,14 +2840,14 @@
 :where(.a11y-widget-biz .a11y-code-fix-key) {
   margin: var(--cds-spacing-06) 0 var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-code-fix-pre) {
   margin: 0;
   padding: var(--cds-spacing-03) var(--cds-spacing-04);
   border: 1px solid var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -2863,7 +2872,7 @@
 }
 :where(.a11y-widget-biz .a11y-pro-eyebrow) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   margin: 0 0 var(--cds-spacing-03);
 }
@@ -2968,7 +2977,7 @@
   width: 1.7em;
   min-width: 1.7em;
   height: 1.7em;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-size: var(--fs-16);
   position: absolute;
   inset-inline-start: -2.35em;
@@ -2983,7 +2992,7 @@
   width: 1.7em;
   min-width: 1.7em;
   height: 1.7em;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-size: var(--fs-16);
   position: absolute;
   inset-inline-start: -2.35em;
@@ -3246,7 +3255,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   font-feature-settings: "ss01", "ss04", "ss05", "tnum", "zero";
   font-variation-settings: "wght" 400;
@@ -3258,39 +3267,6 @@
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section :is(.a11y-section-title, .a11y-legal-title))::before {
   content: none;
-}
-
-/* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-you)::before {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  align-self: start;
-  height: 1px;
-  margin-bottom: var(--cds-spacing-04);
-  background: var(--row-rule);
-}
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-you)::before {
-    background: CanvasText;
-  }
-}
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-you)::before {
-    grid-column: 2 / -1;
-  }
-}
-
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-w22-list > .a11y-w22-row > .a11y-w22-toggle)::before {
-    margin-top: calc(var(--cds-spacing-04) + var(--fs-22) * 0.6 - 16px);
-  }
-  :where(.a11y-widget-biz .a11y-w22-list > .a11y-w22-row + .a11y-w22-row > .a11y-w22-toggle)::before {
-    margin-top: calc(var(--cds-spacing-04) + var(--cds-spacing-05) + var(--fs-22) * 0.6 - 16px);
-  }
-}
-:where(.a11y-widget-biz :is(.a11y-legal-row, .a11y-undecided-q, .a11y-dn-bar, .a11y-accordion-head, .a11y-stmt-toggle, .a11y-w22-head, .a11y-w22-toggle, .a11y-finding-header)[aria-expanded="true"])::before {
-  background: var(--row-hover);
 }
 
 /* ── Scan form and settings, continued ── */
@@ -3305,7 +3281,7 @@
     display: block;
     margin-top: var(--cds-spacing-02);
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 1.35;
   }
 }
@@ -3323,7 +3299,7 @@
 :where(.a11y-widget-biz .a11y-affected-label > strong) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz .a11y-shot-locator strong) {
@@ -3358,7 +3334,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-weight: 400;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-print-cards .a11y-finding) {
   display: block;
@@ -3431,7 +3407,7 @@
 }
 :where(.a11y-widget-biz .a11y-stmt-code .a11y-caps) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Designer and developer list, design notes, continued ── */
@@ -3450,7 +3426,7 @@
     max-width: none;
     text-align: left;
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 @media (forced-colors: active) {
@@ -3472,6 +3448,24 @@
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-you)::before {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-self: start;
+  height: 1px;
+  margin-bottom: var(--cds-spacing-04);
+  background: var(--row-rule);
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-you)::before {
+    background: CanvasText;
+  }
+}
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-you)::before {
+    grid-column: 2 / -1;
+  }
+}
 :where(.a11y-widget-biz .a11y-chat-tabhint > kbd) {
   flex: none;
   padding: var(--cds-spacing-01) var(--cds-spacing-03);
@@ -3479,7 +3473,7 @@
   border-radius: 6px;
   font: inherit;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-chat-sources a) {
@@ -3494,7 +3488,7 @@
 }
 :where(.a11y-widget-biz .a11y-chat-stepfold > summary) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-chat-text :is(p, pre)) {
   margin: 0 0 var(--cds-spacing-07);
@@ -3519,8 +3513,71 @@
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-item) {
   display: block;
 }
-:where(.a11y-widget-biz .a11y-chat-stepfold[open] > summary)::before {
+
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-w22-list > .a11y-w22-row > .a11y-w22-toggle)::before {
+    margin-top: calc(var(--cds-spacing-04) + var(--fs-22) * 0.6 - 16px);
+  }
+  :where(.a11y-widget-biz .a11y-w22-list > .a11y-w22-row + .a11y-w22-row > .a11y-w22-toggle)::before {
+    margin-top: calc(var(--cds-spacing-04) + var(--cds-spacing-05) + var(--fs-22) * 0.6 - 16px);
+  }
+}
+:where(.a11y-widget-biz :is(.a11y-legal-row, .a11y-undecided-q, .a11y-dn-bar, .a11y-accordion-head, .a11y-stmt-toggle, .a11y-w22-head, .a11y-w22-toggle, .a11y-finding-header)[aria-expanded="true"])::before {
   background: var(--row-hover);
+}
+:where(.a11y-widget-biz .a11y-conf-id em) {
+  font-style: normal;
+}
+:where(.a11y-widget-biz .a11y-conf-row[hidden]) {
+  display: none;
+}
+:where(.a11y-widget-biz .a11y-legal-tiles > button.a11y-legal-row) {
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+}
+:where(.a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-standard) {
+  display: contents;
+}
+:where(.a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-chevron) {
+  display: inline-grid;
+  place-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-size: var(--fs-16);
+  letter-spacing: var(--ls-16);
+  line-height: 1;
+}
+:where(.a11y-widget-biz .a11y-legal-carets > .a11y-legal-caret) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+:where(.a11y-widget-biz .a11y-legal-q > .a11y-legal-qdash) {
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+:where(.a11y-widget-biz .a11y-next-list > li) {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+:where(.a11y-widget-biz .a11y-next-list > li a) {
+  color: inherit;
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -3585,7 +3642,7 @@
   background: transparent;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -3602,62 +3659,10 @@
   content: none;
 }
 
-/* ── Legal standard, checklist and WCAG 2.2, continued ── */
-:where(.a11y-widget-biz .a11y-conf-id em) {
-  font-style: normal;
-}
-:where(.a11y-widget-biz .a11y-conf-row[hidden]) {
-  display: none;
-}
-:where(.a11y-widget-biz .a11y-legal-tiles > button.a11y-legal-row) {
-  font: inherit;
-  font-weight: 400;
-  cursor: pointer;
-}
-:where(.a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-standard) {
-  display: contents;
-}
-:where(.a11y-widget-biz .a11y-w22 .a11y-next-toggle > .a11y-next-chevron) {
-  display: inline-grid;
-  place-content: center;
-  box-sizing: border-box;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
-  line-height: 1;
-}
-:where(.a11y-widget-biz .a11y-legal-carets > .a11y-legal-caret) {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-}
-:where(.a11y-widget-biz .a11y-legal-q > .a11y-legal-qdash) {
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-}
-:where(.a11y-widget-biz .a11y-next-list > li) {
-  box-sizing: border-box;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink);
-  text-align: start;
-  overflow-wrap: break-word;
-  hyphens: manual;
-}
-:where(.a11y-widget-biz .a11y-next-list > li a) {
-  color: inherit;
-}
-
 /* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz .a11y-chat-stepfold[open] > summary)::before {
+  background: var(--row-hover);
+}
 :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker > .a11y-chat-text ol:not(.a11y-chat-plan) > li)::before {
   content: none;
   display: none;
@@ -3736,7 +3741,7 @@
 :where(.a11y-widget-biz .a11y-finding-steps > p > strong) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(
@@ -3922,7 +3927,7 @@
   font-weight: 400;
   font-synthesis: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   max-width: 100%;
   box-sizing: border-box;
@@ -3964,7 +3969,7 @@
 }
 :where(.a11y-widget-biz .a11y-shell-nav .a11y-shell-nav-count) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-shell-nav ul) {
   list-style: none;
@@ -3975,12 +3980,12 @@
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz .a11y-settings-row > .a11y-settings-state) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-tester > .a11y-url-submit > .a11y-url-submit-note) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Score summary, continued ── */
@@ -4080,7 +4085,7 @@
   padding: 0 0 var(--cds-spacing-03);
   border-bottom: 1px solid var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
@@ -4096,7 +4101,7 @@
 :where(.a11y-widget-biz .a11y-chat-text .a11y-chat-plan-text) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -4164,7 +4169,7 @@
   grid-row: 1;
   margin: 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -4179,11 +4184,6 @@
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: inherit;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-tester > .a11y-tester-name) {
-    letter-spacing: inherit;
-  }
 }
 :where(.a11y-widget-biz .a11y-tester > .a11y-url-submit) {
   display: grid;
@@ -4213,7 +4213,7 @@
   text-align: start;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -4253,7 +4253,7 @@
   text-align: start;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -4269,7 +4269,7 @@
 }
 :where(.a11y-widget-biz .a11y-w22-row .a11y-w22-id) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -4452,7 +4452,7 @@
   background: transparent;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-align: start;
   display: none;
@@ -4470,7 +4470,7 @@
   margin: var(--cds-spacing-06) 0 var(--cds-spacing-03);
   padding-inline: var(--cds-spacing-04);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -4509,7 +4509,7 @@
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-small) {
   margin: var(--cds-spacing-04) 0 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-end) {
@@ -4520,14 +4520,14 @@
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-note) {
   margin: var(--cds-spacing-03) 0 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-error) {
   margin: 0 0 var(--cds-spacing-02);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -4571,7 +4571,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-weight: 400;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   margin-bottom: var(--cds-spacing-06);
 }
@@ -4644,7 +4644,7 @@
   display: block;
   margin-top: var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -4743,7 +4743,7 @@
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-pick) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   max-width: 100%;
   height: auto;
   white-space: normal;
@@ -4931,7 +4931,7 @@
   text-align: start;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -4980,7 +4980,7 @@
 :where(.a11y-widget-biz .a11y-w22-row .a11y-w22-level) {
   margin-top: var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-w22-row .a11y-w22-q) {
@@ -4994,7 +4994,7 @@
 ) {
   margin-top: var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @container a11y-w22 (max-width: 480px) {
@@ -5003,7 +5003,7 @@
   }
   :where(.a11y-widget-biz .a11y-w22-row .a11y-w22-id) {
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
   :where(.a11y-widget-biz .a11y-w22-row .a11y-w22-level) {
     margin-top: 0;
@@ -5038,7 +5038,7 @@
 :where(.a11y-widget-biz :is(input:not([type="radio"]):not([type="checkbox"]), textarea, select)) {
   font: inherit;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   padding: var(--cds-spacing-03) var(--cds-spacing-05);
   border: 1px solid var(--ink);
   border-radius: 8px;
@@ -5106,7 +5106,7 @@
   border: 1px solid var(--btn-fill, var(--ink));
   border-radius: 8px;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt-q:enabled:is(:focus-visible)) {
@@ -5132,7 +5132,7 @@
   padding: 0 0 var(--cds-spacing-03);
   border-bottom: 1px solid var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -5200,7 +5200,7 @@
   margin: 0 0 var(--cds-spacing-02);
   padding-inline: var(--cds-spacing-04);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-shell-nav .a11y-shell-nav-link) {
@@ -5211,7 +5211,7 @@
   color: var(--ink);
   text-decoration: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @media (hover: hover) {
@@ -5267,7 +5267,7 @@
 :where(.a11y-widget-biz :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo) > strong:first-child) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz .a11y-fd .a11y-affected-label > strong) {
@@ -5333,7 +5333,7 @@
   text-align: start;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -5353,7 +5353,6 @@
 }
 :where(
   .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p,
-  .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p *,
   .a11y-widget-biz .a11y-fd .a11y-pro-line:not(:has(> strong:first-child)),
   .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) + p,
   .a11y-widget-biz .a11y-stmt-card .a11y-stmt-text > p + p:has(> strong:only-child)
@@ -5419,7 +5418,7 @@
 }
 :where(.a11y-widget-biz .a11y-chat-copy .a11y-chat-copy-btn) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -5464,25 +5463,25 @@
   grid-row: 1;
   grid-column: 2;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-legal-tiles > .a11y-legal-row .a11y-legal-row-label) {
   order: 3;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-legal-tiles > .a11y-legal-row .a11y-legal-row-meaning) {
   order: 4;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @container a11y-legal-tile (max-width: 280px) {
   :where(.a11y-widget-biz .a11y-legal-tiles > .a11y-legal-row .a11y-legal-row-label) {
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 @media (max-width: 671px) {
@@ -5758,7 +5757,7 @@
   display: block;
   margin-top: var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Shell, sections and navigation, continued ── */
@@ -5932,7 +5931,7 @@
   color: var(--ink);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -5971,7 +5970,7 @@
   box-shadow: none;
   color: #000;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   white-space: nowrap;
   text-align: left;
@@ -6012,7 +6011,7 @@
   background: none;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-align: start;
@@ -6073,7 +6072,7 @@
   grid-column: 1 / -1;
   margin: 0 0 var(--cds-spacing-07);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -6147,7 +6146,7 @@
 :where(.a11y-widget-biz .a11y-barrier .a11y-chat-text .a11y-barrier-small) {
   margin: var(--cds-spacing-04) 0 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-review .a11y-barrier-close) {
@@ -6156,7 +6155,7 @@
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-doc .a11y-barrier-doc-note) {
   margin-top: var(--cds-spacing-05);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-chat-text h3.a11y-barrier-lead) {
@@ -6175,7 +6174,7 @@
   flex: 1 0 100%;
   margin: 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   min-width: 0;
   overflow-wrap: break-word;
@@ -6261,7 +6260,7 @@
 :where(.a11y-widget-biz .a11y-chat-attach-note) {
   margin: var(--cds-spacing-03) 0 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   color: var(--word-red, #b81c1c);
 }
@@ -6372,7 +6371,7 @@
 :where(.a11y-widget-biz .a11y-fd-body code) {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo, .a11y-finding-steps)) {
@@ -6408,7 +6407,7 @@
   color: var(--tile-ink);
   font: inherit;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -6624,7 +6623,7 @@
   color: inherit;
   background: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 24px;
   white-space: normal;
@@ -6633,13 +6632,13 @@
 @container a11y-legal-cards (max-width: 480px) {
   :where(.a11y-widget-biz .a11y-legal-results .a11y-legal-tiles > .a11y-legal-row .a11y-legal-mark) {
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 20px;
   }
 }
 :where(.a11y-widget-biz .a11y-legal-results .a11y-legal-tiles > .a11y-legal-row .a11y-legal-row-label) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-decoration-thickness: 2px;
@@ -6662,7 +6661,7 @@
   background: var(--btn-fill, var(--paper));
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   cursor: pointer;
@@ -6740,7 +6739,7 @@
 }
 :where(.a11y-widget-biz .a11y-prompts .a11y-prompt-ask) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -6775,7 +6774,7 @@
   padding: var(--cds-spacing-02) var(--cds-spacing-05);
   border-radius: 8px;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   white-space: normal;
   text-align: start;
@@ -6784,7 +6783,7 @@
   flex: 1 1 100%;
   margin: 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @media (max-width: 671px) {
@@ -6818,7 +6817,7 @@
   min-width: 0;
   margin: 0 var(--cds-spacing-03);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-variant-numeric: tabular-nums;
 }
 :where(.a11y-widget-biz .a11y-sr-bar .a11y-sr-filter) {
@@ -6873,7 +6872,7 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -6896,13 +6895,13 @@
 :where(.a11y-widget-biz .a11y-legal-results .a11y-legal-tiles > .a11y-legal-row .a11y-legal-row-meaning) {
   margin-top: var(--cds-spacing-04);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @container a11y-legal-cards (max-width: 480px) {
   :where(.a11y-widget-biz .a11y-legal-results .a11y-legal-tiles > .a11y-legal-row .a11y-legal-row-label) {
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 
@@ -6934,7 +6933,7 @@
   border: 1px solid var(--btn-fill, var(--ink));
   border-radius: 8px;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-align: start;
@@ -6963,7 +6962,7 @@
   text-transform: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -7017,7 +7016,7 @@
   font-weight: 400;
   font-synthesis: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   white-space: nowrap;
   translate: 0 -50%;
@@ -7046,7 +7045,7 @@
 :where(.a11y-widget-biz .a11y-note.a11y-note-warning .a11y-note-sub) {
   margin-top: var(--cds-spacing-02);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-datatable-schedule .a11y-dt-toggle) {
@@ -7077,14 +7076,14 @@
   flex-basis: 100%;
   margin-top: var(--cds-spacing-02);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   overflow-wrap: normal;
 }
 :where(.a11y-widget-biz :is(.a11y-conf-row .a11y-conf-plain, .a11y-w22-row .a11y-w22-count)) {
   margin-top: var(--cds-spacing-02);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-conf-row > .a11y-conf-status) {
@@ -7420,7 +7419,7 @@
   background: var(--solid);
   color: var(--solid-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   cursor: pointer;
 }
 @media (forced-colors: active) {
@@ -7462,7 +7461,7 @@
   container-type: inline-size;
   box-sizing: border-box;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-sr .a11y-accordion-title .a11y-accordion-head > span:first-child) {
@@ -7524,7 +7523,7 @@
   color: #000;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -7576,7 +7575,7 @@
 /* ── Screen reader simulation and vision, continued ── */
 :where(.a11y-widget-biz .a11y-sr-bar :is(.a11y-sr-play, .a11y-sr-ctl) > svg) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   flex: none;
 }
 @media (max-width: 671px) {
@@ -7716,7 +7715,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   overflow-wrap: break-word;
 }
 
@@ -7889,7 +7888,7 @@
 :where(.a11y-widget-biz :is(.a11y-conf-list > .a11y-conf-row > .a11y-conf-id, .a11y-w22-row .a11y-w22-id, .a11y-w22-row .a11y-w22-level)) {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   font-variant-numeric: normal;
@@ -7983,7 +7982,7 @@
 }
 :where(.a11y-widget-biz .a11y-fd .a11y-fd-learn:has(> .a11y-learn-prompt)) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-align: start;
 }
@@ -8051,7 +8050,7 @@
   padding-inline-start: var(--cds-spacing-05);
   white-space: nowrap;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-decoration: none;
 }
@@ -8064,7 +8063,7 @@
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz :is(.a11y-url-form, .a11y-manual-form, .a11y-triage-form) > .a11y-settings-state) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-url-form > .a11y-url-submit) {
   display: flex;
@@ -8147,7 +8146,7 @@
   margin: 0;
   color: #000;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -8155,7 +8154,7 @@
   margin: 0;
   color: #000;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -8229,7 +8228,7 @@
   color: var(--tile-ink);
   box-shadow: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -8251,14 +8250,14 @@
 :where(.a11y-widget-biz :is(.a11y-url-form, .a11y-manual-form, .a11y-triage-form) :is(.a11y-input-label, .a11y-select2-label, .a11y-textarea-label)) {
   color: var(--form-field-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
 :where(.a11y-widget-biz :is(.a11y-url-form, .a11y-manual-form, .a11y-triage-form) :is(.a11y-input-help, .a11y-select2-help, .a11y-textarea-help)) {
   color: var(--form-field-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-chat-box-start .a11y-voice-note:not(:empty)) {
   order: 99;
@@ -8344,7 +8343,7 @@
 :where(.a11y-widget-biz .a11y-w22-row > .a11y-w22-count) {
   display: block;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-w22-row > .a11y-w22-detail[hidden]) {
@@ -8420,7 +8419,7 @@
   margin: var(--cds-spacing-05) 0 0;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-align: left;
 }
@@ -8474,17 +8473,17 @@
   gap: var(--cds-spacing-03);
 }
 
-/* ── Scan form and settings, continued ── */
-:where(.a11y-widget-biz .a11y-settings .a11y-settings-ring > svg) {
-  font-size: var(--fs-16);
-  letter-spacing: 0.01em;
-  color: var(--tile-fill);
-}
-
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz .a11y-report > :has(h2:is(.a11y-section-title, .a11y-legal-title, .a11y-results-title):not(.a11y-sr-only))) {
   border-top: 1px solid var(--ink);
   padding-top: var(--cds-spacing-03);
+}
+
+/* ── Scan form and settings, continued ── */
+:where(.a11y-widget-biz .a11y-settings .a11y-settings-ring > svg) {
+  font-size: var(--fs-16);
+  letter-spacing: var(--ls-16);
+  color: var(--tile-fill);
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -8503,7 +8502,7 @@
 :where(.a11y-widget-biz a.a11y-learn-more.a11y-learn-prompt > svg) {
   flex: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research) :last-child) {
   margin-bottom: 0;
@@ -8568,7 +8567,7 @@
   box-shadow: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   white-space: normal;
@@ -8777,7 +8776,7 @@
   font-weight: 400;
   font-synthesis: none;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   overflow-wrap: anywhere;
   --yellow-note: var(--hl-cap-a);
 }
@@ -8991,7 +8990,7 @@
   border: 1px solid currentColor;
   border-radius: 999px;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   white-space: nowrap;
 }
@@ -9030,7 +9029,7 @@
 :where(.a11y-widget-biz .a11y-stmt .a11y-stmt-card .a11y-stmt-text) {
   column-gap: var(--cds-spacing-09);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 
@@ -9208,7 +9207,7 @@
   color: var(--ink);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -9259,7 +9258,7 @@
   background-color: transparent;
   color: var(--form-field-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -9270,14 +9269,14 @@
 :where(.a11y-widget-biz .a11y-code-fix > .a11y-copy-btn > svg) {
   flex: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-settings .a11y-input-shell > input) {
   border: 0;
   background: none;
   color: inherit;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(
   .a11y-widget-biz .a11y-section:is(.a11y-sr, .a11y-acr):has(.a11y-accordion-head[aria-expanded="true"]) .a11y-accordion-row,
@@ -9389,14 +9388,14 @@
   background: transparent;
   color: var(--form-field-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
 :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form .a11y-stmt-fields > .a11y-stmt-field > input) {
   color: var(--form-field-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-hist .a11y-hist-runs > li[class]) {
@@ -9428,7 +9427,7 @@
   font-synthesis: none;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-variant-numeric: lining-nums;
   text-transform: none;
   align-self: flex-start;
@@ -9642,7 +9641,7 @@
 :where(.a11y-widget-biz :is(.a11y-btn, .a11y-blockflag-jump, .a11y-copy-btn, .a11y-findings-csv, a.a11y-learn-prompt, .a11y-login-close, .a11y-login-toggle, .a11y-show-all, .a11y-sim-btn, .a11y-skip-link, .a11y-sr-play, .a11y-undecided-export, .a11y-shell-nav-toggle, .a11y-chat-chip, .a11y-chats-new, .a11y-lang-toggle, .a11y-settings-opt, .a11y-stmt-copy)) {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
 }
 :where(.a11y-widget-biz :is(.a11y-manual-form, .a11y-triage-form) > .a11y-manual-form-actions > :is(.a11y-btn-primary, [type="submit"]):disabled) {
@@ -9700,7 +9699,7 @@
   margin: 0;
   color: #000;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-align: start;
 }
@@ -9783,7 +9782,7 @@
 @container a11y-qlist (max-width: 640px) {
   :where(.a11y-widget-biz :is(.a11y-conf-list .a11y-conf-row > .a11y-conf-status, .a11y-w22-list .a11y-w22-row > .a11y-w22-call, .a11y-w22-list .a11y-w22-row .a11y-next-status)) {
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 1.35;
   }
 }
@@ -9917,7 +9916,7 @@
   background-color: var(--tile-fill);
   color: var(--tile-ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-settings :is(.a11y-select2-help, .a11y-input-help, .a11y-settings-state)) {
@@ -9929,7 +9928,7 @@
   text-align: start;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-weight: 400;
   font-synthesis: none;
@@ -10005,7 +10004,7 @@
   }
   :where(.a11y-widget-biz .a11y-chat-box :is(textarea, .a11y-chat-label, button, .a11y-btn)[class]) {
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 
@@ -10016,7 +10015,7 @@
 ) {
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(
   .a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > * > :is(.a11y-fd-points, ul:not(.a11y-occurrence-list))[class],
@@ -10083,11 +10082,6 @@
   text-align: start;
   text-transform: uppercase;
   font-feature-settings: "ss01", "ss04", "ss05", "tnum", "zero", "case";
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-sr h2.a11y-section-title:not(.a11y-accordion-title)) {
-    letter-spacing: inherit;
-  }
 }
 :where(.a11y-widget-biz .a11y-score:has(> .a11y-sum-specimen) > h2.a11y-section-title) {
   font-family: "Jokker", "DejaVu Sans", sans-serif;
@@ -10193,7 +10187,7 @@
   grid-column: 3;
   grid-row: 1;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   color: inherit;
 }
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-row > .a11y-sr-num) {
@@ -10222,7 +10216,7 @@
   background: none;
   color: var(--word-red, #b42800);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-bar :is(.a11y-sr-ctl, .a11y-skip-link)) {
@@ -10234,7 +10228,7 @@
   background: var(--sr-pill);
   color: #000;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-bar .a11y-sr-filter) {
@@ -10293,7 +10287,7 @@
 :where(.a11y-widget-biz .a11y-legal-carets > .a11y-legal-caret > .a11y-legal-row :is(.a11y-legal-mark, .a11y-legal-row-meaning)) {
   color: #000;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @media (max-width: 671px) {
@@ -10375,7 +10369,7 @@
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz .a11y-url-form > .a11y-url-submit > .a11y-url-submit-note) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-style: normal;
 }
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-settings-label) {
@@ -10390,7 +10384,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   font-feature-settings: "ss01", "ss04", "ss05", "tnum", "zero", "case";
 }
@@ -10434,7 +10428,7 @@
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz :is(.a11y-yellow-note > .a11y-note-body > .a11y-note-title)) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-select2 > .a11y-select2-label) {
   display: block;
@@ -10460,7 +10454,7 @@
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-bar .a11y-sr-filter > svg) {
   flex: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   color: currentColor;
 }
 
@@ -10593,7 +10587,7 @@
   --plate-text: inherit;
   color: var(--ink);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -10619,7 +10613,7 @@
   border-bottom: 1px solid var(--row-rule);
   padding-block: var(--cds-spacing-04);
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   vertical-align: top;
 }
@@ -10698,7 +10692,7 @@
 :where(.a11y-widget-biz :is(.a11y-legal-row, .a11y-undecided-q, .a11y-dn-bar, .a11y-w22-toggle, .a11y-finding-header)) {
   font-size: var(--fs-26);
   line-height: 1.15;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
 }
 
 /* ── Screen reader simulation and vision, continued ── */
@@ -10784,7 +10778,7 @@
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo, .a11y-finding-steps)) {
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo, .a11y-finding-steps) > * + * + *) {
   margin-top: calc(var(--cds-spacing-06) - var(--cds-spacing-04));
@@ -10810,7 +10804,7 @@
   padding: 0;
   color: inherit;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-indent: 0;
 }
@@ -10949,7 +10943,7 @@
   background: none;
   color: var(--prompt-line);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-align: left;
   gap: var(--cds-spacing-03);
@@ -10969,7 +10963,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   --ink: inherit;
   --paper: inherit;
 }
@@ -11010,7 +11004,7 @@
   list-style: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -11054,7 +11048,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   --ink: inherit;
   --paper: inherit;
 }
@@ -11118,7 +11112,7 @@
   padding: 0;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -11251,7 +11245,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   white-space: nowrap;
 }
 @media (forced-colors: active) {
@@ -11289,7 +11283,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col > * > :is(strong:first-child, .a11y-fd-title, .a11y-affected-label, p:first-child)) {
   display: block;
@@ -11317,7 +11311,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -11344,7 +11338,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   transform: none;
   rotate: none;
 }
@@ -11373,7 +11367,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   transform: none;
   rotate: none;
 }
@@ -11418,7 +11412,7 @@
   box-shadow: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -11637,7 +11631,7 @@
   color: inherit;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -11650,7 +11644,7 @@
   background: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
   text-transform: none;
@@ -11764,7 +11758,7 @@
   background: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -11843,7 +11837,7 @@
   border-radius: 0;
   background: none;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   white-space: nowrap;
 }
@@ -11950,12 +11944,12 @@
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-label) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-stmt-form .a11y-spec-value) {
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 
@@ -11988,7 +11982,7 @@
   background: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -12041,7 +12035,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-settings > .a11y-settings-heading + .a11y-settings-row:not(.a11y-w22)) {
   border-top-left-radius: 8px;
@@ -12096,7 +12090,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz section.a11y-sr .a11y-sr-row) {
@@ -12135,7 +12129,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 @media (forced-colors: active) {
   :where(.a11y-widget-biz :is(.a11y-input > .a11y-input-shell > input, .a11y-select2 > select, .a11y-ra-field > input, .a11y-stmt-field > input, .a11y-stmt-field > select, .a11y-stmt-field > textarea)) {
@@ -12213,7 +12207,7 @@
   background: none;
   color: var(--word-red);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz section.a11y-sr .a11y-sr-row[aria-current="true"]) {
@@ -12274,7 +12268,7 @@
   color: var(--ink);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
   font-weight: 400;
   line-height: 1.35;
   text-transform: uppercase;
@@ -12286,7 +12280,7 @@
   padding: 0;
   color: var(--ink);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz form.a11y-url-form.a11y-tester :is(.a11y-input-label, .a11y-select2-label)) {
@@ -12297,7 +12291,7 @@
   background: none;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -12321,7 +12315,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   appearance: none;
   -webkit-appearance: none;
   padding-right: 40px;
@@ -12361,7 +12355,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz form.a11y-url-form.a11y-tester .a11y-input > .a11y-input-shell:focus-within) {
   outline: 0;
@@ -12422,7 +12416,7 @@
   margin: 0 0 0 var(--cds-spacing-05);
   color: var(--word-red);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz section.a11y-sr .a11y-sr-log-heads > span:nth-child(2)) {
   display: inline;
@@ -12467,7 +12461,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   text-transform: none;
 }
 
@@ -12520,7 +12514,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   text-transform: none;
 }
 @media (max-width: 671px) {
@@ -12582,7 +12576,7 @@
   text-align: right;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-code-fix > .a11y-code-fix-label > .a11y-code-fix-warn) {
@@ -12590,7 +12584,7 @@
   margin: var(--cds-spacing-02) 0 0;
   color: var(--word-red);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   text-transform: none;
 }
 :where(.a11y-widget-biz .a11y-code-fix .a11y-code-fix-col > .a11y-code-fix-key) {
@@ -12598,7 +12592,7 @@
   margin: 0;
   padding: 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-transform: none;
 }
@@ -12615,7 +12609,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0, "dlig" 0, "case" 0;
 }
@@ -12630,7 +12624,7 @@
 }
 :where(.a11y-widget-biz .a11y-report h2.a11y-section-title .a11y-accordion-head > .a11y-status-chip) {
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-occurrence > .a11y-colour-fix) {
   margin-top: var(--cds-spacing-05);
@@ -12658,7 +12652,7 @@
   color: #000;
   font-size: var(--fs-26);
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-26);
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -12808,7 +12802,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-chat-blockbody h2.a11y-section-title :is(.a11y-accordion-head, .a11y-w22-head)) {
   color: var(--statement);
@@ -12919,7 +12913,7 @@
   color: var(--ink);
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-audit-list > .a11y-audit-row > .a11y-audit-count) {
@@ -12943,14 +12937,14 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-audit-list .a11y-audit-count > em) {
   margin: 0;
   padding: 0;
   color: var(--prompt-line);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   font-style: normal;
   line-height: 1.35;
 }
@@ -13069,7 +13063,7 @@
   color: var(--prompt-line);
   font-style: normal;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(
   .a11y-widget-biz .a11y-w22 > .a11y-next,
@@ -13095,7 +13089,7 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-audit-head > .a11y-conf-tiles > .a11y-conf-tile) {
@@ -13127,7 +13121,7 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-legal-carets .a11y-conf-list > .a11y-conf-row > .a11y-conf-id) {
@@ -13303,13 +13297,19 @@
   }
 }
 
+/* ── Legal standard, checklist and WCAG 2.2, continued ── */
+:where(.a11y-widget-biz .a11y-chat-blockbody h2.a11y-w22-title) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 /* ── Findings and the opened finding, continued ── */
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col + .a11y-tech-details) {
   margin-top: var(--cds-spacing-06);
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd :is(:is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo) > strong:first-child, .a11y-finding-steps > p:first-child, .a11y-affected-label, .a11y-affected-label > strong)) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 
@@ -13317,7 +13317,7 @@
 :where(.a11y-widget-biz .a11y-print-row > .a11y-sr-status) {
   color: var(--prompt-line);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 
@@ -13330,10 +13330,6 @@
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
-:where(.a11y-widget-biz .a11y-chat-blockbody h2.a11y-w22-title) {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
 :where(.a11y-widget-biz .a11y-legal-carets > .a11y-legal-caret > .a11y-legal-group > .a11y-conf-list) {
   display: block;
   grid-column: 1 / -1;
@@ -13367,7 +13363,7 @@
 /* ── Shell, sections and navigation, continued ── */
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section-desc) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   color: var(--prompt-line);
   margin-top: 0;
@@ -13381,7 +13377,7 @@
 }
 :where(.a11y-widget-biz .a11y-section-title .a11y-section-count) {
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 
@@ -13560,7 +13556,7 @@
   background: none;
   color: var(--word-purple);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-method-badge.a11y-method-ai) {
@@ -13578,7 +13574,7 @@
   background: none;
   color: var(--prompt-line);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd .a11y-fd-col > * > :is(strong, p, .a11y-fd-title, .a11y-affected-label):first-child) {
@@ -13590,7 +13586,7 @@
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd .a11y-fd-col > * > :is(strong, p, .a11y-fd-title, .a11y-affected-label):first-child) {
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:has(.a11y-dt-toggle[aria-expanded="true"]) .a11y-finding-facts) {
   display: flex;
@@ -13600,7 +13596,7 @@
   padding: 0;
   color: var(--prompt-line);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   column-gap: 0;
 }
@@ -13849,7 +13845,7 @@
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd .a11y-fd-col > * > :is(.a11y-fd-body, ul, ol, p):not(:first-child)) {
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-feature-settings: normal;
 }
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col > *) {
@@ -13864,7 +13860,7 @@
   margin: 0 0 var(--cds-spacing-02);
   color: var(--ink);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-fd > .a11y-fd-col > * > :not(:first-child)) {
@@ -13873,7 +13869,7 @@
   color: var(--prompt-line);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-fd:not(:has(.a11y-finding-measured)) > .a11y-fd-col > .a11y-finding-impact) {
@@ -13915,7 +13911,7 @@
   color: var(--ink);
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
 }
@@ -13932,13 +13928,13 @@
   color: var(--ink);
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
 }
 :where(.a11y-widget-biz .a11y-tech-field .a11y-tech-field-value) {
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-finding-issue .a11y-method-badge) {
@@ -13948,7 +13944,7 @@
   border-bottom: 0;
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
 }
@@ -14022,7 +14018,7 @@
   grid-column: 1 / -1;
   color: var(--prompt-line);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   text-align: left;
 }
@@ -14086,7 +14082,7 @@
   color: var(--ink);
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
 }
@@ -14094,14 +14090,14 @@
   order: -1;
   color: var(--ink);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-legal-carets .a11y-conf-row .a11y-conf-key) {
   padding-top: 0;
   color: var(--prompt-line);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-legal-carets .a11y-conf-row .a11y-conf-key > em) {
@@ -14247,7 +14243,7 @@
   padding: 0;
   border-top: 0;
   font-size: var(--fs-26);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   text-box: none;
 }
@@ -14302,7 +14298,7 @@
 :where(.a11y-widget-biz .a11y-chat-composer :is(.a11y-chat-box .a11y-btn, .a11y-chat-chip)) {
   padding: var(--cds-spacing-03) var(--cds-spacing-05);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-tool) .a11y-chat-text > p:first-child:not(:only-child)) {
@@ -14329,7 +14325,7 @@
 :where(.a11y-widget-biz :is(.a11y-btn, .a11y-blockflag-jump, .a11y-copy-btn, .a11y-findings-csv, a.a11y-learn-prompt, .a11y-login-toggle, .a11y-show-all, .a11y-sim-btn, .a11y-skip-link, .a11y-sr-play, .a11y-undecided-export, .a11y-chat-chip, .a11y-chats-new, .a11y-lang-toggle, .a11y-settings-opt, .a11y-stmt-copy, .a11y-sum-spec-go, .a11y-alt-copy, .a11y-tech-copy, label.a11y-seg, .a11y-sr-filter)) {
   padding: var(--cds-spacing-03) var(--cds-spacing-05);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-code-fix-label > strong) {
@@ -14367,7 +14363,7 @@
 :where(.a11y-widget-biz .a11y-alt-card > .a11y-alt-suggestion-value > code) {
   font-family: inherit;
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   white-space: normal;
   overflow-wrap: break-word;
@@ -14417,7 +14413,7 @@
   border-bottom: 0;
   color: var(--ink);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
   white-space: normal;
@@ -14438,7 +14434,7 @@
   margin: var(--cds-spacing-02) 0 0;
   color: var(--prompt-line);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 
@@ -14450,7 +14446,7 @@
   color: var(--ink);
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
 }
@@ -14522,7 +14518,7 @@
   grid-row: 1;
   margin: 0;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec-pill > .a11y-sev) {
@@ -14591,13 +14587,6 @@
     .a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > :is(.a11y-method-hint, .a11y-finding-measured, .a11y-finding-impact, .a11y-finding-research, .a11y-finding-todo, .a11y-finding-steps),
     .a11y-widget-biz .a11y-fd > .a11y-fd-meta
   ) {
-    letter-spacing: 0.01em;
-  }
-}
-
-/* ── Scan form and settings, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-settings-label) {
     letter-spacing: 0.01em;
   }
 }
@@ -14701,7 +14690,7 @@
 :where(.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
   font-size: var(--fs-16);
   line-height: 1.4;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
@@ -14711,7 +14700,7 @@
 :where(.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-ask) {
   font-size: var(--fs-16);
   line-height: 1.4;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat .a11y-prompts .a11y-prompt-ask) {
@@ -14722,7 +14711,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
   line-height: 1.5;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -14813,7 +14802,7 @@
 :where(.a11y-widget-biz .a11y-chat-turn .a11y-chat-text :is(h1, h2, h3, h4)) {
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(
   .a11y-widget-biz .a11y-chat-turn .a11y-chat-text :is(p, ul, ol, li, dd, blockquote, figcaption),
@@ -14823,7 +14812,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
   line-height: 1.5;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 @media (max-width: 671px) {
   :where(
@@ -14844,16 +14833,6 @@
   ) {
     letter-spacing: 0.01em;
   }
-  :where(.a11y-widget-biz .a11y-audit-head .a11y-conf-tile > .a11y-conf-num) {
-    letter-spacing: 0;
-  }
-}
-
-/* ── Scan form and settings, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz form.a11y-url-form > .a11y-tester-name) {
-    letter-spacing: 0;
-  }
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -14871,9 +14850,6 @@
 
 /* ── Shell, sections and navigation, continued ── */
 @media (max-width: 671px) {
-  :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-sim > h2.a11y-section-title) {
-    letter-spacing: 0.01em;
-  }
   :where(.a11y-widget-biz .a11y-section-title .a11y-section-count) {
     letter-spacing: 0;
   }
@@ -14888,13 +14864,6 @@
   ) {
     min-height: 32px;
     padding-block: var(--cds-spacing-02);
-  }
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-hist .a11y-hist-run > .a11y-hist-score) {
-    letter-spacing: 0.01em;
   }
 }
 
@@ -14926,7 +14895,7 @@
 }
 @media (min-width: 672px) {
   :where(.a11y-widget-biz .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td) {
-    letter-spacing: 0;
+    letter-spacing: var(--ls-26);
     font-size: var(--fs-26);
   }
 }
@@ -14938,7 +14907,7 @@
   color: var(--statement);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-26);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: "ss01", "ss04", "ss05";
 }
@@ -14961,12 +14930,12 @@
     .a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-tool) .a11y-chat-text :is(p, ul, ol, li),
     .a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you):not(.a11y-chat-tool) .a11y-chat-text > p:first-child:not(:only-child)
   ) {
-    letter-spacing: 0;
+    letter-spacing: var(--ls-26);
     font-size: var(--fs-26);
     line-height: 1.25;
   }
   :where(.a11y-widget-biz .a11y-chat-turn .a11y-chat-text :is(h1, h2, h3, h4)) {
-    letter-spacing: -0.01em;
+    letter-spacing: var(--ls-26);
     font-size: var(--fs-26);
     line-height: 1.15;
   }
@@ -14983,7 +14952,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-feature-settings: "ss01", "ss04", "ss05";
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.3;
   color: #000;
 }
@@ -15024,7 +14993,7 @@
 :where(.a11y-widget-biz .a11y-ra-panel > .a11y-ra-head) {
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
   text-box: normal;
@@ -15032,7 +15001,7 @@
 :where(.a11y-widget-biz .a11y-ra-panel .a11y-ra-field-label) {
   color: var(--ink);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-box: normal;
 }
@@ -15238,7 +15207,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
 }
@@ -15246,7 +15215,7 @@
   color: var(--prompt-line);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-legal-cards .a11y-legal-questions strong) {
@@ -15257,7 +15226,7 @@
   color: var(--ink);
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-26);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
   font-feature-settings: normal;
 }
@@ -15280,7 +15249,7 @@
 :where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field-label) {
   color: var(--ap-label);
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 :where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field) {
@@ -15302,7 +15271,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
 }
@@ -15416,7 +15385,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
 }
@@ -15444,7 +15413,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
 }
@@ -15475,7 +15444,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
 }
@@ -15525,19 +15494,6 @@
   }
 }
 
-/* ── Findings and the opened finding, continued ── */
-:where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
-  font-weight: 400;
-}
-:where(.a11y-widget-biz .a11y-section > .a11y-findings-table) {
-  border-top: 0;
-}
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz .a11y-fd) {
-    grid-template-columns: calc((100% + 2 * var(--fd-o) - var(--cds-grid-gutter)) * 5 / 12 - var(--fd-o)) minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 @media (min-width: 672px) {
   :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-select2 > :not(.a11y-select2-label)) {
@@ -15568,14 +15524,9 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   text-transform: none;
-}
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz :is(.a11y-form-rows, form.a11y-manual-form) > * > :not(:is(.a11y-form-label, .a11y-input-label, .a11y-select2-label, .a11y-textarea-label))) {
-    grid-column: 2;
-  }
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -15587,17 +15538,33 @@
   border-block: 1px solid #d2d8e0;
   border-radius: 0;
 }
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > *) {
-    grid-column: 2;
+
+/* ── Shell, sections and navigation, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-shell-nav .a11y-shell-nav-toggle) {
+    padding-inline: var(--cds-spacing-05);
   }
 }
-:where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > *) {
-  min-width: 0;
-  margin: 0;
+
+/* ── Findings and the opened finding, continued ── */
+:where(.a11y-widget-biz .a11y-fd > .a11y-fd-col) {
+  font-weight: 400;
+}
+:where(.a11y-widget-biz .a11y-section > .a11y-findings-table) {
+  border-top: 0;
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz .a11y-fd) {
+    grid-template-columns: calc((100% + 2 * var(--fd-o) - var(--cds-grid-gutter)) * 5 / 12 - var(--fd-o)) minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz :is(.a11y-form-rows, form.a11y-manual-form) > * > :not(:is(.a11y-form-label, .a11y-input-label, .a11y-select2-label, .a11y-textarea-label))) {
+    grid-column: 2;
+  }
+}
 :where(.a11y-widget-biz :is(.a11y-form-rows, form.a11y-manual-form) > * > :not(:is(.a11y-form-label, .a11y-input-label, .a11y-select2-label, .a11y-textarea-label))) {
   min-width: 0;
   margin: 0;
@@ -15615,7 +15582,7 @@
   color: #000;
   font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
   box-shadow: none;
   cursor: pointer;
@@ -15640,22 +15607,16 @@
   cursor: default;
   opacity: 0.6;
 }
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-form-rows .a11y-form-label) {
-    grid-row: auto;
-    padding-top: 0;
+
+/* ── History, statement, report actions, professional, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > *) {
+    grid-column: 2;
   }
 }
-:where(.a11y-widget-biz .a11y-hand-pages .a11y-hand-targets) {
-  margin: var(--cds-spacing-02) 0 0;
-}
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-chats .a11y-lang-menu .a11y-lang-toggle .a11y-lang-current) {
-    margin-inline-start: 0.25em;
-  }
-}
-:where(.a11y-widget-biz .a11y-acr .a11y-accordion-head) {
-  row-gap: var(--cds-spacing-03);
+:where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > *) {
+  min-width: 0;
+  margin: 0;
 }
 
 /* ── Screen reader simulation and vision, continued ── */
@@ -15707,14 +15668,14 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-form-rows .a11y-login-note) {
   margin: 0 0 var(--cds-spacing-05);
   color: #6f6f6f;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -15743,36 +15704,24 @@
   border: 0;
 }
 
-/* ── History, statement, report actions, professional, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-collapse) {
-  display: flex;
-  width: fit-content;
-  margin: var(--cds-spacing-06) auto 0;
-  border-color: #ffff57;
-  background: #ffff57;
-  color: #000;
-}
-@media (hover: hover) {
-  :where(.a11y-widget-biz .a11y-stmt-collapse:hover) {
-    border-color: #fff5c2;
-    background: #fff5c2;
-    color: #000;
+/* ── Buttons, fields and shared controls, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-form-rows .a11y-form-label) {
+    grid-row: auto;
+    padding-top: 0;
   }
 }
-@media (forced-colors: active) {
-  :where(.a11y-widget-biz .a11y-stmt-collapse) {
-    border-color: ButtonText;
-    background: ButtonFace;
-    color: ButtonText;
-  }
+:where(.a11y-widget-biz .a11y-hand-pages .a11y-hand-targets) {
+  margin: var(--cds-spacing-02) 0 0;
 }
 @media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-stmt-form > :is(.a11y-stmt-fields, .a11y-spec-grid)) {
-    margin-inline: calc(-1 * var(--grid-inset));
+  :where(.a11y-widget-biz .a11y-chats .a11y-lang-menu .a11y-lang-toggle .a11y-lang-current) {
+    margin-inline-start: 0.25em;
   }
 }
-
-/* ── Buttons, fields and shared controls, continued ── */
+:where(.a11y-widget-biz .a11y-acr .a11y-accordion-head) {
+  row-gap: var(--cds-spacing-03);
+}
 :where(.a11y-widget-biz :is(.a11y-form-rows, .a11y-stmt-fields, form.a11y-manual-form) :is(input:not([type="radio"], [type="checkbox"], [type="file"]), select, textarea)) {
   box-sizing: border-box;
   width: 100%;
@@ -15786,7 +15735,7 @@
   color: #000;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   box-shadow: none;
 }
@@ -15818,7 +15767,7 @@
   color: #6f6f6f;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @media (hover: hover) {
@@ -15858,6 +15807,38 @@
   }
 }
 
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-collapse) {
+  display: flex;
+  width: fit-content;
+  margin: var(--cds-spacing-06) auto 0;
+  border-color: #ffff57;
+  background: #ffff57;
+  color: #000;
+}
+@media (hover: hover) {
+  :where(.a11y-widget-biz .a11y-stmt-collapse:hover) {
+    border-color: #fff5c2;
+    background: #fff5c2;
+    color: #000;
+  }
+}
+@media (forced-colors: active) {
+  :where(.a11y-widget-biz .a11y-stmt-collapse) {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-stmt-form > :is(.a11y-stmt-fields, .a11y-spec-grid)) {
+    margin-inline: calc(-1 * var(--grid-inset));
+  }
+  :where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > :is(input, select, textarea)) {
+    margin-top: 0;
+  }
+}
+
 /* ── Scan form and settings, continued ── */
 :where(.a11y-widget-biz .a11y-form-rows .a11y-login-close) {
   display: inline-grid;
@@ -15890,16 +15871,6 @@
   padding: 0;
 }
 
-/* ── Shell, sections and navigation, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-shell-nav .a11y-shell-nav-toggle) {
-    padding-inline: var(--cds-spacing-05);
-  }
-}
-:where(.a11y-widget-biz .a11y-stmt > .a11y-section-head h2.a11y-section-title) {
-  margin-bottom: var(--cds-spacing-03);
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 :where(.a11y-widget-biz .a11y-form-rows > div:has(> .a11y-login:not([hidden]))) {
   padding: var(--cds-spacing-04) var(--cds-spacing-05);
@@ -15926,17 +15897,6 @@
 }
 :where(.a11y-widget-biz :is(.a11y-hand-steps, .a11y-hand-targets, .a11y-hand-pages) > li + li) {
   margin-top: var(--cds-spacing-03);
-}
-
-/* ── History, statement, report actions, professional, continued ── */
-@media (max-width: 671px) {
-  :where(.a11y-widget-biz .a11y-stmt-fields > .a11y-stmt-field > :is(input, select, textarea)) {
-    margin-top: 0;
-  }
-}
-:where(.a11y-widget-biz .a11y-stmt-form > .a11y-spec-grid + .a11y-stmt-step) {
-  margin-top: 0;
-  padding-top: var(--cds-spacing-05);
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -15992,6 +15952,17 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
   }
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-form > .a11y-spec-grid + .a11y-stmt-step) {
+  margin-top: 0;
+  padding-top: var(--cds-spacing-05);
+}
+
+/* ── Shell, sections and navigation, continued ── */
+:where(.a11y-widget-biz .a11y-stmt > .a11y-section-head h2.a11y-section-title) {
+  margin-bottom: var(--cds-spacing-03);
 }
 
 /* ── Findings and the opened finding, continued ── */
@@ -16184,17 +16155,17 @@
   font-variation-settings: "wght" 400;
 }
 
+/* ── Tokens and base, continued ── */
+:where(.a11y-widget-biz .a11y-stmt-code .a11y-caps) {
+  font-variation-settings: "wght" 400;
+}
+
 /* ── History, statement, report actions, professional, continued ── */
 :where(
   .a11y-widget-biz .a11y-hist-card > .a11y-hist-head,
   .a11y-widget-biz .a11y-report-actions .a11y-ra-note,
   .a11y-widget-biz .a11y-stmt .a11y-stmt-card .a11y-stmt-text
 ) {
-  font-variation-settings: "wght" 400;
-}
-
-/* ── Tokens and base, continued ── */
-:where(.a11y-widget-biz .a11y-stmt-code .a11y-caps) {
   font-variation-settings: "wght" 400;
 }
 
@@ -16873,7 +16844,7 @@
   color: #000;
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -16882,7 +16853,7 @@
   margin-top: var(--cds-spacing-02);
   color: #6f6f6f;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -16913,7 +16884,7 @@
   font-feature-settings: normal;
   font-variation-settings: normal;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   line-height: 1.15;
 }
 :where(.a11y-widget-biz .a11y-sum-specimen > .a11y-sum-issues > .a11y-sum-label) {
@@ -16957,7 +16928,7 @@
   font-variation-settings: normal;
   font-feature-settings: normal;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-16);
   line-height: 1.35;
 }
 @media (hover: hover) {
@@ -17005,7 +16976,7 @@
     font-weight: 400;
     font-variation-settings: "wght" 400;
     line-height: 1.35;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-16);
   }
 }
 :where(.a11y-widget-biz) {
@@ -17071,7 +17042,7 @@
     font-weight: 400;
     font-variation-settings: "wght" 400;
     line-height: 1.35;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-16);
   }
 }
 
@@ -17083,12 +17054,13 @@
   ) {
     font-size: 17px;
     line-height: 1.15;
+    letter-spacing: var(--ls-26);
   }
 }
 :where(.a11y-widget-biz .a11y-acr .a11y-section-desc) {
   font-size: var(--fs-26);
   line-height: 1.15;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-acr .a11y-section-desc) {
@@ -17375,7 +17347,7 @@
 :where(.a11y-widget-biz .a11y-acr .a11y-acr-text > .a11y-acr-h) {
   margin-top: var(--cds-spacing-07);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-weight: 400;
   line-height: 1.25;
 }
@@ -17409,7 +17381,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-16);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz .a11y-acr .a11y-acr-table :is(th, td)) {
   padding: var(--cds-spacing-03);
@@ -17438,7 +17410,7 @@
     padding: 0 var(--cds-spacing-05) var(--cds-spacing-02);
     color: var(--prompt-line);
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 1.35;
     padding-bottom: var(--cds-spacing-01);
   }
@@ -17484,7 +17456,7 @@
   font-variation-settings: "wght" 400;
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   color: var(--ink);
   margin: 0;
   padding: 0;
@@ -17634,7 +17606,7 @@
   border-bottom: 0;
   color: var(--prompt-line);
   font-size: var(--fs-22);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   line-height: 1.25;
 }
 :where(.a11y-widget-biz .a11y-barrier .a11y-barrier-check dd) {
@@ -17730,7 +17702,7 @@
   font-size: var(--fs-22);
   font-variation-settings: "wght" 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   color: var(--ink);
   margin: 0;
   padding: 0;
@@ -17782,7 +17754,7 @@
   font-size: var(--fs-16);
   font-variation-settings: normal;
   font-feature-settings: normal;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-16);
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -17944,6 +17916,27 @@
   }
 }
 
+/* ── Shell, sections and navigation, continued ── */
+:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section :is(.a11y-section-title, .a11y-legal-title) > button) {
+  font: inherit;
+  font-variation-settings: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-box: inherit;
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz .a11y-shell-nav-head :is(.a11y-shell-nav-heading, .a11y-shell-nav-toggle)) {
+    font-family: "Jokker", "DejaVu Sans", sans-serif;
+    font-size: var(--fs-22);
+    font-variation-settings: "wght" 400;
+    line-height: 1.25;
+    letter-spacing: var(--ls-22);
+    color: var(--ink);
+  }
+}
+
 /* ── Chat, conversations and Report a barrier, continued ── */
 @media (min-width: 672px) and (max-width: 1055px) {
   :where(.a11y-widget-biz .a11y-chats > .a11y-chats-toggle) {
@@ -17995,24 +17988,7 @@
 }
 
 /* ── Shell, sections and navigation, continued ── */
-:where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section :is(.a11y-section-title, .a11y-legal-title) > button) {
-  font: inherit;
-  font-variation-settings: inherit;
-  font-size: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  text-box: inherit;
-}
 @media (min-width: 1056px) {
-  :where(.a11y-widget-biz .a11y-shell-nav-head :is(.a11y-shell-nav-heading, .a11y-shell-nav-toggle)) {
-    font-family: "Jokker", "DejaVu Sans", sans-serif;
-    font-size: var(--fs-22);
-    font-variation-settings: "wght" 400;
-    line-height: 1.25;
-    letter-spacing: 0;
-    color: var(--ink);
-  }
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > *) {
     grid-column: 2;
     min-width: 0;
@@ -18024,7 +18000,7 @@
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) :is(.a11y-finding-title, .a11y-finding-sev-word, .a11y-undecided-q, .a11y-dn-bar, .a11y-w22-item-title)) {
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
   }
 }
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group .a11y-findings-table tr:not(.a11y-dt-expand-row) > td) {
@@ -18070,7 +18046,7 @@
     padding: 0;
     font-size: var(--fs-16);
     line-height: 1.35;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     color: var(--prompt-line);
   }
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section > :first-child .a11y-section-title > .a11y-section-count) {
@@ -18092,7 +18068,7 @@
     padding-inline-start: calc(3ch + var(--cds-spacing-05));
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     color: var(--prompt-line);
   }
   :where(.a11y-widget-biz .a11y-shell-nav-group + .a11y-shell-nav-group) {
@@ -18197,7 +18173,7 @@
     background: none;
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     color: var(--ink);
     text-decoration: none;
   }
@@ -18284,7 +18260,7 @@
   ) {
     font-size: var(--fs-16);
     line-height: 1.35;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-principle-group) {
@@ -18294,7 +18270,7 @@
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-fd :is(.a11y-occurrence-caption, .a11y-alt-suggestion, .a11y-alt-suggestion *, .a11y-alt-suggestion-value, .a11y-alt-suggestion-value *)) {
     font-size: var(--fs-16);
     line-height: 1.35;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 
@@ -18312,7 +18288,7 @@
   border-bottom: 1px solid var(--row-rule);
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   color: var(--ink);
 }
 :where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-specs) {
@@ -18332,7 +18308,7 @@
   background: none;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 
 /* ── Scan form and settings, continued ── */
@@ -18352,7 +18328,7 @@
   background: none;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   transform: none;
 }
 :where(.a11y-widget-biz .a11y-sum-specimen .a11y-sum-spec .a11y-sum-spec-crit) {
@@ -18439,7 +18415,7 @@
   border-bottom: 1px solid var(--row-rule);
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   cursor: auto;
 }
 :where(.a11y-widget-biz .a11y-fd .a11y-tech-elements > li) {
@@ -18459,7 +18435,7 @@
   margin: 0;
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   color: var(--ink);
   background: none;
 }
@@ -18499,7 +18475,7 @@
   :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > .a11y-chat-text :is(p, li, ul, ol, h1, h2, h3, h4)) {
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
   }
   :where(.a11y-widget-biz .a11y-chat-turn.a11y-chat-checker:not(:has(.a11y-chat-blockbody)) > .a11y-chat-text > :is(ul, ol)) {
     padding-inline-start: 1em;
@@ -18564,7 +18540,7 @@
   font-weight: 400;
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   color: var(--ink);
   text-transform: none;
 }
@@ -18636,7 +18612,7 @@
   font-weight: 400;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   color: var(--ink);
   text-align: left;
 }
@@ -18655,7 +18631,7 @@
   :where(.a11y-widget-biz .a11y-chat-you .a11y-chat-text) {
     font-size: var(--fs-16);
     line-height: 1.35;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 
@@ -18715,7 +18691,7 @@
     font-size: var(--fs-16);
     font-variation-settings: "wght" 400;
     line-height: 1.35;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     color: var(--prompt-line);
   }
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-section:has(> :first-child + .a11y-section-desc) > :first-child) {
@@ -18747,7 +18723,7 @@
   ) {
     font-size: var(--fs-16);
     line-height: 1.35;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
   }
 }
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-body) {
@@ -18891,7 +18867,7 @@
   color: #000;
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 :where(.a11y-widget-biz .a11y-chats .a11y-chats-delete) {
@@ -18992,7 +18968,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   line-height: 1.3;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-weight: 400;
   color: var(--ink);
   margin: 0;
@@ -19006,7 +18982,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   line-height: 1.3;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
   font-weight: 400;
   color: var(--ink);
 }
@@ -19116,7 +19092,7 @@
 ) {
   font-size: var(--fs-22);
   line-height: 1.3;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 @container a11y-ftable (max-width: 560px) {
   :where(
@@ -19158,7 +19134,7 @@
   :where(.a11y-widget-biz :is(.a11y-report, .a11y-chat-blockbody) .a11y-fd .a11y-finding-measured:not(.a11y-finding-measured ~ .a11y-finding-measured) > .a11y-fd-body) {
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
   }
 }
 :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd .a11y-finding-measured:not(.a11y-finding-measured ~ .a11y-finding-measured) > .a11y-fd-body) {
@@ -19168,7 +19144,7 @@
 :where(.a11y-widget-biz .a11y-fd .a11y-finding-measured ~ .a11y-finding-measured > strong:first-child) {
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 @media (min-width: 1056px) {
   :where(.a11y-widget-biz .a11y-fd:has(.a11y-finding-measured, .a11y-finding-impact) > .a11y-fd-col:first-child > :first-child:not(.a11y-finding-measured)) {
@@ -19201,7 +19177,7 @@
   ) {
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     color: var(--drawer-prompt);
   }
   :where(
@@ -19360,7 +19336,7 @@
     font-weight: 300;
     font-size: var(--fs-22);
     line-height: 1.3;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     color: var(--ink);
     text-align: left;
   }
@@ -19404,7 +19380,7 @@
     color: var(--ink);
     font-size: var(--fs-22);
     line-height: 1.3;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     font-variation-settings: "wght" 400;
     font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
     font-feature-settings: normal;
@@ -19552,27 +19528,6 @@
   gap: var(--cds-spacing-03);
 }
 
-/* ── Chat, conversations and Report a barrier, continued ── */
-@media (hover: hover) {
-  :where(.a11y-widget-biz .a11y-chats .a11y-chats-row:hover .a11y-chats-title) {
-    color: var(--row-hover);
-  }
-}
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-chat-layout > .a11y-chat) {
-    padding-inline: calc(var(--cds-spacing-12) + var(--cds-spacing-04));
-  }
-}
-@media (min-width: 1056px) {
-  :where(.a11y-widget-biz .a11y-chat-layout > .a11y-chat) {
-    padding-top: calc(var(--cds-spacing-12) + var(--cds-spacing-04));
-  }
-}
-:where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts)) {
-  position: relative;
-  isolation: isolate;
-}
-
 /* ── Buttons, fields and shared controls, continued ── */
 @media (hover: hover) {
   :where(.a11y-widget-biz .a11y-chats :is(.a11y-lang-toggle, .a11y-chats-new, .a11y-chats-new.a11y-chats-barrier):hover) {
@@ -19612,6 +19567,27 @@
   padding-bottom: var(--cds-spacing-09);
 }
 
+/* ── Chat, conversations and Report a barrier, continued ── */
+@media (hover: hover) {
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-row:hover .a11y-chats-title) {
+    color: var(--row-hover);
+  }
+}
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-chat-layout > .a11y-chat) {
+    padding-inline: calc(var(--cds-spacing-12) + var(--cds-spacing-04));
+  }
+}
+@media (min-width: 1056px) {
+  :where(.a11y-widget-biz .a11y-chat-layout > .a11y-chat) {
+    padding-top: calc(var(--cds-spacing-12) + var(--cds-spacing-04));
+  }
+}
+:where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts)) {
+  position: relative;
+  isolation: isolate;
+}
+
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-w22 > .a11y-next) {
   margin-top: 0;
@@ -19636,7 +19612,7 @@
   font-weight: 400;
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   color: var(--ink);
   background: none;
 }
@@ -19654,7 +19630,7 @@
   font-weight: 400;
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 
 /* ── Score summary, continued ── */
@@ -19695,6 +19671,11 @@
     background: transparent;
   }
 }
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-stmt-form .a11y-stmt-step:first-child > .a11y-stmt-step-head) {
+    letter-spacing: 0.06em;
+  }
+}
 
 /* ── Shell, sections and navigation, continued ── */
 @media (min-width: 672px) {
@@ -19728,7 +19709,7 @@
   font-size: var(--fs-22);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 @media (min-width: 672px) {
   :where(.a11y-widget-biz :is(.a11y-stmt, .a11y-acr) .a11y-stmt-form :is(.a11y-stmt-fields > .a11y-stmt-field, .a11y-spec-grid > .a11y-spec-card, .a11y-stmt-step, .a11y-acr-actions)) {
@@ -19778,7 +19759,7 @@
   font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--fs-22);
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-22);
 }
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-row) {
   padding-inline: var(--cds-spacing-05);
@@ -19878,6 +19859,11 @@
 @media (prefers-color-scheme: dark) {
   :where(.a11y-widget-biz:not([data-theme="light"]) :is(.a11y-settings-row, .a11y-stmt-form, .a11y-form-rows)) {
     background: transparent;
+  }
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > .a11y-settings-label) {
+    letter-spacing: 0.06em;
   }
 }
 
@@ -19984,6 +19970,11 @@
   background-color: var(--row-hover-yellow);
   box-shadow: calc(var(--drawer-inset) * -1) 0 0 var(--row-hover-yellow), var(--drawer-inset) 0 0 var(--row-hover-yellow);
 }
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-code-fix > .a11y-code-fix-label) {
+    letter-spacing: 0.06em;
+  }
+}
 
 /* ── Screen reader simulation and vision, continued ── */
 :where(.a11y-widget-biz .a11y-sr .a11y-sr-log > .a11y-sr-log-heads > *) {
@@ -20037,7 +20028,7 @@
     color: var(--ink);
     font-size: var(--fs-22);
     line-height: 1.25;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     text-box: trim-start cap alphabetic;
   }
 }
@@ -20101,7 +20092,7 @@
     color: var(--prompt-line);
     font-family: "Jokker", "DejaVu Sans", sans-serif;
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 1.35;
   }
   :where(.a11y-widget-biz .a11y-w22-detail > .a11y-w22-why) {
@@ -20112,7 +20103,7 @@
     color: var(--ink);
     font-family: "Serrif", "Jokker", "DejaVu Sans", serif;
     font-size: var(--fs-26);
-    letter-spacing: 0;
+    letter-spacing: var(--ls-26);
     line-height: 1.15;
     font-feature-settings: normal;
   }
@@ -20149,7 +20140,7 @@
     color: var(--prompt-line);
     font-family: "Jokker", "DejaVu Sans", sans-serif;
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 1.35;
   }
   :where(.a11y-widget-biz :is(.a11y-dt-expand-row, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > * > :is(strong, p:has(> strong))) {
@@ -20171,7 +20162,7 @@
     color: var(--drawer-prompt);
     font-family: "Jokker", "DejaVu Sans", sans-serif;
     font-size: var(--fs-22);
-    letter-spacing: 0;
+    letter-spacing: var(--ls-22);
     line-height: 1.25;
     font-variation-settings: "wght" 300;
   }
@@ -20228,7 +20219,7 @@
     color: var(--prompt-line);
     font-family: "Jokker", "DejaVu Sans", sans-serif;
     font-size: var(--fs-16);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ls-16);
     line-height: 1.35;
     white-space: normal;
     overflow: visible;
@@ -20313,6 +20304,13 @@
 /* ── Tokens and base, continued ── */
 :where(.a11y-widget-biz :is(button, input, select, textarea)) {
   font-variant-ligatures: common-ligatures no-contextual;
+}
+
+/* ── Shell, sections and navigation, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-sr h2.a11y-section-title:not(.a11y-accordion-title)) {
+    letter-spacing: 0.06em;
+  }
 }
 
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
@@ -20417,6 +20415,11 @@
     --focus: #6fc3df;
   }
 }
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-url-form .a11y-login-legend) {
+    letter-spacing: 0.06em;
+  }
+}
 
 /* ── Score summary, continued ── */
 :where(.a11y-widget-biz[data-theme="dark"] :is(.a11y-settings, .a11y-stmt-form, .a11y-form-rows) :is(.a11y-spec-gloss, .a11y-select2-help, .a11y-settings-state, .a11y-settings-cost, .a11y-input-help, .a11y-login-note)) {
@@ -20439,6 +20442,11 @@
   border: 1px solid var(--row-rule);
   border-radius: 8px;
   columns: auto;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-hist :is(.a11y-hist-runs > .a11y-hist-year, .a11y-hist-card > .a11y-hist-head)) {
+    letter-spacing: 0.06em;
+  }
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -20467,7 +20475,7 @@
   border-radius: 8px;
   font-size: var(--fs-26);
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-chat-box-row .a11y-btn) {
@@ -20595,7 +20603,7 @@
 }
 :where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-chat-box > .a11y-chat-label) {
   color: var(--open-hint);
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   font-size: var(--fs-26);
   font-variation-settings: "wght" 300;
   line-height: 1.2;
@@ -20616,7 +20624,7 @@
 :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt-ask) {
   margin: 0;
   color: inherit;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   font-size: var(--fs-26);
   line-height: 1.2;
 }
@@ -20695,7 +20703,7 @@
   font-size: var(--fs-16);
   font-variation-settings: "wght" 400;
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
   text-transform: none;
   text-align: left;
   white-space: normal;
@@ -20718,7 +20726,7 @@
   font-size: var(--fs-26);
   font-variation-settings: "wght" 400;
   line-height: 1.25;
-  letter-spacing: 0;
+  letter-spacing: var(--ls-26);
   appearance: none;
 }
 :where(.a11y-widget-biz .a11y-field-box:focus-within) {
@@ -20756,7 +20764,7 @@
   color: var(--field-bad);
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
 }
 :where(.a11y-widget-biz :is(.a11y-input-help, .a11y-textarea-help, .a11y-select2-help, .a11y-select-help)) {
   margin-top: var(--cds-spacing-03);
@@ -20799,7 +20807,28 @@
   color: var(--field-bad);
   font-size: var(--fs-16);
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--ls-16);
+}
+
+/* ── Findings and the opened finding, continued ── */
+@media (max-width: 671px) {
+  :where(
+    .a11y-widget-biz .a11y-fd .a11y-finding-steps > p > strong,
+    .a11y-widget-biz .a11y-fd .a11y-method-hint > strong:first-child,
+    .a11y-widget-biz .a11y-fd .a11y-finding-measured > strong:first-child,
+    .a11y-widget-biz .a11y-fd .a11y-finding-impact > strong:first-child,
+    .a11y-widget-biz .a11y-fd .a11y-finding-research > strong:first-child,
+    .a11y-widget-biz .a11y-fd .a11y-finding-todo > strong:first-child
+  ) {
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ── Buttons, fields and shared controls, continued ── */
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-yellow-note .a11y-note-title) {
+    letter-spacing: 0.06em;
+  }
 }
 
 /* ── History, statement, report actions, professional, continued ── */
@@ -20810,4 +20839,24 @@
   margin: 0;
   padding: var(--cds-spacing-04) 0;
   border: 0;
+}
+
+/* ── Chat, conversations and Report a barrier, continued ── */
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p:not(:has(> strong:only-child))) {
+  line-height: 1.4;
+}
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p:not(:has(> strong:only-child)):has(+ p:not(:has(> strong:only-child)))) {
+  margin-bottom: 0;
+}
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p:not(:has(> strong:only-child)) + p:not(:has(> strong:only-child))) {
+  margin-top: 0;
+  text-indent: 1em;
+}
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p + p *) {
+  text-indent: 0;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-chats .a11y-chats-row[data-current] .a11y-chats-open) {
+    letter-spacing: 0.06em;
+  }
 }
