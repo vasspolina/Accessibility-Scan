@@ -1,8 +1,10 @@
 import { Fragment, useId, useMemo, useState, type CSSProperties } from "react";
-import { t, tf } from "../lib/strings";
+import { countTitle, t, tf } from "../lib/strings";
 import type { ConformanceSummary, CriterionResult, RecordedVerdict } from "../api/scanClient";
 import { statusWord } from "./ManualChecks";
 import { DataTable } from "./DataTable";
+
+const SPARK = import.meta.env.MODE === "spark";
 
 // Answers the question the 0-100 score can't: "are we compliant?"
 //
@@ -48,6 +50,8 @@ function RESULT_ROWS(c: ConformanceSummary): Array<{
   filter: Filter;
   severity: string;
   label: string;
+  /** The label with its count, as one sentence (the spark look). */
+  sentence: string;
   meaning?: string;
   /** Left out where it would say the label again ("We checked, found
    *  nothing" beside "Nothing found"): the row's colour is the status. */
@@ -56,20 +60,24 @@ function RESULT_ROWS(c: ConformanceSummary): Array<{
 }> {
   return [
     { key: "failed", filter: "failed", severity: "critical", label: t("We found problems"),
+      sentence: countTitle(c.failed, "We found 1 problem", "We found {count} problems"),
       meaning: tf("{a} at level A, {aa} at AA", { a: c.failedByLevel.A, aa: c.failedByLevel.AA }),
       mark: t("Fix first"), n: c.failed },
     // No meaning line on these two: the band above says "nothing found"
     // is not a pass, and the mark says "Needs a person". No mark on the
     // clean row or the unfinished one: it would only say the label again.
     { key: "clean", filter: "no-issues-found", severity: "pass", label: t("We checked, found nothing"),
+      sentence: countTitle(c.noIssuesFound, "We checked 1 item and found nothing", "We checked {count} items and found nothing"),
       n: c.noIssuesFound },
     { key: "human", filter: "needs-review", severity: "minor", label: t("We couldn't check"),
+      sentence: countTitle(c.needsReview, "We couldn't check 1 item", "We couldn't check {count} items"),
       mark: t("Needs a person"), n: c.needsReview },
     // Only present when it happened. A permanent zero row would teach readers
     // to skip it; when a check breaks, this is the row that keeps the clean
     // count honest.
     ...((c.notMeasured ?? 0) > 0
       ? [{ key: "not-measured", filter: "not-measured" as const, severity: "serious", label: t("A check didn't finish"),
+          sentence: countTitle(c.notMeasured ?? 0, "A check didn't finish", "{count} checks didn't finish"),
           n: c.notMeasured ?? 0 }]
       : []),
   ];
@@ -307,7 +315,7 @@ export function ConformanceView({
                       the middle of the row, then the small print,
                       its parts parted by a comma. */}
                   <span className="a11y-legal-col-result">
-                    <span className="a11y-legal-row-label">{r.label}</span>
+                    <span className="a11y-legal-row-label">{SPARK ? r.sentence : r.label}</span>
                   </span>
                   <span className="a11y-legal-count">{r.n}</span>
                   <span className="a11y-legal-row-desc">
