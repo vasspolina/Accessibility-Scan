@@ -3932,17 +3932,24 @@
 }
 
 .a11y-widget-biz .a11y-chat-layout {
-  --sp-violet: #5226e6;
+  --sp-problem: #761d3d;
 }
 @media (prefers-color-scheme: dark) {
   .a11y-widget-biz:not([data-theme="light"]) .a11y-chat-layout {
-    --sp-violet: #b9a8ff;
+    --sp-problem: #f28ab0;
   }
 }
 .a11y-widget-biz[data-theme="dark"] .a11y-chat-layout {
-  --sp-violet: #b9a8ff;
+  --sp-problem: #f28ab0;
 }
 .a11y-widget-biz .a11y-chat .a11y-legal-group .a11y-conf-row.a11y-conf-failed > .a11y-conf-body,
 .a11y-widget-biz .a11y-chat .a11y-legal-group .a11y-conf-row.a11y-conf-failed > .a11y-conf-body * {
-  color: var(--sp-violet);
+  color: var(--sp-problem);
+}
+
+@media (hover: hover) {
+  .a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip:hover:not(:disabled) {
+    background: #fdf6b4;
+    color: #0a2aff;
+  }
 }
