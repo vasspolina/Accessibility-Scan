@@ -5315,20 +5315,10 @@
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open] {
     padding: 12px 24px 24px;
   }
-  .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open]::after {
-    content: "";
-    position: absolute;
-    inset: calc(var(--sp-bar-h) + 8px) 8px 8px;
-    z-index: -1;
-    border: 1px solid transparent;
-    border-radius: 48px;
-    background: var(--sp-current);
-    pointer-events: none;
-  }
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open] .a11y-chats-body {
     margin: 0;
     padding: 12px;
-    border-radius: 16px;
+    border-radius: 0;
     background: var(--paper);
   }
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open] :is(.a11y-chats-new, .a11y-chats-item) {
