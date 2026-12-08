@@ -1151,7 +1151,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-no-status-region": {
     what: "La página tiene botones o formularios, pero nada preparado para leer los cambios en voz alta. Si una lista se filtra o aparece «Guardado» sin recargar, un lector de pantalla no dice nada.",
-    ask: "Use los botones y formularios de la página y fíjese en si algo cambia sin recargar. Si es así, pida a su equipo de desarrollo que ponga ese mensaje en una región dinámica (live region), para que un lector de pantalla lo lea.",
+    ask: "Pruebe los botones y formularios de la página y anote cada mensaje que aparezca sin recargar. Pida a su equipo de desarrollo que ponga esos mensajes en una región dinámica (live region). Un lector de pantalla lee esa parte de la página en cuanto cambia.",
   },
   "interaction-acts-on-change": {
     what: "Menús o casillas cuyo código indica que actúan en cuanto se marcan, sin botón. No los probamos, porque podría hacerse un pedido real.",

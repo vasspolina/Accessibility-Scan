@@ -1388,7 +1388,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-no-status-region": {
     what: "The page has buttons or forms, but nothing set up to read changes aloud. If a list filters or ‘Saved’ appears without a reload, a screen reader says nothing.",
-    ask: "Use the page’s buttons and forms and watch for anything that changes without a reload. If something does, ask your developer to put that message in a live region, so a screen reader says it.",
+    ask: "Try the page’s buttons and forms, and note each message that appears without a reload. Ask your developer to put those messages in a live region. A screen reader reads that part of the page aloud whenever it changes.",
   },
   "interaction-acts-on-change": {
     what: "Menus or tick boxes whose code suggests they act the moment you set them, without a button. We did not try them, as that could place a real order.",

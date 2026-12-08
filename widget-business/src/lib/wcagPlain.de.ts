@@ -1065,7 +1065,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-no-status-region": {
     what: "Die Seite hat Schaltflächen oder Formulare, aber nichts, das Änderungen vorliest. Filtert sich eine Liste oder erscheint „Gespeichert“ ohne Neuladen, sagt ein Screenreader nichts.",
-    ask: "Bedienen Sie die Schaltflächen und Formulare der Seite und achten Sie darauf, ob sich etwas ohne Neuladen ändert. Wenn ja, bitten Sie Ihr Entwicklungsteam, diese Meldung in einen Live-Bereich zu setzen, damit ein Screenreader sie vorliest.",
+    ask: "Probieren Sie die Schaltflächen und Formulare der Seite aus und notieren Sie jede Meldung, die ohne Neuladen erscheint. Bitten Sie Ihr Entwicklungsteam, diese Meldungen in einen Live-Bereich zu setzen. Diesen Teil der Seite liest ein Screenreader vor, sobald er sich ändert.",
   },
   "interaction-acts-on-change": {
     what: "Menüs oder Kästchen, deren Code nahelegt, dass sie sofort beim Setzen handeln, ohne Button. Wir haben sie nicht ausprobiert, das könnte eine echte Bestellung auslösen.",

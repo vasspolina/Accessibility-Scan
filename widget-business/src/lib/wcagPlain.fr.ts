@@ -1172,7 +1172,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-no-status-region": {
     what: "La page a des boutons ou des formulaires, mais rien n’est prévu pour lire les changements à voix haute. Si une liste se filtre ou si « Enregistré » s’affiche sans rechargement, un lecteur d’écran ne dit rien.",
-    ask: "Utilisez les boutons et formulaires de la page et regardez si quelque chose change sans rechargement. Si oui, demandez à votre équipe de développement de placer ce message dans une région live (aria-live), pour qu’un lecteur d’écran le lise.",
+    ask: "Essayez les boutons et formulaires de la page et notez chaque message qui apparaît sans rechargement. Demandez à votre équipe de développement de placer ces messages dans une région live (aria-live). Un lecteur d’écran lit cette partie de la page dès qu’elle change.",
   },
   "interaction-acts-on-change": {
     what: "Des menus ou des cases dont le code laisse penser qu’ils agissent dès qu’on les règle, sans bouton. Nous ne les avons pas essayés, car cela pourrait passer une vraie commande.",
