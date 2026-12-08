@@ -4489,3 +4489,59 @@
     margin-top: 32px;
   }
 }
+
+.a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) > li {
+  position: relative;
+  margin: 0;
+  padding-left: 40px;
+  font-size: var(--sp-text);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) > li + li {
+  margin-top: 10px;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) > li::marker {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) > li::before,
+.a11y-widget-biz .a11y-chat .a11y-sr-row > .a11y-sr-num {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sp-ink);
+  color: var(--paper);
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: 15px;
+  font-variant-numeric: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) > li::before {
+  content: counter(list-item) / "";
+  position: absolute;
+  top: calc((var(--sp-text) * 1.3 - 28px) / 2);
+  left: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-sr-row > .a11y-sr-num {
+  justify-self: start;
+  align-self: baseline;
+  width: auto;
+  margin-top: 0;
+}
+@media (forced-colors: active) {
+  .a11y-widget-biz .a11y-chat :is(.a11y-hand-steps, .a11y-chat-turn .a11y-chat-text ol) > li::before,
+  .a11y-widget-biz .a11y-chat .a11y-sr-row > .a11y-sr-num {
+    border: 1px solid CanvasText;
+  }
+}
