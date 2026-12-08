@@ -67,10 +67,10 @@ function RESULT_ROWS(c: ConformanceSummary): Array<{
     // is not a pass, and the mark says "Needs a person". No mark on the
     // clean row or the unfinished one: it would only say the label again.
     { key: "clean", filter: "no-issues-found", severity: "pass", label: t("We checked, found nothing"),
-      sentence: countTitle(c.noIssuesFound, "We checked 1 item and found nothing", "We checked {count} items and found nothing"),
+      sentence: countTitle(c.noIssuesFound, "We checked 1 criterion and found nothing", "We checked {count} criteria and found nothing"),
       n: c.noIssuesFound },
     { key: "human", filter: "needs-review", severity: "minor", label: t("We couldn't check"),
-      sentence: countTitle(c.needsReview, "We couldn't check 1 item", "We couldn't check {count} items"),
+      sentence: countTitle(c.needsReview, "We couldn't check 1 criterion", "We couldn't check {count} criteria"),
       mark: t("Needs a person"), n: c.needsReview },
     // Only present when it happened. A permanent zero row would teach readers
     // to skip it; when a check breaks, this is the row that keeps the clean
@@ -225,14 +225,14 @@ export function ConformanceView({
         <div className="a11y-legal-std">
           <span className="a11y-legal-standard">{conformance.standard}</span>
           <p className="a11y-legal-intro">
-            {tf("The {total} items EU accessibility law checks sites against.", {
+            {tf("The {total} criteria EU accessibility law measures websites against.", {
               total: conformance.total,
             })}
             {showBfsgNote && (
               <>
                 {" "}
                 {t(
-                  "In Germany the BFSG refers to it."
+                  "Germany's BFSG refers to it."
                 )}
               </>
             )}
@@ -290,7 +290,7 @@ export function ConformanceView({
           </h3>
           <div className="a11y-legal-thead" aria-hidden="true">
             <span className="a11y-legal-col-result">{t("Result")}</span>
-            <span className="a11y-legal-col-items">{t("Items")}</span>
+            <span className="a11y-legal-col-items">{t("Criteria")}</span>
           </div>
           {/* Each result is a caret: the line opens its own group of the
               checklist in place, under it inside the panel, and shuts again,

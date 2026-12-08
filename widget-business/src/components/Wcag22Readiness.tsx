@@ -70,7 +70,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
         /* No "1 would fail today" in the head: the failing row below
            carries that call itself. */
         description={tf(
-          "Not required yet. The {total} new items count once EN 301 549 adopts WCAG 2.2.",
+          "Not required yet. The {total} new criteria count once EN 301 549 adopts WCAG 2.2.",
           { total }
         )}
         descriptionId="a11y-w22-desc"
@@ -87,7 +87,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
             takes is the red call of an item that would fail today.
             "Level A and AA" in the name is load-bearing: WCAG 2.2 adds nine
             criteria, and six is the count of the A/AA subset shown here. */}
-        <ul className="a11y-w22-list" aria-label={tf("The {total} new Level A and AA items in WCAG 2.2, checked where software can", { total })}>
+        <ul className="a11y-w22-list" aria-label={tf("The {total} new Level A and AA criteria in WCAG 2.2, checked where software can", { total })}>
           {criteria.map((c) => {
             const fails = c.status === "already-failing";
             const isOpen = open.has(c.id);
