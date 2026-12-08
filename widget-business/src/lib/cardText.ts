@@ -1,7 +1,5 @@
 /**
- * A helper for the expanded finding's tiles (user's instruction,
- * 20 Nov 2026: "text shorter, broken by bullets if needed and less wordy").
- * The copy-card button that used to sit beside it was deleted the same day.
+ * A helper for the expanded finding's tiles: long text broken into points.
  */
 
 /* A tile's words as points, or null to keep them as one sentence. A short

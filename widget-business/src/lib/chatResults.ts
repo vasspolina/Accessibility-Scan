@@ -1,10 +1,9 @@
 import type { AccessibilityReport, SiteAudit } from "../api/scanClient";
 
-// The scan result each saved conversation was about (user's report, 18 Nov
-// 2026: "it doesn't keep records properly"). The archive in chatArchive.ts
-// kept only the words, so a conversation reopened after a reload, or after
-// another conversation had scanned a different site, came back with its
-// Score and Findings folded to "From an earlier scan", and the assistant had
+// The scan result each saved conversation was about. The archive in
+// chatArchive.ts keeps only the words, so without this a conversation reopened
+// after a reload, or after another conversation had scanned a different site,
+// would come back without its Score and Findings, and the assistant would have
 // forgotten what it had been talking about.
 //
 // The result is not kept beside the words in localStorage: a report carries

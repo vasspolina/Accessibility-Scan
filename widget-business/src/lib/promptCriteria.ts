@@ -1,9 +1,7 @@
 /**
- * The WCAG criterion each opening question checks, shown on its card in a
- * marker highlight at the foot of the card (user's choice,
- * 18 Nov 2026: the big question mark "looks like slop"). The number is a
- * button: pressing it puts a short explanation in the conversation, from
- * this table, with no request to the assistant.
+ * The WCAG criterion each opening question checks, shown at the foot of its
+ * card. The number is a button: pressing it puts a short explanation in the
+ * conversation, from this table, with no request to the assistant.
  *
  * The names, levels and plain questions are copied from the backend's
  * conformance table (backend/src/services/conformance/wcagCriteria.ts and

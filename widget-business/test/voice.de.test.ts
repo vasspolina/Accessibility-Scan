@@ -93,7 +93,7 @@ describe("German voice: sentences and punctuation", () => {
   });
 
   it("uses the spaced en dash, not the em dash", () => {
-    // Every locale takes " – " since 4 Nov 2026, English included.
+    // Every locale takes " – ", English included.
     for (const [file, v] of STRINGS) {
       expect(v.includes("—"), `${file}: em dash in ${v}`).toBe(false);
     }

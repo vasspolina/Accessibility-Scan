@@ -8,8 +8,8 @@ import type { ReactNode } from "react";
  *   Title <qualifier>            [status chip] [action]
  *   ───────────────────────────────────────────────────
  *
- * No eyebrow above the title: it
- * named the category the title already says (removed 5 Nov 2026).
+ * No eyebrow above the title: it would name the category the title already
+ * says.
  */
 export function SectionHeader({
   title,
@@ -35,9 +35,8 @@ export function SectionHeader({
       in ("Issues that could turn away users (2)") — the nav wants the
       plain, stable name instead. */
   navLabel?: string;
-  /** The grey line under the title, kept inside the header so it stands
-      under the title in the ledger's label column (user's instruction,
-      30 Nov 2026, "put grey text underneath title"). */
+  /** The grey line under the title, kept inside the header so it stands under
+      the title in the ledger's label column. */
   description?: ReactNode;
 }) {
   return (

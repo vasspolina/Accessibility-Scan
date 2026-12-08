@@ -225,14 +225,14 @@ export function addressInSpeech(raw: string): string | null {
 /**
  * A send at the end of what was heard, and the words before it, or null.
  *
- * The recogniser runs on between pauses, so a quick "Send … press send"
- * comes back as one result, "Send press send", and a sentence and its send
- * as "why should I make my website accessible press send". Until 24 Nov 2026
- * only a result that was exactly a button's name pressed it, so both were
- * written into the chat box instead of sending it. Now every send word is
- * taken off the end: if nothing is left, it is a send; if words are left, it
- * is a send only when the last one taken was a plain command ("press send",
- * "send it"), not a bare "send" that a question can end on.
+ * The recogniser runs on between pauses, so a quick "Send … press send" comes
+ * back as one result, "Send press send", and a sentence and its send as "why
+ * should I make my website accessible press send". If only a result that was
+ * exactly a button's name pressed it, both would be written into the chat box
+ * instead of sending it. So every send word is taken off the end: if nothing is
+ * left, it is a send; if words are left, it is a send only when the last one
+ * taken was a plain command ("press send", "send it"), not a bare "send" that a
+ * question can end on.
  */
 function sendAtEnd(raw: string, text: string, w: Words): { before: string } | null {
   const bare = w.sendBare.map(normalize);

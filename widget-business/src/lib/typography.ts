@@ -3,30 +3,27 @@
  * and every component, including copy the server writes. Inputs, code and
  * pre are left alone: their whitespace is data.
  *
- * Short words are no longer tied to the word after them (user's
- * instruction, 18 Nov 2026, "do not rag the text"): the no-break space after
- * every one- and two-letter word, kept since 26 Aug 2026, pushed phrases
- * like "to the" onto the next line and left lines visibly short of the
- * measure. What stays is holdEnds (no word of a sentence alone on a line)
- * and jokkerSpaces (the French thin space drawn in the face).
+ * Short words are not tied to the word after them: a no-break space after every
+ * one- and two-letter word pushes phrases like "to the" onto the next line and
+ * leaves lines visibly short of the measure. What runs here is holdEnds (no
+ * word of a sentence alone on a line) and jokkerSpaces (the French thin space
+ * drawn in the face).
  */
 const SKIP = new Set(["INPUT", "TEXTAREA", "SELECT", "OPTION", "CODE", "PRE", "SCRIPT", "STYLE", "KBD", "SAMP"]);
 const NBSP = " ";
 
 /**
- * No word of a sentence alone on a line (user's instruction, 18 Nov 2026,
- * "just don't leave one word from a sentence on the line"). In a run of
- * four words or more, the first word is held to the second and the last to
- * the one before, so a line never ends on a run's opening word or opens on
- * its closing one. A run of two or three words is left breakable: held
- * whole, a two-word German label could not fit 320px.
+ * No word of a sentence alone on a line. In a run of four words or more, the
+ * first word is held to the second and the last to the one before, so a line
+ * never ends on a run's opening word or opens on its closing one. A run of two
+ * or three words is left breakable: held whole, a two-word German label could
+ * not fit 320px.
  *
  * A pair is held only while it is short (HOLD_MAX characters, the space
- * included). Held, "Konformit\u00E4tsbericht f\u00FCr" was one 23-character piece
- * wider than the phone's title bar, and overflow-wrap broke it inside a
- * word, "f|\u00FCr" (user's screenshot, 24 Nov 2026, "optimise properly for
- * mobile"). A word that long fills its own line, so it is never the lone
- * short word the rule is for; 14 characters at 32px is about 230px, inside
+ * included). Held, "Konformit\u00E4tsbericht f\u00FCr" was one 23-character
+ * piece wider than the phone's title bar, and overflow-wrap broke it inside a
+ * word, "f|\u00FCr". A word that long fills its own line, so it is never the
+ * lone short word the rule is for; 14 characters at 32px is about 230px, inside
  * the narrowest line the report sets.
  */
 const WORDS = /[^\s\u00A0]+/g;
@@ -119,17 +116,13 @@ export function typesetText(root: Node): () => void {
  *
  * The dash. Typesetting allows two forms, the em dash set close (English and
  * American practice) or the en dash with a space either side (Continental
- * practice), never a hyphen and never a spaced em dash. Every
- * language takes the book's spaced en dash, with a no-break space before it
- * so a line never opens with a dash. English took the close em dash from
- * 18 Oct 2026 because PP Telegraf's hyphen (0.47em) and en dash (0.57em)
- * were too close to tell apart when spaced. Jokker VF, the face since
- * 19 Oct, has a 0.36em hyphen and a 0.557em en dash, half as wide again, so
- * the reason went with the font and English joined the others (user's
- * instruction, 4 Nov 2026; docs/typography-study.html). An em dash,
+ * practice), never a hyphen and never a spaced em dash. Every language takes
+ * the book's spaced en dash, with a no-break space before it so a line never
+ * opens with a dash. Jokker VF's hyphen (0.36em) and en dash (0.557em) are far
+ * enough apart to tell when spaced (docs/typography-study.html). An em dash,
  * spaced or close, becomes the spaced en dash. A span of figures or words
- * (10:00–18:00, Mon–Fri, 1465–80) is a closed en dash in every language
- * (fig. 49); a date written 2026-10-18 keeps its hyphens.
+ * (10:00–18:00, Mon–Fri, 1465–80) is a closed en dash in every language (fig.
+ * 49); a date written 2026-10-18 keeps its hyphens.
  *
  *   " - ", " -- ", " – ", "—", " — "  →  " – " (no-break space before)
  *   10-12, 1465-80                     →  10–12, 1465–80

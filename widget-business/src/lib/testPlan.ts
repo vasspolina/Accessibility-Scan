@@ -1,11 +1,10 @@
 /**
- * A numbered test plan in a chat answer (user's instruction, 4 Nov 2026:
- * "this needs to widgets"). The model writes a manual test plan as a
- * numbered list whose every item leads with a bold name and follows it
- * with what to do: "1. **Keyboard only.** Put the mouse away and…". Such a
- * list is drawn as one tile per step (number, name, instruction) instead
- * of a plain list. A numbered list that does not lead every item with a
- * bold name stays a list, so ordinary steps and counts are untouched.
+ * A numbered test plan in a chat answer. The model writes a manual test plan as
+ * a numbered list whose every item leads with a bold name and follows it with
+ * what to do: "1. **Keyboard only.** Put the mouse away and…". Such a list is
+ * drawn as one tile per step (number, name, instruction) instead of a plain
+ * list. A numbered list that does not lead every item with a bold name stays a
+ * list, so ordinary steps and counts are untouched.
  */
 
 export type PlanStep = { number: number; title: string; body: string };

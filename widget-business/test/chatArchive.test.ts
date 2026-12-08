@@ -16,8 +16,8 @@ describe("chatArchive", () => {
     expect(reply).toEqual({ id: 2, who: "checker", text: "Hi" });
   });
 
-  // Conversations saved before 25 Nov 2026 kept the paragraph that retold
-  // the score after a finished scan; reopened, they must not draw it again.
+  // Older saved conversations kept a paragraph that retold the score after a
+  // finished scan; reopened, they must not draw it again.
   it("drops the reply a finished scan used to get, and keeps a failed scan's", () => {
     const turns = [
       { id: 1, who: "you", text: "tinder.com" },

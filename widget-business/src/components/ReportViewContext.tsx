@@ -22,17 +22,17 @@ export interface ReportView {
    */
   criterionNames: Record<string, { name: string; level: "A" | "AA" }>;
   /**
-   * Drawn inside a block of the conversation, not on the page. A block has
-   * no fold line since 22 Nov 2026, so each section's own heading titles it
-   * there as on the page; this only drops what a filed report does not
-   * repeat (the summary's copy button, the worst-of cards).
+   * Drawn inside a block of the conversation, not on the page. A block has no
+   * fold line, so each section's own heading titles it there as on the page;
+   * this only drops what a filed report does not repeat (the summary's copy
+   * button, the worst-of cards).
    */
   inChat?: boolean;
   /**
-   * Puts a question to the assistant in this conversation, with the page it
-   * is about as the reply's source. Set only for blocks drawn in the chat,
-   * so Learn more there asks in the thread instead of leaving it (user's
-   * choice, 24 Nov 2026: the help sites refuse to be framed, Deque with
+   * Puts a question to the assistant in this conversation, with the page it is
+   * about as the reply's source. Set only for blocks drawn in the chat, so
+   * Learn more there asks in the thread instead of leaving it (the help sites
+   * refuse to be framed, Deque with
    * X-Frame-Options and W3C with frame-ancestors, so the page itself cannot
    * open inside the chat).
    */

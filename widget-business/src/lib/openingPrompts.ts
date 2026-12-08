@@ -1,8 +1,8 @@
 /**
- * The questions an empty conversation opens with (user's list, 4 Nov 2026),
- * in the reader's own voice: picking one sends it exactly as if it had
- * been typed. Three groups; each load shows one from each, set in a
- * different layout, so the opening is never the same twice.
+ * The questions an empty conversation opens with, in the reader's own voice:
+ * picking one sends it exactly as if it had been typed. Three groups; each load
+ * shows one from each, set in a different layout, so the opening is never the
+ * same twice.
  *
  * Keys are the English strings, as everywhere in lib/strings; the
  * translations sit in strings.{de,es,fr}.ts and the keys are listed in
@@ -50,9 +50,8 @@ export const OPENING_PROMPTS: PromptGroup[] = [
   },
 ];
 
-/** The layout tag each panel carries. Every question is now set the same,
- *  56px Light (40px under 640px; user's instruction, 4 Nov 2026), so the
- *  stylesheet no longer reads the tag. */
+/** The layout tag each panel carries. Every question is set the same, so the
+ *  stylesheet does not read the tag. */
 export const PROMPT_LAYOUTS = ["display", "bold", "text"] as const;
 export type PromptLayout = (typeof PROMPT_LAYOUTS)[number];
 

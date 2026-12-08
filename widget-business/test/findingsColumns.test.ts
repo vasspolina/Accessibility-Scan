@@ -7,8 +7,8 @@ import type { AccessibilityFinding } from "../src/api/scanClient";
 
 /**
  * A findings table drops any column that is empty in every one of its rows,
- * header and all (user's instruction, 18 Nov 2026): Instances when nothing
- * repeats, Level and WCAG when no row names one.
+ * header and all: Instances when nothing repeats, Level and WCAG when no row
+ * names one.
  */
 const finding = (ruleId: string, extra: Partial<AccessibilityFinding> = {}): AccessibilityFinding =>
   ({
@@ -46,9 +46,9 @@ const markup = (findings: AccessibilityFinding[]) =>
     )
   );
 
-/* Since 24 Nov 2026 the schedule is set as a list of questions (user's
-   reference): the issue and its severity, whatever the rows carry. WCAG,
-   Level, Fix and Instances are the first line of the opened finding. */
+/* The schedule is set as a list of questions: the issue and its severity,
+   whatever the rows carry. WCAG, Level, Fix and Instances are the first line of
+   the opened finding. */
 describe("findings table columns", () => {
   it("is the issue and its severity, with or without repeats", () => {
     expect(headers([finding("a"), finding("b")])).toEqual(["issue", "severity"]);

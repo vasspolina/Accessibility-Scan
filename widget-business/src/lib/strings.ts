@@ -999,7 +999,7 @@ export const CHROME_KEYS: string[] = [
   "Written in the chat. Say \"send\" to send it.",
   "Ready to type in the chat. Say your message.",
   // Report a barrier (components/BarrierReport.tsx), the assistive-technology
-  // pilot inside the widget since 20 Nov 2026. Translated in de, es and fr.
+  // pilot inside the widget. Translated in de, es and fr.
   "And the page’s address?",
   "Answers to pick",
   "Anything wrong?",

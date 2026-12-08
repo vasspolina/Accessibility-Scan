@@ -726,23 +726,17 @@
       var host = document.getElementById("a11y-widget-business-root");
       var sr = host && host.shadowRoot;
       if (!sr) return null;
-      // The conversation is the default entry since 1 Oct 2026; these states
-      // are built through the form, which is one button away.
+      // The conversation is the default entry; these states are built through
+      // the form, which is one button away.
       if (!sr.querySelector("#a11y-url-input")) {
         // By position, not by its words: the label is translated, and an
         // English-only match left every non-English state stuck at the chat.
-        // Since 18 Nov 2026 the only way to the form is "Scan a page behind
-        // a login", then under the box; "Use the form
-        // instead" in the box row is gone. While this still looked in the
-        // row it found nothing, gave up after 10s, and every report state
-        // of check:reflow measured the chat landing and passed.
-        // Since 20 Nov 2026 (feae924) the button sits in the box's start
-        // group and shows only once the message names an address, so the
-        // harness types the address into the chat box first. It is the
+        // The only way to the form is "Scan a page behind a login", in the
+        // box's start group, shown only once the message names an address, so
+        // the harness types the address into the chat box first. It is the
         // group's only direct-child button on the landing: Voice control's
-        // button is wrapped in .a11y-voice, and Back shows only after a
-        // block was opened. Looking under the box found nothing from then
-        // on, and check:reflow failed every report state as not built.
+        // button is wrapped in .a11y-voice, and Back shows only after a block
+        // was opened.
         var toForm = sr.querySelector(".a11y-chat .a11y-chat-box-start > button");
         if (toForm) { toForm.click(); return null; }
         var chatInput = sr.querySelector("#a11y-chat-input");
@@ -805,7 +799,7 @@
       return sr && sr.querySelector("#a11y-chat-input") ? sr : null;
     }, function (sr) {
       var input = sr.querySelector("#a11y-chat-input");
-      // The box is a textarea since 16 Oct 2026; the setter has to match the element.
+      // The box is a textarea; the setter has to match the element.
       var setValue = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
       setValue.call(input, "Can you check example.com for me?");
       input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));

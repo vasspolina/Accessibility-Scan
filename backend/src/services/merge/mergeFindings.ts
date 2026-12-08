@@ -516,11 +516,10 @@ function samePlace(a: string, b: string): boolean {
  * One repair, one card. Folds an AI finding into the measured finding it
  * retells, as supporting evidence on that card.
  *
- * Observed on a broken MDN form (reviewer's note, 22 Nov 2026): the label
- * rule found two unlabelled fields, the model described the same two fields
- * again, and both arrived as scored findings. The prompt asks the model to
- * skip what axe covers (buildPrompt.ts); a prompt is a request, and this is
- * the guard.
+ * Observed on a broken MDN form: the label rule found two unlabelled fields,
+ * the model described the same two fields again, and both arrived as scored
+ * findings. The prompt asks the model to skip what axe covers (buildPrompt.ts);
+ * a prompt is a request, and this is the guard.
  *
  * An AI accessibility finding folds when it points at the same element as a
  * measured one: the same selector, or one element inside the other with the

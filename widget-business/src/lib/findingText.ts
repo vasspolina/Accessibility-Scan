@@ -39,11 +39,10 @@ export function whatWeFound(
 }
 
 /**
- * The validator's own messages, quoted after "For example:", marked as code
- * (user's instruction, 24 Nov 2026, "put this into code font"): they are
- * the tool's words about tags, "<style> element is not permitted as content
- * under <body> (line 14)", not sentences of ours. The backend keeps them
- * plain, because the command line's text, CSV and SARIF have no code face;
+ * The validator's own messages, quoted after "For example:", marked as code:
+ * they are the tool's words about tags, "<style> element is not permitted as
+ * content under <body> (line 14)", not sentences of ours. The backend keeps
+ * them plain, because the command line's text, CSV and SARIF have no code face;
  * the card's CodeText sets the backtick span in the mono face.
  */
 export function validatorAsCode(text: string): string {

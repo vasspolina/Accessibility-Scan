@@ -950,7 +950,7 @@ export const STRINGS_ES: Record<string, string> = {
   "Listening. Speak to write in the chat, or name a button, like \"press send\". Say \"what can I say\" for more.": "Escuchando. Habla para escribir en el chat o di el nombre de un botón, por ejemplo «pulsa enviar». Di «qué puedo decir» para saber más.",
   "Written in the chat. Say \"send\" to send it.": "Escrito en el chat. Di «enviar» para mandarlo.",
   "Ready to type in the chat. Say your message.": "Listo para escribir en el chat. Di tu mensaje.",
-  // Informar de una barrera (components/BarrierReport.tsx), en el widget desde el 20 de noviembre de 2026.
+  // Informar de una barrera (components/BarrierReport.tsx).
   "And the page’s address?": "¿Y la dirección de la página?",
   "Answers to pick": "Respuestas para elegir",
   "Anything wrong?": "¿Algo está mal?",

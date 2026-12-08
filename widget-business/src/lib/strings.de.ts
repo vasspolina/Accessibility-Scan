@@ -947,7 +947,7 @@ export const STRINGS_DE: Record<string, string> = {
   "Listening. Speak to write in the chat, or name a button, like \"press send\". Say \"what can I say\" for more.": "Ich höre zu. Sprechen Sie, um in den Chat zu schreiben, oder nennen Sie eine Schaltfläche, etwa „drücke Senden“. Sagen Sie „Was kann ich sagen“ für mehr.",
   "Written in the chat. Say \"send\" to send it.": "In den Chat geschrieben. Sagen Sie „Senden“, um es abzuschicken.",
   "Ready to type in the chat. Say your message.": "Bereit zum Schreiben im Chat. Sagen Sie Ihre Nachricht.",
-  // Barriere melden (components/BarrierReport.tsx), seit 20. November 2026 im Widget.
+  // Barriere melden (components/BarrierReport.tsx).
   "And the page’s address?": "Und die Adresse der Seite?",
   "Answers to pick": "Antworten zur Auswahl",
   "Anything wrong?": "Stimmt etwas nicht?",

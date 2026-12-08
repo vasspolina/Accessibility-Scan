@@ -117,9 +117,8 @@ export function SideNav({
           own headings are the outline. Order within a group follows the
           page; groups follow GROUP_ORDER. */}
       {/* Each link carries its place in the list, set as a contents page's
-          figure column (user's instruction, 30 Nov 2026, on a book's
-          Contents spread); hidden from screen readers, which count the
-          list themselves. */}
+          figure column; hidden from screen readers, which count the list
+          themselves. */}
       <ul id={listId} data-open={open}>
         {grouped.map((g) => (
           <li key={g.label} className="a11y-shell-nav-group">

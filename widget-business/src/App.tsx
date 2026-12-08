@@ -184,10 +184,9 @@ export function App({
   // (an older backend, a proxy that refuses the stream) — the narration is
   // an upgrade, never a dependency.
   const [milestones, setMilestones] = useState<string[]>([]);
-  // How a scan starts: by conversation, or by the form. The form stays —
-  // it is the only way to scan behind a login, because a password typed
-  // into the chat would pass through the model.
-  // A third way in, since 20 Nov 2026: Report a barrier, the
+  // How a scan starts: by conversation, or by the form. The form stays — it is
+  // the only way to scan behind a login, because a password typed into the chat
+  // would pass through the model. A third way in: Report a barrier, the
   // assistive-technology pilot's conversation (BarrierReport). A link to
   // #report-a-barrier opens on it; the old /pilot.html sends people there.
   const [entry, setEntry] = useState<"chat" | "form" | "barrier">(() =>
@@ -591,10 +590,9 @@ export function App({
               <DocumentSummary report={report} />
             ) : professional ? (
               <>
-              {/* The professional report opens on the owner's score block
-                  too, the dial and the run of the worst findings (user's
-                  instruction, 23 Nov 2026, "bring old design back"); its
-                  own panel follows with the counts. */}
+              {/* The professional report opens on the owner's score block too,
+                  the dial and the run of the worst findings; its own panel
+                  follows with the counts. */}
               <ScoreGauge
                 score={report.score}
                 seed={report.scannedAt}
@@ -615,8 +613,8 @@ export function App({
               </>
             ) : (
               <>
-                {/* The score and its dial open the block; sending or saving
-                    the report follows it (4 Nov 2026). */}
+                {/* The score and its dial open the block; sending or saving the
+                    report follows it. */}
                 <ScoreGauge
                   score={report.score}
                   seed={report.scannedAt}
@@ -628,17 +626,11 @@ export function App({
                   warning={incompleteWarning}
                 />
                 {/* In the conversation the score block heads a report the
-                    assistant files, not a page. The findings block follows
-                    the reply, so the worst-of cards would be a third copy
-                    of the same titles there, and sending or saving moves to
-                    the foot of the findings, where a report ends (user's
-                    instruction, 20 Nov 2026). */}
+                    assistant files, not a page. The findings block follows the
+                    reply, so the worst-of cards would be a third copy of the
+                    same titles there, and sending or saving moves to the foot
+                    of the findings, where a report ends. */}
                 {!inChat && <ReportActions report={report} apiBase={apiBase} />}
-                {/* "Where to start" (TopFindings, 15 Nov 2026) stood here
-                    and is gone (user's instruction, 23 Nov 2026, "repeating
-                    content"): its five titles were the summary's worst-of
-                    list again, one line above the schedule that holds them
-                    all. */}
               </>
             )}
             {/* Only when the AI review was wanted but did not happen;
@@ -747,9 +739,8 @@ export function App({
         const [sectionDescBefore, sectionDescAfter] = t(
           "What a screen reader can't read aloud in this document. More at {link}."
         ).split("{link}");
-        /* Shown only when something was found: an empty "Nothing found
-           here." section is a heading with nothing under it (user's
-           instruction, 18 Nov 2026). */
+        /* Shown only when something was found: an empty "Nothing found here."
+           section is a heading with nothing under it. */
         const trust =
           !isDocument && findingsByCategory.darkPattern.length > 0 ? (
             <ReportSection
@@ -762,17 +753,15 @@ export function App({
           ) : null;
         return (
           <div className={professional && !isDocument ? "a11y-print-cards" : undefined}>
-            {/* The page opens on trust. The conversation opens on what
-                people can't use, the findings the reply has just named, and
-                ends where a filed report ends: send it or save it (user's
-                instruction, 20 Nov 2026, "file a report in chat like an
-                assistant would do"). */}
+            {/* The page opens on trust. The conversation opens on what people
+                can't use, the findings the reply has just named, and ends where
+                a filed report ends: send it or save it. */}
             {!inChat && trust}
             <section className="a11y-section" aria-labelledby="a11y-accessibility-heading">
               {/* The title, and beside it the one way to take these rows away
-                  as a file (user's choice, 22 Nov 2026). In the professional
-                  reading this section is the printed copy and the button
-                  stands at the table's head instead. */}
+                  as a file. In the professional reading this section is the
+                  printed copy and the button stands at the table's head
+                  instead. */}
               <div className="a11y-findings-head">
                 <h2
                   className="a11y-section-title"
@@ -1082,7 +1071,7 @@ export function App({
           onReportBarrier={() => setEntry("barrier")}
           onLeaveBarrier={leaveBarrier}
           // Report a barrier opens inside the chat, in the conversation's
-          // place, not as a page of its own (user's instruction, 20 Nov 2026).
+          // place, not as a page of its own.
           barrier={
             entry === "barrier" ? (
               <BarrierReport

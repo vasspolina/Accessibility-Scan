@@ -78,7 +78,7 @@ describe("Jokker's spaces and a run's first and last word", () => {
     expect(__test.holdEnds("Website address required")).toBe("Website address required");
   });
   // Held, a long pair was wider than a phone's title bar and broke inside a
-  // word, "Konformitätsbericht f|ür" (24 Nov 2026).
+  // word, "Konformitätsbericht f|ür".
   it("does not hold a pair too long for a narrow line", () => {
     expect(__test.holdEnds("Konformitätsbericht für den Einkauf")).toBe("Konformitätsbericht für den Einkauf");
   });

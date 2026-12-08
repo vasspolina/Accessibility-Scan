@@ -71,11 +71,9 @@ export function ProSummary({
       </div>
 
       <div className="a11y-pro-grid">
-        {/* The score card (the number, three chips and a jump to the
-            findings) is gone: the professional report opens on the same
-            "Your score" block as the owner's, the dial and the run of the
-            worst findings, drawn by ScoreGauge above this panel (user's
-            instruction, 23 Nov 2026, "bring old design back", "this one"). */}
+        {/* No score card here: the professional report opens on the same "Your
+            score" block as the owner's, drawn by ScoreGauge above this
+            panel. */}
         <div className="a11y-pro-lists">
           <h3 className="a11y-pro-eyebrow" id="a11y-pro-sev-heading">
             {tf("Issues ({count})", { count: issueCount })}

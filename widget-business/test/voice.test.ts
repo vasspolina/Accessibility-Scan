@@ -44,11 +44,10 @@ function allCopy(): Array<[string, string]> {
 }
 
 describe("titles", () => {
-  // Name the problem in two to six words, sentence case, no trailing stop.
-  // A title is a label, not a sentence — the length cap is what stopped the
-  // long-sentence titles that wrapped to three lines on a phone.
-  // Two titles are longer by the user's own wording (24 Nov 2026, the score
-  // summary's copy): "You can't see which item has keyboard focus" and "Tab
+  // Name the problem in two to six words, sentence case, no trailing stop. A
+  // title is a label, not a sentence — the length cap is what stopped the
+  // long-sentence titles that wrapped to three lines on a phone. Two titles are
+  // longer on purpose: "You can't see which item has keyboard focus" and "Tab
   // order differs from the order on screen", eight words each.
   const LONGER_BY_USER: Record<string, number> = { "keyboard-no-visible-focus": 8, "reading-order-mismatch": 8 };
   it("run two to six words", () => {
@@ -84,10 +83,10 @@ const JARGON_OWNER = new RegExp(
 
 describe("all reader-facing copy", () => {
   // "A dash may replace parentheses, but never more than once per finding
-  // block." Counted per string, which is stricter than per block and easier
-  // to point at when it fails. The dash is the spaced en dash in English too
-  // since 4 Nov 2026 (Jokker's hyphen is narrow enough to tell it apart), so
-  // an em dash is now a fault, and a range such as 10–12 is not a dash.
+  // block." Counted per string, which is stricter than per block and easier to
+  // point at when it fails. The dash is the spaced en dash in English too
+  // (Jokker's hyphen is narrow enough to tell it apart), so an em dash is a
+  // fault, and a range such as 10–12 is not a dash.
   it("uses the spaced en dash, at most once per string, and never an em dash", () => {
     for (const [id, text] of allCopy()) {
       expect(text.includes("—"), `${id} uses an em dash`).toBe(false);

@@ -8,19 +8,16 @@ import { t } from "./strings";
 //   1. Who picks this up, and where is the change made?
 //   2. Is this one of the things the owner could check themselves?
 //
-// An earlier version had a single "method" badge carrying both, with values
-// like "Screen reader" and "Keyboard test". It read as a contradiction on any
-// finding whose own instruction was to add an attribute: a dialog with no
-// name is fixed in the markup, whoever suffers when it is missing. Four
-// findings in a row were reported for being labelled wrongly, and the fault
-// was the single axis rather than the four rules on it.
+// A single "method" badge carrying both, with values like "Screen reader" and
+// "Keyboard test", reads as a contradiction on any finding whose own
+// instruction is to add an attribute: a dialog with no name is fixed in the
+// markup, whoever suffers when it is missing.
 //
-// So the badge now answers the first question, where nearly every answer is
-// "code" — this tool reads markup and stylesheets, so almost everything it
-// can see is fixed in one or the other. What is *not* fixed in code is worth
-// naming precisely, because sending a copywriting problem to a developer
-// wastes both of them. The keyboard mark answers the second question on its
-// own, alongside.
+// So the badge answers the first question, where nearly every answer is "code"
+// — this tool reads markup and stylesheets, so almost everything it can see is
+// fixed in one or the other. What is *not* fixed in code is worth naming
+// precisely, because sending a copywriting problem to a developer wastes both
+// of them. The keyboard mark answers the second question on its own, alongside.
 
 export type FixOwner = "code" | "content" | "design" | "document";
 
@@ -317,10 +314,9 @@ export function isKeyboardCheck(finding: AccessibilityFinding): boolean {
   return KEYBOARD_CHECKS.has(finding.ruleId ?? "");
 }
 
-/* How a finding was established, said beside the claim (reviewer's note,
-   22 Nov 2026: "make the testing method visible beside the claim"). The
-   report says what a person can or cannot do; this line says what that rests
-   on. English keys, rendered through t() at the call site. */
+/* How a finding was established, said beside the claim. The report says what a
+   person can or cannot do; this line says what that rests on. English keys,
+   rendered through t() at the call site. */
 export const METHOD_LINE = {
   automated: "Found by an automated check.",
   "ai-review": "From the AI review. Not confirmed.",

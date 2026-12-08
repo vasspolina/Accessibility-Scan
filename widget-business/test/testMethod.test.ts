@@ -201,8 +201,7 @@ describe("fixKindForRule: the undecided checks", () => {
 
 describe("fixHint", () => {
   // Names the person. The change itself is under What to do in the same
-  // finding, so the line does not say it again (user, 7 Dec 2026, "the text
-  // is overexplaining").
+  // finding, so the line does not say it again.
   it("names the person for a rule narrower than its desk", () => {
     expect(fixHint(finding({ ruleId: "link-text-vague" }))).toBe("Your content editor.");
     expect(fixHint(finding({ ruleId: "media-video-captions" }))).toMatch(/YouTube or Vimeo/);

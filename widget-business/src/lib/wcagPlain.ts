@@ -500,10 +500,10 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact:
       "A keyboard user can't tell what they are about to activate.",
   },
-  // A short title of its own (user's screenshot, 26 Nov 2026): without one
-  // the backend's whole description stood as the title, and the opened
-  // finding had nothing under What we found. No found line on purpose:
-  // English keeps the backend's description, which carries the count.
+  // A short title of its own: without one the backend's whole description stood
+  // as the title, and the opened finding had nothing under What we found. No
+  // found line on purpose: English keeps the backend's description, which
+  // carries the count.
   "keyboard-focus-order": {
     plain: "Tab order jumps backwards",
     impact:
@@ -1326,13 +1326,12 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
     what: "A video playing in another company's player, such as YouTube or Vimeo. The video is on their site, so the checker cannot look inside it.",
     ask: "Play each one and turn captions on with the CC button. If there is no button or the captions are wrong, fix them in the account the video is hosted on.",
   },
-  // Three rows about the documents a page links to. The scan counts them
-  // all, opens the first two PDFs on the page's own site, and never opens
-  // an office file. What it finds in a PDF is the document's fault and is
-  // kept out of the page's score, which is why it is listed here and not
-  // among the findings. Wording approved by the owner, 22 Nov 2026; the
-  // second row's first sentence was then cut in two to fit the voice
-  // test's twenty words.
+  // Three rows about the documents a page links to. The scan counts them all,
+  // opens the first two PDFs on the page's own site, and never opens an office
+  // file. What it finds in a PDF is the document's fault and is kept out of the
+  // page's score, which is why it is listed here and not among the findings.
+  // The second row's first sentence is cut in two to fit the voice test's
+  // twenty words.
   "pdf-linked-not-checked": {
     what: "PDF documents this page links to that the scan did not open. A page scan opens the first two on your own site and counts the rest.",
     ask: "Paste a document's address into the scan to check it on its own. A PDF needs tags, a title and its language set before a screen reader can read it properly.",
@@ -1434,13 +1433,11 @@ export function undecidedExplanation(ruleId: string) {
   return UNDECIDED_EXPLANATIONS[ruleId];
 }
 
-/* A check's row shows one line and the rest opens with the answer (user's
-   instruction, 28 Nov 2026, "shorten these descriptions to one line and
-   fold the rest into drop down"). The line is the explanation's first
-   sentence, cut at render time so the four languages' tables stay whole:
-   the CSV export and the Learn more prompt still carry every word. Checked
-   on every entry in en, de, es and fr: no first sentence ends inside an
-   abbreviation. */
+/* A check's row shows one line and the rest opens with the answer. The line is
+   the explanation's first sentence, cut at render time so the four languages'
+   tables stay whole: the CSV export and the Learn more prompt still carry every
+   word. Checked on every entry in en, de, es and fr: no first sentence ends
+   inside an abbreviation. */
 export function splitLead(what: string): { lead: string; rest: string } {
   const m = /^(.+?[.!?])\s+(\S.*)$/s.exec(what);
   return m ? { lead: m[1], rest: m[2] } : { lead: what, rest: "" };

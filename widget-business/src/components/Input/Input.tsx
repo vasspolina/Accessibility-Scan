@@ -73,8 +73,7 @@ export function Input({
 
   return (
     <div className="a11y-input" style={style}>
-      {/* The field's name stands inside its box, over the words (user's
-          instruction, 7 Dec 2026, "design all forms like this"). */}
+      {/* The field's name stands inside its box, over the words. */}
       <div
         className={
           "a11y-input-shell a11y-field-box a11y-input-" +

@@ -148,8 +148,8 @@ export function DataTable({
             <Fragment key={r.id}>
               <tr
                 data-row-state={r.state}
-                /* An open row's rule moves below what it opens (user's
-                   instruction, 18 Nov 2026): the stylesheet reads this. */
+                /* An open row's rule moves below what it opens: the stylesheet
+                   reads this. */
                 data-open={r.expand && isOpen ? "" : undefined}
                 {...role("row")}>
                 {expandable ? (
@@ -190,12 +190,11 @@ export function DataTable({
               </tr>
               {r.expand && isOpen ? (
                 <tr className="a11y-dt-expand-row" {...role("row")}>
-                  {/* A tap anywhere on the open drawer shuts it (user's
-                      instruction, 29 Nov 2026, "make this close on tap
-                      anywhere"). Not on a control, a picture or code inside
-                      it, and not at the end of a drag that selected words.
-                      A pointer convenience only: the row's own button is
-                      still the control, for keyboards and screen readers. */}
+                  {/* A tap anywhere on the open drawer shuts it. Not on a
+                      control, a picture or code inside it, and not at the end
+                      of a drag that selected words. A pointer convenience only:
+                      the row's own button is still the control, for keyboards
+                      and screen readers. */}
                   <td
                     {...role("cell")}
                     colSpan={headers.length + (expandable ? 1 : 0)}

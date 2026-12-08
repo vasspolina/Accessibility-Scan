@@ -5,16 +5,15 @@
  * Kept apart from the component so it is tested without a browser: the
  * speech engine comes in as two functions.
  *
- * Why a run number. `speechSynthesis.cancel()` does not end an utterance
- * on the spot: Chromium and Safari fire the cancelled utterance's `end` or
- * `error` ("interrupted", "canceled") a moment later. The first version
- * cleared a flag, cancelled, set the flag again and started the new line,
- * so the old utterance's late `error` arrived after the new run had begun
- * and set the button back to Play while speech went on. Pressing Play then
- * started again from the first line, and nothing on screen stopped it (user's
- * report, 24 Nov 2026: "there is no way to stop screen reader from reading
- * page"). Every run now takes a number, and an event from any utterance but
- * the current run's current line is ignored.
+ * Why a run number. `speechSynthesis.cancel()` does not end an utterance on the
+ * spot: Chromium and Safari fire the cancelled utterance's `end` or `error`
+ * ("interrupted", "canceled") a moment later. The first version cleared a flag,
+ * cancelled, set the flag again and started the new line, so the old
+ * utterance's late `error` arrived after the new run had begun and set the
+ * button back to Play while speech went on. Pressing Play then started again
+ * from the first line, and nothing on screen stopped it. Every run now takes a
+ * number, and an event from any utterance but the current run's current line is
+ * ignored.
  *
  * Pause cancels and keeps the line; Resume reads that line again from its
  * start. `speechSynthesis.pause()` is not used: in Chromium on Android and

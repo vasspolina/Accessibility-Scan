@@ -1,9 +1,7 @@
 import type { ChatMessage } from "../api/chatClient";
 
-// The conversations panel (user's instruction, 18 Nov 2026: "add this panel
-// on the left"): past conversations,
-// newest first, each named by its first question, and a way to start a new
-// one.
+// The conversations panel: past conversations, newest first, each named by its
+// first question, and a way to start a new one.
 //
 // Kept in this browser only, for the reasons scanHistory.ts gives: anyone can
 // use this widget on any address, so a server-side list would let one visitor
@@ -92,14 +90,12 @@ export function historyFromTurns(turns: ArchivableTurn[]): ChatMessage[] {
   return out;
 }
 
-/** The thread without the reply that used to follow a finished scan. A
- *  finished scan gets no reply since 25 Nov 2026 (the user's instruction,
- *  "do not produce this content on app", on the paragraph that retold the
- *  score and the first findings), but conversations saved before that kept
- *  theirs, so reopening one from Recent drew the paragraph again, and its
- *  words went back to the model as history for it to copy. Dropped: an
- *  assistant turn after a scan that finished, with only blocks and notices
- *  between, before the reader says anything. A failed scan's reply stays. */
+/** The thread without a reply after a finished scan. A finished scan gets no
+ *  reply, but older saved conversations kept one, so reopening one from Recent
+ *  would draw it again, and its words would go back to the model as history for
+ *  it to copy. Dropped: an assistant turn after a scan that finished, with only
+ *  blocks and notices between, before the reader says anything. A failed scan's
+ *  reply stays. */
 export function dropScanReplies<T extends ArchivableTurn>(turns: T[]): T[] {
   let afterScan = false;
   return turns.filter((turn) => {

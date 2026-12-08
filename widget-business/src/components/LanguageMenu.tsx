@@ -17,7 +17,6 @@ import { Icon } from "./Icon";
  *
  * The form and the report's settings keep the full Select (LanguageSelect):
  * there the language is one setting among several, set as rows.
-
  */
 export function LanguageMenu({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
   const [open, setOpen] = useState(false);

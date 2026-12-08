@@ -1,7 +1,6 @@
 /**
- * Two small helps for the box you type in (user's instruction, 18 Nov
- * 2026: "i would like to click website so it is researching it", and
- * suggestions on Tab).
+ * Two small helps for the box you type in: a typed address to confirm with one
+ * press, and suggestions on Tab.
  *
  * addressToConfirm: the assistant asks once when it had to correct a typed
  * address ("Did you mean accessibility.nl?", chatPrompt.ts). That address

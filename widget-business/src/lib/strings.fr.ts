@@ -950,7 +950,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Listening. Speak to write in the chat, or name a button, like \"press send\". Say \"what can I say\" for more.": "J'écoute. Parlez pour écrire dans le chat, ou dites le nom d'un bouton, par exemple « appuie sur envoyer ». Dites « que puis-je dire » pour en savoir plus.",
   "Written in the chat. Say \"send\" to send it.": "Écrit dans le chat. Dites « envoyer » pour l'envoyer.",
   "Ready to type in the chat. Say your message.": "Prêt à écrire dans le chat. Dites votre message.",
-  // Signaler un obstacle (components/BarrierReport.tsx), dans le widget depuis le 20 novembre 2026.
+  // Signaler un obstacle (components/BarrierReport.tsx).
   "And the page’s address?": "Et l’adresse de la page ?",
   "Answers to pick": "Réponses à choisir",
   "Anything wrong?": "Quelque chose ne va pas ?",
