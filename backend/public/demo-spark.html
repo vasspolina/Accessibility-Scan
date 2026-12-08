@@ -12,8 +12,9 @@
          margin, the page's colours for both themes, and the page's one h1
          kept for screen readers only. -->
     <style>
-      body { margin: 0; background: #fff; color: #1f1f1f; }
-      @media (prefers-color-scheme: dark) { body { background: #131314; color: #e3e3e3; } }
+      html, body { background: #fff; }
+      body { margin: 0; color: #1f1f1f; }
+      @media (prefers-color-scheme: dark) { html, body { background: #000; } body { color: #e3e3e3; } }
       .page > h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     </style>
   </head>
