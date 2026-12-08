@@ -4789,3 +4789,70 @@
   --sp-badge-note: #3a3a3c;
   --sp-badge-note-ink: #fff;
 }
+.a11y-widget-biz .a11y-chat-layout > .a11y-chats::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: var(--sp-bar-h);
+  border-bottom: var(--sp-hair) solid var(--sp-ink);
+  background: var(--paper);
+  pointer-events: none;
+}
+.a11y-widget-biz {
+  --sp-bar-h: 68px;
+}
+.a11y-widget-biz .a11y-chats > .a11y-chats-toggle,
+.a11y-widget-biz .a11y-chats[data-open] > .a11y-chats-toggle[aria-expanded="true"]:not(:hover),
+.a11y-widget-biz .a11y-chat-layout > .a11y-chats > .a11y-chats-toggle:not(:disabled) {
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chats > .a11y-chats-toggle::after {
+  background: currentColor;
+}
+@media (hover: hover) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-toggle:hover,
+  .a11y-widget-biz .a11y-chat-layout > .a11y-chats > .a11y-chats-toggle:hover:not(:disabled) {
+    background: var(--sp-hover);
+    color: var(--sp-ink);
+    box-shadow: none;
+  }
+}
+@media (min-width: 672px) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-brand {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 16px;
+    line-height: 44px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+  }
+  .a11y-widget-biz .a11y-chats:not([data-open]) .a11y-chats-new {
+    padding: 0 10px;
+    background: transparent;
+    font-size: 16px;
+    text-transform: none;
+  }
+  .a11y-widget-biz .a11y-chat-layout .a11y-chats:not([data-open]) > .a11y-chats-foot .a11y-lang-toggle,
+  .a11y-widget-biz .a11y-chats:not([data-open]) > .a11y-chats-foot .a11y-lang-current {
+    font-size: 16px;
+    text-transform: none;
+  }
+}
+@media (min-width: 1100px) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-brand {
+    right: calc(50% + 4px);
+    left: auto;
+    transform: none;
+  }
+  .a11y-widget-biz .a11y-chats:not([data-open]) > .a11y-chats-body {
+    right: auto;
+    left: calc(50% + 4px);
+  }
+}
