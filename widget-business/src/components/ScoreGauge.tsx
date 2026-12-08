@@ -44,12 +44,12 @@ const PREVIEW_LIMIT = 3;
 // tool is not entitled to make on the evidence it has. The good lines say what
 // was looked for and found clean, and stop there.
 export const SUMMARIES: Record<"good" | "middling" | "poor", string[]> = {
-  // One plain line per band, said beside the number as what that range
-  // means for visitors. It names the range itself, so the
+  // One plain line per band, said beside the number: what the scan found
+  // in that range. It names the range itself, so the
   // band needs no label of its own.
   good: ["A score of 90 or more means the scan found little to fix."],
-  middling: ["A score from 70 to 89 means some visitors may struggle with parts of your site."],
-  poor: ["A score below 70 means some visitors may be unable to use parts of your site."],
+  middling: ["A score from 70 to 89 means the scan found problems that make your site harder to use."],
+  poor: ["A score below 70 means the scan found serious problems, or a great many small ones."],
 };
 
 /**
