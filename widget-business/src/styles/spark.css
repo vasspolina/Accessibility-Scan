@@ -3656,3 +3656,10 @@
     transition: none;
   }
 }
+
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat:has(> .a11y-prompts) > .a11y-chat-dock {
+  position: static;
+}
+.a11y-widget-biz .a11y-chat-layout > .a11y-chat:has(> .a11y-prompts) .a11y-chat-dock .a11y-chat-box {
+  min-height: 0;
+}
