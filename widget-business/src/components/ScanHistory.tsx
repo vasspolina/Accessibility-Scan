@@ -227,7 +227,7 @@ export function ScanHistory({
                     { then: last.score, now: current.score }
                   )
                 : t(
-                    "Not comparable – some checks now count towards the score that did not before."
+                    "Not comparable – since your last scan the score also counts skip links, menu labels, pop-up close buttons and markup errors."
                   )} />
             </li>
             <li className="a11y-hist-fact">

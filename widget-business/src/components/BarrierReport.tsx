@@ -85,6 +85,16 @@ interface Fields extends Omit<Patch, "followUp"> {
 type Phase = "ask" | "wait" | "review" | "nodraft" | "done";
 type Focus = "title" | "ask" | "answer" | "wait" | "review" | "nodraft" | "done" | null;
 
+// Which question asked for each field the server can refuse.
+const ANSWER_STEP: Record<string, Array<Step["id"]>> = {
+  assistiveTech: ["use"],
+  assistiveTechDetail: ["use"],
+  barrier: ["happened"],
+  barrierPicked: ["happened"],
+  task: ["happened"],
+  followUps: ["follow", "change"],
+};
+
 const USES: Array<{ value: Uses; label: string }> = [
   { value: "screen-reader", label: "A screen reader" },
   { value: "keyboard-only", label: "Only a keyboard" },
@@ -99,7 +109,7 @@ const USES: Array<{ value: Uses; label: string }> = [
 const HAPPENED: Record<Uses, string[]> = {
   "screen-reader": ["A button or link had no name", "An image had no description", "A form field had no label", "I got stuck in a pop-up"],
   "keyboard-only": ["I couldn’t reach something", "I got stuck and couldn’t move on", "I couldn’t see the focus", "The focus jumped around"],
-  "screen-magnifier": ["Text was too faint", "Things were cut off when zoomed", "Something moved and wouldn’t stop"],
+  "screen-magnifier": ["Text was too faint", "Text or buttons were cut off when zoomed", "Something moved and wouldn’t stop"],
   "voice-control": ["A button didn’t respond to its name", "A control had no name to say", "I couldn’t reach something"],
   switch: ["I couldn’t reach something", "It took too many presses", "A time limit ran out"],
   other: ["I couldn’t reach something", "I couldn’t read something", "I couldn’t tell what something was"],
@@ -665,7 +675,19 @@ class Talk {
       if (x.step.id === "page") i = n;
     });
     if (!names.includes("pageUrl") || i === -1) {
-      this.noDraft(t("Something in your answers could not be read. Change one above."), false);
+      // Name the question whose answer was refused, so the person knows
+      // which one to change.
+      const ids = names.flatMap((n) => ANSWER_STEP[n] ?? []);
+      let turn: Turn | undefined;
+      for (let n = this.turns.length - 1; n >= 0 && !turn; n--) {
+        if (ids.includes(this.turns[n].step.id)) turn = this.turns[n];
+      }
+      this.noDraft(
+        turn
+          ? tf("We couldn’t read your answer to “{question}”. Change it above.", { question: turn.ask })
+          : t("We couldn’t read one of your answers. Change it above."),
+        false
+      );
       return;
     }
     const text = this.turns[i].typed ? this.turns[i].text : "";
