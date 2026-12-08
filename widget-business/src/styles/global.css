@@ -20842,17 +20842,17 @@
 }
 
 /* ── Chat, conversations and Report a barrier, continued ── */
-:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p:not(:has(> strong:only-child))) {
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain) > p:not(:has(> strong:only-child))) {
   line-height: 1.4;
 }
-:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p:not(:has(> strong:only-child)):has(+ p:not(:has(> strong:only-child)))) {
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain) > p:not(:has(> strong:only-child)):has(+ p:not(:has(> strong:only-child)))) {
   margin-bottom: 0;
 }
-:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p:not(:has(> strong:only-child)) + p:not(:has(> strong:only-child))) {
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain) > p:not(:has(> strong:only-child)) + p:not(:has(> strong:only-child))) {
   margin-top: 0;
   text-indent: 1em;
 }
-:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain, .a11y-blockflag, .a11y-colour-fix) > p + p *) {
+:where(.a11y-widget-biz :is(.a11y-chat-text, .a11y-stmt-text, .a11y-sum-plain) > p + p *) {
   text-indent: 0;
 }
 @media (max-width: 671px) {
