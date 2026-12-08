@@ -525,7 +525,7 @@ export const CHROME_KEYS: string[] = [
   "{count} more under {filter}.",
   "The {total} items EU accessibility law checks sites against.",
   "In Germany the BFSG refers to it.",
-  "“We checked, found nothing” still needs checking",
+  "What “Nothing found” means",
   "The scan saw no failure, but software can't confirm a pass.",
   "Questions a person has to answer",
   "Automated check results",

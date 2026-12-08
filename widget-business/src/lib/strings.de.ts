@@ -541,7 +541,7 @@ export const STRINGS_DE: Record<string, string> = {
   "{count} more under {filter}.": "{count} weitere unter {filter}.",
   "The {total} items EU accessibility law checks sites against.": "Die {total} Punkte, an denen das EU-Barrierefreiheitsrecht Websites misst.",
   "In Germany the BFSG refers to it.": "In Deutschland verweist das BFSG darauf.",
-  "“We checked, found nothing” still needs checking": "„Wir haben geprüft und nichts gefunden“ muss trotzdem geprüft werden",
+  "What “Nothing found” means": "Was „Nichts gefunden“ bedeutet",
   "The scan saw no failure, but software can't confirm a pass.": "Der Scan hat keinen Fehler gesehen, aber Software kann nicht bestätigen, dass etwas erfüllt ist.",
   "Questions a person has to answer": "Fragen, die ein Mensch beantworten muss",
   "Automated check results": "Ergebnisse der automatischen Prüfung",

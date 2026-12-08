@@ -1633,17 +1633,17 @@
 .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * li::marker {
   color: var(--sp-ink);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-details {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-details, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-details {
   margin-top: var(--sp-gap);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-title {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-title, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-title {
   padding: 0;
   border: 0;
   color: var(--sp-ink);
   font-size: var(--sp-text);
   line-height: var(--sp-lead);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-field-label, .a11y-tech-field-value, .a11y-tech-field-value code) {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-field-label, .a11y-tech-field-value, .a11y-tech-field-value code), .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-field-label, .a11y-tech-field-value, .a11y-tech-field-value code) {
   color: var(--sp-ink);
   font-size: var(--sp-small);
   line-height: 1.35;
@@ -1696,15 +1696,14 @@
   font-weight: 400;
   line-height: var(--sp-lead);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-affected, .a11y-fd-col, .a11y-tech-details) code,
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-affected, .a11y-fd-col, .a11y-tech-details) code, .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value, .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-affected, .a11y-fd-col, .a11y-tech-details) code, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field-value {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.85em;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field-value {
   font-size: var(--sp-small);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-affected, .a11y-tech-details) .a11y-btn {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-affected, .a11y-tech-details) .a11y-btn, .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-affected, .a11y-tech-details) .a11y-btn {
   font-size: var(--sp-small);
 }
 
@@ -1840,7 +1839,7 @@
   }
 }
 
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-elements {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1848,11 +1847,11 @@
   padding: 0;
   list-style: none;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements > li {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements > li, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-elements > li {
   margin: 0;
   padding: 0;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -1863,13 +1862,13 @@
   border-radius: 18px;
   background: var(--sp-card-green);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements .a11y-tech-field {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-elements .a11y-tech-field, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-elements .a11y-tech-field {
   margin: 0;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-head {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-head, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field-head {
   display: contents;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-label {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-label, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field-label {
   grid-column: 1;
   grid-row: 1;
   margin: 0;
@@ -1877,21 +1876,21 @@
   font-size: var(--sp-small);
   line-height: 1.3;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field-value {
   grid-column: 1 / -1;
   grid-row: 2;
   margin: 0;
   color: var(--sp-teal);
   overflow-wrap: anywhere;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value code {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-field-value code, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-field-value code {
   color: inherit;
   font-size: inherit;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-title {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-tech-title, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-tech-title {
   margin: 0;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy) {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy), .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-copy, .a11y-alt-copy) {
   grid-column: 2;
   grid-row: 1;
   min-height: 32px;
@@ -1903,7 +1902,7 @@
   font-size: var(--sp-small);
   box-shadow: 0 3px 8px rgb(61 140 200 / 0.18);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled) {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled), .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled) {
   background: var(--sp-sky);
   color: var(--sp-sky-ink);
   box-shadow: inset 0 0 0 1px var(--sp-sky-ink);
@@ -2327,7 +2326,7 @@
   color: var(--sp-score-blue);
 }
 
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-occurrence .a11y-alt-card {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-occurrence .a11y-alt-card, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-occurrence .a11y-alt-card {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -2342,10 +2341,10 @@
   background: var(--sp-sand);
   color: var(--sp-ink);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card > .a11y-alt-card-head {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card > .a11y-alt-card-head, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-alt-card > .a11y-alt-card-head {
   display: contents;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-label {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-label, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-alt-card .a11y-alt-suggestion-label {
   grid-column: 1;
   grid-row: 1;
   margin: 0;
@@ -2353,22 +2352,22 @@
   font-size: var(--sp-small);
   line-height: 1.3;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-label strong {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-label strong, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-alt-card .a11y-alt-suggestion-label strong {
   font-weight: inherit;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-value {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-value, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-alt-card .a11y-alt-suggestion-value {
   grid-column: 1 / -1;
   grid-row: 2;
   margin: 0;
   color: var(--sp-ink);
   overflow-wrap: anywhere;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-value code {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-suggestion-value code, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-alt-card .a11y-alt-suggestion-value code {
   color: inherit;
   font-family: inherit;
   font-size: var(--sp-text);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-copy {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-alt-card .a11y-alt-copy, .a11y-widget-biz .a11y-chat .a11y-finding-details .a11y-alt-card .a11y-alt-copy {
   grid-column: 2;
   grid-row: 1;
   margin: 0;
@@ -2896,8 +2895,7 @@
 .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row::before {
   corner-shape: inherit;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-field, .a11y-occurrence .a11y-alt-card),
-.a11y-widget-biz .a11y-chat .a11y-code-fix-col {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-field, .a11y-occurrence .a11y-alt-card), .a11y-widget-biz .a11y-chat .a11y-code-fix-col, .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-field, .a11y-occurrence .a11y-alt-card) {
   border-radius: 8px;
   corner-shape: squircle;
 }
@@ -2945,8 +2943,7 @@
   --sp-copy-line: #5a6b5b;
   --sp-copy-hover: #6fdc8c;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy),
-.a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy), .a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn, .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-copy, .a11y-alt-copy) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2962,7 +2959,7 @@
   line-height: 1;
   box-shadow: none;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy)::before {
+.a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy)::before, .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-copy, .a11y-alt-copy)::before {
   content: "";
   flex: none;
   width: 14px;
@@ -2977,8 +2974,7 @@
   order: 0;
 }
 @media (hover: hover) {
-  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled),
-  .a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn:hover:not(:disabled) {
+  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled), .a11y-widget-biz .a11y-chat .a11y-code-fix > .a11y-copy-btn:hover:not(:disabled), .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-copy, .a11y-alt-copy):hover:not(:disabled) {
     border-color: var(--sp-copy-hover);
     background: transparent;
     color: var(--sp-copy-hover);
@@ -2986,7 +2982,7 @@
   }
 }
 @media (forced-colors: active) {
-  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy)::before {
+  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row :is(.a11y-tech-copy, .a11y-alt-copy)::before, .a11y-widget-biz .a11y-chat .a11y-finding-details :is(.a11y-tech-copy, .a11y-alt-copy)::before {
     background: ButtonText;
   }
 }
@@ -3662,4 +3658,145 @@
 }
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat:has(> .a11y-prompts) .a11y-chat-dock .a11y-chat-box {
   min-height: 0;
+}
+
+.a11y-widget-biz .a11y-chat .a11y-chat-blockbody > .a11y-score {
+  margin-top: 24px;
+  padding-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-chat-blockbody > .a11y-score .a11y-sum-run {
+  margin-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-chat-blockbody > .a11y-score .a11y-sum-poster {
+  padding-top: 0;
+}
+
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row),
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-w22-row):not(.a11y-dt-expand-row *) {
+  position: relative;
+  --sp-edge-x: 34%;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] {
+  position: static;
+  padding: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word,
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)),
+.a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+  position: absolute;
+  top: 0;
+  right: auto;
+  left: var(--sp-edge-x);
+  z-index: 2;
+  flex-wrap: nowrap;
+  margin: 0;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule .a11y-finding-sev-word > * {
+  transform: rotate(var(--sp-tilt, -4deg));
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+2 of :not(.a11y-dt-expand-row)),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row):nth-child(4n+2) {
+  --sp-edge-x: 56%;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+3 of :not(.a11y-dt-expand-row)),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row):nth-child(4n+3) {
+  --sp-edge-x: 42%;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n of :not(.a11y-dt-expand-row)),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row):nth-child(4n) {
+  --sp-edge-x: 64%;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody {
+  padding-top: 26px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) + tr:not(.a11y-dt-expand-row),
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row + tr,
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row) + * {
+  margin-top: 40px;
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list, .a11y-w22-list):not(.a11y-dt-expand-row *) {
+  padding-top: 26px;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word,
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)),
+  .a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+    left: 50%;
+  }
+}
+
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row),
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-w22-row):not(.a11y-dt-expand-row *) {
+  --sp-edge-r: 96px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+2 of :not(.a11y-dt-expand-row)),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row):nth-child(4n+2) {
+  --sp-edge-r: 168px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n+3 of :not(.a11y-dt-expand-row)),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row):nth-child(4n+3) {
+  --sp-edge-r: 128px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:nth-child(4n of :not(.a11y-dt-expand-row)),
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list > .a11y-finding, .a11y-w22-list > .a11y-w22-row):nth-child(4n) {
+  --sp-edge-r: 208px;
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word,
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)),
+.a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+  left: auto;
+  right: var(--sp-edge-r);
+  transform: translateY(-50%);
+}
+.a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+  transform: translateY(-50%) rotate(-4deg);
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word,
+  .a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method)),
+  .a11y-widget-biz .a11y-chat :is(.a11y-finding > .a11y-finding-header > .a11y-sev, .a11y-w22-row > .a11y-w22-toggle > .a11y-w22-call):not(.a11y-dt-expand-row *) {
+    left: auto;
+    right: 64px;
+  }
+}
+.a11y-widget-biz .a11y-chat .a11y-datatable-schedule > tbody,
+.a11y-widget-biz .a11y-chat :is(.a11y-findings-list, .a11y-w22-list):not(.a11y-dt-expand-row *) {
+  padding-top: 32px;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22-row > .a11y-w22-count {
+  border-bottom: 0;
+}
+
+.a11y-widget-biz .a11y-chat .a11y-w22 > .a11y-w22-title > .a11y-w22-head {
+  padding-inline: 0 48px;
+  font-family: "Serrif", Georgia, serif;
+  font-size: var(--sp-title);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22 > .a11y-w22-title > .a11y-w22-head::before {
+  background-color: var(--sp-ink);
+}
+.a11y-widget-biz .a11y-chat .a11y-w22 .a11y-next,
+.a11y-widget-biz .a11y-chat .a11y-w22 .a11y-next > *,
+.a11y-widget-biz .a11y-chat .a11y-w22 .a11y-next-desc {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22 .a11y-next-desc {
+  margin-top: 8px;
+  color: var(--sp-ink);
+  font-size: var(--sp-text);
+  line-height: 1.3;
+}
+.a11y-widget-biz .a11y-chat .a11y-w22 .a11y-w22-list:not(.a11y-dt-expand-row *) {
+  margin-top: 48px;
+  padding-top: 0;
 }
