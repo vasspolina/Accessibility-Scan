@@ -4789,9 +4789,3 @@
   --sp-badge-note: #3a3a3c;
   --sp-badge-note-ink: #fff;
 }
-.a11y-widget-biz .a11y-note.a11y-note-warning .a11y-note-badge {
-  position: static;
-  display: inline-block;
-  margin: 0 0 10px;
-  translate: none;
-}
