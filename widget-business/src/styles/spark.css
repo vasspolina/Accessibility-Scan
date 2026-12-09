@@ -5558,6 +5558,8 @@
 
 .a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title),
 .a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-undecided-label,
-.a11y-widget-biz .a11y-chat .a11y-undecided-q > .a11y-undecided-facts {
+.a11y-widget-biz .a11y-chat .a11y-undecided-q > .a11y-undecided-facts,
+.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-targets,
+.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-targets * {
   color: var(--sp-heading-ink);
 }
