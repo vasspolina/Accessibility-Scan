@@ -33,7 +33,7 @@ describe("markupFindingsFromHtml", () => {
     expect(f.ruleId).toBe("markup-validation");
     expect(f.category).toBe("accessibility");
     expect(f.severity).toBe("minor");
-    expect(f.description).toMatch(/markup validity issue/);
+    expect(f.description).toMatch(/markup error/);
     expect(f.helpUrl).toBe("https://validator.w3.org/");
   });
 });

@@ -97,7 +97,7 @@ export async function markupFindingsFromHtml(html: string): Promise<Accessibilit
       // which is the weight of a thing worth knowing rather than a barrier.
       category: "accessibility",
       selector: "html",
-      description: `The page's HTML has ${messages.length} markup validity issue${messages.length === 1 ? "" : "s"}. For example: ${examples}. Invalid markup forces browsers and assistive technology to guess at the page structure, and different ones guess differently.`,
+      description: `The page's HTML has ${messages.length} markup error${messages.length === 1 ? "" : "s"}. For example: ${examples}. Browsers and assistive technology each repair invalid markup in their own way, so the page can work in one and break in another.`,
       suggestedFix:
         "Run the page through the W3C markup validator and fix the reported errors. Start with unclosed or misnested elements and duplicate attributes.",
       ruleId: "markup-validation",

@@ -124,7 +124,7 @@ export function consentA11yUndecided(signals: DarkPatternSignals): UndecidedRow[
     rows.push({
       ruleId: "consent-layer-unheralded",
       count: 1,
-      help: "The cookie layer has no dialog role or name, and keyboard focus never reaches it. A screen reader user may never learn it exists.",
+      help: "The cookie layer has no dialog role or name, and keyboard focus never reaches it. A screen reader user is never told it is there.",
       helpUrl: DIALOG_PATTERN_URL,
     });
   } else if (

@@ -273,8 +273,8 @@ export function evaluateDialogs(
         // because nothing here can point at a criterion for it.
         "accessibility",
         pick(noClose),
-        `A pop-up appears to have no obvious close button (${noClose.length} pop-up${noClose.length === 1 ? "" : "s"}). If clicking outside it is the only way to dismiss it, keyboard and screen-reader users may be stuck behind it.`,
-        "Add a clearly-labelled close button inside the pop-up, and make sure pressing Escape closes it too.",
+        `${noClose.length === 1 ? "A pop-up has" : `${noClose.length} pop-ups have`} no close button the scan could find. If clicking outside is the only way to close it, keyboard and screen reader users are stuck behind it.`,
+        "Add a button labelled Close inside the pop-up, and make Escape close it too.",
         undefined
       )
     );
