@@ -1598,7 +1598,7 @@
 }
 .a11y-widget-biz .a11y-chat-thread .a11y-section-title {
   margin: 0 0 var(--sp-gap);
-  color: var(--sp-ink);
+  color: var(--sp-heading-ink);
   font-size: var(--sp-title);
   font-weight: 400;
   line-height: 1.15;
