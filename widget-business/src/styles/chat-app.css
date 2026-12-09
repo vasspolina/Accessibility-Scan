@@ -435,7 +435,7 @@
 .a11y-widget-biz :is(.a11y-stmt-form, .a11y-ra-panel, .a11y-ra-email-form) { display: grid; gap: 18px; }
 .a11y-widget-biz :is(.a11y-stmt-fields, .a11y-spec-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(259px, 1fr)); gap: 15px; }
 .a11y-widget-biz .a11y-spec-grid > div { padding-top: 12px; border-top: 1px solid var(--rule); }
-.a11y-widget-biz .a11y-stmt-text { max-height: 575px; }
+.a11y-widget-biz .a11y-stmt-text { max-height: min(575px, max(240px, calc(100dvh - 340px))); scrollbar-gutter: stable; }
 .a11y-widget-biz .a11y-error { color: var(--error); }
 .a11y-widget-biz .a11y-loading { padding: 38px 0; color: var(--ink-2); }
 

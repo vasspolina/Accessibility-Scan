@@ -261,6 +261,10 @@
   scrollbar-width: thin;
 }
 .a11y-widget-biz :is(.a11y-stmt-text, .a11y-barrier-doc) { white-space: normal; max-height: 22lh; }
+.a11y-widget-biz .a11y-chat .a11y-stmt-text { max-height: min(22lh, max(240px, calc(100dvh - 340px))); scrollbar-gutter: stable; }
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat .a11y-stmt-text { max-height: max(200px, calc(100dvh - 560px)); }
+}
 .a11y-widget-biz pre pre,
 .a11y-widget-biz .a11y-tech-field-value pre { max-height: none; padding: 0; border: 0; overflow: visible; }
 
