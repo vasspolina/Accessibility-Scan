@@ -2355,12 +2355,12 @@
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip {
   border-color: transparent;
   background: var(--sp-sand);
-  color: var(--sp-score-blue);
+  color: var(--sp-chip-ink);
   font-size: 18px;
 }
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip:hover:not(:disabled) {
   background: var(--sp-sand-2);
-  color: var(--sp-score-blue);
+  color: var(--sp-chip-ink);
 }
 
 .a11y-widget-biz .a11y-chat-layout :is(.a11y-prompt-more .a11y-btn, .a11y-dt-expand-row .a11y-fd-learn .a11y-learn-more),
@@ -4050,7 +4050,7 @@
 @media (hover: hover) {
   .a11y-widget-biz .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip:hover:not(:disabled) {
     background: #fdf6b4;
-    color: #0a2aff;
+    color: var(--sp-chip-hover-ink);
   }
 }
 
@@ -4733,7 +4733,8 @@
   --sp-fill-btn-edge: var(--sp-primary);
   --sp-hover-hi: #fdf6b4;
   --sp-hover-hi-ink: #000;
-  --sp-chip-hover-ink: #0a2aff;
+  --sp-chip-hover-ink: #1e361f;
+  --sp-chip-ink: #1e361f;
   --sp-remove: var(--sp-ink);
   --sp-on-remove: var(--paper);
 }
@@ -4749,6 +4750,7 @@
     --sp-hover-hi: #48484a;
     --sp-hover-hi-ink: #fff;
     --sp-chip-hover-ink: #fff;
+    --sp-chip-ink: #7088ff;
     --sp-remove: #48484a;
     --sp-on-remove: #fff;
   }
@@ -4764,6 +4766,7 @@
   --sp-hover-hi: #48484a;
   --sp-hover-hi-ink: #fff;
   --sp-chip-hover-ink: #fff;
+  --sp-chip-ink: #7088ff;
   --sp-remove: #48484a;
   --sp-on-remove: #fff;
 }
