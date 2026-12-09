@@ -131,7 +131,7 @@ export async function sendChatTurn(
         ? t("This conversation is too long to continue. Send your question again to start a new one.")
         : response.status === 503
           ? t("Couldn't reach the assistant. Try sending that again.")
-          : t("The assistant couldn't answer that."),
+          : t("The assistant couldn't answer that. Ask again."),
       response.status
     );
   }

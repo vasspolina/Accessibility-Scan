@@ -1106,7 +1106,7 @@ export function ScanChat({
         return {
           type: "tool_result",
           tool_use_id: req.toolUseId,
-          content: shown ? "Shown in the conversation." : "Not available for this scan.",
+          content: shown ? "Shown in the conversation." : "This report has no such section.",
           ...(shown ? {} : { is_error: true }),
         };
       });
@@ -1116,8 +1116,8 @@ export function ScanChat({
       // so the person would see nothing — and, if the assistant said
       // nothing either, hear "Thinking…" as the last word.
       if (!shownAny) {
-        add({ id: nextId++, who: "checker", text: t("Not available for this scan.") });
-        if (!text.trim()) setAnnouncement(t("Not available for this scan."));
+        add({ id: nextId++, who: "checker", text: t("This report has no such section.") });
+        if (!text.trim()) setAnnouncement(t("This report has no such section."));
       }
     } else if (!text.trim() && !result.scan) {
       // Nothing said, shown or started. Rare, but "Thinking…" cannot be
@@ -1157,7 +1157,7 @@ export function ScanChat({
       } catch (err) {
         // The scan failed and the reply about it did too: say both, in the
         // one message the failure path shows and announces.
-        const why = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
+        const why = err instanceof Error ? err.message : t("The assistant couldn't answer that. Ask again.");
         throw new ChatError(`${outcomeLine(outcome)} ${why}`, err instanceof ChatError ? err.status : undefined);
       }
     }
@@ -1187,7 +1187,7 @@ export function ScanChat({
     const offered = SHOWABLE.filter((s) => availableRef.current.includes(s.key)).map((s) => `/${s.command}`);
     const line = currentKeyRef.current
       ? key
-        ? `${t("Not available for this scan.")} ${t("Try one of these:")} ${offered.join(", ")}`
+        ? `${t("This report has no such section.")} ${t("Try one of these:")} ${offered.join(", ")}`
         : `${t("Try one of these:")} ${offered.join(", ")}`
       : t("Run a scan first: paste an address.");
     add({ id: nextId++, who: "checker", text: line });
@@ -1288,7 +1288,7 @@ export function ScanChat({
             ? t("Only PNG, JPEG, GIF or WebP images.")
             : r === "size"
               ? t("That image is too large. Use one under 10 MB.")
-              : t("Couldn't read that image.");
+              : t("Couldn't open that image file. Save it again as PNG or JPEG.");
     }
     if (ok.length) setAttached((list) => [...list, ...ok].slice(0, MAX_IMAGES_PER_MESSAGE));
     setAttachNote(note);
@@ -1436,7 +1436,7 @@ export function ScanChat({
           history.current = [];
           sharedScan.current = null;
         }
-        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
+        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that. Ask again.");
         setAll(
           turnsRef.current.map((x) =>
             x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false, failed: true } : x
@@ -1504,7 +1504,7 @@ export function ScanChat({
           settleStopped();
           return;
         }
-        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
+        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that. Ask again.");
         setAll(
           turnsRef.current.map((x) => (x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false } : x))
         );
@@ -1545,7 +1545,7 @@ export function ScanChat({
           settleStopped();
           return;
         }
-        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that.");
+        const message = err instanceof Error ? err.message : t("The assistant couldn't answer that. Ask again.");
         setAll(
           turnsRef.current.map((x) => (x.who === "checker" && x.streaming ? { ...x, text: message, streaming: false } : x))
         );
