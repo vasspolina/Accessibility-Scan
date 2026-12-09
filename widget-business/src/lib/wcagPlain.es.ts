@@ -1086,7 +1086,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
     ask: "Reproduzca cada vídeo. Si alguien habla y no aparecen subtítulos, pida a quien lo hizo que los añada, revisados por una persona. Los automáticos por sí solos no cuentan.",
   },
   "media-video-descriptions": {
-    what: "Un vídeo subtitulado sin nada que describa lo que se ve. Los subtítulos llevan las palabras, no la imagen.",
+    what: "Un vídeo subtitulado sin nada que describa lo que se ve. Los subtítulos solo recogen lo que se dice.",
     ask: "Vea cada vídeo con los ojos cerrados. Si se pierde algo, como un gráfico, una demostración o un texto en pantalla, el audio tiene que describirlo. Una versión escrita en la página solo cumple el nivel A.",
   },
   "form-error-association": {

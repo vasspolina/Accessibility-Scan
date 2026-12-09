@@ -1107,7 +1107,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
     ask: "Lancez chaque vidéo. Si quelqu’un parle et qu’aucun sous-titre n’apparaît, demandez à la personne qui l’a réalisée d’en ajouter, corrigés par une personne. Les sous-titres automatiques seuls ne comptent pas.",
   },
   "media-video-descriptions": {
-    what: "Une vidéo sous-titrée où rien ne décrit ce qu’on voit. Les sous-titres portent les mots, pas l’image.",
+    what: "Une vidéo sous-titrée où rien ne décrit ce qu’on voit. Les sous-titres ne donnent que ce qui est dit.",
     ask: "Regardez chaque vidéo les yeux fermés. Si quelque chose vous échappe, comme un graphique, une démonstration ou un texte à l’écran, la bande-son doit le décrire. Une version écrite sur la page ne remplit que le niveau A.",
   },
   "form-error-association": {

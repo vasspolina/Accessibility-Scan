@@ -1000,7 +1000,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
     ask: "Spielen Sie jedes Video ab. Spricht jemand und erscheinen keine Untertitel, bitten Sie die Person, die es gemacht hat, um von Menschen korrigierte Untertitel. Automatische allein zählen nicht.",
   },
   "media-video-descriptions": {
-    what: "Ein untertiteltes Video, in dem nichts beschreibt, was zu sehen ist. Untertitel tragen die Worte, nicht das Bild.",
+    what: "Ein untertiteltes Video, in dem nichts beschreibt, was zu sehen ist. Untertitel geben nur wieder, was gesagt wird.",
     ask: "Sehen Sie jedes Video mit geschlossenen Augen an. Entgeht Ihnen etwas, etwa ein Diagramm, eine Vorführung oder eingeblendeter Text, muss der Ton es beschreiben. Eine Textfassung auf der Seite erfüllt nur Stufe A.",
   },
   "form-error-association": {

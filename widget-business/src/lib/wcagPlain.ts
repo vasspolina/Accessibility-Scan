@@ -1312,7 +1312,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
     ask: "Play each video. If anyone speaks and no captions appear, ask whoever made it to add captions, corrected by a person. Auto-generated captions alone do not count.",
   },
   "media-video-descriptions": {
-    what: "A captioned video with nothing describing what is on screen. Captions carry the words, not the picture.",
+    what: "A captioned video with nothing describing what is on screen. Captions give only what is said.",
     ask: "Watch each video with your eyes closed. If you miss anything, such as a chart, a demonstration or text on screen, the soundtrack needs to describe it. A written version on the page meets only Level A.",
   },
   "form-error-association": {
