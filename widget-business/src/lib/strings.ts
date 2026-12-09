@@ -420,7 +420,7 @@ export const CHROME_KEYS: string[] = [
   "across 1 page",
   "across {count} pages",
   "Site-wide issues",
-  "one fix each covers every page",
+  "found on every page checked",
   "Worst page",
   "pages",
   "on all {count} pages",

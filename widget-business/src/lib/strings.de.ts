@@ -420,7 +420,7 @@ export const STRINGS_DE: Record<string, string> = {
   "across 1 page": "über 1 Seite",
   "across {count} pages": "über {count} Seiten",
   "Site-wide issues": "Probleme auf der ganzen Website",
-  "one fix each covers every page": "je eine Korrektur für alle Seiten",
+  "found on every page checked": "auf jeder geprüften Seite gefunden",
   "Worst page": "Schlechteste Seite",
   "pages": "Seiten",
   "on all {count} pages": "auf allen {count} Seiten",
