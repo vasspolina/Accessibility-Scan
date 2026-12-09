@@ -513,7 +513,7 @@ export const CHROME_KEYS: string[] = [
   "just now",
   "earlier",
   "Previous scans",
-  "Score unchanged – {then} then, {now} now",
+  "Score unchanged – {now} both times",
   "Score is up – {then} then, {now} now",
   "Score is down – {then} then, {now} now",
   "Not comparable – since your last scan the score also counts skip links, menu labels, pop-up close buttons and markup errors.",

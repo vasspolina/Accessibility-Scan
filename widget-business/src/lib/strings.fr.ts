@@ -516,7 +516,7 @@ export const STRINGS_FR: Record<string, string> = {
   "earlier": "plus tôt",
   "Previous scans": "Analyses précédentes",
   "Results": "Résultats",
-  "Score unchanged – {then} then, {now} now": "Score inchangé – avant {then}, maintenant {now}",
+  "Score unchanged – {now} both times": "Score inchangé – {now} les deux fois",
   "Score is up – {then} then, {now} now": "Le score a augmenté – avant {then}, maintenant {now}",
   "Score is down – {then} then, {now} now": "Le score a baissé – avant {then}, maintenant {now}",
   "Not comparable – since your last scan the score also counts skip links, menu labels, pop-up close buttons and markup errors.": "Non comparable – depuis votre dernière analyse, le score compte aussi les liens d’évitement, les noms des menus, les boutons de fermeture des fenêtres surgissantes et les erreurs de balisage.",

@@ -220,7 +220,7 @@ export function ScanHistory({
               <Fact text={comparable
                 ? tf(
                     flat
-                      ? "Score unchanged – {then} then, {now} now"
+                      ? "Score unchanged – {now} both times"
                       : up
                         ? "Score is up – {then} then, {now} now"
                         : "Score is down – {then} then, {now} now",
