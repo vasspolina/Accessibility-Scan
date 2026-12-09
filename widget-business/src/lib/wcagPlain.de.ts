@@ -331,7 +331,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "reading-order-mismatch": {
     found: (n) => (n === 1 ? "In einer Reihe nebeneinanderliegender Bedienelemente folgt die Tab-Taste nicht der Reihenfolge auf dem Bildschirm. Die Gestaltung stellt sie um, der Code nicht." : "In {n} Reihen nebeneinanderliegender Bedienelemente folgt die Tab-Taste nicht der Reihenfolge auf dem Bildschirm. Die Gestaltung stellt sie um, der Code nicht.".replace("{n}", String(n))),
     plain: "Tab-Reihenfolge widerspricht dem Sichtbaren",
-    impact: "Die Tab-Taste folgt dem Code, nicht dem Bildschirm. Bei einem Paar wie Abbrechen und Senden kann die Tastatur auf dem anderen Knopf stehen.",
+    impact: "Die Tab-Taste folgt der Reihenfolge im Code, und die weicht hier von der auf dem Bildschirm ab. Bei einem Paar wie Abbrechen und Senden kann die Tastatur auf dem anderen Knopf stehen.",
   },
 
   "forced-colors-focus-lost": {

@@ -360,7 +360,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "En una fila de controles uno junto a otro, el tabulador no sigue el orden de la pantalla. El diseño los reordena, el código no." : "En {n} filas de controles uno junto a otro, el tabulador no sigue el orden de la pantalla. El diseño los reordena, el código no.".replace("{n}", String(n))),
     plain: "El orden de tabulación contradice el visible",
     impact:
-      "La tecla Tab sigue al código, no a la pantalla. En un par como Cancelar y Enviar, el teclado puede estar en el otro botón.",
+      "La tecla Tab sigue el orden del código, que aquí no coincide con el de la pantalla. En un par como Cancelar y Enviar, el teclado puede estar en el otro botón.",
   },
 
   "forced-colors-focus-lost": {

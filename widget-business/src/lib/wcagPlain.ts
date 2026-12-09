@@ -477,7 +477,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "reading-order-mismatch": {
     plain: "Tab order differs from the order on screen",
     impact:
-      "The Tab key follows the code, not the screen. On a pair like Cancel and Submit, the keyboard can be on the other button.",
+      "The Tab key moves in the order of the code, which here differs from the order on screen. On a pair like Cancel and Submit, the keyboard can be on the other button.",
   },
 
   // Forced Colors Mode — Windows High Contrast. Checked by switching the mode

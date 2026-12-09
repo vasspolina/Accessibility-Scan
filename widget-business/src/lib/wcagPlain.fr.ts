@@ -362,7 +362,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Dans une rangée de contrôles côte à côte, la touche Tab ne suit pas l’ordre de l’écran. La mise en page les réordonne, le code non." : "Dans {n} rangées de contrôles côte à côte, la touche Tab ne suit pas l’ordre de l’écran. La mise en page les réordonne, le code non.".replace("{n}", String(n))),
     plain: "L’ordre de tabulation contredit l’ordre visible",
     impact:
-      "La touche Tab suit le code, pas l’écran. Sur un duo comme Annuler et Envoyer, le clavier peut être sur l’autre bouton.",
+      "La touche Tab suit l’ordre du code, qui diffère ici de l’ordre à l’écran. Sur un duo comme Annuler et Envoyer, le clavier peut être sur l’autre bouton.",
   },
 
   "forced-colors-focus-lost": {
