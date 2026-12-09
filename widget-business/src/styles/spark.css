@@ -20,6 +20,8 @@
   --sp-lime: #ddf94e;
   --sp-lime-ink: #1e361f;
   --sp-forest: #1e361f;
+  --sp-heading-ink: #1e361f;
+  --sp-label-ink: #1e361f;
   --sp-glow-a: rgb(224 248 233);
   --sp-glow-b: rgb(224 248 233);
   --sp-glow-c: rgb(224 248 233 / 0.8);
@@ -90,6 +92,8 @@
 @media (prefers-color-scheme: dark) {
   .a11y-widget-biz:not([data-theme="light"]) {
     --sp-ink: #fff;
+    --sp-heading-ink: #fff;
+    --sp-label-ink: #ddf94e;
     --sp-ink-2: #b5b4ad;
     --sp-surface: #1c1c1e;
     --sp-edge: rgb(255 255 255 / 0.08);
@@ -145,6 +149,8 @@
   }
 }
 .a11y-widget-biz[data-theme="dark"] {
+  --sp-heading-ink: #fff;
+  --sp-label-ink: #ddf94e;
   --sp-ink: #fff;
   --sp-ink-2: #b5b4ad;
   --sp-surface: #1c1c1e;
@@ -5493,5 +5499,10 @@
 }
 
 .a11y-widget-biz .a11y-chat .a11y-fd > .a11y-fd-col :is(.a11y-method-hint > strong, .a11y-fd-title, .a11y-affected-label > strong, .a11y-affected-label, .a11y-tech-field-label) {
-  color: var(--sp-brand);
+  color: var(--sp-label-ink);
+}
+
+.a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title),
+.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-undecided-label {
+  color: var(--sp-heading-ink);
 }
