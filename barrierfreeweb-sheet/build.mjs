@@ -237,8 +237,8 @@ pages.push({
       p("Good accessible design doesn't just help some users—it creates a better experience for everyone."),
     ]),
     sheet("The legal landscape", [
-      p("As of June 28, 2025, accessibility isn't optional anymore—it's the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK enforces accessibility through the Equality Act 2010. All of these require websites to meet WCAG 2.1 Level AA standards."),
-      p("What happens if you don't comply? Fines can reach €100,000 in Germany, and over €1,000,000 in some EU countries."),
+      p("As of June 28, 2025, accessibility isn't optional anymore—it's the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK has the Equality Act 2010. The BFSG and the European Accessibility Act point to WCAG 2.1 Level AA. The Equality Act names no standard: it asks for reasonable adjustments, and WCAG is the usual measure of them."),
+      p("What happens if you don't comply? Fines can reach €100,000 in Germany, and each EU country sets its own penalties."),
       p("Plus, consumers and advocacy groups can request inspections and take legal action if accessibility problems aren't fixed."),
     ]),
     sheet("Who needs accessibility?", [
@@ -262,9 +262,9 @@ pages.push({
       li("Sells products or services online"),
       li("Allows users to book appointments or reservations"),
       li("Provides banking, transport, or media services"),
-      li("Was updated or published after June 28, 2025"),
+      li("Sells e-books, or offers phone, messaging or video calls"),
       p("This includes e-commerce sites, booking platforms, SaaS companies, restaurants with online ordering, and more."),
-      p("The only exemption: Companies with fewer than 10 employees and annual revenue under €2 million."),
+      p("Exempt: businesses providing services with fewer than 10 employees and an annual turnover or balance sheet of €2 million or less."),
       p("But even small businesses aren't always exempt. If you sell products like smartphones, tablets, or e-readers, you must comply regardless of company size."),
       { k: "raw", html: `<p class="row">Not sure if this applies to you? <a class="inline" href="${MAIL}">Request a free accessibility audit</a> and we'll help you figure it out.</p>` },
     ]),
