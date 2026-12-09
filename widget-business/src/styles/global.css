@@ -173,7 +173,7 @@
   --row-arrow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M24.59 16.59 17 24.17V4h-2v20.17l-7.59-7.58L6 18l10 10 10-10-1.41-1.41z'/%3E%3C/svg%3E");
   --prompt-line: #6f6f6f;
   --row-hover-ground: #fbfbfb;
-  zoom: 0.95;
+  zoom: 0.9;
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz) {
@@ -1828,7 +1828,7 @@
 }
 :where(.a11y-widget-biz .a11y-chats) {
   padding-top: 0;
-  max-height: calc(100dvh / 0.95);
+  max-height: calc(100dvh / 0.9);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chats) {
@@ -11528,7 +11528,7 @@
 
 /* ── Chat, conversations and Report a barrier, continued ── */
 :where(.a11y-widget-biz .a11y-chat) {
-  min-height: calc(100dvh / 0.95);
+  min-height: calc(100dvh / 0.9);
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat) {
@@ -19277,7 +19277,7 @@
 }
 @media (min-width: 672px) {
   :where(.a11y-widget-biz .a11y-chat-thread > .a11y-chat-turn.a11y-chat-you) {
-    margin-bottom: calc(91px / 0.95);
+    margin-bottom: calc(91px / 0.9);
   }
 }
 :where(.a11y-widget-biz .a11y-chat-turn:not(.a11y-chat-you) .a11y-chat-text ul) {
