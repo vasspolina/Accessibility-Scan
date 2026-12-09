@@ -33,7 +33,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "aria-allowed-role": {
     plain: "Un rol que el elemento no puede tener",
     found: (n) =>
-      `${n} ${n === 1 ? "elemento está etiquetado" : "elementos están etiquetados"} en el código como algo que no ${n === 1 ? "puede" : "pueden"} ser.`,
+      `${n} ${n === 1 ? "elemento está etiquetado" : "elementos están etiquetados"} en el código con un rol que su tipo de elemento no permite.`,
     impact:
       "Los lectores de pantalla anuncian algo equivocado, como un botón que en realidad es un enlace.",
   },
@@ -102,14 +102,14 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "skip-link": {
     plain: "El enlace de salto no lleva a ninguna parte",
     found: (n) =>
-      `${n} ${n === 1 ? "enlace de salto apunta" : "enlaces de salto apuntan"} a algo que no está en la página.`,
+      `${n} ${n === 1 ? "enlace de salto apunta" : "enlaces de salto apuntan"} a una parte de la página que no existe.`,
     impact:
       "Quien usa el teclado lo pulsa y se queda donde estaba, y luego recorre el menú entero con el tabulador igualmente.",
   },
   "component-skip-link-dead": {
     plain: "El enlace de salto no lleva a ninguna parte",
     found: (n) =>
-      `${n} ${n === 1 ? "enlace de salto apunta" : "enlaces de salto apuntan"} a algo que no está en la página.`,
+      `${n} ${n === 1 ? "enlace de salto apunta" : "enlaces de salto apuntan"} a una parte de la página que no existe.`,
     impact:
       "Quien usa el teclado lo pulsa y se queda donde estaba, y luego recorre el menú entero con el tabulador igualmente.",
   },
@@ -117,7 +117,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "La descripción repite el texto de al lado",
     found: (n) =>
       `${n} ${n === 1 ? "imagen repite, en su texto alternativo, las palabras que ya están escritas a su lado" : "imágenes repiten, en su texto alternativo, las palabras que ya están escritas a su lado"}.`,
-    impact: "Quien usa un lector de pantalla oye lo mismo dos veces, y pierde tiempo.",
+    impact: "Quien usa un lector de pantalla oye las mismas palabras dos veces, y pierde tiempo.",
   },
   "color-contrast": {
     research:
@@ -169,7 +169,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "El nombre leído no coincide",
     found: (n) =>
       `${n} ${n === 1 ? "control muestra" : "controles muestran"} unas palabras y ${n === 1 ? "lleva" : "llevan"} otro nombre en el código.`,
-    impact: "Quien maneja el sitio por voz dice las palabras que ve, y el control no responde. Quien usa un lector de pantalla oye una cosa y lee otra.",
+    impact: "Quien maneja el sitio por voz dice las palabras que ve, y el control no responde. Quien usa un lector de pantalla oye un nombre distinto del que aparece en pantalla.",
   },
   "button-name": {
     research:
@@ -252,7 +252,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "Un marco incrustado sin título",
     found: (n) =>
       `${n} ${n === 1 ? "marco incrustado no tiene" : "marcos incrustados no tienen"} título, así que se ${n === 1 ? "anuncia" : "anuncian"} solo como «marco».`,
-    impact: "Quien usa un lector de pantalla no sabe qué hay dentro.",
+    impact: "Quien usa un lector de pantalla no sabe si el marco contiene un mapa, un vídeo o un formulario hasta entrar en él.",
   },
   "duplicate-id-active": {
     plain: "Dos controles con el mismo id",
@@ -263,7 +263,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   list: {
     plain: "Una lista que no está hecha como tal",
     found: (n) =>
-      `${n} ${n === 1 ? "lista está construida" : "listas están construidas"} con algo que no son elementos de lista dentro.`,
+      `${n} ${n === 1 ? "lista está construida" : "listas están construidas"} con elementos dentro que no están marcados como elementos de lista.`,
     impact: "A quien usa un lector de pantalla no se le dice cuántos elementos hay, y no puede saltar de uno a otro.",
   },
   listitem: {
@@ -282,7 +282,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "Elementos ocultos que aún reciben el foco",
     found: (n) =>
       `${n} ${n === 1 ? "elemento está oculto" : "elementos están ocultos"} para los lectores de pantalla y aun así se ${n === 1 ? "alcanza" : "alcanzan"} con el teclado.`,
-    impact: "Quien avanza con el tabulador aterriza en algo que su lector de pantalla no lee.",
+    impact: "Quien avanza con el tabulador aterriza en un control del que su lector de pantalla no dice nada.",
   },
   "aria-dialog-name": {
     plain: "Una ventana emergente sin nombre",
@@ -303,7 +303,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "elemento está marcado" : "elementos están marcados"} para que se ignore y aun así se ${n === 1 ? "alcanza y se usa" : "alcanzan y se usan"}.`,
     impact:
-      "Los lectores de pantalla lo tratan de formas distintas, así que hay quien nunca lo encuentra.",
+      "Algunos navegadores lo ocultan entonces a los lectores de pantalla, y quien los usa nunca lo encuentra.",
   },
   region: {
     plain: "Zonas de la página sin nombre en el código",
@@ -430,7 +430,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un campo de datos personales, como el nombre o el correo, no indica al navegador qué pide. Navegadores y gestores de contraseñas tienen que adivinarlo." : "{n} campos de datos personales, como el nombre o el correo, no indican al navegador qué piden. Navegadores y gestores de contraseñas tienen que adivinarlo.".replace("{n}", String(n))),
     plain: "Los campos impiden el autorrelleno",
     impact:
-      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono, y algunas personas no pueden.",
+      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono, algo lento y propenso a errores para quien tiene temblor, dislexia o problemas de memoria.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Al menos un campo que parece pedir un correo o un teléfono no está definido como tal en el código." : "{n} campos que parecen pedir un correo o un teléfono no están definidos como tales en el código.".replace("{n}", String(n))),
@@ -617,7 +617,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un validador indica que el código fuente de esta página no es HTML válido." : "Un validador señala {n} puntos en los que el código fuente de esta página no es HTML válido.".replace("{n}", String(n))),
     plain: "HTML no válido en la página",
     impact:
-      "Cada navegador lo repara a su manera, así que la página puede no funcionar como se diseñó.",
+      "Cada navegador lo repara a su manera, así que la página puede funcionar en un navegador y fallar en otro.",
   },
 
   "motion-marquee": {
@@ -790,7 +790,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "presentation-role-conflict": "Quite la marca que lo llama decoración.",
   "keyboard-no-visible-focus": [
     "Muestre un contorno claro alrededor de aquello en lo que esté el teclado.",
-    "Hágalo lo bastante grueso y lo bastante vivo como para encontrarlo en una página cargada.",
+    "Hágalo de al menos 2px de grosor, con un contraste de 3:1 con los colores de alrededor.",
     "No quite nunca un contorno sin poner otro más fuerte en su lugar.",
   ],
   "readability-dense-prose": [
@@ -1059,7 +1059,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "form-error-unannounced": {
     what: "Un formulario muestra errores sin mover el foco ni anunciarlos. No se envió nada al sitio.",
-    ask: "Pida a su desarrollador que lleve el foco al primer error o a un resumen. Una región dinámica también sirve.",
+    ask: "Pida a su equipo de desarrollo que lleve el foco al primer error o a una lista de errores sobre el formulario. Poner los mensajes en una región dinámica también vale.",
   },
   "media-embed-no-captions": {
     what: "Un vídeo incrustado de YouTube o Vimeo no tiene subtítulos, según su propio sitio. Un vídeo mudo no los necesita.",
@@ -1103,7 +1103,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "Documentos PDF a los que enlaza esta página y que la comprobación no abrió. Una comprobación de página abre los dos primeros de su propio sitio y cuenta el resto.",
-    ask: "Pegue la dirección de un documento en la comprobación para revisarlo por separado. Un PDF necesita etiquetas, un título y su idioma definido para que un lector de pantalla pueda leerlo bien.",
+    ask: "Pegue la dirección de un documento en la comprobación para revisarlo por separado. Un PDF necesita etiquetas, un título y su idioma definido para que un lector de pantalla pueda leer sus títulos, listas y tablas.",
   },
   "pdf-linked-faults": {
     what: "Un PDF al que enlaza esta página. La comprobación lo abrió y encontró fallos, como la falta de etiquetas o de título. Son fallos del documento, así que no entran en la puntuación de esta página.",
@@ -1111,7 +1111,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "office-linked-not-checked": {
     what: "Archivos de Word, Excel o PowerPoint a los que enlaza esta página. La comprobación los cuenta y nunca los abre.",
-    ask: "Abra cada uno y ejecute el comprobador de accesibilidad incluido en Office, en la pestaña Revisar. Mejor aún, ponga su contenido en una página web.",
+    ask: "Abra cada uno y ejecute el comprobador de accesibilidad incluido en Office, en la pestaña Revisar. Una página web es más fácil de leer que un archivo de Office, así que ponga el contenido en una cuando pueda.",
   },
   "consent-layer-in-frame": {
     what: "El banner de cookies se carga desde el sitio de otra empresa dentro de un marco, así que el análisis no puede comprobar qué oye en él un lector de pantalla.",
@@ -1127,7 +1127,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-motion-actuation": {
     what: "La página responde a inclinar o agitar el teléfono. Quien lo tiene en un soporte, o a quien le tiemblan las manos, no puede hacerlo.",
-    ask: "Pregunte a su equipo de desarrollo si toda acción de inclinar o agitar se puede hacer también pulsando algo en pantalla. Después pregunte si la respuesta al movimiento se puede apagar.",
+    ask: "Pregunte a su equipo de desarrollo si toda acción de inclinar o agitar se puede hacer también pulsando un botón en pantalla. Después pregunte si la respuesta al movimiento se puede apagar.",
   },
   "interaction-gesture-listeners": {
     what: "La página espera deslizamientos o arrastres. Las personas con temblor, o que usan control por voz o por pulsador, quizá no puedan hacerlos.",
@@ -1139,11 +1139,11 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-unmarked-language": {
     what: "Pasajes escritos en un alfabeto distinto del resto de la página, sin nada que marque en qué idioma están. El lector de pantalla los lee con la pronunciación equivocada.",
-    ask: "Pida a su equipo de desarrollo que marque cada pasaje con su idioma. Solo un cambio de alfabeto se puede detectar automáticamente, así que pregunte también por los pasajes en otro idioma con el mismo alfabeto que la página.",
+    ask: "Pida a su equipo de desarrollo que marque cada pasaje con su idioma. El análisis solo detecta un cambio de alfabeto, así que pregunte también por los pasajes en otro idioma con el alfabeto de la página.",
   },
   "interaction-title-tooltip": {
     what: "Información emergente que solo aparece al pasar el ratón por encima. Quien usa teclado o pantalla táctil nunca la ve, y desaparece al acercarse a ella.",
-    ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página, o pida a su equipo de desarrollo una que también se abra con el foco y se cierre con Escape.",
+    ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página. La otra opción es un texto emergente que también se abra con el foco del teclado y se cierre con Escape.",
   },
   "interaction-orientation-lock": {
     what: "Los estilos de la página la giran de vuelta o la ocultan cuando se gira el móvil. Probablemente está bloqueada en una orientación.",
@@ -1155,7 +1155,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-acts-on-change": {
     what: "Menús o casillas cuyo código indica que actúan en cuanto se marcan, sin botón. No los probamos, porque podría hacerse un pedido real.",
-    ask: "Pruebe cada uno en una copia de prueba del sitio. Si elegir una opción envía un formulario o lleva a otra página, añada un botón que lo haga o avise junto al control.",
+    ask: "Pruebe cada uno en una copia de prueba del sitio. Si elegir una opción envía un formulario o lleva a otra página, añada un botón para eso. En lugar de un botón, una nota junto al control puede decir lo que hace la elección.",
   },
   "interaction-pointer-cancellation": {
     what: "Controles que actúan en cuanto se pulsan, y no al soltar. Si se pulsa uno por error, no hay forma de deslizar el dedo fuera y soltar.",
@@ -1163,7 +1163,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "aria-valid-attr-value": {
     what: "Etiquetas del código que señalan otra parte de la página por su id. La comprobación no pudo confirmar que esa parte esté ahí.",
-    ask: "Pida a su equipo de desarrollo que confirme que cada id nombrado por un atributo aria existe en la página y nunca se oculta ni se elimina.",
+    ask: "Pida a su equipo de desarrollo que compruebe que cada id nombrado por un atributo aria está en la página y no está oculto.",
   },
   "aria-allowed-role": {
     what: "Elementos con un rol en el código, como botón o pestaña, que quizá no les corresponde. Si está mal depende de cómo se comportan.",

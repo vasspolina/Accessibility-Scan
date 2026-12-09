@@ -33,7 +33,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "aria-allowed-role": {
     plain: "Un rôle que l’élément ne peut pas avoir",
     found: (n) =>
-      `${n} ${n === 1 ? "élément est désigné" : "éléments sont désignés"} dans le code comme quelque chose ${n === 1 ? "qu’il ne peut pas être" : "qu’ils ne peuvent pas être"}.`,
+      `${n} ${n === 1 ? "élément est désigné" : "éléments sont désignés"} dans le code avec un rôle que ${n === 1 ? "son type" : "leur type"} d’élément n’autorise pas.`,
     impact:
       "Les lecteurs d’écran annoncent la mauvaise chose, par exemple un bouton qui est en fait un lien.",
   },
@@ -103,14 +103,14 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "skip-link": {
     plain: "Le lien d’évitement ne mène nulle part",
     found: (n) =>
-      `${n} ${n === 1 ? "lien d’évitement pointe" : "liens d’évitement pointent"} vers quelque chose qui n’est pas sur la page.`,
+      `${n} ${n === 1 ? "lien d’évitement pointe" : "liens d’évitement pointent"} vers une partie de la page qui n’existe pas.`,
     impact:
       "Les personnes qui naviguent au clavier l’activent et restent où elles étaient, puis parcourent tout le menu quand même.",
   },
   "component-skip-link-dead": {
     plain: "Le lien d’évitement ne mène nulle part",
     found: (n) =>
-      `${n} ${n === 1 ? "lien d’évitement pointe" : "liens d’évitement pointent"} vers quelque chose qui n’est pas sur la page.`,
+      `${n} ${n === 1 ? "lien d’évitement pointe" : "liens d’évitement pointent"} vers une partie de la page qui n’existe pas.`,
     impact:
       "Les personnes qui naviguent au clavier l’activent et restent où elles étaient, puis parcourent tout le menu quand même.",
   },
@@ -118,7 +118,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     plain: "La description d’image répète le texte voisin",
     found: (n) =>
       `${n} ${n === 1 ? "image reprend, dans son texte alternatif, les mots déjà écrits à côté d’elle" : "images reprennent, dans leur texte alternatif, les mots déjà écrits à côté d’elles"}.`,
-    impact: "Les utilisateurs de lecteurs d’écran entendent deux fois la même chose, ce qui les ralentit.",
+    impact: "Les utilisateurs de lecteurs d’écran entendent deux fois les mêmes mots, ce qui les ralentit.",
   },
   "color-contrast": {
     research:
@@ -170,7 +170,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     plain: "Le nom lu diffère du libellé",
     found: (n) =>
       `${n} ${n === 1 ? "contrôle affiche" : "contrôles affichent"} certains mots et ${n === 1 ? "porte" : "portent"} un autre nom dans le code.`,
-    impact: "Les personnes qui utilisent la commande vocale disent les mots qu’elles voient, et le contrôle ne réagit pas. Avec un lecteur d’écran, on entend une chose et on en lit une autre.",
+    impact: "Les personnes qui utilisent la commande vocale disent les mots qu’elles voient, et le contrôle ne réagit pas. Avec un lecteur d’écran, on entend un autre nom que celui affiché à l’écran.",
   },
   "button-name": {
     research:
@@ -252,7 +252,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     plain: "Un cadre intégré sans titre",
     found: (n) =>
       `${n} ${n === 1 ? "cadre intégré n’a pas de titre, donc il est annoncé" : "cadres intégrés n’ont pas de titre, donc ils sont annoncés"} seulement comme « cadre ».`,
-    impact: "Les utilisateurs de lecteurs d’écran ne savent pas ce qu’il contient.",
+    impact: "Les utilisateurs de lecteurs d’écran ne savent pas si le cadre contient une carte, une vidéo ou un formulaire avant d’y entrer.",
   },
   "duplicate-id-active": {
     plain: "Deux contrôles partagent un même id",
@@ -263,7 +263,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   list: {
     plain: "Une liste qui n’en est pas une dans le code",
     found: (n) =>
-      `${n} ${n === 1 ? "liste est construite" : "listes sont construites"} avec autre chose que des entrées de liste à l’intérieur.`,
+      `${n} ${n === 1 ? "liste est construite" : "listes sont construites"} avec, à l’intérieur, des entrées qui ne sont pas marquées comme entrées de liste.`,
     impact:
       "Les utilisateurs de lecteurs d’écran ne savent pas combien d’entrées il y a, et ne peuvent pas les parcourir.",
   },
@@ -284,7 +284,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "élément est masqué" : "éléments sont masqués"} pour les lecteurs d’écran tout en restant ${n === 1 ? "accessible" : "accessibles"} au clavier.`,
     impact:
-      "Les personnes qui tabulent arrivent sur quelque chose que leur lecteur d’écran ne lira pas.",
+      "Les personnes qui tabulent arrivent sur un contrôle dont leur lecteur d’écran ne dit rien.",
   },
   "aria-dialog-name": {
     plain: "Une fenêtre surgissante sans nom",
@@ -305,7 +305,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "élément est marqué" : "éléments sont marqués"} comme à ignorer tout en restant ${n === 1 ? "atteignable et utilisable" : "atteignables et utilisables"}.`,
     impact:
-      "Les lecteurs d’écran le traitent chacun à leur façon, donc certaines personnes ne le trouvent jamais.",
+      "Certains navigateurs le cachent alors aux lecteurs d’écran, et les personnes qui les utilisent ne le trouvent jamais.",
   },
   region: {
     plain: "Des zones de page sans nom dans le code",
@@ -432,7 +432,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Au moins un champ de données personnelles, comme le nom ou l’adresse e-mail, ne déclare pas ce qu’il demande. Navigateurs et gestionnaires de mots de passe doivent deviner." : "{n} champs de données personnelles, comme le nom ou l’adresse e-mail, n’indiquent pas au navigateur ce qu’ils demandent. Navigateurs et gestionnaires de mots de passe doivent deviner.".replace("{n}", String(n))),
     plain: "Les champs bloquent le remplissage automatique",
     impact:
-      "Tout le monde retape son nom, son adresse e-mail, son adresse postale et son numéro de téléphone à la main, et certains n’y arrivent pas.",
+      "Tout le monde retape son nom, son adresse e-mail, son adresse postale et son numéro de téléphone à la main, ce qui est lent et source d’erreurs pour les personnes atteintes de tremblements, de dyslexie ou de troubles de la mémoire.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Au moins un champ d’e-mail ou de téléphone n’est pas défini comme tel dans le code." : "{n} champs d’e-mail ou de téléphone ne sont pas définis comme tels dans le code.".replace("{n}", String(n))),
@@ -617,7 +617,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Un validateur signale que le code source de cette page n’est pas du HTML valide." : "Un validateur signale {n} endroits où le code source de cette page n’est pas du HTML valide.".replace("{n}", String(n))),
     plain: "HTML non valide dans la page",
     impact:
-      "Chaque navigateur répare l’erreur à sa façon, donc la page peut ne pas fonctionner comme prévu.",
+      "Chaque navigateur répare l’erreur à sa façon, donc la page peut fonctionner dans un navigateur et casser dans un autre.",
   },
 
   "motion-marquee": {
@@ -793,7 +793,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
     "Retirez le marquage qui présente ceci comme une décoration.",
   "keyboard-no-visible-focus": [
     "Montrez un contour net autour de ce sur quoi le clavier se trouve.",
-    "Faites-le assez épais et assez vif pour être trouvé sur une page chargée.",
+    "Faites-le d’au moins 2px d’épaisseur, avec un contraste de 3:1 avec les couleurs autour.",
     "Ne retirez jamais un contour sans en mettre un plus fort à sa place.",
   ],
   "readability-dense-prose": [
@@ -1080,7 +1080,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "form-error-unannounced": {
     what: "Un formulaire affiche des erreurs sans déplacer le focus ni les annoncer. Rien n'a été envoyé au site.",
-    ask: "Demandez à votre développeur de placer le focus sur la première erreur ou un récapitulatif. Une zone dynamique convient aussi.",
+    ask: "Demandez à votre équipe de développement de placer le focus sur la première erreur ou sur une liste des erreurs au-dessus du formulaire. Placer les messages dans une zone dynamique convient aussi.",
   },
   "media-embed-no-captions": {
     what: "Une vidéo YouTube ou Vimeo intégrée n'a aucun sous-titre, selon son propre site. Une vidéo muette n'en a pas besoin.",
@@ -1124,7 +1124,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "Des documents PDF vers lesquels cette page renvoie et que la vérification n’a pas ouverts. Une vérification de page ouvre les deux premiers de votre propre site et compte les autres.",
-    ask: "Collez l’adresse d’un document dans la vérification pour le contrôler séparément. Un PDF a besoin de balises, d’un titre et d’une langue définie pour qu’un lecteur d’écran puisse le lire correctement.",
+    ask: "Collez l’adresse d’un document dans la vérification pour le contrôler séparément. Un PDF a besoin de balises, d’un titre et d’une langue définie pour qu’un lecteur d’écran puisse lire ses titres, ses listes et ses tableaux.",
   },
   "pdf-linked-faults": {
     what: "Un PDF vers lequel cette page renvoie. La vérification l’a ouvert et y a trouvé des défauts, comme l’absence de balises ou de titre. Ce sont les défauts du document, ils n’entrent donc pas dans le score de cette page.",
@@ -1132,7 +1132,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "office-linked-not-checked": {
     what: "Des fichiers Word, Excel ou PowerPoint vers lesquels cette page renvoie. La vérification les compte et ne les ouvre jamais.",
-    ask: "Ouvrez chacun et lancez le vérificateur d’accessibilité intégré à Office, dans l’onglet Révision. Mieux encore, mettez leur contenu sur une page web.",
+    ask: "Ouvrez chacun et lancez le vérificateur d’accessibilité intégré à Office, dans l’onglet Révision. Une page web se lit plus facilement qu’un fichier Office, alors mettez-y le contenu quand c’est possible.",
   },
   "consent-layer-in-frame": {
     what: "Le bandeau cookies se charge depuis le site d’une autre entreprise, dans un cadre : l’analyse ne peut donc pas vérifier ce qu’un lecteur d’écran y entend.",
@@ -1148,7 +1148,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-motion-actuation": {
     what: "La page réagit au téléphone qu’on penche ou qu’on secoue. Une personne qui garde son téléphone sur un support, ou dont les mains tremblent, ne peut pas faire cela.",
-    ask: "Demandez à votre équipe de développement si chaque action par inclinaison ou secousse peut aussi se faire en touchant quelque chose à l’écran. Demandez ensuite si la réaction au mouvement peut être désactivée.",
+    ask: "Demandez à votre équipe de développement si chaque action par inclinaison ou secousse peut aussi se faire en touchant un bouton à l’écran. Demandez ensuite si la réaction au mouvement peut être désactivée.",
   },
   "interaction-gesture-listeners": {
     what: "La page attend des balayages ou des glisser-déposer. Les personnes qui tremblent, ou qui utilisent la voix ou un contacteur, n’y arrivent pas toujours.",
@@ -1160,11 +1160,11 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-unmarked-language": {
     what: "Des passages écrits dans un autre alphabet que le reste de la page, sans rien qui dise de quelle langue il s’agit. Un lecteur d’écran les lit avec la mauvaise prononciation.",
-    ask: "Demandez à votre équipe de développement de marquer chaque passage avec sa langue. Seul un changement d’alphabet se repère automatiquement, alors posez aussi la question pour les passages en langue étrangère écrits dans le même alphabet que la page.",
+    ask: "Demandez à votre équipe de développement de marquer chaque passage avec sa langue. L’analyse ne repère qu’un changement d’alphabet, alors posez aussi la question pour les passages en langue étrangère écrits dans l’alphabet de la page.",
   },
   "interaction-title-tooltip": {
     what: "Des infobulles qui n’apparaissent qu’au survol de la souris. Au clavier ou sur écran tactile, on ne les voit jamais, et elles disparaissent quand on s’en approche.",
-    ask: "Survolez chacune et lisez-la. Si elle dit quelque chose d’utile, mettez ce texte sur la page, ou demandez à votre équipe de développement une infobulle qui s’ouvre aussi au focus et se ferme avec Échap.",
+    ask: "Survolez chacune et lisez-la. Si elle dit quelque chose d’utile, mettez ce texte sur la page. L’autre solution est une infobulle qui s’ouvre aussi au focus clavier et se ferme avec Échap.",
   },
   "interaction-orientation-lock": {
     what: "Les styles de la page la retournent ou la masquent quand on tourne le téléphone. Elle est probablement bloquée dans une orientation.",
@@ -1176,7 +1176,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-acts-on-change": {
     what: "Des menus ou des cases dont le code laisse penser qu’ils agissent dès qu’on les règle, sans bouton. Nous ne les avons pas essayés, car cela pourrait passer une vraie commande.",
-    ask: "Essayez chacun sur une copie de test du site. Si un choix envoie un formulaire ou ouvre une nouvelle page, ajoutez un bouton qui le fait, ou prévenez à côté du contrôle.",
+    ask: "Essayez chacun sur une copie de test du site. Si un choix envoie un formulaire ou ouvre une nouvelle page, ajoutez un bouton pour cela. À la place d’un bouton, une note à côté du contrôle peut dire ce que fait le choix.",
   },
   "interaction-pointer-cancellation": {
     what: "Des contrôles qui agissent dès qu’on appuie plutôt qu’au relâchement. Appuyez sur l’un par erreur et il n’y a aucun moyen de glisser à côté avant de lâcher.",
@@ -1184,7 +1184,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "aria-valid-attr-value": {
     what: "Des étiquettes du code qui désignent une autre partie de la page par son id. La vérification n’a pas pu confirmer que cette partie existe.",
-    ask: "Demandez à votre équipe de développement de confirmer que chaque id cité par un attribut aria existe sur la page et n’est jamais masqué ni supprimé.",
+    ask: "Demandez à votre équipe de développement de vérifier que chaque id cité par un attribut aria est sur la page et n’est pas masqué.",
   },
   "aria-allowed-role": {
     what: "Des éléments dotés d’un rôle dans le code, comme bouton ou onglet, qui ne leur convient peut-être pas. Que ce soit faux dépend de leur comportement.",

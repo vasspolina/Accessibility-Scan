@@ -31,7 +31,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "aria-allowed-role": {
     plain: "Eine Rolle, die das Element nicht haben kann",
     found: (n) =>
-      `${n} ${n === 1 ? "Element ist" : "Elemente sind"} im Code als etwas ausgezeichnet, das ${n === 1 ? "es nicht sein kann" : "sie nicht sein können"}.`,
+      `${n} ${n === 1 ? "Element ist" : "Elemente sind"} im Code mit einer Rolle versehen, die ${n === 1 ? "seine Elementart" : "ihre Elementart"} nicht erlaubt.`,
     impact: "Screenreader sagen das Falsche an, etwa „Schaltfläche“, wo ein Link steht.",
   },
   "aria-allowed-attr": {
@@ -97,20 +97,20 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "skip-link": {
     plain: "Der Sprunglink führt ins Leere",
     found: (n) =>
-      `${n} ${n === 1 ? "Sprunglink zeigt" : "Sprunglinks zeigen"} auf etwas, das es auf der Seite nicht gibt.`,
+      `${n} ${n === 1 ? "Sprunglink zeigt" : "Sprunglinks zeigen"} auf eine Stelle, die es auf der Seite nicht gibt.`,
     impact: "An der Tastatur drückt man ihn und bleibt, wo man war. Danach tabbt man doch durch das ganze Menü.",
   },
   "component-skip-link-dead": {
     plain: "Der Sprunglink führt ins Leere",
     found: (n) =>
-      `${n} ${n === 1 ? "Sprunglink zeigt" : "Sprunglinks zeigen"} auf etwas, das es auf der Seite nicht gibt.`,
+      `${n} ${n === 1 ? "Sprunglink zeigt" : "Sprunglinks zeigen"} auf eine Stelle, die es auf der Seite nicht gibt.`,
     impact: "An der Tastatur drückt man ihn und bleibt, wo man war. Danach tabbt man doch durch das ganze Menü.",
   },
   "image-redundant-alt": {
     plain: "Bildbeschreibung wiederholt den Text daneben",
     found: (n) =>
       `${n} ${n === 1 ? "Bild wiederholt" : "Bilder wiederholen"} im Alt-Text die Wörter, die schon daneben stehen.`,
-    impact: "Wer einen Screenreader nutzt, hört dasselbe zweimal und verliert Zeit.",
+    impact: "Wer einen Screenreader nutzt, hört dieselben Wörter zweimal und verliert Zeit.",
   },
   "color-contrast": {
     research: "Zu blasser Text ist der häufigste Fehler in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
@@ -154,7 +154,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Angesagter Name weicht von Beschriftung ab",
     found: (n) =>
       `${n} ${n === 1 ? "Bedienelement zeigt" : "Bedienelemente zeigen"} bestimmte Wörter und ${n === 1 ? "trägt" : "tragen"} im Code einen anderen Namen.`,
-    impact: "Wer per Sprache steuert, sagt die Wörter, die zu sehen sind, und das Element reagiert nicht. Wer einen Screenreader nutzt, hört etwas anderes, als dasteht.",
+    impact: "Wer per Sprache steuert, sagt die Wörter, die zu sehen sind, und das Element reagiert nicht. Wer einen Screenreader nutzt, hört einen anderen Namen als den auf dem Bildschirm.",
   },
   "button-name": {
     research: "Schaltflächen ohne Beschriftung stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
@@ -232,7 +232,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Ein eingebetteter Rahmen ohne Titel",
     found: (n) =>
       `${n} ${n === 1 ? "eingebetteter Rahmen hat keinen Titel und wird nur als „Frame“ angesagt." : "eingebettete Rahmen haben keinen Titel und werden nur als „Frame“ angesagt."}`,
-    impact: "Wer einen Screenreader nutzt, erfährt nicht, was darin steckt.",
+    impact: "Wer einen Screenreader nutzt, erfährt erst beim Hineingehen, ob der Rahmen eine Karte, ein Video oder ein Formular enthält.",
   },
   "duplicate-id-active": {
     plain: "Zwei Bedienelemente teilen sich eine id",
@@ -243,7 +243,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   list: {
     plain: "Eine Liste, die im Code keine ist",
     found: (n) =>
-      `${n} ${n === 1 ? "Liste enthält" : "Listen enthalten"} etwas anderes als Listeneinträge.`,
+      `${n} ${n === 1 ? "Liste enthält" : "Listen enthalten"} Einträge, die nicht als Listeneinträge ausgezeichnet sind.`,
     impact: "Wer einen Screenreader nutzt, hört nicht, wie viele Einträge es gibt, und kann nicht durchspringen.",
   },
   listitem: {
@@ -262,7 +262,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Verstecktes fängt trotzdem den Tastaturfokus",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist" : "Elemente sind"} vor Screenreadern versteckt und trotzdem mit der Tastatur erreichbar.`,
-    impact: "Wer sich durchtabbt, landet auf etwas, das der Screenreader nicht vorliest.",
+    impact: "Wer sich durchtabbt, landet auf einem Bedienelement, zu dem der Screenreader nichts sagt.",
   },
   "aria-dialog-name": {
     plain: "Ein Pop-up ohne Namen",
@@ -280,7 +280,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Ein echtes Bedienelement gilt als Schmuck",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist als zu ignorieren gekennzeichnet und bleibt trotzdem erreichbar und bedienbar." : "Elemente sind als zu ignorieren gekennzeichnet und bleiben trotzdem erreichbar und bedienbar."}`,
-    impact: "Screenreader behandeln es unterschiedlich, und manche Menschen finden es deshalb nie.",
+    impact: "Manche Browser verbergen es dann vor Screenreadern, und wer sie nutzt, findet es nie.",
   },
   region: {
     plain: "Seitenbereiche ohne Namen im Code",
@@ -390,7 +390,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "component-form-autocomplete": {
     found: (n) => (n === 1 ? "Mindestens ein Feld für persönliche Angaben wie Name oder E-Mail sagt dem Browser nicht, was es erfasst. Browser und Passwortmanager müssen raten." : "{n} Felder für persönliche Angaben wie Name oder E-Mail sagen dem Browser nicht, was sie erfassen. Browser und Passwortmanager müssen raten.".replace("{n}", String(n))),
     plain: "Formularfelder blockieren das Ausfüllen",
-    impact: "Alle tippen Name, E-Mail, Adresse und Telefonnummer von Hand, und manche schaffen es nicht.",
+    impact: "Alle tippen Name, E-Mail, Adresse und Telefonnummer von Hand. Bei Tremor, Legasthenie oder Gedächtnisproblemen ist das mühsam und fehleranfällig.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Mindestens ein Feld, das nach E-Mail oder Telefonnummer fragt, ist im Code nicht als E-Mail- oder Telefonfeld angelegt." : "{n} Felder, die nach E-Mail oder Telefonnummer fragen, sind im Code nicht als E-Mail- oder Telefonfelder angelegt.".replace("{n}", String(n))),
@@ -548,7 +548,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "markup-validation": {
     found: (n) => (n === 1 ? "Ein Prüfprogramm meldet, dass der Quelltext dieser Seite kein gültiges HTML ist." : "Ein Prüfprogramm meldet {n} Stellen, an denen der Quelltext dieser Seite kein gültiges HTML ist.".replace("{n}", String(n))),
     plain: "Ungültiges HTML auf der Seite",
-    impact: "Jeder Browser repariert das auf seine eigene Weise, deshalb funktioniert die Seite vielleicht nicht wie geplant.",
+    impact: "Jeder Browser repariert das auf seine eigene Weise, deshalb kann die Seite in einem Browser funktionieren und in einem anderen nicht.",
   },
 
   "motion-marquee": {
@@ -709,7 +709,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "presentation-role-conflict": "Entfernen Sie die Kennzeichnung, die das hier als Schmuck ausgibt.",
   "keyboard-no-visible-focus": [
     "Zeigen Sie einen klaren Rahmen um das, worauf die Tastatur gerade steht.",
-    "Machen Sie ihn dick und hell genug, um ihn auf einer vollen Seite zu finden.",
+    "Machen Sie ihn mindestens 2px dick, mit einem Kontrast von 3:1 zu den Farben daneben.",
     "Nehmen Sie nie einen Rahmen weg, ohne einen stärkeren an seine Stelle zu setzen.",
   ],
   "readability-dense-prose": [
@@ -973,7 +973,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "form-error-unannounced": {
     what: "Ein Formular zeigt Fehler, ohne den Fokus zu bewegen oder sie anzusagen. Nichts wurde an die Website gesendet.",
-    ask: "Lassen Sie den Fokus auf den ersten Fehler oder eine Übersicht setzen. Ein Live-Bereich geht auch.",
+    ask: "Bitten Sie Ihr Entwicklungsteam, den Fokus auf den ersten Fehler oder auf eine Fehlerliste über dem Formular zu setzen. Die Meldungen in einen Live-Bereich zu setzen, reicht ebenfalls.",
   },
   "media-embed-no-captions": {
     what: "Ein eingebettetes YouTube- oder Vimeo-Video hat laut seiner Website gar keine Untertitel. Ein stummes Video braucht keine.",
@@ -1017,7 +1017,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "PDF-Dokumente, auf die diese Seite verlinkt und die die Prüfung nicht geöffnet hat. Eine Seitenprüfung öffnet die ersten zwei auf Ihrer eigenen Website und zählt die übrigen.",
-    ask: "Fügen Sie die Adresse eines Dokuments in die Prüfung ein, um es einzeln zu prüfen. Ein PDF braucht Tags, einen Titel und eine festgelegte Sprache, damit ein Screenreader es richtig vorlesen kann.",
+    ask: "Fügen Sie die Adresse eines Dokuments in die Prüfung ein, um es einzeln zu prüfen. Ein PDF braucht Tags, einen Titel und eine festgelegte Sprache, damit ein Screenreader seine Überschriften, Listen und Tabellen vorlesen kann.",
   },
   "pdf-linked-faults": {
     what: "Ein PDF, auf das diese Seite verlinkt. Die Prüfung hat es geöffnet und Fehler gefunden, etwa fehlende Tags oder einen fehlenden Titel. Es sind Fehler des Dokuments, deshalb zählen sie nicht zum Ergebnis dieser Seite.",
@@ -1025,7 +1025,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "office-linked-not-checked": {
     what: "Word-, Excel- oder PowerPoint-Dateien, auf die diese Seite verlinkt. Die Prüfung zählt sie und öffnet sie nie.",
-    ask: "Öffnen Sie jede Datei und starten Sie die Barrierefreiheitsprüfung, die in Office im Menü Überprüfen eingebaut ist. Noch besser stellen Sie den Inhalt auf eine Webseite.",
+    ask: "Öffnen Sie jede Datei und starten Sie die Barrierefreiheitsprüfung, die in Office im Menü Überprüfen eingebaut ist. Eine Webseite ist leichter zu lesen als eine Office-Datei. Stellen Sie den Inhalt also wo möglich auf eine Webseite.",
   },
   "consent-layer-in-frame": {
     what: "Das Cookie-Banner kommt in einem Frame von der Website eines anderen Unternehmens. Der Scan kann daher nicht prüfen, was ein Screenreader darin vorliest.",
@@ -1041,7 +1041,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-motion-actuation": {
     what: "Die Seite reagiert darauf, dass das Handy gekippt oder geschüttelt wird. Wer sein Handy in einer Halterung hat oder zittrige Hände, kann das nicht.",
-    ask: "Fragen Sie Ihr Entwicklungsteam, ob sich jede Kipp- oder Schüttelaktion auch durch Tippen auf dem Bildschirm auslösen lässt. Fragen Sie dann, ob sich die Bewegungssteuerung abschalten lässt.",
+    ask: "Fragen Sie Ihr Entwicklungsteam, ob sich jede Kipp- oder Schüttelaktion auch durch Tippen auf eine Schaltfläche auf dem Bildschirm auslösen lässt. Fragen Sie dann, ob sich die Bewegungssteuerung abschalten lässt.",
   },
   "interaction-gesture-listeners": {
     what: "Die Seite wartet auf Wischen oder Ziehen. Menschen mit Zittern oder mit Sprach- oder Schaltersteuerung schaffen das unter Umständen nicht.",
@@ -1053,11 +1053,11 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-unmarked-language": {
     what: "Passagen in einer anderen Schrift als der Rest der Seite, ohne Angabe, welche Sprache das ist. Ein Screenreader spricht sie falsch aus.",
-    ask: "Bitten Sie Ihr Entwicklungsteam, jede Passage mit ihrer Sprache zu kennzeichnen. Automatisch erkennbar ist nur ein Schriftwechsel. Fragen Sie also auch nach fremdsprachigen Passagen in lateinischer Schrift.",
+    ask: "Bitten Sie Ihr Entwicklungsteam, jede Passage mit ihrer Sprache zu kennzeichnen. Der Scan erkennt nur einen Wechsel der Schrift. Fragen Sie also auch nach fremdsprachigen Passagen in der Schrift der Seite.",
   },
   "interaction-title-tooltip": {
     what: "Tooltips, die nur erscheinen, wenn die Maus über etwas schwebt. Wer Tastatur oder Touchscreen nutzt, sieht sie nie, und sie verschwinden, wenn man sich ihnen nähert.",
-    ask: "Fahren Sie mit der Maus über jeden und lesen Sie ihn. Steht darin etwas Wichtiges, gehört der Text auf die Seite. Oder die Entwicklung baut einen Tooltip, der auch beim Fokus erscheint und mit Escape schließt.",
+    ask: "Fahren Sie mit der Maus über jeden und lesen Sie ihn. Steht darin etwas Wichtiges, gehört der Text auf die Seite. Der andere Weg ist ein Tooltip, der auch beim Tastaturfokus erscheint und mit Escape schließt.",
   },
   "interaction-orientation-lock": {
     what: "Die Styles der Seite drehen sie zurück oder blenden sie aus, wenn das Handy gedreht wird. Vermutlich ist sie auf eine Ausrichtung festgelegt.",
@@ -1069,7 +1069,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-acts-on-change": {
     what: "Menüs oder Kästchen, deren Code nahelegt, dass sie sofort beim Setzen handeln, ohne Button. Wir haben sie nicht ausprobiert, das könnte eine echte Bestellung auslösen.",
-    ask: "Probieren Sie jedes auf einer Testkopie der Website aus. Schickt eine Auswahl ein Formular ab oder öffnet eine neue Seite, braucht es dafür einen Button. Ein Hinweis daneben geht auch.",
+    ask: "Probieren Sie jedes auf einer Testkopie der Website aus. Schickt eine Auswahl ein Formular ab oder öffnet eine neue Seite, braucht es dafür einen Button. Statt eines Buttons kann ein Hinweis neben dem Element sagen, was die Auswahl auslöst.",
   },
   "interaction-pointer-cancellation": {
     what: "Elemente, die schon beim Drücken handeln und nicht erst beim Loslassen. Wer versehentlich auf eines kommt, kann nicht mehr wegrutschen und loslassen.",
@@ -1077,7 +1077,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "aria-valid-attr-value": {
     what: "Code-Beschriftungen, die über eine ID auf einen anderen Teil der Seite zeigen. Die Prüfung konnte nicht bestätigen, dass dieser Teil vorhanden ist.",
-    ask: "Bitten Sie Ihre Entwicklung zu bestätigen, dass jede von einem aria-Attribut genannte ID existiert. Sie darf nie ausgeblendet oder entfernt werden.",
+    ask: "Lassen Sie prüfen, dass jede von einem aria-Attribut genannte ID auf der Seite steht und nicht ausgeblendet ist.",
   },
   "aria-allowed-role": {
     what: "Elemente, denen der Code eine Rolle wie Button oder Tab gibt, die vielleicht nicht passt. Ob das falsch ist, hängt von ihrem Verhalten ab.",

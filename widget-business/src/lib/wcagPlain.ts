@@ -141,7 +141,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "aria-allowed-role": {
     plain: "A role the element can't have",
     found: (n) =>
-      `${n} ${n === 1 ? "element is" : "elements are"} labelled in the code as something ${n === 1 ? "it" : "they"} can't be.`,
+      `${n} ${n === 1 ? "element is" : "elements are"} given a role in the code that ${n === 1 ? "its" : "their"} type of element does not allow.`,
     impact:
       "Screen readers announce the wrong thing, such as a button that is really a link.",
   },
@@ -210,14 +210,14 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "skip-link": {
     plain: "Skip link goes nowhere",
     found: (n) =>
-      `${n} skip ${n === 1 ? "link points" : "links point"} at something that is not on the page.`,
+      `${n} skip ${n === 1 ? "link points" : "links point"} to a part of the page that does not exist.`,
     impact:
       "Keyboard users press it and stay where they were, then tab through the whole menu anyway.",
   },
   "component-skip-link-dead": {
     plain: "Skip link goes nowhere",
     found: (n) =>
-      `${n} skip ${n === 1 ? "link points" : "links point"} at something that is not on the page.`,
+      `${n} skip ${n === 1 ? "link points" : "links point"} to a part of the page that does not exist.`,
     impact:
       "Keyboard users press it and stay where they were, then tab through the whole menu anyway.",
   },
@@ -225,7 +225,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Image description repeats nearby text",
     found: (n) =>
       `${n} ${n === 1 ? "image repeats, in its alt text, the words already printed beside it" : "images repeat, in their alt text, the words already printed beside them"}.`,
-    impact: "Screen reader users hear the same thing twice, which slows them down.",
+    impact: "Screen reader users hear the same words twice, which slows them down.",
   },
   "color-contrast": {
     research:
@@ -279,7 +279,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "control shows" : "controls show"} one set of words and ${n === 1 ? "carries" : "carry"} a different name in the code.`,
     impact:
-      "People who work a site by voice say the words they see, and the control does not respond. Screen reader users hear one thing and read another.",
+      "People who work a site by voice say the words they see, and the control does not respond. Screen reader users hear a different name from the one on screen.",
   },
   "button-name": {
     research:
@@ -362,7 +362,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "An embedded frame has no title",
     found: (n) =>
       `${n} embedded ${n === 1 ? "frame has" : "frames have"} no title, so ${n === 1 ? "it is" : "they are"} announced only as "frame".`,
-    impact: "Screen reader users can't tell what is in it.",
+    impact: "Screen reader users can't tell whether the frame holds a map, a video or a form without going into it.",
   },
   "duplicate-id-active": {
     plain: "Two controls share one code id",
@@ -373,7 +373,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   list: {
     plain: "A list not coded as one",
     found: (n) =>
-      `${n} ${n === 1 ? "list is" : "lists are"} built with something other than list items inside.`,
+      `${n} ${n === 1 ? "list is" : "lists are"} holding items that are not marked as list items.`,
     impact: "Screen reader users aren't told how many items there are, and can't skip through them.",
   },
   listitem: {
@@ -392,7 +392,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Hidden items still catch keyboard focus",
     found: (n) =>
       `${n} ${n === 1 ? "element is" : "elements are"} hidden from screen readers while still reachable by keyboard.`,
-    impact: "People tabbing through land on something their screen reader won't read.",
+    impact: "People tabbing through land on a control their screen reader says nothing about.",
   },
   "aria-dialog-name": {
     plain: "A pop-up with no name",
@@ -413,7 +413,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     found: (n) =>
       `${n} ${n === 1 ? "element is" : "elements are"} marked to be ignored while still being reachable and usable.`,
     impact:
-      "Screen readers treat it inconsistently, so some people never find it.",
+      "Some browsers then hide it from screen readers, and people using them never find it.",
   },
   region: {
     plain: "Page areas unnamed in the code",
@@ -548,7 +548,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "component-form-autocomplete": {
     plain: "Form fields block autofill",
     impact:
-      "Everyone retypes their name, email, address and phone number by hand, and some people can't.",
+      "Everyone retypes their name, email, address and phone number by hand, which is slow and error-prone for people with a tremor, dyslexia or memory loss.",
   },
   "component-input-type": {
     plain: "Email fields typed as plain text",
@@ -716,7 +716,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "markup-validation": {
     plain: "Invalid HTML in the page",
     impact:
-      "Each browser repairs it in its own way, so the page may not work as designed.",
+      "Each browser repairs it in its own way, so the page can work in one browser and break in another.",
   },
 
   // Motion/animation checks (WCAG 2.2.2 Pause, Stop, Hide).
@@ -969,7 +969,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "presentation-role-conflict": "Remove the marking that calls this decoration.",
   "keyboard-no-visible-focus": [
-    "Show a clear outline on whatever the keyboard reaches, thick and bright enough for a busy page.",
+    "Show an outline at least 2px thick on whatever the keyboard reaches, with 3:1 contrast against the colours around it.",
     "Never take an outline away without putting a stronger one in its place.",
   ],
   "readability-dense-prose": [
@@ -1281,7 +1281,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "form-error-unannounced": {
     what: "A form shows errors without moving focus or announcing them. Nothing was sent to the site.",
-    ask: "Ask your developer to move focus to the first error or to a summary. A live region also works.",
+    ask: "Ask your developer to move focus to the first error, or to a list of errors above the form. Putting the messages in a live region works too.",
   },
   "media-embed-no-captions": {
     what: "An embedded YouTube or Vimeo video has no captions, its own site says. A silent or music-only video needs none.",
@@ -1334,7 +1334,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   // twenty words.
   "pdf-linked-not-checked": {
     what: "PDF documents this page links to that the scan did not open. A page scan opens the first two on your own site and counts the rest.",
-    ask: "Paste a document's address into the scan to check it on its own. A PDF needs tags, a title and its language set before a screen reader can read it properly.",
+    ask: "Paste a document's address into the scan to check it on its own. A PDF needs tags, a title and its language set before a screen reader can read its headings, lists and tables.",
   },
   "pdf-linked-faults": {
     what: "A PDF this page links to. The scan opened it and found faults, such as no tags or no title. They are the document's faults, so they are not in this page's score.",
@@ -1342,7 +1342,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "office-linked-not-checked": {
     what: "Word, Excel or PowerPoint files this page links to. The scan counts them and never opens them.",
-    ask: "Open each one and run the accessibility checker built into Office, under Review. Better still, put it on a web page.",
+    ask: "Open each one and run the accessibility checker built into Office, under Review. A web page is easier to read than an Office file, so put the content on one where you can.",
   },
   // Three rows about what the page listens for. A listener leaves no mark on
   // the page, so the checker can say one is there and nothing about what it
@@ -1364,7 +1364,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-motion-actuation": {
     what: "The page responds to the phone being tilted or shaken. A person who keeps their phone in a stand, or whose hands shake, can't do that.",
-    ask: "Ask your developer whether every tilt or shake action can also be done by tapping something on screen. Then ask whether the motion response can be switched off.",
+    ask: "Ask your developer whether every tilt or shake action can also be done by tapping a button on screen. Then ask whether the motion response can be switched off.",
   },
   "interaction-gesture-listeners": {
     what: "The page listens for swipes or drags. People with a tremor, or using voice or switch control, may not be able to make one.",
@@ -1376,11 +1376,11 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-unmarked-language": {
     what: "Passages written in a different alphabet from the rest of the page, with nothing marking what language they are. A screen reader reads them with the wrong pronunciation.",
-    ask: "Ask your developer to mark each passage with its language. Only a change of alphabet can be spotted automatically, so ask about foreign passages that share the page's alphabet.",
+    ask: "Ask your developer to mark each passage with its language. The scan spots only a change of alphabet, so also ask about foreign passages in the page's own alphabet.",
   },
   "interaction-title-tooltip": {
     what: "Tooltips that appear only when a mouse hovers over something. Keyboard and touchscreen users never see them, and they vanish when you move towards them.",
-    ask: "Hover over each one and read it. If it says anything a visitor needs, put that text on the page. Or ask for a tooltip that also opens on focus and closes with Escape.",
+    ask: "Hover over each one and read it. If it says anything a visitor needs, put that text on the page. The other way is a tooltip that also opens on keyboard focus and closes with Escape.",
   },
   "interaction-orientation-lock": {
     what: "The page's styles turn it back or hide it when the phone is rotated. It is probably locked to one orientation.",
@@ -1392,7 +1392,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-acts-on-change": {
     what: "Menus or tick boxes whose code suggests they act the moment you set them, without a button. We did not try them, as that could place a real order.",
-    ask: "Try each one on a test copy of the site. If choosing an option submits a form or opens a new page, add a button for that. A warning beside the control also works.",
+    ask: "Try each one on a test copy of the site. If choosing an option submits a form or opens a new page, add a button for that. Instead of a button, a note beside the control can say what choosing does.",
   },
   "interaction-pointer-cancellation": {
     what: "Controls that act the moment they are pressed rather than when released. Press one by mistake and there is no way to slide off it and let go.",
@@ -1400,7 +1400,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "aria-valid-attr-value": {
     what: "Code labels that point to another part of the page by its id. The checker could not confirm that the part they point to is there.",
-    ask: "Ask your developer to confirm every id an aria attribute names exists on the page. None may be hidden or removed.",
+    ask: "Ask your developer to check that every id an aria attribute names is on the page, and not hidden.",
   },
   "aria-allowed-role": {
     what: "Elements given a role in the code, such as button or tab, that may not fit them. Whether it is wrong depends on how they behave.",
