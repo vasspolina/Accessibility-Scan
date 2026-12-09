@@ -782,7 +782,9 @@
   margin: 0;
   font-family: var(--serif); font-weight: 300; font-variation-settings: normal;
   font-size: var(--big); line-height: 1.1; letter-spacing: 0;
+  text-box: trim-start cap alphabetic;
 }
+.a11y-widget-biz .a11y-ra-field-label { display: block; margin-bottom: 8px; text-box: trim-start cap alphabetic; }
 .a11y-widget-biz .a11y-ra-body { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; }
 .a11y-widget-biz .a11y-ra-email-form { display: contents; }
 .a11y-widget-biz .a11y-ra-field { flex: 1 1 100%; margin: 0; }
