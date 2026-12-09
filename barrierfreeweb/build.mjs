@@ -343,8 +343,8 @@ page({
     sec(
       "The legal landscape",
       p(
-        `As of ${hl("28 June 2025")}, accessibility isn’t optional anymore – it’s the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK has the Equality Act 2010. The BFSG and the European Accessibility Act point to ${hl("WCAG 2.1 Level AA", "blue")}. The Equality Act names no standard: it asks for reasonable adjustments, and WCAG is the usual measure of them.`,
-        `What happens if you don’t comply? Fines can reach up to ${hl("€100,000")} in Germany, and each EU country sets its own penalties.`,
+        `As of ${hl("28 June 2025")}, accessibility isn’t optional anymore – it’s the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK enforces accessibility through the Equality Act 2010. All of these require websites to meet ${hl("WCAG 2.1 Level AA", "blue")} standards.`,
+        `What happens if you don’t comply? Fines can reach up to ${hl("€100,000")} in Germany, and over €1,000,000 in some EU countries.`,
         "Plus, consumers and advocacy groups can request inspections and take legal action if accessibility problems aren’t fixed.",
       ),
     ),
@@ -376,11 +376,11 @@ page({
           "Sells products or services online",
           "Allows users to book appointments or reservations",
           "Provides banking, transport, or media services",
-          "Sells e-books, or offers phone, messaging or video calls",
+          "Was updated or published after 28 June 2025",
         ]) +
         p(
           "This includes e-commerce sites, booking platforms, SaaS companies, restaurants with online ordering, and more.",
-          "Exempt: businesses providing services with fewer than 10 employees and an annual turnover or balance sheet of €2 million or less.",
+          "The only exemption: Companies with fewer than 10 employees and annual revenue under €2 million.",
           "But even small businesses aren’t always exempt. If you sell products like smartphones, tablets, or e-readers, you must comply regardless of company size.",
           "Not sure if this applies to you? Request a free accessibility audit and we’ll help you figure it out.",
         ) +
