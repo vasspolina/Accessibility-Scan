@@ -87,9 +87,9 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
           <h2
             className="a11y-section-title"
             id="a11y-audit-consistency-heading"
-            data-nav-label={t("Differences between pages")}
+            data-nav-label={t("Menus and labels across pages")}
           >
-            {countTitle((audit.consistency ?? []).length, "The pages differ in 1 way", "The pages differ in {count} ways")}
+            {countTitle((audit.consistency ?? []).length, "1 menu or label changes from page to page", "{count} menus or labels change from page to page")}
           </h2>
           <ul className="a11y-audit-list">
             {(audit.consistency ?? []).map((issue) => {
