@@ -264,7 +264,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         probed.length > 0
           ? `The scan sent ${plural(probed.length, "form", "forms")} on this page empty, with the network blocked, and read what appeared.`
           : `The scan found ${plural(withErrors.length, "form", "forms")} on this page that can be filled in wrongly and did not send ${withErrors.length === 1 ? "it" : "them"}.`,
-      why: "The scan sends a form empty and does not type a wrong value. It cannot tell whether an error message helps.",
+      why: "The scan sends a form empty and does not type a wrong value. It cannot tell whether an error message names the field and says how to correct it.",
       needs: "A mouse and a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
       ...firstTargets(errTargets),
       steps: [
@@ -826,7 +826,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       ...(forms.length > 0
         ? [`Type into ${q(fieldName(fieldsOf(forms[0])[0]), 32)}. The field, its label and the button that sends the form should all be reachable.`]
         : []),
-      "Check that no header, banner or button that stays fixed to the window covers most of it.",
+      "Check that no header, banner or button that stays fixed to the window covers most of the window.",
       "Zoom back to 200%. No text should be cut off or lie over other text.",
     ],
     pass: "At 400% the page is one column that scrolls in one direction, and every text and control of the page is still there.",
@@ -868,7 +868,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       "Press Tab through five controls. Each should be read with a name and a kind, such as Search, button.",
     ],
     pass: "The title, the headings and each control are read with names that make sense without seeing the page.",
-    fail: "The screen reader says button or link with no name, skips content that is on screen, or reads it in an order that does not make sense.",
+    fail: "The screen reader says button or link with no name, skips content that is on screen, or reads it in a different order from the one on screen.",
   });
   return out;
 }
