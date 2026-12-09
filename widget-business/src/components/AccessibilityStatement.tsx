@@ -205,7 +205,7 @@ ${t(
 
 ${tf("This statement was prepared on {date}. It was last reviewed on {date}.", { date })}
 
-${t("We review this statement at least once a year, and whenever the site changes substantially.")}
+${t("We review this statement at least once a year, and whenever we add or redesign a section of the site.")}
 
 ## ${t("How this information is published")}
 
@@ -397,7 +397,7 @@ export function AccessibilityStatement({ report }: { report: AccessibilityReport
           value={position === "partially" ? t("Partially conformant") : t("Non-conformant")}
           gloss={
             position === "partially"
-              ? t("Meets most requirements, not all of them")
+              ? t("Meets some requirements, not all of them")
               : t("Doesn't yet meet the standard")
           }
         />
