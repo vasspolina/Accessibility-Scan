@@ -190,7 +190,7 @@
   }
 }
 :where(.a11y-widget-biz) {
-  --fs-16: 16px;
+  --fs-16: 17px;
   --fs-22: 19px;
   --fs-26: 22px;
   --ls-16: 0.01em;
@@ -199,7 +199,7 @@
 }
 @media (min-width: 1584px) {
   :where(.a11y-widget-biz) {
-    --fs-16: 16px;
+    --fs-16: 17px;
     --fs-22: 21px;
     --fs-26: 25px;
     --ls-16: 0.01em;
@@ -209,8 +209,8 @@
 }
 @media (max-width: 1055px) {
   :where(.a11y-widget-biz) {
-    --fs-16: 16px;
-    --fs-22: 17px;
+    --fs-16: 17px;
+    --fs-22: 18px;
     --fs-26: 20px;
     --ls-16: 0.01em;
     --ls-22: 0;
