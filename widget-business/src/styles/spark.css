@@ -5502,6 +5502,57 @@
   color: var(--sp-label-ink);
 }
 
+.a11y-widget-biz .a11y-chat .a11y-section-title[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-stmt-code:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  max-height: max(320px, calc(var(--sp-vh, 100dvh) - 310px));
+  scroll-margin-top: 80px;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-text {
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0 20px 0 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-collapse {
+  flex: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-text > p {
+  text-indent: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) > strong {
+  display: block;
+  font-family: "Serrif", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) + p {
+  margin-top: 12px;
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-stmt-code:not([hidden]) {
+    max-height: max(320px, calc(var(--sp-vh, 100dvh) - 280px));
+  }
+  .a11y-widget-biz .a11y-chat .a11y-stmt-card .a11y-stmt-text > p:has(> strong:only-child) > strong {
+    font-size: 22px;
+  }
+}
+
 .a11y-widget-biz .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title),
 .a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-undecided-label {
   color: var(--sp-heading-ink);
