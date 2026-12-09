@@ -115,7 +115,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Your score": "Votre score",
   Score: "Score",
   "New scan": "Nouvelle analyse",
-  "Since last time": "Depuis la dernière fois",
+  "Compared with your last scan": "Par rapport à votre dernière analyse",
   "Do you meet the legal standard?": "Respectez-vous la norme légale ?",
   "Legal standard": "Norme légale",
   "Ready for WCAG 2.2?": "Prêt pour les WCAG 2.2 ?",

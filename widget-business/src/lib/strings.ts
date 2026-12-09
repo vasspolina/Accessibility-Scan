@@ -187,7 +187,7 @@ export const CHROME_KEYS: string[] = [
   "Score",
   "Results",
   "New scan",
-  "Since last time",
+  "Compared with your last scan",
   "Do you meet the legal standard?",
   "Legal standard",
   "Ready for WCAG 2.2?",

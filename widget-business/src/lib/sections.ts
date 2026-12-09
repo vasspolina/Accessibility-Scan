@@ -61,7 +61,7 @@ export const SHOWABLE: Array<{ key: SectionKey; command: string; label: () => st
   { key: "statement", command: "statement", label: () => t("Accessibility statement") },
   { key: "vpat", command: "vpat", label: () => t("Conformance report") },
   { key: "simulator", command: "simulator", label: () => t("Vision conditions") },
-  { key: "history", command: "history", label: () => t("Since last time") },
+  { key: "history", command: "history", label: () => t("Previous scans") },
   { key: "audit", command: "audit", label: () => t("Site audit") },
   { key: "settings", command: "settings", label: () => t("Settings") },
 ];

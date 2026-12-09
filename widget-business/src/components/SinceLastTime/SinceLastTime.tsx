@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { t } from "../../lib/strings";
 
 /**
  * SinceLastTime.
@@ -79,7 +80,7 @@ export function SinceLastTime({
     <div className="a11y-slt">
       <section className="a11y-slt-band">
         <div className="a11y-slt-meta">
-          <span className="a11y-slt-eyebrow">Since last time</span>{" "}
+          <span className="a11y-slt-eyebrow">{t("Compared with your last scan")}</span>{" "}
           <span className="a11y-slt-compared">{comparedWith}</span>{" "}
           <span className="a11y-slt-earlier">{earlierScans}</span>
           {onCompareAnother && (

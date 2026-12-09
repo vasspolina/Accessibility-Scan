@@ -148,7 +148,7 @@ export function ScanHistory({
   if (cleared) {
     return (
       <section className="a11y-section a11y-hist" aria-labelledby="a11y-hist-heading">
-        <h2 className="a11y-section-title" id="a11y-hist-heading" data-nav-label={t("Since last time")}>{t("Since last time")}</h2>
+        <h2 className="a11y-section-title" id="a11y-hist-heading" data-nav-label={t("Previous scans")}>{t("Previous scans")}</h2>
         <p className="a11y-section-desc" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
           {t("Scan history deleted from this browser.")}
         </p>
@@ -174,7 +174,7 @@ export function ScanHistory({
           word "scans" — CSS uppercases it, so the accessible name stays
           sentence case, and a landmark called only "Previous" says less
           than it should. */}
-      <h2 className="a11y-section-title a11y-hist-title" id="a11y-hist-heading" data-nav-label={t("Since last time")}>
+      <h2 className="a11y-section-title a11y-hist-title" id="a11y-hist-heading" data-nav-label={t("Previous scans")}>
         {t("Previous scans")}
       </h2>
 
@@ -210,7 +210,7 @@ export function ScanHistory({
 
         <div className="a11y-hist-col">
           <div className="a11y-hist-card">
-          <h3 className="a11y-hist-head">{t("Since last time")}</h3>
+          <h3 className="a11y-hist-head">{t("Compared with your last scan")}</h3>
           {/* The three numbers used to be stat tiles. As lines they read as
               the sentences they always were, and the score line can say
               "not comparable" without a tile having to show a number it
