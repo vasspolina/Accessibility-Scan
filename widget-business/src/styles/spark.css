@@ -5560,6 +5560,8 @@
 .a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-undecided-label,
 .a11y-widget-biz .a11y-chat .a11y-undecided-q > .a11y-undecided-facts,
 .a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-targets,
-.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-targets * {
+.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-targets *,
+.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-steps,
+.a11y-widget-biz .a11y-chat .a11y-undecided-answer .a11y-hand-steps * {
   color: var(--sp-heading-ink);
 }
