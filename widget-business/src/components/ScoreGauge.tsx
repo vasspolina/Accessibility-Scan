@@ -137,7 +137,7 @@ export function buildPlainSummary({
     "",
   ];
   if (grouped.length === 0) {
-    lines.push(t("Nothing here needs a fix."));
+    lines.push(t("The scan found nothing to fix."));
   } else {
     lines.push(asHeading(t("Findings, most severe first")));
     for (const group of grouped) {
@@ -335,7 +335,7 @@ export function ScoreGauge({
         </section>
 
         {preview.length === 0 ? (
-          <p className="a11y-score-clean">{t("Nothing here needs a fix.")}</p>
+          <p className="a11y-score-clean">{t("The scan found nothing to fix.")}</p>
         ) : (
           <section className="a11y-sum-issues" aria-labelledby={issuesId}>
             <h3 className="a11y-sum-label" id={issuesId}>
