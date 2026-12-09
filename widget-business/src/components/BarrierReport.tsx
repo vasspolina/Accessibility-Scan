@@ -580,7 +580,7 @@ class Talk {
   // report already says enough.
   private fetchFollow() {
     const gen = this.gen;
-    this.wait(t("One moment…"));
+    this.wait(t("Reading your answer…"));
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 15000);
     fetch(this.url("/api/pilot/followup"), {

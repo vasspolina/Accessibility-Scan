@@ -286,7 +286,7 @@ export function UrlForm({
 
       <div className="a11y-url-submit">
         <Button type="submit" size="lg" disabled={loading}>
-          {loading ? t("One moment…") : t("Start the scan")}
+          {loading ? t("Scanning…") : t("Start the scan")}
         </Button>
         <span className="a11y-url-submit-note">
           {t("Keep this page open. The scan runs here.")}

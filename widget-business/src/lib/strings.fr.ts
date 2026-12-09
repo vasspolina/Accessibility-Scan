@@ -208,7 +208,8 @@ export const STRINGS_FR: Record<string, string> = {
   "Keep this page open. The scan runs here.":
     "Gardez cette page ouverte. L'analyse se déroule ici.",
   "Most chosen": "Le plus choisi",
-  "One moment…": "Un instant…",
+  "Scanning…": "Analyse en cours…",
+  "Reading your answer…": "Lecture de votre réponse…",
   "Pages to check": "Pages à analyser",
   "What is wrong and who fixes it": "Ce qui ne va pas et qui le corrige",
   "Scan scope": "Étendue de l’analyse",
@@ -300,7 +301,7 @@ export const STRINGS_FR: Record<string, string> = {
   "{seconds} sec": "{seconds} s",
   "Score {score} out of 100, {band}. Issues found: {count}, in {seconds} seconds.": "Score {score} sur 100, {band}. Problèmes trouvés : {count}, en {seconds} secondes.",
   "Score {score} out of 100, {band}. Issues found: {count}.": "Score {score} sur 100, {band}. Problèmes trouvés : {count}.",
-  "Nothing here needs a fix.": "Rien à corriger ici.",
+  "The scan found nothing to fix.": "L’analyse n’a rien trouvé à corriger.",
   "1 issue found": "1 problème trouvé",
   "{count} issues found": "{count} problèmes trouvés",
   "Copied": "Copié",
