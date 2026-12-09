@@ -430,7 +430,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un campo de datos personales, como el nombre o el correo, no indica al navegador qué pide. Navegadores y gestores de contraseñas tienen que adivinarlo." : "{n} campos de datos personales, como el nombre o el correo, no indican al navegador qué piden. Navegadores y gestores de contraseñas tienen que adivinarlo.".replace("{n}", String(n))),
     plain: "Los campos impiden el autorrelleno",
     impact:
-      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono, algo lento y propenso a errores para quien tiene temblor, dislexia o problemas de memoria.",
+      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono. Con temblor, dislexia o problemas de memoria, eso es lento y propenso a errores.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Al menos un campo que parece pedir un correo o un teléfono no está definido como tal en el código." : "{n} campos que parecen pedir un correo o un teléfono no están definidos como tales en el código.".replace("{n}", String(n))),

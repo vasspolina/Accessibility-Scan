@@ -548,7 +548,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "component-form-autocomplete": {
     plain: "Form fields block autofill",
     impact:
-      "Everyone retypes their name, email, address and phone number by hand, which is slow and error-prone for people with a tremor, dyslexia or memory loss.",
+      "Everyone retypes their name, email, address and phone number by hand. That is slow and error-prone with a tremor, dyslexia or memory loss.",
   },
   "component-input-type": {
     plain: "Email fields typed as plain text",
@@ -969,7 +969,8 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "presentation-role-conflict": "Remove the marking that calls this decoration.",
   "keyboard-no-visible-focus": [
-    "Show an outline at least 2px thick on whatever the keyboard reaches, with 3:1 contrast against the colours around it.",
+    "Show a clear outline on whatever the keyboard reaches.",
+    "Make it at least 2px thick, with 3:1 contrast against the colours around it.",
     "Never take an outline away without putting a stronger one in its place.",
   ],
   "readability-dense-prose": [
@@ -1334,7 +1335,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   // twenty words.
   "pdf-linked-not-checked": {
     what: "PDF documents this page links to that the scan did not open. A page scan opens the first two on your own site and counts the rest.",
-    ask: "Paste a document's address into the scan to check it on its own. A PDF needs tags, a title and its language set before a screen reader can read its headings, lists and tables.",
+    ask: "Paste a document's address into the scan to check it on its own. A screen reader needs tags, a title and a set language to read a PDF's headings, lists and tables.",
   },
   "pdf-linked-faults": {
     what: "A PDF this page links to. The scan opened it and found faults, such as no tags or no title. They are the document's faults, so they are not in this page's score.",

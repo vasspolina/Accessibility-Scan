@@ -548,7 +548,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "markup-validation": {
     found: (n) => (n === 1 ? "Ein Prüfprogramm meldet, dass der Quelltext dieser Seite kein gültiges HTML ist." : "Ein Prüfprogramm meldet {n} Stellen, an denen der Quelltext dieser Seite kein gültiges HTML ist.".replace("{n}", String(n))),
     plain: "Ungültiges HTML auf der Seite",
-    impact: "Jeder Browser repariert das auf seine eigene Weise, deshalb kann die Seite in einem Browser funktionieren und in einem anderen nicht.",
+    impact: "Jeder Browser repariert das anders, deshalb kann die Seite in einem Browser funktionieren und in einem anderen nicht.",
   },
 
   "motion-marquee": {
@@ -1041,7 +1041,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-motion-actuation": {
     what: "Die Seite reagiert darauf, dass das Handy gekippt oder geschüttelt wird. Wer sein Handy in einer Halterung hat oder zittrige Hände, kann das nicht.",
-    ask: "Fragen Sie Ihr Entwicklungsteam, ob sich jede Kipp- oder Schüttelaktion auch durch Tippen auf eine Schaltfläche auf dem Bildschirm auslösen lässt. Fragen Sie dann, ob sich die Bewegungssteuerung abschalten lässt.",
+    ask: "Fragen Sie Ihr Entwicklungsteam, ob sich jede Kipp- oder Schüttelaktion auch über eine Schaltfläche auf dem Bildschirm auslösen lässt. Fragen Sie dann, ob sich die Bewegungssteuerung abschalten lässt.",
   },
   "interaction-gesture-listeners": {
     what: "Die Seite wartet auf Wischen oder Ziehen. Menschen mit Zittern oder mit Sprach- oder Schaltersteuerung schaffen das unter Umständen nicht.",
