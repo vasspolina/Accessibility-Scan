@@ -262,7 +262,7 @@ service({
   lede: "We make sure your content works everywhere, for everyone.",
   items: [
     ["Text reflow", "Content resizes smoothly across all screen sizes"],
-    ["Fluid design", "Flexible layouts that adapt without breaking or losing meaning"],
+    ["Fluid design", "Layouts that reflow at 400% zoom and on a 320px screen without losing content"],
     ["Semantic markup", "Content organized so screen readers can understand it"],
     ["Alt text", "Written descriptions of images and videos for people using screen readers"],
   ],
@@ -274,8 +274,8 @@ service({
   items: [
     ["Accessible components", "User interface elements with clear names, roles, and states"],
     ["Robust code", "Compatible with all browsers and assistive technologies"],
-    ["Status messages", "Updates and alerts that don’t interfere with assistive technologies"],
-    ["Color customization", "Works with any color settings users choose"],
+    ["Status messages", "Status messages that screen readers announce without moving the cursor"],
+    ["Color customization", "Works in high-contrast mode, dark mode and with custom colours"],
   ],
 });
 service({
@@ -288,7 +288,7 @@ service({
     ["Brand guidelines", "Comprehensive instructions for maintaining consistency across all touchpoints"],
     ["Optimized typography", "Readable fonts with strategic spacing and hierarchy"],
     ["Contrast optimization", "Visual elements that stand out and meet accessibility standards"],
-    ["Strategic use of color", "Colors that ensure clarity"],
+    ["Strategic use of color", "Text colours with at least 4.5:1 contrast"],
     ["Art direction", "Cohesive visual aesthetics aligned with your values"],
   ],
 });
@@ -363,10 +363,10 @@ page({
       "What makes a website accessible?",
       p("Accessible websites follow four core principles from the Web Content Accessibility Guidelines (WCAG):") +
         cols([
-          ["Perceivable", "Everyone can access your information, even if they can’t use all their senses"],
-          ["Operable", "All your website’s functions work for everyone, no exceptions"],
+          ["Perceivable", "People who can’t see or can’t hear get the same information: images are described, videos are captioned"],
+          ["Operable", "Every function works by keyboard, by voice and on a touchscreen"],
           ["Understandable", "Your content is clear and your navigation makes sense"],
-          ["Robust", "Your site works on any device with any assistive technology, today, tomorrow, and for the foreseeable future"],
+          ["Robust", "Your site works in any current browser and with screen readers, and keeps working after their updates"],
         ]),
     ),
     sec(
@@ -404,7 +404,7 @@ page({
       "Our approach",
       p(
         "Most studios design a beautiful website first, then try to make it accessible later. That’s like building a house and adding the foundation afterward. We start with accessibility. Because good design should work for everyone from day one.",
-        "With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive.",
+        "With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We bring websites up to WCAG 2.1 Level AA, the standard EU accessibility law refers to, without losing the design.",
       ),
     ),
     sec(

@@ -187,23 +187,23 @@ const subpage = (file, title, intro, list, listHead) =>
 
 subpage("design-and-typography.html", "Design and Typography", ["We make sure your content works everywhere, for everyone."], [
   kv("Text reflow", " - ", "Content resizes smoothly across all screen sizes"),
-  kv("Fluid design", " - ", "Flexible layouts that adapt without breaking losing meaning"),
+  kv("Fluid design", " - ", "Layouts that reflow at 400% zoom and on a 320px screen without losing content"),
   kv("Semantic markup", " - ", "Content organized so screen readers can understand it"),
   kv("Alt text", " - ", "Written descriptions of images and videos for people using screen readers"),
 ]);
 subpage("ux-ui.html", "UX/UI and Web Development", ["We build interfaces that actually work."], [
   kv("Accessible components", " - ", "User interface elements with clear names, roles, and states"),
   kv("Robust code", " - ", "Compatible with all browsers and assistive technologies"),
-  kv("Status messages", " - ", "Updates and alerts that don't interfere with assistive technologies"),
-  kv("Color customization", " - ", "Works with any color settings users choose"),
+  kv("Status messages", " - ", "Status messages that screen readers announce without moving the cursor"),
+  kv("Color customization", " - ", "Works in high-contrast mode, dark mode and with custom colours"),
 ]);
 subpage("brand-development.html", "Brand Development", ["Brand identities that are clear, memorable, and work for everyone."], [
   kv("Logo and visual identity", " - ", "Key elements that are memorable and convey your core values"),
   kv("Brand voice", " - ", "Tone and language that's authentic to your company and resonates with your audience"),
   kv("Brand guidelines", " - ", "Comprehensive instructions for maintaining consistency across all touchpoints"),
   kv("Optimized typography", " - ", "Readable fonts with strategic spacing and hierarchy"),
-  kv("Contrast optimization", " - ", "Visual elements that standout and accessibility standards"),
-  kv("Strategic use of color", " - ", "Colors that ensure clarity"),
+  kv("Contrast optimization", " - ", "Visual elements that stand out and meet accessibility standards"),
+  kv("Strategic use of color", " - ", "Text colours with at least 4.5:1 contrast"),
   kv("Art direction", " - ", "Cohesive visual aesthetics aligned with your values"),
 ]);
 subpage("content-strategy.html", "Content Strategy", ["Structure and strategy that makes your content work better with assistive technologies."], [
@@ -238,7 +238,7 @@ pages.push({
     ]),
     sheet("The legal landscape", [
       p("As of June 28, 2025, accessibility isn't optional anymore—it's the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK enforces accessibility through the Equality Act 2010. All of these require websites to meet WCAG 2.1 Level AA standards."),
-      p("What happens if you don't comply? Fines can reach €100,000. up to €100,000 in Germany, and over €1,000,000 in some EU countries."),
+      p("What happens if you don't comply? Fines can reach €100,000 in Germany, and over €1,000,000 in some EU countries."),
       p("Plus, consumers and advocacy groups can request inspections and take legal action if accessibility problems aren't fixed."),
     ]),
     sheet("Who needs accessibility?", [
@@ -251,10 +251,10 @@ pages.push({
     ]),
     sheet("What makes a website accessible?", [
       p("Accessible websites follow four core principles from the Web Content Accessibility Guidelines (WCAG):"),
-      kv("Perceivable", " - ", "Everyone can access your information, even if they can't use all their senses"),
-      kv("Operable", " - ", "All your website's functions work for everyone, no exceptions"),
+      kv("Perceivable", " - ", "People who can't see or can't hear get the same information: images are described, videos are captioned"),
+      kv("Operable", " - ", "Every function works by keyboard, by voice and on a touchscreen"),
       kv("Understandable", " - ", "Your content is clear and your navigation makes sense"),
-      kv("Robust", " - ", "Your site works on any device with any assistive technology, today, tomorrow, and for the foreseeable future"),
+      kv("Robust", " - ", "Your site works in any current browser and with screen readers, and keeps working after their updates"),
     ]),
     sheet("Does this apply to my business?", [
       p("Short answer: Probably yes."),
@@ -278,7 +278,7 @@ pages.push({
     sheet("About BarrierFreeWeb", [
       p("We're a design studio in Berlin building websites that work for everyone."),
       p("Our approach: Most studios design a beautiful website first, then try to make it accessible later. That's like building a house and adding the foundation afterward. We start with accessibility. Because good design should work for everyone from day one."),
-      p("With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive."),
+      p("With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We bring websites up to WCAG 2.1 Level AA, the standard EU accessibility law refers to, without losing the design."),
     ], { h1: true }),
     sheet("Our team", [
       { ...kv("Ernest A. Bryant III", " — ", "Shapes content strategy and plain, accessible copy."), termHtml: `<a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a>` },
@@ -287,7 +287,7 @@ pages.push({
     ]),
     sheet("Background", [
       p("Our practice sits between language, design, and technology."),
-      p("Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence — and that every project, no matter the scale, deserves both."),
+      p("Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences."),
     ]),
     sheet(null, [
       { ...kv("Contact:", " ", ""), html: `<a href="${MAIL}">gf@barrierfreeweb.de</a>` },
