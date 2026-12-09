@@ -164,7 +164,7 @@ export function LoginFields({
             onClick={close}
             disabled={disabled}
           >
-            {t("Cancel. Scan without a login")}
+            {t("Scan without a login")}
           </button>
         </fieldset>
       </div>

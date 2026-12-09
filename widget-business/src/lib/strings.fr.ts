@@ -202,7 +202,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Download in PDF": "Télécharger en PDF",
   "Copy summary as plain text": "Copier le résumé en texte brut",
   // The scan form
-  "Cancel. Scan without a login": "Annuler. Analyser sans connexion",
+  "Scan without a login": "Analyser sans connexion",
   Fastest: "Le plus rapide",
   "Up to five pages from this address. Lists what repeats across them": "Jusqu’à cinq pages à partir de cette adresse. Liste ce qui se répète d’une page à l’autre",
   "Keep this page open. The scan runs here.":
@@ -449,8 +449,8 @@ export const STRINGS_FR: Record<string, string> = {
   "Login page address": "Adresse de la page de connexion",
   "Username or email": "Identifiant ou e-mail",
   "Password": "Mot de passe",
-  "Enter a website address first. For example: example.com.": "Saisissez d’abord l’adresse d’un site. Par exemple : example.com.",
-  "That doesn't look like a website address. For example: example.com.": "Cela ne ressemble pas à une adresse de site. Par exemple : example.com.",
+  "Enter a website address first, such as example.com.": "Saisissez d’abord l’adresse d’un site, comme example.com.",
+  "That doesn't look like a website address. Write it like example.com.": "Cela ne ressemble pas à une adresse de site. Écrivez-la comme example.com.",
   "A whole site takes {duration}": "L’analyse d’un site entier prend {duration}",
   "This page takes {duration}": "L’analyse de cette page prend {duration}",
   "{count} pages (about {minutes} min)": "{count} pages (environ {minutes} min)",

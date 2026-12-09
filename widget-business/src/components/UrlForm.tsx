@@ -218,9 +218,9 @@ export function UrlForm({
           message already inside never announces. */}
       <p id="a11y-url-error" className="a11y-error a11y-url-error" role="alert">
         {showEmptyError
-          ? t("Enter a website address first. For example: example.com.")
+          ? t("Enter a website address first, such as example.com.")
           : showInvalidError
-            ? t("That doesn't look like a website address. For example: example.com.")
+            ? t("That doesn't look like a website address. Write it like example.com.")
             : ""}
       </p>
 

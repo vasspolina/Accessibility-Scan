@@ -285,7 +285,7 @@ export const CHROME_KEYS: string[] = [
   /* The scan form — the first thing anyone reads, and until the
      languages landed the one part that stayed English in all of
      them. */
-  "Cancel. Scan without a login",
+  "Scan without a login",
   "Fastest",
   "Up to five pages from this address. Lists what repeats across them",
   "Keep this page open. The scan runs here.",
@@ -447,8 +447,8 @@ export const CHROME_KEYS: string[] = [
   "Login page address",
   "Username or email",
   "Password",
-  "Enter a website address first. For example: example.com.",
-  "That doesn't look like a website address. For example: example.com.",
+  "Enter a website address first, such as example.com.",
+  "That doesn't look like a website address. Write it like example.com.",
   "A whole site takes {duration}",
   "This page takes {duration}",
   "{count} pages (about {minutes} min)",
