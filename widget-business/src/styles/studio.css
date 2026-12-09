@@ -152,7 +152,8 @@
   color: var(--blue);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: auto;
 }
 .a11y-widget-biz button,
 .a11y-widget-biz summary {
@@ -403,7 +404,7 @@
 }
 .a11y-widget-biz .a11y-chat-suggest > button {
   color: var(--grey);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-skip-ink: auto;
   min-height: 24px;
 }
 .a11y-widget-biz .a11y-chat-suggest > button[aria-pressed="true"],
@@ -419,8 +420,10 @@
   .a11y-widget-biz .a11y-chat-box-row { flex-wrap: nowrap; }
   .a11y-widget-biz .a11y-chat-box-start { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px auto -2px -2px; }
   .a11y-widget-biz .a11y-chat-box-row button { flex: none; min-height: 36px; white-space: nowrap; }
-  .a11y-widget-biz .a11y-chat-suggest { flex-wrap: nowrap; gap: 0 20px; margin-top: 4px; overflow-x: auto; scrollbar-width: none; }
-  .a11y-widget-biz .a11y-chat-suggest > button { flex: none; min-height: 44px; white-space: nowrap; }
+  .a11y-widget-biz .a11y-chat-suggest { flex-wrap: nowrap; gap: 8px; margin-top: 8px; padding: 2px; margin-inline: -2px; overflow-x: auto; scrollbar-width: none; }
+  .a11y-widget-biz .a11y-chat-suggest > button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .a11y-widget-biz .a11y-chat-suggest > button[aria-pressed="true"],
+  .a11y-widget-biz .a11y-chat-suggest > button[aria-current]:not([aria-current="false"]) { border-color: var(--ink); }
 }
 
 .a11y-widget-biz .a11y-prompts { padding-top: 48px; margin-bottom: 48px; }
