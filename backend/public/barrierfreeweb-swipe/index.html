@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BarrierFreeWeb</title>
+<meta name="description" content="We&#x27;re a design studio in Berlin building websites that everyone can use.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Serrif-TRIAL-Light.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="../fonts/JokkerVF-TRIAL.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" data-bar>
+  <div class="bar__in">
+    <a class="brand" href="index.html">BarrierFreeWeb</a>
+    <button type="button" class="bar__menu" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
+    <nav class="nav" id="main-nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="../barrierfreeweb-scan-full-bleed/services.html">Services</a></li>
+        <li><a href="../barrierfreeweb-scan-full-bleed/accessibility.html">Accessibility</a></li>
+        <li><a href="../barrierfreeweb-scan-full-bleed/about.html">About</a></li>
+        <li><a href="../barrierfreeweb-scan-full-bleed/newsletters.html">Newsletters</a></li>
+      </ul>
+    </nav>
+    <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero: full-bleed moving wall of cards, one headline, one call to action -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wall" aria-hidden="true" data-wall></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__body">
+      <h1 class="hero__title" id="hero-title">We’re a design studio in Berlin building websites that everyone can use.</h1>
+      <a class="pill pill--hero" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request <span aria-hidden="true">&rarr;</span></a>
+      <div class="hero__notes" aria-hidden="true">
+        <span class="sticker sticker--a">Accessibility is a human right.</span>
+        <span class="sticker sticker--b">We build interfaces that actually work.</span>
+      </div>
+    </div>
+    <button type="button" class="chip chip--motion" aria-pressed="false" data-motion>Pause motion</button>
+  </section>
+
+  <!-- The European Accessibility Act -->
+  <section class="sect" aria-labelledby="eaa-title">
+    <div class="glow card card--split">
+      <h2 class="card__title" id="eaa-title">The European Accessibility Act is here.</h2>
+      <div class="card__side">
+        <p class="card__lead">As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in fines.</p>
+        <div class="card__foot">
+          <p class="card__note">Not sure if your site is compliant? We can help.</p>
+          <a class="pill pill--blue" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request accessibility audit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statements: the swipeable stack -->
+  <section class="sect sect--deck" aria-roledescription="carousel" aria-label="Statements" data-deck>
+    <div class="deck" data-deck-stack>
+      <article class="deck__card" data-topic="Access" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <p class="deck__topic">Access</p>
+        <p class="deck__text">If everyone can’t use the door, <em>is it truly an entrance?</em></p>
+      </article>
+      <article class="deck__card" data-topic="Law" role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <p class="deck__topic">Law</p>
+        <p class="deck__text">The European Accessibility Act <em>is here.</em></p>
+      </article>
+      <article class="deck__card" data-topic="Human rights" role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <p class="deck__topic">Human rights</p>
+        <p class="deck__text">Accessibility is <em>a human right.</em></p>
+      </article>
+      <article class="deck__card" data-topic="Design" role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <p class="deck__topic">Design</p>
+        <p class="deck__text">Good design <em>works for everyone.</em></p>
+      </article>
+    </div>
+    <div class="deck__bar">
+      <button type="button" class="round" data-deck-prev aria-label="Previous statement">&larr;</button>
+      <span class="deck__count" aria-hidden="true" data-deck-count>1/4</span>
+      <button type="button" class="round" data-deck-next aria-label="Next statement">&rarr;</button>
+    </div>
+    <span class="sticker sticker--deck" aria-hidden="true">Real accessibility needs judgment and empathy.</span>
+    <p class="sr-only" role="status" data-deck-status></p>
+  </section>
+
+  <!-- Chat -->
+  <section class="sect chat" id="chat" aria-labelledby="chat-label" data-chat data-api-base="https://a11y-checker-v2-production.up.railway.app">
+    <h2 class="sect__title" id="chat-label">Use our <a href="https://a11y-checker-v2-production.up.railway.app/demo.html">accessibility scanner</a> to check if you need to make your website accessible</h2>
+    <div class="chat__wrap">
+      <ol class="chat__thread" role="list" aria-label="Conversation" hidden></ol>
+      <form class="chat__composer" aria-label="Ask a question">
+        <label class="sr-only" for="chat-input">Ask about accessibility, the EAA or your site</label>
+        <div class="glow chat__box">
+          <textarea id="chat-input" rows="2" placeholder="Ask about accessibility, the EAA or your site" maxlength="2000" enterkeyhint="send" autocomplete="off"></textarea>
+          <div class="chat__row"><button type="submit" class="chat__send">Send</button></div>
+        </div>
+      </form>
+      <div class="chat__prompts" role="group" aria-label="Questions to start with">
+        <button type="button" class="chip chip--prompt">Does the European Accessibility Act apply to my business?</button>
+        <button type="button" class="chip chip--prompt">What does WCAG 2.1 Level AA ask for?</button>
+        <button type="button" class="chip chip--prompt">Can’t AI check my site for me?</button>
+      </div>
+      <span class="sticker sticker--chat" aria-hidden="true">We can help.</span>
+      <p class="sr-only" role="status" data-chat-status></p>
+    </div>
+  </section>
+
+  <!-- What we offer -->
+  <section class="sect offers" aria-labelledby="offers-title" data-rail>
+    <div class="offers__head">
+      <h2 class="sect__title" id="offers-title">What we offer</h2>
+      <div class="offers__nav">
+        <button type="button" class="round" data-rail-prev aria-label="Previous services">&larr;</button>
+        <button type="button" class="round" data-rail-next aria-label="Next services">&rarr;</button>
+      </div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="Services. Scroll sideways for more." data-rail-track>
+      <li class="glow offer">
+        <h3 class="offer__title">Design and typography</h3>
+        <p class="offer__lede">We make sure your content works everywhere, for everyone.</p>
+        <dl class="terms">
+          <div><dt>Text reflow</dt><dd>Content resizes smoothly across all screen sizes</dd></div>
+          <div><dt>Fluid design</dt><dd>Flexible layouts that adapt without breaking losing meaning</dd></div>
+          <div><dt>Semantic markup</dt><dd>Content organized so screen readers can understand it</dd></div>
+          <div><dt>Alt text</dt><dd>Written descriptions of images and videos for people using screen readers</dd></div>
+        </dl>
+      </li>
+      <li class="glow offer">
+        <h3 class="offer__title">UX/UI design</h3>
+        <p class="offer__lede">We build interfaces that actually work.</p>
+        <dl class="terms">
+          <div><dt>Accessible components</dt><dd>User interface elements with clear names, roles, and states</dd></div>
+          <div><dt>Robust code</dt><dd>Compatible with all browsers and assistive technologies</dd></div>
+          <div><dt>Status messages</dt><dd>Updates and alerts that don’t interfere with assistive technologies</dd></div>
+          <div><dt>Color customization</dt><dd>Works with any color settings users choose</dd></div>
+        </dl>
+      </li>
+      <li class="glow offer">
+        <h3 class="offer__title">Brand development</h3>
+        <p class="offer__lede">Brand identities that are clear, memorable, and work for everyone.</p>
+        <dl class="terms">
+          <div><dt>Logo and visual identity</dt><dd>Key elements that are memorable and convey your core values</dd></div>
+          <div><dt>Brand voice</dt><dd>Tone and language that’s authentic to your company and resonates with your audience</dd></div>
+          <div><dt>Brand guidelines</dt><dd>Comprehensive instructions for maintaining consistency across all touchpoints</dd></div>
+          <div><dt>Optimized typography</dt><dd>Readable fonts with strategic spacing and hierarchy</dd></div>
+          <div><dt>Contrast optimization</dt><dd>Visual elements that standout and accessibility standards</dd></div>
+          <div><dt>Strategic use of color</dt><dd>Colors that ensure clarity</dd></div>
+          <div><dt>Art direction</dt><dd>Cohesive visual aesthetics aligned with your values</dd></div>
+        </dl>
+      </li>
+      <li class="glow offer">
+        <h3 class="offer__title">Content strategy</h3>
+        <p class="offer__lede">Structure and strategy that makes your content work better with assistive technologies.</p>
+        <dl class="terms">
+          <div><dt>Clear, logical structure</dt><dd>Content organized with descriptive headings and intuitive flow</dd></div>
+          <div><dt>Consistent navigation</dt><dd>Predictable, easy-to-understand paths through your site</dd></div>
+          <div><dt>Input assistance</dt><dd>Clear instructions, error recognition, and helpful correction suggestions</dd></div>
+          <div><dt>Inclusive language</dt><dd>Respectful, non-discriminatory content that addresses diverse audiences</dd></div>
+          <div><dt>Screen reader optimization</dt><dd>Logical content order that reads naturally with assistive technology</dd></div>
+          <div><dt>Meaningful descriptions</dt><dd>Alt text and descriptive links that explain an image’s purpose, not just presence</dd></div>
+        </dl>
+      </li>
+      <li class="glow offer">
+        <h3 class="offer__title">Copywriting</h3>
+        <p class="offer__lede">We believe in simplicity.</p>
+        <p class="offer__intro">Good copy should be:</p>
+        <dl class="terms">
+          <div><dt>Clear</dt><dd>Concise language without jargon</dd></div>
+          <div><dt>Accessible</dt><dd>Easy to grasp for a broad audience</dd></div>
+          <div><dt>Scannable</dt><dd>Short paragraphs with logical breaks and clear bullet points</dd></div>
+          <div><dt>Inclusive</dt><dd>Respectful and resonant with diverse readers</dd></div>
+          <div><dt>Descriptive</dt><dd>Links and alt text that explain purpose, not just "click here"</dd></div>
+          <div><dt>Screen reader-friendly</dt><dd>Logical flow without visual cues like "see below"</dd></div>
+        </dl>
+      </li>
+      <li class="glow offer">
+        <h3 class="offer__title">Accessibility testing</h3>
+        <p class="offer__lede">But can’t I just use AI?</p>
+        <p class="offer__intro">No. AI’s great for breakup texts or visa forms — not accessibility compliance.</p>
+        <p class="offer__more"><a href="#ai-title">Why real people test your site</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Long-form text -->
+  <section class="sect prose" aria-labelledby="ai-title">
+    <h2 class="sect__title" id="ai-title">But can’t I just use AI?</h2>
+    <div class="prose__body">
+      <p>No. AI’s great for breakup texts or visa forms — not accessibility compliance.</p>
+      <p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p>
+      <p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <section class="glow card card--split news" aria-labelledby="news-title">
+    <h2 class="card__title" id="news-title">Stay in touch</h2>
+    <div class="card__side">
+      <p class="card__lead">Our newsletters take accessibility one principle at a time: Perceivable, Operable, Understandable and Robust.</p>
+      <form class="line" action="mailto:gf@barrierfreeweb.de?subject=Newsletter" method="post" enctype="text/plain">
+        <label class="sr-only" for="news-email">Email</label>
+        <input class="line__input" id="news-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+        <button class="line__go" type="submit" aria-label="Sign up for the newsletters">&rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="foot__cols">
+    <nav class="foot__col" aria-labelledby="foot-pages">
+      <h2 class="foot__label" id="foot-pages">Pages</h2>
+      <ul role="list"><li><a href="../barrierfreeweb-scan-full-bleed/services.html">Services</a></li><li><a href="../barrierfreeweb-scan-full-bleed/accessibility.html">Accessibility</a></li><li><a href="../barrierfreeweb-scan-full-bleed/about.html">About</a></li><li><a href="../barrierfreeweb-scan-full-bleed/newsletters.html">Newsletters</a></li></ul>
+    </nav>
+    <div class="foot__col">
+      <h2 class="foot__label">Contact</h2>
+      <p>BarrierFreeWeb<br>Berlin</p>
+      <p><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p>
+    </div>
+    <div class="foot__col foot__col--wide">
+      <h2 class="foot__label">BarrierFreeWeb</h2>
+      <p>We’re a design studio in Berlin building websites that everyone can use.</p>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span class="brand brand--small">BarrierFreeWeb</span>
+    <button type="button" class="chip" data-theme-toggle hidden>Dark mode</button>
+  </div>
+</footer>
+
+<!-- Request sheet -->
+<dialog class="sheet" aria-labelledby="request-title" data-request>
+  <form class="sheet__form" action="mailto:gf@barrierfreeweb.de" method="post" enctype="text/plain">
+    <button type="button" class="round round--close" aria-label="Close" data-close>&times;</button>
+    <h2 class="card__title" id="request-title">Send a request</h2>
+    <div class="field">
+      <label for="req-email">Email</label>
+      <input class="line__input" id="req-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="req-text">Your request</label>
+      <textarea class="line__input" id="req-text" name="request" rows="3" maxlength="2000" required></textarea>
+    </div>
+    <button class="pill pill--blue pill--wide" type="submit">Send request <span aria-hidden="true">&rarr;</span></button>
+  </form>
+</dialog>
+
+<script src="site.js" defer></script>
+</body>
+</html>
