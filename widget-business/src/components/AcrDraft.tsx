@@ -187,7 +187,7 @@ export function AcrDraft({ report }: { report: AccessibilityReport }) {
                 if (closing) moreButton.current?.focus();
               }}
             >
-              {more ? t("Close") : t("Read more")}
+              {more ? t("Close") : t("Show the draft")}
             </button>
             <button type="button" className="a11y-sr-play a11y-acr-download" onClick={download}>
               {t("Download the report")}

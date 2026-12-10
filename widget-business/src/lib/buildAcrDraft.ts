@@ -124,7 +124,7 @@ function table(
               // wrote the second group up as "found no failures".
               c.coverage === "manual"
               ? "Not assessed by the automated scan. This criterion cannot be evaluated by software and needs a person."
-              : "Not assessed on this scan. This criterion needs evidence the automated run did not gather."
+              : "Not assessed on this scan. The AI review that checks this criterion did not run, so a person must check it."
             : "Automated testing found no failures. That is not evidence of conformance and a person must confirm it.";
       return `| ${c.id} ${c.name} | ${conformanceLevel} | ${remarks} |`;
     });
@@ -169,7 +169,7 @@ filled in here. The evaluator takes responsibility for the result.
 **Product Description:** Web content at ${siteUrl}
 **Contact Information:** ${email}
 **Notes:** Draft generated from an automated accessibility scan of a single page (${siteUrl}). ${conformance.needsReview} of the ${conformance.total} criteria in this report cannot be assessed by software.
-**Evaluation Methods Used:** Automated testing with axe-core and additional rule based checks, in headless Chromium at 1280x900 and at 390px width. None of manual testing, testing with assistive technology, or testing with people with disabilities was carried out.
+**Evaluation Methods Used:** Automated testing with axe-core and the scanner's own checks (pressing Tab through the page, enlarging the text, focus outlines, markup validation), in headless Chromium at 1280x900 and at 390px width. None of manual testing, testing with assistive technology, or testing with people with disabilities was carried out.
 
 ## Applicable Standards/Guidelines
 

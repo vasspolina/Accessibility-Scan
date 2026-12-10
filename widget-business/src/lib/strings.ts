@@ -370,7 +370,7 @@ export const CHROME_KEYS: string[] = [
   "Copy the draft",
   "Make a conformance report",
   "Download the report",
-  "Read more",
+  "Show the draft",
   "Close",
   "Draft copied to the clipboard.",
   "Draft accessibility conformance report",

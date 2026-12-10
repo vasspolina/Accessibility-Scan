@@ -375,7 +375,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Copy the draft": "Copier le brouillon",
   "Make a conformance report": "Créer un rapport de conformité",
   "Download the report": "Télécharger le rapport",
-  "Read more": "Lire la suite",
+  "Show the draft": "Afficher le brouillon",
   "Close": "Fermer",
   "Draft copied to the clipboard.": "Brouillon copié dans le presse-papiers.",
   "Draft accessibility conformance report": "Brouillon du rapport de conformité d’accessibilité",
