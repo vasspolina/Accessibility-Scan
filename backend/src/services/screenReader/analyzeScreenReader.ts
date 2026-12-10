@@ -381,7 +381,7 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
         text: name ? `frame, “${cut(name, 60)}”` : "frame, unlabelled",
         kind: "frame",
         selector,
-        issue: name ? undefined : "Its purpose isn't announced.",
+        issue: name ? undefined : "The frame has no title, so a listener isn't told what it holds.",
         issueKind: name ? undefined : "missing",
       });
       continue;
@@ -403,7 +403,7 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
           : `table, ${rows} rows, ${cols} columns`,
         kind: "table",
         selector,
-        issue: caption ? undefined : "Its purpose isn't announced.",
+        issue: caption ? undefined : "The table has no caption, so a listener isn't told what it lists.",
       });
       continue;
     }

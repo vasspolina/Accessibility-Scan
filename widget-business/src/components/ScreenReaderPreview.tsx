@@ -161,8 +161,8 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
               its name is the label. The mark shows its state on the pill. */}
           {onlyIssues && <Icon name="checkmark" />}
           {issueCount === 1
-            ? t("Show only the unclear line")
-            : tf("Show only the {count} unclear lines", { count: issueCount })}
+            ? t("Show only the line with no useful name")
+            : tf("Show only the {count} lines with no useful name", { count: issueCount })}
         </label>
       )}
       {/* A row-by-row transcript is exactly the kind of block WCAG 2.4.1
@@ -235,8 +235,8 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
             {issueCount > 0 && (
               <StatusChip>
                 {issueCount === 1
-                  ? tf("1 of {total} lines is unclear", { total: lines.length })
-                  : tf("{count} of {total} lines are unclear", { count: issueCount, total: lines.length })}
+                  ? tf("1 of {total} lines has no useful name", { total: lines.length })
+                  : tf("{count} of {total} lines have no useful name", { count: issueCount, total: lines.length })}
               </StatusChip>
             )}
             <Icon name="chevron--down" className="a11y-accordion-chevron" />
@@ -453,7 +453,7 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
               {expanded
                 ? t("Show fewer")
                 : onlyIssues
-                  ? tf("Show all {count} with problems", { count: filtered.length })
+                  ? tf("Show all {count} with no useful name", { count: filtered.length })
                   : tf("Show all {count} announcements", { count: filtered.length })}
             </button>
           )}
@@ -461,7 +461,7 @@ export function ScreenReaderPreview({ script }: { script: ScreenReaderScript }) 
       )}
       {script.truncated && (
         <p className="a11y-sr-note">
-          {t("This shows only the first part of the page.")}
+          {t("This shows the first 120 lines. The page has more.")}
         </p>
       )}
       </div>
