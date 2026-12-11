@@ -8,7 +8,6 @@
 :root {
   --ink: #000; --paper: #fff; --hint: #5f5e58; --soft: #46453f;
   --card: #f2f2f0; --card-edge: rgb(255 255 255 / 0.7); --card-lift: 0 6px 18px rgb(0 0 0 / 0.06);
-  --sticker: #e6e6e6; --sticker-edge: #8e8e93;
   --a1: #c6f4f9; --a2: #a487f7; --a3: #f0c2b3; --a4: #d9f6e4; --a5: #dcf8ad;
   --g1: rgb(150 225 235 / 0.7); --g2: rgb(200 240 150 / 0.6); --g3: rgb(164 135 247 / 0.3);
   --glow: 0.8;
@@ -23,7 +22,6 @@
 :root[data-theme="dark"] {
   --ink: #fff; --paper: #000; --hint: #a1a1a6; --soft: #c7c7cc;
   --card: #1c1c1e; --card-edge: #2c2c2e; --card-lift: none;
-  --sticker: #2c2c2e; --sticker-edge: #636366;
   --a1: #a2e3ff; --a2: #ffa0ff; --a3: #beffbd; --a4: #ddf94e; --a5: #ffff3c;
   --g1: rgb(162 227 255 / 0.6); --g2: rgb(190 255 189 / 0.55); --g3: rgb(255 160 255 / 0.32);
   --glow: 0.3; --send: #a2e3ff; --focus: #6fdc8c;
@@ -33,7 +31,6 @@
   :root:not([data-theme="light"]) {
     --ink: #fff; --paper: #000; --hint: #a1a1a6; --soft: #c7c7cc;
     --card: #1c1c1e; --card-edge: #2c2c2e; --card-lift: none;
-    --sticker: #2c2c2e; --sticker-edge: #636366;
     --a1: #a2e3ff; --a2: #ffa0ff; --a3: #beffbd; --a4: #ddf94e; --a5: #ffff3c;
     --g1: rgb(162 227 255 / 0.6); --g2: rgb(190 255 189 / 0.55); --g3: rgb(255 160 255 / 0.32);
     --glow: 0.3; --send: #a2e3ff; --focus: #6fdc8c;
@@ -96,8 +93,8 @@ main:focus { outline: none; }
 
 /* ---------- Sticker (the tilted note) ---------- */
 .sticker {
-  display: inline-block; padding: 6px 16px; border: 1px solid var(--sticker-edge); border-radius: 6px;
-  background: var(--sticker); color: var(--ink); font-family: var(--serif); font-weight: 300; font-size: 22px; line-height: 1.2;
+  display: inline-block; padding: 10px 20px; border: 1px solid var(--card-edge); border-radius: 18px;
+  background: var(--card); box-shadow: var(--card-lift); color: var(--ink); font-family: var(--serif); font-weight: 300; font-size: 22px; line-height: 1.2;
   transform: rotate(var(--tilt, 3deg)); white-space: nowrap; pointer-events: none;
 }
 
