@@ -112,9 +112,8 @@
     sheet.addEventListener("close", () => opener && opener.focus());
   }
 
-  // Swipe stack: drag the top card sideways, or use the buttons / arrow keys.
-  const deckRoot = $("[data-deck]");
-  if (deckRoot) {
+  // Swipe stacks: drag the top card sideways, or use the buttons / arrow keys.
+  $$("[data-deck]").forEach((deckRoot) => {
     const stack = $("[data-deck-stack]", deckRoot);
     const cards = $$(".deck__card", stack);
     const count = $("[data-deck-count]", deckRoot);
@@ -124,7 +123,7 @@
     const layout = (announce) => {
       cards.forEach((c, i) => {
         const pos = (i - top + n) % n;
-        c.dataset.pos = String(pos);
+        c.dataset.pos = String(Math.min(pos, 3));
         c.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
         c.style.removeProperty("--dx"); c.style.removeProperty("--rot");
       });
@@ -143,11 +142,9 @@
     $("[data-deck-next]", deckRoot).addEventListener("click", () => go(1));
     $("[data-deck-prev]", deckRoot).addEventListener("click", () => go(-1));
     deckRoot.addEventListener("keydown", (e) => {
-      if (e.target.closest("button") && !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     });
-
     let startX = 0, dx = 0, dragging = null;
     stack.addEventListener("pointerdown", (e) => {
       const card = e.target.closest('.deck__card[data-pos="0"]');
@@ -171,24 +168,53 @@
     stack.addEventListener("pointerup", end);
     stack.addEventListener("pointercancel", end);
     layout(false);
-  }
+  });
 
-  // Offers rail.
-  const rail = $("[data-rail]");
-  if (rail) {
+  // Swipe rows: touch and trackpads scroll them natively; a mouse can drag them.
+  $$("[data-rail]").forEach((rail) => {
     const track = $("[data-rail-track]", rail);
+    if (!track) return;
     const prev = $("[data-rail-prev]", rail), next = $("[data-rail-next]", rail);
-    const step = () => (track.querySelector(".offer")?.offsetWidth || 380) + 24;
+    const step = () => { const c = track.firstElementChild; return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 24) : 320; };
     const sync = () => {
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
     };
-    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduce.matches ? "auto" : "smooth" }));
-    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduce.matches ? "auto" : "smooth" }));
+    const by = (d) => track.scrollBy({ left: d * step(), behavior: reduce.matches ? "auto" : "smooth" });
+    prev && prev.addEventListener("click", () => by(-1));
+    next && next.addEventListener("click", () => by(1));
+    track.addEventListener("keydown", (e) => {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); by(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); by(-1); }
+    });
     track.addEventListener("scroll", sync, { passive: true });
     addEventListener("resize", sync);
     sync();
-  }
+
+    let down = null, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = { x: e.clientX, left: track.scrollLeft }; moved = false;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const d = e.clientX - down.x;
+      if (!moved && Math.abs(d) > 6) { moved = true; track.classList.add("is-drag"); }
+      if (moved) { e.preventDefault(); track.scrollLeft = down.left - d; }
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return;
+      down = null;
+      if (moved) {
+        track.classList.remove("is-drag");
+        // settle on the nearest card
+        const w = step(); track.scrollTo({ left: Math.round(track.scrollLeft / w) * w, behavior: reduce.matches ? "auto" : "smooth" });
+      }
+    });
+    // a drag is not a click on a link inside a card
+    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
 
   // Chat. Goes to the studio's scanner server, POST /api/studio-chat:
   // first this page's origin, then data-api-base.

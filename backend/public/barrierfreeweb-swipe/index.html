@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BarrierFreeWeb</title>
-<meta name="description" content="We&#x27;re a design studio in Berlin building websites that everyone can use.">
+<meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/Serrif-TRIAL-Light.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="../fonts/JokkerVF-TRIAL.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script src="theme.js"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" data-bar>
@@ -19,12 +19,7 @@
     <a class="brand" href="index.html">BarrierFreeWeb</a>
     <button type="button" class="bar__menu" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <ul role="list">
-        <li><a href="../barrierfreeweb-scan-full-bleed/services.html">Services</a></li>
-        <li><a href="../barrierfreeweb-scan-full-bleed/accessibility.html">Accessibility</a></li>
-        <li><a href="../barrierfreeweb-scan-full-bleed/about.html">About</a></li>
-        <li><a href="../barrierfreeweb-scan-full-bleed/newsletters.html">Newsletters</a></li>
-      </ul>
+      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul>
     </nav>
     <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request</a>
   </div>
@@ -112,82 +107,93 @@
     </div>
   </section>
 
-  <!-- What we offer -->
-  <section class="sect offers" aria-labelledby="offers-title" data-rail>
-    <div class="offers__head">
-      <h2 class="sect__title" id="offers-title">What we offer</h2>
-      <div class="offers__nav">
-        <button type="button" class="round" data-rail-prev aria-label="Previous services">&larr;</button>
-        <button type="button" class="round" data-rail-next aria-label="Next services">&rarr;</button>
-      </div>
+<section class="sect svcs" aria-labelledby="offers-title">
+  <h2 class="sect__title" id="offers-title">What we offer</h2>
+  <section class="svc" id="svc-design" aria-labelledby="svc-design-title" data-rail style="--tint: var(--a1)">
+    <div class="svc__head">
+      <h3 class="svc__name" id="svc-design-title">Design and typography</h3>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Design and typography">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Design and typography">&rarr;</button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="Services. Scroll sideways for more." data-rail-track>
-      <li class="glow offer">
-        <h3 class="offer__title">Design and typography</h3>
-        <p class="offer__lede">We make sure your content works everywhere, for everyone.</p>
-        <dl class="terms">
-          <div><dt>Text reflow</dt><dd>Content resizes smoothly across all screen sizes</dd></div>
-          <div><dt>Fluid design</dt><dd>Flexible layouts that adapt without breaking losing meaning</dd></div>
-          <div><dt>Semantic markup</dt><dd>Content organized so screen readers can understand it</dd></div>
-          <div><dt>Alt text</dt><dd>Written descriptions of images and videos for people using screen readers</dd></div>
-        </dl>
-      </li>
-      <li class="glow offer">
-        <h3 class="offer__title">UX/UI design</h3>
-        <p class="offer__lede">We build interfaces that actually work.</p>
-        <dl class="terms">
-          <div><dt>Accessible components</dt><dd>User interface elements with clear names, roles, and states</dd></div>
-          <div><dt>Robust code</dt><dd>Compatible with all browsers and assistive technologies</dd></div>
-          <div><dt>Status messages</dt><dd>Updates and alerts that don’t interfere with assistive technologies</dd></div>
-          <div><dt>Color customization</dt><dd>Works with any color settings users choose</dd></div>
-        </dl>
-      </li>
-      <li class="glow offer">
-        <h3 class="offer__title">Brand development</h3>
-        <p class="offer__lede">Brand identities that are clear, memorable, and work for everyone.</p>
-        <dl class="terms">
-          <div><dt>Logo and visual identity</dt><dd>Key elements that are memorable and convey your core values</dd></div>
-          <div><dt>Brand voice</dt><dd>Tone and language that’s authentic to your company and resonates with your audience</dd></div>
-          <div><dt>Brand guidelines</dt><dd>Comprehensive instructions for maintaining consistency across all touchpoints</dd></div>
-          <div><dt>Optimized typography</dt><dd>Readable fonts with strategic spacing and hierarchy</dd></div>
-          <div><dt>Contrast optimization</dt><dd>Visual elements that standout and accessibility standards</dd></div>
-          <div><dt>Strategic use of color</dt><dd>Colors that ensure clarity</dd></div>
-          <div><dt>Art direction</dt><dd>Cohesive visual aesthetics aligned with your values</dd></div>
-        </dl>
-      </li>
-      <li class="glow offer">
-        <h3 class="offer__title">Content strategy</h3>
-        <p class="offer__lede">Structure and strategy that makes your content work better with assistive technologies.</p>
-        <dl class="terms">
-          <div><dt>Clear, logical structure</dt><dd>Content organized with descriptive headings and intuitive flow</dd></div>
-          <div><dt>Consistent navigation</dt><dd>Predictable, easy-to-understand paths through your site</dd></div>
-          <div><dt>Input assistance</dt><dd>Clear instructions, error recognition, and helpful correction suggestions</dd></div>
-          <div><dt>Inclusive language</dt><dd>Respectful, non-discriminatory content that addresses diverse audiences</dd></div>
-          <div><dt>Screen reader optimization</dt><dd>Logical content order that reads naturally with assistive technology</dd></div>
-          <div><dt>Meaningful descriptions</dt><dd>Alt text and descriptive links that explain an image’s purpose, not just presence</dd></div>
-        </dl>
-      </li>
-      <li class="glow offer">
-        <h3 class="offer__title">Copywriting</h3>
-        <p class="offer__lede">We believe in simplicity.</p>
-        <p class="offer__intro">Good copy should be:</p>
-        <dl class="terms">
-          <div><dt>Clear</dt><dd>Concise language without jargon</dd></div>
-          <div><dt>Accessible</dt><dd>Easy to grasp for a broad audience</dd></div>
-          <div><dt>Scannable</dt><dd>Short paragraphs with logical breaks and clear bullet points</dd></div>
-          <div><dt>Inclusive</dt><dd>Respectful and resonant with diverse readers</dd></div>
-          <div><dt>Descriptive</dt><dd>Links and alt text that explain purpose, not just "click here"</dd></div>
-          <div><dt>Screen reader-friendly</dt><dd>Logical flow without visual cues like "see below"</dd></div>
-        </dl>
-      </li>
-      <li class="glow offer">
-        <h3 class="offer__title">Accessibility testing</h3>
-        <p class="offer__lede">But can’t I just use AI?</p>
-        <p class="offer__intro">No. AI’s great for breakup texts or visa forms — not accessibility compliance.</p>
-        <p class="offer__more"><a href="#ai-title">Why real people test your site</a></p>
-      </li>
+    <ul class="rail" role="list" tabindex="0" aria-label="Design and typography, 5 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard tcard--lede"><p class="tcard__lede">We make sure your content works everywhere, for everyone.</p></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">01</span><div><p class="tcard__term">Text reflow</p><p class="tcard__desc">Content resizes smoothly across all screen sizes</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">02</span><div><p class="tcard__term">Fluid design</p><p class="tcard__desc">Flexible layouts that adapt without breaking losing meaning</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">03</span><div><p class="tcard__term">Semantic markup</p><p class="tcard__desc">Content organized so screen readers can understand it</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">04</span><div><p class="tcard__term">Alt text</p><p class="tcard__desc">Written descriptions of images and videos for people using screen readers</p></div></li>
     </ul>
   </section>
+  <section class="svc" id="svc-uxui" aria-labelledby="svc-uxui-title" data-rail style="--tint: #ebe5fd">
+    <div class="svc__head">
+      <h3 class="svc__name" id="svc-uxui-title">UX/UI design</h3>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, UX/UI design">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, UX/UI design">&rarr;</button></div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="UX/UI design, 5 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard tcard--lede"><p class="tcard__lede">We build interfaces that actually work.</p></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">01</span><div><p class="tcard__term">Accessible components</p><p class="tcard__desc">User interface elements with clear names, roles, and states</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">02</span><div><p class="tcard__term">Robust code</p><p class="tcard__desc">Compatible with all browsers and assistive technologies</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">03</span><div><p class="tcard__term">Status messages</p><p class="tcard__desc">Updates and alerts that don’t interfere with assistive technologies</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">04</span><div><p class="tcard__term">Color customization</p><p class="tcard__desc">Works with any color settings users choose</p></div></li>
+    </ul>
+  </section>
+  <section class="svc" id="svc-brand" aria-labelledby="svc-brand-title" data-rail style="--tint: var(--a3)">
+    <div class="svc__head">
+      <h3 class="svc__name" id="svc-brand-title">Brand development</h3>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Brand development">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Brand development">&rarr;</button></div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="Brand development, 8 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard tcard--lede"><p class="tcard__lede">Brand identities that are clear, memorable, and work for everyone.</p></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">01</span><div><p class="tcard__term">Logo and visual identity</p><p class="tcard__desc">Key elements that are memorable and convey your core values</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">02</span><div><p class="tcard__term">Brand voice</p><p class="tcard__desc">Tone and language that’s authentic to your company and resonates with your audience</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">03</span><div><p class="tcard__term">Brand guidelines</p><p class="tcard__desc">Comprehensive instructions for maintaining consistency across all touchpoints</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">04</span><div><p class="tcard__term">Optimized typography</p><p class="tcard__desc">Readable fonts with strategic spacing and hierarchy</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">05</span><div><p class="tcard__term">Contrast optimization</p><p class="tcard__desc">Visual elements that standout and accessibility standards</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">06</span><div><p class="tcard__term">Strategic use of color</p><p class="tcard__desc">Colors that ensure clarity</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">07</span><div><p class="tcard__term">Art direction</p><p class="tcard__desc">Cohesive visual aesthetics aligned with your values</p></div></li>
+    </ul>
+  </section>
+  <section class="svc" id="svc-content" aria-labelledby="svc-content-title" data-rail style="--tint: var(--a4)">
+    <div class="svc__head">
+      <h3 class="svc__name" id="svc-content-title">Content strategy</h3>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Content strategy">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Content strategy">&rarr;</button></div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="Content strategy, 7 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard tcard--lede"><p class="tcard__lede">Structure and strategy that makes your content work better with assistive technologies.</p></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">01</span><div><p class="tcard__term">Clear, logical structure</p><p class="tcard__desc">Content organized with descriptive headings and intuitive flow</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">02</span><div><p class="tcard__term">Consistent navigation</p><p class="tcard__desc">Predictable, easy-to-understand paths through your site</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">03</span><div><p class="tcard__term">Input assistance</p><p class="tcard__desc">Clear instructions, error recognition, and helpful correction suggestions</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">04</span><div><p class="tcard__term">Inclusive language</p><p class="tcard__desc">Respectful, non-discriminatory content that addresses diverse audiences</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">05</span><div><p class="tcard__term">Screen reader optimization</p><p class="tcard__desc">Logical content order that reads naturally with assistive technology</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">06</span><div><p class="tcard__term">Meaningful descriptions</p><p class="tcard__desc">Alt text and descriptive links that explain an image’s purpose, not just presence</p></div></li>
+    </ul>
+  </section>
+  <section class="svc" id="svc-copy" aria-labelledby="svc-copy-title" data-rail style="--tint: var(--a5)">
+    <div class="svc__head">
+      <h3 class="svc__name" id="svc-copy-title">Copywriting</h3>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Copywriting">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Copywriting">&rarr;</button></div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="Copywriting, 7 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard tcard--lede"><p class="tcard__lede">We believe in simplicity.</p><p class="tcard__intro">Good copy should be:</p></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">01</span><div><p class="tcard__term">Clear</p><p class="tcard__desc">Concise language without jargon</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">02</span><div><p class="tcard__term">Accessible</p><p class="tcard__desc">Easy to grasp for a broad audience</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">03</span><div><p class="tcard__term">Scannable</p><p class="tcard__desc">Short paragraphs with logical breaks and clear bullet points</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">04</span><div><p class="tcard__term">Inclusive</p><p class="tcard__desc">Respectful and resonant with diverse readers</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">05</span><div><p class="tcard__term">Descriptive</p><p class="tcard__desc">Links and alt text that explain purpose, not just &quot;click here&quot;</p></div></li>
+      <li class="tcard glow"><span class="tcard__num" aria-hidden="true">06</span><div><p class="tcard__term">Screen reader-friendly</p><p class="tcard__desc">Logical flow without visual cues like &quot;see below&quot;</p></div></li>
+    </ul>
+  </section>
+  <section class="svc" id="svc-testing" aria-labelledby="svc-testing-title" data-rail style="--tint: #d6e4ff">
+    <div class="svc__head">
+      <h3 class="svc__name" id="svc-testing-title">Accessibility testing</h3>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Accessibility testing">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Accessibility testing">&rarr;</button></div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="Accessibility testing, 4 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard tcard--lede"><p class="tcard__lede">But can’t I just use AI?</p></li>
+      <li class="tcard glow tcard--para"><span class="tcard__num" aria-hidden="true">01</span><p class="tcard__text">No. AI’s great for breakup texts or visa forms — not accessibility compliance.</p></li>
+      <li class="tcard glow tcard--para"><span class="tcard__num" aria-hidden="true">02</span><p class="tcard__text">It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p></li>
+      <li class="tcard glow tcard--para"><span class="tcard__num" aria-hidden="true">03</span><p class="tcard__text">In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p></li>
+    </ul>
+  </section>
+</section>
 
   <!-- Long-form text -->
   <section class="sect prose" aria-labelledby="ai-title">
@@ -216,7 +222,7 @@
   <div class="foot__cols">
     <nav class="foot__col" aria-labelledby="foot-pages">
       <h2 class="foot__label" id="foot-pages">Pages</h2>
-      <ul role="list"><li><a href="../barrierfreeweb-scan-full-bleed/services.html">Services</a></li><li><a href="../barrierfreeweb-scan-full-bleed/accessibility.html">Accessibility</a></li><li><a href="../barrierfreeweb-scan-full-bleed/about.html">About</a></li><li><a href="../barrierfreeweb-scan-full-bleed/newsletters.html">Newsletters</a></li></ul>
+      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul>
     </nav>
     <div class="foot__col">
       <h2 class="foot__label">Contact</h2>
