@@ -756,7 +756,7 @@ export function FindingDetails({
           attached to. */}
       {rep.ageNote && (
         <div className="a11y-finding-measured" data-size={tileSize(rep.ageNote)}>
-          <strong>{t("Past sixty")}</strong> <TileBody text={rep.ageNote} />
+          <strong>{t("Visitors over 60")}</strong> <TileBody text={rep.ageNote} />
         </div>
       )}
       {/* The AI review's account of the same fault (aiSupport, folded in on the
@@ -1314,7 +1314,7 @@ function TriageControl({ finding }: { finding: AccessibilityFinding }) {
             value={state}
             onChange={(e) => setState(e.target.value as TriageState)}
           />
-          <Input id={`${id}-note`} label={t("Why, in a sentence")} value={note} onChange={(e) => setNote(e.target.value)} />
+          <Input id={`${id}-note`} label={t("Why you chose this mark")} value={note} onChange={(e) => setNote(e.target.value)} />
           <Input
             id={`${id}-name`}
             label={t("Your name")}
