@@ -120,7 +120,18 @@
     const status = $("[data-deck-status]", deckRoot);
     const n = cards.length;
     let top = 0;
+    const wide = matchMedia("(min-width: 960px)");
     const layout = (announce) => {
+      if (wide.matches) {
+        // a flat row: every card is in view and read in order
+        stack.classList.add("is-row");
+        deckRoot.removeAttribute("aria-roledescription");
+        cards.forEach((c) => { c.removeAttribute("data-pos"); c.removeAttribute("aria-hidden"); c.removeAttribute("aria-roledescription"); c.style.removeProperty("--dx"); c.style.removeProperty("--rot"); });
+        return;
+      }
+      stack.classList.remove("is-row");
+      deckRoot.setAttribute("aria-roledescription", "carousel");
+      cards.forEach((c) => c.setAttribute("aria-roledescription", "slide"));
       cards.forEach((c, i) => {
         const pos = (i - top + n) % n;
         c.dataset.pos = String(Math.min(pos, 3));
@@ -142,6 +153,7 @@
     $("[data-deck-next]", deckRoot).addEventListener("click", () => go(1));
     $("[data-deck-prev]", deckRoot).addEventListener("click", () => go(-1));
     deckRoot.addEventListener("keydown", (e) => {
+      if (wide.matches) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     });
@@ -167,6 +179,7 @@
     };
     stack.addEventListener("pointerup", end);
     stack.addEventListener("pointercancel", end);
+    wide.addEventListener("change", () => layout(false));
     layout(false);
   });
 

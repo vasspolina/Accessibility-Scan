@@ -434,3 +434,27 @@ main:focus { outline: none; }
 
 /* nav: current page */
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+
+/* Swipe stacks become a flat row of cards on wide screens */
+@media (min-width: 960px) {
+  .deck.is-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; width: 100%; aspect-ratio: auto; touch-action: auto; }
+  .deck.is-row::before { inset: 30px 40px -16px; filter: blur(40px); opacity: calc(var(--glow) * 0.7); }
+  .deck.is-row .deck__card { position: relative; inset: auto; min-height: 340px; gap: 40px; padding: 28px; transform: none; transition: none; cursor: auto; user-select: auto; -webkit-user-select: auto; opacity: 1; z-index: auto;
+    background: linear-gradient(165deg, color-mix(in srgb, var(--tint, var(--a1)) 38%, var(--card)), var(--card) 60%); }
+  .deck.is-row .deck__card > * { visibility: visible; }
+  .deck.is-row .deck__text { font-size: clamp(26px, 2.3vw, 34px); }
+  .deck.is-row + .deck__bar { display: none; }
+  .deckbox:has(.deck.is-row) { justify-items: stretch; }
+  .phero--deck:has(.deck.is-row) { grid-template-columns: 1fr; gap: 48px; }
+  .phero--deck:has(.deck.is-row) .phero__title { max-width: 20ch; }
+  .sect--deck:has(.deck.is-row) { justify-items: stretch; padding-block: 40px 72px; }
+  .sect--deck:has(.deck.is-row) .deckbox .deck, .sect--deck > .deck.is-row { width: 100%; aspect-ratio: auto; }
+  .sect--deck:has(.deck.is-row) .deck__text { font-size: clamp(24px, 2.1vw, 30px); }
+  .sect--deck:has(.deck.is-row) .sticker--deck { left: auto; right: 6%; top: auto; bottom: 28px; max-width: none; white-space: nowrap; }
+}
+
+/* Service item cards: number and title at the top, description at the bottom */
+.tcard:not(.tcard--lede):not(.tcard--para) { justify-content: flex-start; gap: 18px; }
+.tcard:not(.tcard--lede):not(.tcard--para) > div { display: contents; }
+.tcard:not(.tcard--lede):not(.tcard--para) .tcard__term { margin-bottom: 0; }
+.tcard:not(.tcard--lede):not(.tcard--para) .tcard__desc { margin-top: auto; }
