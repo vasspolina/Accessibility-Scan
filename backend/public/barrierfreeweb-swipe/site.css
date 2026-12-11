@@ -105,7 +105,7 @@ main:focus { outline: none; }
 .bar { position: fixed; inset: 0 0 auto; z-index: 20; transition: background-color 0.2s, box-shadow 0.2s; }
 .bar.is-stuck { background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
 .bar__in { display: flex; align-items: center; gap: 40px; max-width: var(--max); min-height: 76px; margin: 0 auto; padding: 0 var(--gutter); }
-.brand { font-family: var(--sans); font-weight: 900; font-variation-settings: "wght" 900, "slnt" -16; font-size: 24px; letter-spacing: 0; text-decoration: none; }
+.brand { font-family: var(--sans); font-weight: 400; font-variation-settings: normal; font-size: 24px; line-height: 1.05; letter-spacing: -0.01em; text-decoration: none; }
 .brand--small { font-size: 18px; }
 .nav ul { display: flex; gap: 28px; }
 .nav a { font-size: 17px; text-decoration: none; padding: 8px 0; }
@@ -442,3 +442,7 @@ main:focus { outline: none; }
 .tcard:not(.tcard--lede):not(.tcard--para) > div { display: contents; }
 .tcard:not(.tcard--lede):not(.tcard--para) .tcard__term { margin-bottom: 0; }
 .tcard:not(.tcard--lede):not(.tcard--para) .tcard__desc { margin-top: auto; }
+main { overflow-x: clip; }
+@media (max-width: 600px) {
+  .deck__topic, .tcard__num, .card__sub, .foot__label, .note__label, .terms dd, .foot a, .foot label, .field label, .field > span, .offer__title { font-size: 16px; }
+}
