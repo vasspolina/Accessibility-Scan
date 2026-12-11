@@ -58,7 +58,7 @@ main:focus { outline: none; }
 .glow { position: relative; }
 .glow::before {
   content: ""; position: absolute; z-index: -1; inset: 14px 10px -10px; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(90deg, var(--a1), var(--a2) 28%, var(--a3) 52%, var(--a4) 76%, var(--a5));
+  background: var(--glow-bg, linear-gradient(90deg, var(--a1), var(--a2) 28%, var(--a3) 52%, var(--a4) 76%, var(--a5)));
   filter: blur(26px); opacity: var(--glow);
 }
 .card, .offer, .deck__card, .chat__box, .sheet {
@@ -233,8 +233,9 @@ main:focus { outline: none; }
 .offers__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .offers__nav { display: flex; gap: 12px; }
 .rail {
-  display: flex; gap: 24px; margin: 36px calc(var(--gutter) * -1) 0; padding: 12px var(--gutter) 48px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none;
+  --bleed: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  display: flex; gap: 24px; margin: 24px calc(var(--bleed) * -1) -24px; padding: 24px var(--bleed) 72px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bleed); overscroll-behavior-x: contain; scrollbar-width: none;
 }
 .rail::-webkit-scrollbar { display: none; }
 .rail:focus-visible { outline-offset: -4px; }
@@ -353,7 +354,7 @@ main:focus { outline: none; }
 .svc { position: relative; isolation: isolate; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
 .svc__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .svc__name { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
-.svc .rail { margin-top: 20px; padding-bottom: 40px; }
+.svc .rail { margin-top: 8px; margin-bottom: -32px; }
 .tcard {
   position: relative; flex: 0 0 min(300px, 76vw); display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
   min-height: 280px; padding: 26px; scroll-snap-align: start;

@@ -4,6 +4,19 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Glow under each card: its own random mix of the accent colours, angle
+  // and spread, and never the same leading colour as the card before it.
+  const accents = ["--a1", "--a2", "--a3", "--a4", "--a5"];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+  let lead = "";
+  $$(".glow").forEach((el) => {
+    let mix = shuffle([...accents]).slice(0, 3 + Math.floor(Math.random() * 3));
+    if (mix[0] === lead) mix.push(mix.shift());
+    lead = mix[0];
+    const stops = mix.map((v, n) => `var(${v}) ${Math.round((n / (mix.length - 1)) * 100)}%`).join(", ");
+    el.style.setProperty("--glow-bg", `linear-gradient(${Math.floor(Math.random() * 360)}deg, ${stops})`);
+  });
+
   // Theme toggle (same storage key as the live site).
   const themeBtn = $("[data-theme-toggle]");
   if (themeBtn) {
