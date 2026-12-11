@@ -3203,7 +3203,6 @@
 }
 .a11y-widget-biz .a11y-chat .a11y-dn-caret:not(.a11y-dt-expand-row *) > .a11y-dn-detail > .a11y-fd > .a11y-fd-col:first-child > :first-child {
   margin-top: 0;
-  padding-top: 0;
 }
 
 .a11y-widget-biz .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *):focus-visible {
@@ -5577,24 +5576,23 @@
 .a11y-widget-biz[data-theme="dark"] {
   --sp-fd-card: #1c1c1e;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * {
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > *, :is(.a11y-w22-detail > *, .a11y-undecided-answer > .a11y-undecided-lede, .a11y-undecided-parts > .a11y-undecided-part, .a11y-conf-panel > :is(.a11y-conf-caveat, .a11y-conf-list))) {
   padding: 20px 24px;
-  border: 1px solid var(--sp-edge);
+  border: 0;
   border-radius: 20px;
   corner-shape: squircle;
   background: var(--sp-fd-card);
-  box-shadow: var(--sp-soft);
+  box-shadow: inset 0 0 0 1px var(--sp-edge), var(--sp-soft);
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * + *,
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col + .a11y-fd-col {
+.a11y-widget-biz .a11y-chat :is(:is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > * + *, :is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col + .a11y-fd-col, .a11y-w22-detail > * + *, .a11y-undecided-answer > .a11y-undecided-lede + *, .a11y-undecided-parts > .a11y-undecided-part + .a11y-undecided-part, .a11y-conf-panel > .a11y-conf-caveat + .a11y-conf-list) {
   margin-top: 12px;
 }
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * > :is(strong, .a11y-fd-title),
-.a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * > p > :is(strong, .a11y-fd-title) {
+.a11y-widget-biz .a11y-chat :is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > * > :is(strong, .a11y-fd-title),
+.a11y-widget-biz .a11y-chat :is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > * > p > :is(strong, .a11y-fd-title) {
   margin-bottom: 4px;
 }
 @media (max-width: 671px) {
-  .a11y-widget-biz .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * {
+  .a11y-widget-biz .a11y-chat :is(:is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > *, :is(.a11y-w22-detail > *, .a11y-undecided-answer > .a11y-undecided-lede, .a11y-undecided-parts > .a11y-undecided-part, .a11y-conf-panel > :is(.a11y-conf-caveat, .a11y-conf-list))) {
     padding: 16px;
     border-radius: 16px;
   }
