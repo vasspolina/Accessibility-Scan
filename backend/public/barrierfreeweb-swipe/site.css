@@ -446,3 +446,6 @@ main { overflow-x: clip; }
 :where(h1, h2, h3, .hero__title, .phero__title, .sect__title, .card__title, .deck__text, .statement__text, .tcard__term, .tcard__lede, .offer__lede, .sticker, .pill, .tags li) { hyphens: manual; }
 :where(.deck__text, .statement__text, .card__lead, .prose__body, .card--text > p, blockquote) { hanging-punctuation: first last; }
 :where(.prose__body, .card--text > p, .chat__text, .tcard__text, .ncard p) { font-variant-numeric: oldstyle-nums proportional-nums; }
+@media (max-width: 959px) {
+  .sticker--deck { max-width: 14em; margin-top: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; font-size: clamp(24px, 6.4vw, 30px); line-height: 1.15; text-wrap: balance; }
+}
