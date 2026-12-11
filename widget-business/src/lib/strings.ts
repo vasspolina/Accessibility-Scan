@@ -402,6 +402,8 @@ export const CHROME_KEYS: string[] = [
   "Show all {count}",
   "Download the list as CSV",
   "Elements to check",
+  "Most elements to check",
+  "Kind of fix",
   "Result (pass or fail)",
   // The findings as a spreadsheet (FindingsCsvButton, lib/findingsCsv.ts):
   // the button, then the column titles the report does not already use. Page, Severity, Level, Issue, What to

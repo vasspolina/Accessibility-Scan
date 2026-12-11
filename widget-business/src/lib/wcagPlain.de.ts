@@ -1057,7 +1057,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-title-tooltip": {
     what: "Tooltips, die nur erscheinen, wenn die Maus über etwas schwebt. Wer Tastatur oder Touchscreen nutzt, sieht sie nie, und sie verschwinden, wenn man sich ihnen nähert.",
-    ask: "Fahren Sie mit der Maus über jeden und lesen Sie ihn. Steht darin etwas Wichtiges, gehört der Text auf die Seite. Der andere Weg ist ein Tooltip, der auch beim Tastaturfokus erscheint und mit Escape schließt.",
+    ask: "Fahren Sie mit der Maus über jeden und lesen Sie ihn. Steht darin etwas Wichtiges, gehört der Text auf die Seite. Oder lassen Sie den Tooltip auch beim Tastaturfokus erscheinen und mit Escape schließen.",
   },
   "interaction-orientation-lock": {
     what: "Die Styles der Seite drehen sie zurück oder blenden sie aus, wenn das Handy gedreht wird. Vermutlich ist sie auf eine Ausrichtung festgelegt.",

@@ -1294,7 +1294,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "color-contrast": {
     what: "Text laid over a photo, a video or a colour fade. Its contrast changes from spot to spot, so the checker could not give it one number.",
-    ask: "Ask your designer to check each one where the image behind it is lightest. Body text needs a contrast of 4.5:1, large text 3:1. Where it falls short, put a solid panel or a dark wash behind the words.",
+    ask: "Ask your designer to check each piece of text where the image behind it is lightest. Body text needs a contrast of 4.5:1, large text 3:1. Where it falls short, put a solid panel or a dark wash behind the words.",
   },
   "link-in-text-block": {
     what: "Links inside paragraphs marked out by colour alone, with no underline. The checker could not measure whether their colour differs enough from the text around them.",
@@ -1381,7 +1381,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-title-tooltip": {
     what: "Tooltips that appear only when a mouse hovers over something. Keyboard and touchscreen users never see them, and they vanish when you move towards them.",
-    ask: "Hover over each one and read it. If it says anything a visitor needs, put that text on the page. The other way is a tooltip that also opens on keyboard focus and closes with Escape.",
+    ask: "Hover over each one and read it. If it says anything a visitor needs, put that text on the page. Or make the tooltip open on keyboard focus too, and close with Escape.",
   },
   "interaction-orientation-lock": {
     what: "The page's styles turn it back or hide it when the phone is rotated. It is probably locked to one orientation.",
@@ -1420,7 +1420,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
     ask: "Ask your developer to compare what each one shows with the name a screen reader speaks. The spoken name should contain the visible words, in the same order.",
   },
   "duplicate-id-aria": {
-    what: "An id that may be used more than once. Every code label pointing at it follows only the first, so a name can silently attach to the wrong thing.",
+    what: "An id that may be used more than once. Every code label pointing at it follows only the first, so a name can silently attach to the wrong element.",
     ask: "Ask your developer to make every id on the page unique, starting with any that an aria attribute refers to.",
   },
 };

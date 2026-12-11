@@ -1092,7 +1092,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "color-contrast": {
     what: "Du texte posé sur une photo, une vidéo ou un dégradé. Son contraste change d’un point à l’autre, donc la vérification n’a pas pu lui donner une seule valeur.",
-    ask: "Demandez à votre designer de vérifier chacun là où l’image derrière est la plus claire. Le texte courant demande un contraste de 4,5:1, le grand texte 3:1. Là où il manque, placez un aplat ou un voile sombre derrière les mots.",
+    ask: "Demandez à votre designer de vérifier chaque texte là où l’image derrière est la plus claire. Le texte courant demande un contraste de 4,5:1, le grand texte 3:1. Là où il manque, placez un aplat ou un voile sombre derrière les mots.",
   },
   "link-in-text-block": {
     what: "Des liens dans des paragraphes signalés par leur seule couleur, sans soulignement. La vérification n’a pas pu mesurer si leur couleur se distingue assez du texte autour.",
@@ -1164,7 +1164,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-title-tooltip": {
     what: "Des infobulles qui n’apparaissent qu’au survol de la souris. Au clavier ou sur écran tactile, on ne les voit jamais, et elles disparaissent quand on s’en approche.",
-    ask: "Survolez chacune et lisez-la. Si elle dit quelque chose d’utile, mettez ce texte sur la page. L’autre solution est une infobulle qui s’ouvre aussi au focus clavier et se ferme avec Échap.",
+    ask: "Survolez chacune et lisez-la. Si elle dit quelque chose d’utile, mettez ce texte sur la page. Ou faites que l’infobulle s’ouvre aussi au focus clavier et se ferme avec Échap.",
   },
   "interaction-orientation-lock": {
     what: "Les styles de la page la retournent ou la masquent quand on tourne le téléphone. Elle est probablement bloquée dans une orientation.",

@@ -407,6 +407,8 @@ export const STRINGS_ES: Record<string, string> = {
   "Show all {count}": "Mostrar los {count}",
   "Download the list as CSV": "Descargar la lista en CSV",
   "Elements to check": "Elementos que revisar",
+  "Most elements to check": "Más elementos que revisar",
+  "Kind of fix": "Tipo de corrección",
   "Result (pass or fail)": "Resultado (cumple o no)",
   "Download as CSV": "Descargar en CSV",
   "Rule": "Regla",

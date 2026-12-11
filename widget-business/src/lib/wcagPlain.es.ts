@@ -1071,7 +1071,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "color-contrast": {
     what: "Texto sobre una foto, un vídeo o un degradado. Su contraste cambia de un punto a otro, así que la comprobación no pudo darle un único valor.",
-    ask: "Pida a su diseñador que revise cada uno donde la imagen de fondo es más clara. El texto normal necesita un contraste de 4,5:1 y el texto grande de 3:1. Donde no llegue, ponga un panel sólido o un velo oscuro detrás de las palabras.",
+    ask: "Pida a su diseñador que revise cada texto donde la imagen de fondo es más clara. El texto normal necesita un contraste de 4,5:1 y el texto grande de 3:1. Donde no llegue, ponga un panel sólido o un velo oscuro detrás de las palabras.",
   },
   "link-in-text-block": {
     what: "Enlaces dentro de párrafos que solo se distinguen por el color, sin subrayado. La comprobación no pudo medir si su color se diferencia lo bastante del texto que los rodea.",
@@ -1143,7 +1143,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-title-tooltip": {
     what: "Información emergente que solo aparece al pasar el ratón por encima. Quien usa teclado o pantalla táctil nunca la ve, y desaparece al acercarse a ella.",
-    ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página. La otra opción es un texto emergente que también se abra con el foco del teclado y se cierre con Escape.",
+    ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página. O haga que el texto emergente se abra también con el foco del teclado y se cierre con Escape.",
   },
   "interaction-orientation-lock": {
     what: "Los estilos de la página la giran de vuelta o la ocultan cuando se gira el móvil. Probablemente está bloqueada en una orientación.",
@@ -1182,7 +1182,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
     ask: "Pida a su equipo de desarrollo que compare lo que muestra cada uno con el nombre que lee un lector de pantalla. El nombre leído debe contener las palabras visibles, en el mismo orden.",
   },
   "duplicate-id-aria": {
-    what: "Un id que puede estar usado más de una vez. Toda etiqueta de código que apunte a él sigue solo al primero, así que un nombre puede acabar pegado en silencio a lo que no era.",
+    what: "Un id que puede estar usado más de una vez. Toda etiqueta de código que apunte a él sigue solo al primero, así que un nombre puede acabar pegado en silencio al elemento equivocado.",
     ask: "Pida a su equipo de desarrollo que haga único cada id de la página, empezando por los que menciona algún atributo aria.",
   },
 };

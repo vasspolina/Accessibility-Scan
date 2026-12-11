@@ -14,7 +14,7 @@ import { learnMoreClick, useReportView } from "./ReportViewContext";
    otherwise reads UTF-8 as Latin-1 and mangles the em dashes. */
 function exportCsv(rows: Array<{ ruleId: string; count: number; help: string }>) {
   const cell = (s: string) => `"${s.replace(/"/g, '""')}"`;
-  const lines = [[t("No"), t("What the checker saw"), t("What to ask for"), t("Call"), t("Places")]];
+  const lines = [[t("No"), t("What the checker saw"), t("What to ask for"), t("Kind of fix"), t("Elements to check")]];
   rows.forEach((r, i) => {
     const e = undecidedExplanation(r.ruleId);
     const fix = fixKindForRule(r.ruleId);
@@ -122,8 +122,8 @@ export function UndecidedChecks({
                     {/* The places, over the title while the row is open, as
                         an opened finding's facts stand over its title. */}
                     <span className="a11y-undecided-facts">
-                      <span>{`${t("Places")}${colon} ${r.count}`}</span>
-                      {most && <span>{t("Most places")}</span>}
+                      <span>{`${t("Elements to check")}${colon} ${r.count}`}</span>
+                      {most && <span>{t("Most elements to check")}</span>}
                     </span>
                     <span className="a11y-undecided-what">{lead}</span>
                     <span className={`a11y-undecided-kind a11y-kind-${fix.key}`}>{t(fix.label)}</span>
