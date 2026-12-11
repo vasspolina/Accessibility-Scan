@@ -56,7 +56,7 @@ function exportCsv(checks: Array<ManualCheck | SiteManualCheck>, pageUrl?: strin
     return `"${safe.replace(/"/g, '""')}"`;
   };
   const lines = [
-    [t("No"), t("Check"), "WCAG", t("Page"), t("Where on the page"), t("What you need"), t("Steps"), t("Passes when"), t("Fails when"), t("Result")],
+    [t("No"), t("Check"), "WCAG", t("Page"), t("Where on the page"), t("What you need"), t("Steps"), t("Passes when"), t("Fails when"), t("Result (pass or fail)")],
   ];
   const where = (targets: ManualCheckTarget[], count: number) =>
     targets.map((x) => [x.selector, targetText(x)].filter(Boolean).join(" ")).join("\n") +
@@ -164,7 +164,7 @@ export function HandChecks({
                     {pages ? (
                       <span>{`${t("Pages")}${colon} ${pages.length}`}</span>
                     ) : (
-                      c.targetCount > 0 && <span>{`${t("Places")}${colon} ${c.targetCount}`}</span>
+                      c.targetCount > 0 && <span>{`${t("Elements to check")}${colon} ${c.targetCount}`}</span>
                     )}
                   </span>
                   <span className="a11y-undecided-what">{c.title}</span>
@@ -235,7 +235,7 @@ export function HandChecks({
           </button>
         )}
         <button type="button" className="a11y-undecided-export" onClick={() => exportCsv(checks, pageUrl)}>
-          {t("Export the list")} <span aria-hidden="true">{"→"}</span>
+          {t("Download the list as CSV")} <span aria-hidden="true">{"→"}</span>
         </button>
       </div>
     </section>

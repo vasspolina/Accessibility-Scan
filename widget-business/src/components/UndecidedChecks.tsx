@@ -186,7 +186,7 @@ export function UndecidedChecks({
             className="a11y-undecided-export"
             onClick={() => exportCsv(rows)}
           >
-            {t("Export the list")} <span aria-hidden="true">{"\u2192"}</span>
+            {t("Download the list as CSV")} <span aria-hidden="true">{"\u2192"}</span>
           </button>
         </div>
       )}
