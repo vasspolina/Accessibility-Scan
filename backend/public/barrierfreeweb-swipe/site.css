@@ -132,13 +132,10 @@ main:focus { outline: none; }
 .hero__body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 40px; max-width: 1000px; text-align: center; }
 .hero__title { font-family: var(--serif); font-weight: 300; font-size: clamp(36px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
 .pill--hero {
-  min-height: 68px; padding: 0 44px; font-size: 21px; color: #000;
-  background: linear-gradient(90deg, var(--a1), color-mix(in srgb, var(--a2) 55%, #fff) 45%, var(--a5));
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--a2) 30%, transparent);
+  min-height: 68px; padding: 0 44px; font-size: 21px; color: var(--ink);
+  border-color: var(--card-edge); background: var(--card); box-shadow: var(--card-lift);
 }
-.pill--hero:hover { background: #000; color: #fff; }
-:root[data-theme="dark"] .pill--hero { background: linear-gradient(90deg, var(--a1), var(--a2) 50%, var(--a3)); box-shadow: none; }
-:root[data-theme="dark"] .pill--hero:hover { background: #fff; color: #000; }
+.pill--hero:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .hero__notes { position: absolute; inset: 0; pointer-events: none; }
 .sticker--a { position: absolute; left: -6%; bottom: -84px; --tilt: -4deg; }
 .sticker--b { position: absolute; right: -4%; bottom: -36px; --tilt: 3deg; }
