@@ -1,4 +1,4 @@
-/* BarrierFreeWeb swipe page: moving card wall, swipe stack, service rail.
+/* BarrierFreeWeb swipe page: swipe stack, service rail.
    Glow cards: soft grey, white hairline, 28px corners, blurred aurora behind. */
 
 @font-face { font-family: "Jokker"; src: url("../fonts/JokkerVF-TRIAL.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -67,7 +67,7 @@ main:focus { outline: none; }
 .card, .offer, .deck__card, .chat__box, .sheet {
   border: 1px solid var(--card-edge); border-radius: var(--r); background: var(--card); color: var(--ink);
 }
-@media (forced-colors: active) { .glow::before, .wall, .hero__scrim, .sect::before { display: none; } }
+@media (forced-colors: active) { .glow::before, .hero::before, .sect::before { display: none; } }
 
 /* ---------- Buttons ---------- */
 .pill {
@@ -126,24 +126,9 @@ main:focus { outline: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 120px var(--gutter) 96px; overflow: hidden; }
-.wall { position: absolute; inset: -20% -10%; z-index: -2; display: flex; gap: 20px; justify-content: center; transform: rotate(-8deg); }
-.wall__col { flex: 0 0 clamp(170px, 17vw, 250px); }
-.wall__run { display: flex; flex-direction: column; gap: 20px; animation: drift var(--t, 60s) linear infinite; }
-.wall__col:nth-child(even) .wall__run { animation-direction: reverse; }
-.wall.is-paused .wall__run { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .wall__run { animation: none; } }
-@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-.tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: var(--h, 220px); padding: 20px; border: 1px solid var(--card-edge); border-radius: 22px; background: var(--card); }
-.tile b { font-family: var(--serif); font-weight: 300; font-size: 26px; line-height: 1.1; }
-.tile span { font-size: 14px; line-height: 1.35; color: var(--soft); }
-.tile--quote { justify-content: center; background: var(--tint, var(--a1)); border-color: transparent; color: #000; }
-.tile--quote b { font-size: 28px; }
-.tile--quote em { font-style: normal; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-:root[data-theme="dark"] .tile--quote { background: color-mix(in srgb, var(--tint, var(--a1)) 30%, var(--card)); color: #fff; }
-.hero__scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60% 52% at 50% 52%, var(--paper) 30%, color-mix(in srgb, var(--paper) 70%, transparent) 62%, transparent 100%),
-    linear-gradient(180deg, color-mix(in srgb, var(--paper) 55%, transparent), transparent 22%, transparent 70%, var(--paper)); }
+.hero::before { content: ""; position: absolute; z-index: -2; inset: 15% 5% 10%; pointer-events: none;
+  background: radial-gradient(36% 46% at 30% 50%, var(--g1), transparent 70%), radial-gradient(34% 44% at 70% 55%, var(--g2), transparent 70%), radial-gradient(28% 38% at 50% 25%, var(--g3), transparent 70%);
+  filter: blur(64px); opacity: var(--glow); }
 .hero__body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 40px; max-width: 1000px; text-align: center; }
 .hero__title { font-family: var(--serif); font-weight: 300; font-size: clamp(36px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
 .pill--hero {
@@ -157,7 +142,6 @@ main:focus { outline: none; }
 .hero__notes { position: absolute; inset: 0; pointer-events: none; }
 .sticker--a { position: absolute; left: -6%; bottom: -84px; --tilt: -4deg; }
 .sticker--b { position: absolute; right: -4%; bottom: -36px; --tilt: 3deg; }
-.chip--motion { position: absolute; right: var(--gutter); bottom: 28px; font-size: 14px; min-height: 40px; padding: 8px 16px; }
 @media (max-width: 1100px) {
   .hero__notes { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 20px; margin-top: -8px; }
   .sticker--a, .sticker--b { position: static; font-size: 18px; }

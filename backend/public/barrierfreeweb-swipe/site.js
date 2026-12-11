@@ -1,4 +1,4 @@
-// BarrierFreeWeb, card-wall landing.
+// BarrierFreeWeb, card landing.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -34,67 +34,6 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("is-open")) { menu.click(); menu.focus(); }
   });
-
-  // Hero wall: columns of cards drifting up and down. All text is the page's own.
-  const wall = $("[data-wall]");
-  if (wall) {
-    const Q = (t, em, tint) => ({ q: true, t, em, tint });
-    const T = (t, d) => ({ t, d });
-    const pool = [
-      Q("If everyone can’t use the door,", "is it truly an entrance?", "var(--a1)"),
-      T("Text reflow", "Content resizes smoothly across all screen sizes"),
-      T("Alt text", "Written descriptions of images and videos for people using screen readers"),
-      Q("The European Accessibility Act", "is here.", "#ebe5fd"),
-      T("Accessible components", "User interface elements with clear names, roles, and states"),
-      T("Brand voice", "Tone and language that’s authentic to your company"),
-      Q("Accessibility is", "a human right.", "var(--a3)"),
-      T("Inclusive language", "Respectful, non-discriminatory content that addresses diverse audiences"),
-      T("Robust code", "Compatible with all browsers and assistive technologies"),
-      Q("Good design", "works for everyone.", "var(--a5)"),
-      T("Consistent navigation", "Predictable, easy-to-understand paths through your site"),
-      T("Scannable", "Short paragraphs with logical breaks and clear bullet points"),
-      Q("We build interfaces", "that actually work.", "var(--a4)"),
-      T("Semantic markup", "Content organized so screen readers can understand it"),
-      T("Color customization", "Works with any color settings users choose"),
-      T("Input assistance", "Clear instructions, error recognition, and helpful correction suggestions"),
-    ];
-    const heights = [200, 260, 230, 300, 210, 250];
-    const tile = (it, i) => {
-      const d = document.createElement("div");
-      d.className = "tile" + (it.q ? " tile--quote" : "");
-      d.style.setProperty("--h", heights[i % heights.length] + "px");
-      if (it.q) {
-        d.style.setProperty("--tint", it.tint);
-        const b = document.createElement("b"); b.append(it.t + " ");
-        const em = document.createElement("em"); em.textContent = it.em; b.append(em); d.append(b);
-      } else {
-        const b = document.createElement("b"); b.textContent = it.t;
-        const s = document.createElement("span"); s.textContent = it.d;
-        d.append(b, s);
-      }
-      return d;
-    };
-    const cols = 7;
-    for (let c = 0; c < cols; c++) {
-      const col = document.createElement("div"); col.className = "wall__col";
-      const run = document.createElement("div"); run.className = "wall__run";
-      run.style.setProperty("--t", 70 + (c % 3) * 18 + "s");
-      const items = [];
-      for (let k = 0; k < 5; k++) items.push(pool[(c * 3 + k * 2 + c) % pool.length]);
-      // two copies so the drift loops without a seam
-      [...items, ...items].forEach((it, i) => run.append(tile(it, i + c)));
-      col.append(run); wall.append(col);
-    }
-    // WCAG 2.2.2: moving content gets a pause control.
-    const motion = $("[data-motion]");
-    const setPaused = (p) => {
-      wall.classList.toggle("is-paused", p);
-      motion.setAttribute("aria-pressed", String(p));
-      motion.textContent = p ? "Play motion" : "Pause motion";
-    };
-    if (reduce.matches) motion.hidden = true;
-    motion.addEventListener("click", () => setPaused(!wall.classList.contains("is-paused")));
-  }
 
   // Request sheet.
   const sheet = $("[data-request]");
