@@ -374,7 +374,7 @@ export const CHROME_KEYS: string[] = [
   "Close",
   "Draft copied to the clipboard.",
   "Draft accessibility conformance report",
-  "Expected in EU law {date}",
+  "Expected {date}",
   "{count} would fail today",
   "late 2026",
   "Not required yet. The {total} new criteria become required once EN 301 549 adopts WCAG 2.2.",

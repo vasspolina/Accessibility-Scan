@@ -379,7 +379,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Close": "Fermer",
   "Draft copied to the clipboard.": "Brouillon copié dans le presse-papiers.",
   "Draft accessibility conformance report": "Brouillon du rapport de conformité d’accessibilité",
-  "Expected in EU law {date}": "Prévu dans le droit de l’UE pour {date}",
+  "Expected {date}": "Prévu pour {date}",
   "{count} would fail today": "{count} échoueraient aujourd’hui",
   "late 2026": "fin 2026",
   "Not required yet. The {total} new criteria become required once EN 301 549 adopts WCAG 2.2.": "Pas encore obligatoire. Les {total} nouveaux critères deviendront obligatoires dès que l’EN 301 549 reprendra les WCAG 2.2.",

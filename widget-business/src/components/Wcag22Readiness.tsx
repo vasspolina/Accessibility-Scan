@@ -49,7 +49,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
         className="a11y-section-title a11y-w22-title"
         id="a11y-w22-heading"
         data-nav-label={t("WCAG 2.2")}
-        data-eyebrow={tf("Expected in EU law {date}", { date: expectedFrom })}
+        data-eyebrow={tf("Expected {date}", { date: expectedFrom })}
       >
         <button
           type="button"
@@ -66,7 +66,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
           says only when, and the six items are listed once, in the
           schedule below. */}
       <WhatsNextPanel
-        expected={tf("Expected in EU law {date}", { date: expectedFrom })}
+        expected={tf("Expected {date}", { date: expectedFrom })}
         /* No "1 would fail today" in the head: the failing row below
            carries that call itself. */
         description={tf(
