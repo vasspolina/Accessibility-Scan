@@ -59,8 +59,8 @@ function RESULT_ROWS(c: ConformanceSummary): Array<{
   n: number;
 }> {
   return [
-    { key: "failed", filter: "failed", severity: "critical", label: t("We found problems"),
-      sentence: countTitle(c.failed, "We found 1 problem", "We found {count} problems"),
+    { key: "failed", filter: "failed", severity: "critical", label: t("We found failures"),
+      sentence: countTitle(c.failed, "We found failures on 1 criterion", "We found failures on {count} criteria"),
       meaning: tf("{a} at level A, {aa} at AA", { a: c.failedByLevel.A, aa: c.failedByLevel.AA }),
       mark: t("Fix first"), n: c.failed },
     // No meaning line on these two: the band above says "nothing found"
@@ -95,7 +95,7 @@ function unfinishedChecks(names: string[]): string {
      own, and left out of a list beside named checks. */
   const UNDECIDED = "an automated check that couldn't decide";
   const local = names.filter((n) => n !== UNDECIDED).map((n) => t(n));
-  if (local.length === 0) return t("The scan couldn't decide this one.");
+  if (local.length === 0) return t("An automated check ran and couldn't decide this criterion.");
   return local.length === 1
     ? tf("The {check} check didn’t finish this scan", { check: local[0] })
     : tf("The {checks} checks didn’t finish this scan", {
@@ -164,7 +164,7 @@ function CriterionRow({ c, verdict }: { c: CriterionResult; verdict?: RecordedVe
           places a failure was found in. */}
       {c.status === "failed" && c.findingCount > 0 && (
         <span className="a11y-conf-status" data-status={c.status} style={bubblePlace(c.id)}>
-          {c.findingCount === 1 ? t("1 place") : tf("{count} places", { count: c.findingCount })}
+          {c.findingCount === 1 ? t("1 finding") : tf("{count} findings", { count: c.findingCount })}
         </span>
       )}
     </li>
@@ -203,7 +203,7 @@ export function ConformanceView({
   // One sentence with the filter's name set into it in bold, split where
   // the name goes rather than stitched from fragments.
   const [otherBefore, otherAfter] = tf(
-    "{count} more under {filter}.",
+    "{count} more questions under {filter}.",
     { count: conformance.needsReview - HUMAN_QUESTIONS.length }
   ).split("{filter}");
 
