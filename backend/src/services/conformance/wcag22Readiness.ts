@@ -48,8 +48,8 @@ export const WCAG_22_NEW_AA: Wcag22Criterion[] = [
     name: "Focus Not Obscured (Minimum)",
     level: "AA",
     coverage: "manual",
-    plain: "When something is tabbed to, is it still visible?",
-    failing: "A sticky header or footer hides the thing you have just tabbed to",
+    plain: "When you press Tab to reach a link or button, can you still see it?",
+    failing: "A sticky header or footer hides the link or button you have just tabbed to",
     whyManual:
       "The keyboard walk measures this at each stop it visits. A stop that is fully hidden when it takes focus is reported as failing. A person still has to check the stops the walk did not reach, and judge partial overlap.",
   },
@@ -68,7 +68,7 @@ export const WCAG_22_NEW_AA: Wcag22Criterion[] = [
     name: "Target Size (Minimum)",
     level: "AA",
     coverage: "automated",
-    plain: "Is everything you tap at least 24 by 24 pixels, or well spaced?",
+    plain: "Is everything you tap at least 24 by 24 pixels, or 24 pixels from its neighbour, centre to centre?",
     failing: "Some things you tap are under 24 pixels and packed close together",
   },
   {
@@ -86,7 +86,7 @@ export const WCAG_22_NEW_AA: Wcag22Criterion[] = [
     name: "Redundant Entry",
     level: "A",
     coverage: "manual",
-    plain: "Does anything ask for the same information twice?",
+    plain: "Does any form ask for the same information twice?",
     failing: "The same information has to be typed more than once",
     whyManual:
       "It only shows up part way through a multi-step form, which means completing that form as a person would.",
@@ -99,7 +99,7 @@ export const WCAG_22_NEW_AA: Wcag22Criterion[] = [
     plain: "Can people sign in without solving a puzzle or memorising something?",
     failing: "Signing in needs a puzzle, or remembering something, with no other way through",
     whyManual:
-      "Sign-in usually sits behind the page we can reach, and whether an alternative route exists is a question about the whole flow.",
+      "The scan sees only the page it was given, and sign-in is usually on another. Whether there is another way in is a question about the whole sign-in.",
   },
 ];
 

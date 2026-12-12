@@ -49,7 +49,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
         className="a11y-section-title a11y-w22-title"
         id="a11y-w22-heading"
         data-nav-label={t("WCAG 2.2")}
-        data-eyebrow={tf("Expected {date}", { date: expectedFrom })}
+        data-eyebrow={tf("Expected in EU law {date}", { date: expectedFrom })}
       >
         <button
           type="button"
@@ -66,11 +66,11 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
           says only when, and the six items are listed once, in the
           schedule below. */}
       <WhatsNextPanel
-        expected={tf("Expected {date}", { date: expectedFrom })}
+        expected={tf("Expected in EU law {date}", { date: expectedFrom })}
         /* No "1 would fail today" in the head: the failing row below
            carries that call itself. */
         description={tf(
-          "Not required yet. The {total} new criteria count once EN 301 549 adopts WCAG 2.2.",
+          "Not required yet. The {total} new criteria become required once EN 301 549 adopts WCAG 2.2.",
           { total }
         )}
         descriptionId="a11y-w22-desc"
@@ -147,7 +147,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
 
         {parsingNoLongerCounts && (
           <p className="a11y-notice">
-            {t("WCAG 2.2 drops 4.1.1 Parsing, so its failure here will stop counting.")}
+            {t("WCAG 2.2 drops 4.1.1 Parsing, so this page's 4.1.1 failure will no longer count against it.")}
           </p>
         )}
       </div>
