@@ -586,7 +586,7 @@ export function stepResult(step: string, report: AccessibilityReport): string | 
         .some((c) => report.meta.incompleteChecks?.includes(c));
       if (unfinished && cut && !otherUnfinished) {
         const n = count(isKeyboard);
-        const first = t("first {n} stops").replace("{n}", String(cut));
+        const first = t("first {n} Tab stops checked").replace("{n}", String(cut));
         return `${n ? `${n} ${t("found")}` : t("Nothing found")} — ${first}`;
       }
       return found(count(isKeyboard));
@@ -1889,7 +1889,7 @@ export function ScanChat({
                                 </>
                               ) : (
                                 <p className="g-small">
-                                  {sectionLabel(turn.section)} – {t("From an earlier scan. Run it again to see it.")}
+                                  {sectionLabel(turn.section)} – {t("From an earlier scan. Scan the page again to see this section.")}
                                 </p>
                               )}
                             </li>
@@ -1952,7 +1952,7 @@ export function ScanChat({
                     {/* The report's sections under the box once a scan has run;
                         each adds its block to the thread. */}
                     {offered.length > 0 && (
-                      <div className="g-tabs" role="group" aria-label={t("Show from the report")}>
+                      <div className="g-tabs" role="group" aria-label={t("Show a section of the report")}>
                         {offered.map((sec) => (
                           <button key={sec.key} type="button" className="g-tab" onClick={() => showSection(sec.key, { takeFocus: true })}>
                             {sec.label()}
@@ -2046,7 +2046,7 @@ export function ScanChat({
               className="a11y-chats-sections-body"
               id="a11y-chats-sections-body"
               role="group"
-              aria-label={t("Show from the report")}
+              aria-label={t("Show a section of the report")}
               hidden={!sectionsOpen}
             >
               {offered.map((s) => (
@@ -2543,7 +2543,7 @@ export function ScanChat({
               stay on screen while the thread scrolls. Each is type="button", so
               none submits the form. */}
           {offered.length > 0 && (
-            <div className="a11y-chat-suggest" role="group" aria-label={t("Show from the report")}>
+            <div className="a11y-chat-suggest" role="group" aria-label={t("Show a section of the report")}>
               {offered.map((s) => (
                 <button key={s.key} type="button" className="a11y-chat-chip" onClick={() => showSection(s.key, { takeFocus: true })}>
                   {s.label()}
@@ -2574,7 +2574,7 @@ function StepFold({ folded, children }: { folded: boolean; children: ReactNode }
   return (
     <details className="a11y-chat-stepfold">
       <summary>
-        {t("Details")}
+        {t("Scan steps")}
         <span className="a11y-chat-fold" aria-hidden="true">
           <span className="a11y-chat-fold-closed"><Icon name="caret--right" /></span>
           <span className="a11y-chat-fold-open"><Icon name="caret--down" /></span>
