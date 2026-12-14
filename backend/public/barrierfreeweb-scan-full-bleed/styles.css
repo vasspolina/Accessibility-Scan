@@ -2778,3 +2778,65 @@ html:not(#_) .plates:not(.plates--hero) .plates__track { width: auto; max-width:
 html:not(#_) { --y: var(--g-b1); --cream: var(--g-field); }
 html:not(#_) .terms :is(dt, dd):nth-child(n) { border: 0; }
 html:not(#_) .terms > div:nth-child(n) { border: 0; border-top: 1px solid var(--g-rule); }
+
+html:not(#_) {
+  --g-card: var(--g-field); --g-card-edge: rgb(255 255 255 / 0.7); --g-card-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+  --g-r: 20px; --g-r-row: 28px; --g-stack: var(--s05);
+}
+html:not(#_)[data-theme="dark"] { --g-card-edge: rgb(255 255 255 / 0.08); --g-card-shadow: 0 6px 18px rgb(0 0 0 / 0.4); }
+@media (prefers-color-scheme: dark) {
+  html:not(#_):not([data-theme="light"]) { --g-card-edge: rgb(255 255 255 / 0.08); --g-card-shadow: 0 6px 18px rgb(0 0 0 / 0.4); }
+}
+html:not(#_) main.wrap { padding-bottom: var(--g-gap); }
+html:not(#_) .cols:nth-of-type(n), html:not(#_) .content > .cols:nth-of-type(n),
+html:not(#_) main.wrap > form.signup, html:not(#_) .request, html:not(#_) .acc__row:nth-child(n) {
+  margin: 0 0 var(--g-stack); padding: var(--s06) var(--s06) var(--s07);
+  border: 1px solid var(--g-card-edge); border-radius: var(--g-r);
+  background: var(--g-card); box-shadow: var(--g-card-shadow);
+}
+html:not(#_) .cols:nth-of-type(n)::before { color: var(--g-link); }
+html:not(#_) .content > .eaa-title { margin-top: var(--g-gap); }
+html:not(#_) .band { margin-bottom: var(--g-stack); border-radius: var(--g-r); }
+html:not(#_) .plates:not(.plates--hero) { margin-bottom: var(--g-stack); }
+html:not(#_) .plates:not(.plates--hero) .plate:nth-child(n) { border-radius: var(--g-r); }
+html:not(#_) .plates:not(.plates--hero) .plates__track { border-radius: var(--g-r); }
+html:not(#_) .chat, html:not(#_) .related { margin: var(--g-gap) 0 0; }
+html:not(#_) .chat .chat__box {
+  padding: var(--s05) var(--s06); border: 1px solid var(--g-card-edge); border-radius: var(--g-r-row);
+  background: var(--g-card); box-shadow: 0 0 0 1px var(--g-rule), var(--g-card-shadow);
+}
+html:not(#_) .chat .chat__prompts { display: grid; gap: var(--s03); border: 0; }
+html:not(#_) .chat .chat__prompts > .chat__prompt:nth-child(n) {
+  min-height: 56px; padding: var(--s04) var(--s06); border: 1px solid var(--g-card-edge); border-radius: var(--g-r-row);
+  background: var(--g-card);
+}
+html:not(#_) .acc { display: grid; gap: var(--s03); border: 0; }
+html:not(#_) .acc__row:nth-child(n) { margin: 0; padding: 0; border-radius: var(--g-r-row); box-shadow: none; }
+html:not(#_) .acc__btn { min-height: 64px; padding: var(--s04) var(--s06); border-radius: var(--g-r-row); }
+html:not(#_) .acc .acc__panel { padding: var(--s03) var(--s06) var(--s07); }
+html:not(#_) :is(.signup__btn, .band__btn, .chat__send, .request__link, .theme, .news__btn) { border-radius: 999px; }
+@media (max-width: 671px) {
+  html:not(#_) { --g-stack: var(--s04); --g-r: 16px; --g-r-row: 20px; }
+  html:not(#_) .cols:nth-of-type(n), html:not(#_) .content > .cols:nth-of-type(n),
+  html:not(#_) main.wrap > form.signup, html:not(#_) .request { padding: var(--s05) var(--s05) var(--s06); }
+  html:not(#_) .acc__btn, html:not(#_) .chat .chat__prompts > .chat__prompt:nth-child(n) { padding-inline: var(--s05); }
+  html:not(#_) .acc .acc__panel { padding-inline: var(--s05); }
+}
+html:not(#_) .cols .text > h2:nth-child(n), html:not(#_) .request__title, html:not(#_) .cols .text > h3:nth-child(n) {
+  margin: 0 0 var(--s03); color: var(--g-link); font-size: var(--t16); font-weight: 500; line-height: 1.5; letter-spacing: 0; text-wrap: wrap;
+}
+html:not(#_) .cols .text > h3:nth-child(n) { margin-top: var(--s06); }
+html:not(#_) .cols:nth-of-type(n)::before { margin-bottom: var(--s02); color: var(--g-dim); }
+html:not(#_) .cols.cols--statement:nth-of-type(n) > .text > p:nth-child(n), html:not(#_) .text > p.statement {
+  font-size: var(--t24); font-weight: 400; line-height: 1.24; letter-spacing: 0;
+}
+html:not(#_) .cols:nth-of-type(n), html:not(#_) .content > .cols:nth-of-type(n), html:not(#_) .request { padding: var(--s05) var(--s06) var(--s06); }
+html:not(#_) .cols > .card:nth-child(n) { margin-top: var(--s05); }
+html:not(#_) .cols .btn, html:not(#_) .cols .action a, html:not(#_) .bg__links a {
+  display: inline-flex; align-items: center; gap: var(--s03); min-height: 44px; padding: var(--s03) var(--s05);
+  border: 1px solid var(--g-edge); border-radius: 999px; background: none; color: var(--g-ink);
+  font-size: var(--t16); font-weight: 400; line-height: 1.5; text-decoration: none;
+}
+html:not(#_) .cols .btn:hover, html:not(#_) .cols .action a:hover, html:not(#_) .bg__links a:hover { border-color: var(--g-ink); background: var(--g-ink); color: var(--g-paper); }
+html:not(#_) .bg__links { display: flex; flex-wrap: wrap; gap: var(--s03); margin-top: var(--s05); }
+html:not(#_) .cols .text > h2:nth-child(n) + :nth-child(n) { margin-top: 0; }
