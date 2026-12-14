@@ -20,11 +20,13 @@ import type { AccessibilityReport } from "../../types/report.js";
  * second is the thing this file exists to refuse.
  */
 
+/* The severity word and the widget's advice beside it. The word is what
+   "How the score works" below prices in points, so the list has to name it. */
 const SEVERITY_LABEL = {
-  critical: "Fix first",
-  serious: "Fix soon",
-  moderate: "Fix eventually",
-  minor: "Minor polish",
+  critical: "Critical, fix first",
+  serious: "Serious, fix soon",
+  moderate: "Moderate, fix eventually",
+  minor: "Minor, polish",
 } as const;
 
 const SEVERITY_ORDER = ["critical", "serious", "moderate", "minor"] as const;
@@ -72,12 +74,12 @@ function renderText(report: AccessibilityReport): string {
   ];
 
   if (ordered.length === 0) {
-    lines.push("Nothing found that needs a fix.");
+    lines.push("The scan found nothing to fix.");
   } else {
     lines.push("Issues found, most severe first:");
     for (const g of ordered) {
       const label = SEVERITY_LABEL[g.severity as keyof typeof SEVERITY_LABEL] ?? g.severity;
-      lines.push(`- [${label}] ${g.title}${g.count > 1 ? ` (${g.count}x)` : ""}`);
+      lines.push(`- [${label}] ${g.title}${g.count > 1 ? ` (${g.count} elements)` : ""}`);
     }
   }
 
@@ -91,7 +93,7 @@ function renderText(report: AccessibilityReport): string {
     "- The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.",
     "- A scan finds a third to half of accessibility issues. A person has to check the rest and verify AI findings. The score does not prove legal compliance.",
     "",
-    "You asked for this report from the accessibility scanner on this page."
+    `This address was entered in the accessibility scanner to receive the report for ${report.url}.`
   );
   return lines.join("\n");
 }
