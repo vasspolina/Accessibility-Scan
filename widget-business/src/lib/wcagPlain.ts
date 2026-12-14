@@ -45,7 +45,7 @@ const PRINCIPLES: Record<string, PrincipleInfo> = {
     principle: "Robust",
     plainTitle: "Will it keep working?",
     plainDescription:
-      "Whether your site works in other browsers, on other devices and with screen readers.",
+      "Whether your site works in other browsers and with screen readers.",
   },
 };
 
@@ -362,7 +362,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "An embedded frame has no title",
     found: (n) =>
       `${n} embedded ${n === 1 ? "frame has" : "frames have"} no title, so ${n === 1 ? "it is" : "they are"} announced only as "frame".`,
-    impact: "Screen reader users can't tell whether the frame holds a map, a video or a form without going into it.",
+    impact: "Screen reader users can't tell whether the frame holds a map or a form without going into it.",
   },
   "duplicate-id-active": {
     plain: "Two controls share one code id",
@@ -548,7 +548,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "component-form-autocomplete": {
     plain: "Form fields block autofill",
     impact:
-      "Everyone retypes their name, email, address and phone number by hand. That is slow and error-prone with a tremor, dyslexia or memory loss.",
+      "Everyone retypes their name, email, address and phone number by hand. That is slow and error-prone with a tremor or memory loss.",
   },
   "component-input-type": {
     plain: "Email fields typed as plain text",
@@ -599,7 +599,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "mobile-sticky-coverage": {
     plain: "Pinned bars crowd the phone screen",
     found: () =>
-      `Pinned headers, banners or toolbars hold more than a third of the screen at phone width.`,
+      `Pinned headers and banners hold more than a third of the screen at phone width.`,
     impact:
       "The bars cover part of the page, and can hide whatever the keyboard focuses.",
   },
@@ -1068,7 +1068,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "text-zoom-horizontal-scroll": "Let the page reflow when text is enlarged, rather than running off to the side.",
   "dark-consent-no-reject": "Put a refuse option on the cookie banner, as easy to find as the accept one.",
-  "dark-consent-asymmetry": "Give accept and refuse the same size, style and prominence.",
+  "dark-consent-asymmetry": "Give accept and refuse the same size and style.",
   "dark-preselected-optin": "Leave marketing and sharing boxes unticked.",
   "dark-confirmshaming": "Word the decline option plainly, such as \"No thanks\", with nothing that scolds.",
   "dark-fake-scarcity": [
@@ -1313,7 +1313,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "media-video-descriptions": {
     what: "A captioned video with nothing describing what is on screen. Captions give only what is said.",
-    ask: "Watch each video with your eyes closed. If you miss anything, such as a chart, a demonstration or text on screen, the soundtrack needs to describe it. A written version on the page meets only Level A.",
+    ask: "Watch each video with your eyes closed. If you miss anything, such as a chart or text on screen, the soundtrack needs to describe it. A written version on the page meets only Level A.",
   },
   "form-error-association": {
     what: "Form error messages that are not tied to their field in the code. A screen reader announces the field, but not the error sitting beside it.",
@@ -1335,7 +1335,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   // twenty words.
   "pdf-linked-not-checked": {
     what: "PDF documents this page links to that the scan did not open. A page scan opens the first two on your own site and counts the rest.",
-    ask: "Paste a document's address into the scan to check it on its own. A screen reader needs tags, a title and a set language to read a PDF's headings, lists and tables.",
+    ask: "Paste a document's address into the scan to check it on its own. A screen reader finds a PDF's headings and tables through its tags. The PDF also needs a title and a set language.",
   },
   "pdf-linked-faults": {
     what: "A PDF this page links to. The scan opened it and found faults, such as no tags or no title. They are the document's faults, so they are not in this page's score.",
@@ -1369,7 +1369,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-gesture-listeners": {
     what: "The page listens for swipes or drags. People with a tremor, or using voice or switch control, may not be able to make one.",
-    ask: "Try each carousel, slider or map with single taps only. Anything that needs a swipe or drag also needs a button, such as arrows beside a carousel.",
+    ask: "Try anything that moves by swiping, such as a carousel or a map, with single taps only. Anything that needs a swipe or drag also needs a button, such as arrows beside a carousel.",
   },
   "interaction-key-shortcuts": {
     what: "The page watches for key presses across the whole screen. Where a plain letter is a shortcut, anyone speaking to their computer sets it off by talking.",

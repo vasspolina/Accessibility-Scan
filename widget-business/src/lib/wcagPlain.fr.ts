@@ -252,7 +252,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     plain: "Un cadre intégré sans titre",
     found: (n) =>
       `${n} ${n === 1 ? "cadre intégré n’a pas de titre, donc il est annoncé" : "cadres intégrés n’ont pas de titre, donc ils sont annoncés"} seulement comme « cadre ».`,
-    impact: "Les utilisateurs de lecteurs d’écran ne savent pas si le cadre contient une carte, une vidéo ou un formulaire avant d’y entrer.",
+    impact: "Les utilisateurs de lecteurs d’écran ne savent pas si le cadre contient une carte ou un formulaire avant d’y entrer.",
   },
   "duplicate-id-active": {
     plain: "Deux contrôles partagent un même id",
@@ -432,7 +432,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Au moins un champ de données personnelles, comme le nom ou l’adresse e-mail, ne déclare pas ce qu’il demande. Navigateurs et gestionnaires de mots de passe doivent deviner." : "{n} champs de données personnelles, comme le nom ou l’adresse e-mail, n’indiquent pas au navigateur ce qu’ils demandent. Navigateurs et gestionnaires de mots de passe doivent deviner.".replace("{n}", String(n))),
     plain: "Les champs bloquent le remplissage automatique",
     impact:
-      "Tout le monde retape son nom, son adresse e-mail, son adresse postale et son numéro de téléphone à la main. Avec des tremblements, une dyslexie ou des troubles de la mémoire, c’est lent et source d’erreurs.",
+      "Tout le monde retape son nom, son adresse e-mail, son adresse postale et son numéro de téléphone à la main. Avec des tremblements ou des troubles de la mémoire, c’est lent et source d’erreurs.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Au moins un champ d’e-mail ou de téléphone n’est pas défini comme tel dans le code." : "{n} champs d’e-mail ou de téléphone ne sont pas définis comme tels dans le code.".replace("{n}", String(n))),
@@ -487,7 +487,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "mobile-sticky-coverage": {
     plain: "Les barres fixes envahissent l’écran du téléphone",
     found: () =>
-      `Les en-têtes, bannières ou barres d’outils fixes occupent plus d’un tiers de l’écran en largeur de téléphone.`,
+      `Les en-têtes et bannières fixes occupent plus d’un tiers de l’écran en largeur de téléphone.`,
     impact:
       "Les barres couvrent une partie de la page, et peuvent cacher ce que le clavier atteint.",
   },
@@ -888,7 +888,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "text-zoom-horizontal-scroll": "Laissez la page se réagencer quand le texte est agrandi, au lieu de déborder sur le côté.",
   "dark-consent-no-reject":
     "Mettez une option de refus sur la bannière cookies, aussi facile à trouver que celle qui accepte.",
-  "dark-consent-asymmetry": "Donnez à accepter et à refuser la même taille, le même style et la même place.",
+  "dark-consent-asymmetry": "Donnez à accepter et à refuser la même taille et le même style.",
   "dark-preselected-optin": "Laissez décochées les cases de marketing et de partage.",
   "dark-confirmshaming":
     "Formulez le refus simplement, comme « Non merci », sans rien qui fasse la leçon.",
@@ -1108,7 +1108,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "media-video-descriptions": {
     what: "Une vidéo sous-titrée où rien ne décrit ce qu’on voit. Les sous-titres ne donnent que ce qui est dit.",
-    ask: "Regardez chaque vidéo les yeux fermés. Si quelque chose vous échappe, comme un graphique, une démonstration ou un texte à l’écran, la bande-son doit le décrire. Une version écrite sur la page ne remplit que le niveau A.",
+    ask: "Regardez chaque vidéo les yeux fermés. Si quelque chose vous échappe, comme un graphique ou un texte à l’écran, la bande-son doit le décrire. Une version écrite sur la page ne remplit que le niveau A.",
   },
   "form-error-association": {
     what: "Des messages d’erreur de formulaire qui ne sont pas rattachés à leur champ dans le code. Un lecteur d’écran annonce le champ, mais pas l’erreur posée à côté.",
@@ -1124,7 +1124,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "Des documents PDF vers lesquels cette page renvoie et que la vérification n’a pas ouverts. Une vérification de page ouvre les deux premiers de votre propre site et compte les autres.",
-    ask: "Collez l’adresse d’un document dans la vérification pour le contrôler séparément. Un PDF a besoin de balises, d’un titre et d’une langue définie pour qu’un lecteur d’écran puisse lire ses titres, ses listes et ses tableaux.",
+    ask: "Collez l’adresse d’un document dans la vérification pour le contrôler séparément. Un lecteur d’écran trouve les titres et les tableaux d’un PDF grâce à ses balises. Le PDF a aussi besoin d’un titre et d’une langue définie.",
   },
   "pdf-linked-faults": {
     what: "Un PDF vers lequel cette page renvoie. La vérification l’a ouvert et y a trouvé des défauts, comme l’absence de balises ou de titre. Ce sont les défauts du document, ils n’entrent donc pas dans le score de cette page.",
@@ -1152,7 +1152,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-gesture-listeners": {
     what: "La page attend des balayages ou des glisser-déposer. Les personnes qui tremblent, ou qui utilisent la voix ou un contacteur, n’y arrivent pas toujours.",
-    ask: "Essayez chaque carrousel, curseur ou carte avec de simples touchers. Tout ce qui demande un balayage ou un glissement demande aussi un bouton, comme des flèches à côté d’un carrousel.",
+    ask: "Essayez tout ce qui se déplace par balayage, comme un carrousel ou une carte, avec de simples touchers. Tout ce qui demande un balayage ou un glissement demande aussi un bouton, comme des flèches à côté d’un carrousel.",
   },
   "interaction-key-shortcuts": {
     what: "La page guette les appuis de touches sur tout l’écran. Quand une simple lettre est un raccourci, quiconque parle à son ordinateur le déclenche en parlant.",
@@ -1234,7 +1234,7 @@ export const PRINCIPLES_FR: Record<
     principleLabel: "Robuste",
     plainTitle: "Est-ce que cela continuera de marcher ?",
     plainDescription:
-      "Savoir si votre site marche dans d’autres navigateurs, sur d’autres appareils et avec les lecteurs d’écran.",
+      "Savoir si votre site marche dans d’autres navigateurs et avec les lecteurs d’écran.",
   },
 };
 

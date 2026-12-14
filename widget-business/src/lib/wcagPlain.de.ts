@@ -232,7 +232,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Ein eingebetteter Rahmen ohne Titel",
     found: (n) =>
       `${n} ${n === 1 ? "eingebetteter Rahmen hat keinen Titel und wird nur als „Frame“ angesagt." : "eingebettete Rahmen haben keinen Titel und werden nur als „Frame“ angesagt."}`,
-    impact: "Wer einen Screenreader nutzt, erfährt erst beim Hineingehen, ob der Rahmen eine Karte, ein Video oder ein Formular enthält.",
+    impact: "Wer einen Screenreader nutzt, erfährt erst beim Hineingehen, ob der Rahmen eine Karte oder ein Formular enthält.",
   },
   "duplicate-id-active": {
     plain: "Zwei Bedienelemente teilen sich eine id",
@@ -390,7 +390,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "component-form-autocomplete": {
     found: (n) => (n === 1 ? "Mindestens ein Feld für persönliche Angaben wie Name oder E-Mail sagt dem Browser nicht, was es erfasst. Browser und Passwortmanager müssen raten." : "{n} Felder für persönliche Angaben wie Name oder E-Mail sagen dem Browser nicht, was sie erfassen. Browser und Passwortmanager müssen raten.".replace("{n}", String(n))),
     plain: "Formularfelder blockieren das Ausfüllen",
-    impact: "Alle tippen Name, E-Mail, Adresse und Telefonnummer von Hand. Bei Tremor, Legasthenie oder Gedächtnisproblemen ist das mühsam und fehleranfällig.",
+    impact: "Alle tippen Name, E-Mail, Adresse und Telefonnummer von Hand. Bei Tremor oder Gedächtnisproblemen ist das mühsam und fehleranfällig.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Mindestens ein Feld, das nach E-Mail oder Telefonnummer fragt, ist im Code nicht als E-Mail- oder Telefonfeld angelegt." : "{n} Felder, die nach E-Mail oder Telefonnummer fragen, sind im Code nicht als E-Mail- oder Telefonfelder angelegt.".replace("{n}", String(n))),
@@ -438,7 +438,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "mobile-sticky-coverage": {
     plain: "Fixierte Leisten füllen den Handybildschirm",
     found: () =>
-      `Fixierte Kopfzeilen, Banner oder Werkzeugleisten belegen in Handybreite mehr als ein Drittel des Bildschirms.`,
+      `Fixierte Kopfzeilen und Banner belegen in Handybreite mehr als ein Drittel des Bildschirms.`,
     impact: "Die Leisten verdecken einen Teil der Seite und können verbergen, was die Tastatur fokussiert.",
   },
   "mobile-horizontal-scroll": {
@@ -799,7 +799,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   ],
   "text-zoom-horizontal-scroll": "Lassen Sie die Seite umbrechen, wenn der Text größer wird, statt seitlich hinauszulaufen.",
   "dark-consent-no-reject": "Geben Sie dem Cookie-Banner eine Ablehnen-Option, die so leicht zu finden ist wie das Zustimmen.",
-  "dark-consent-asymmetry": "Geben Sie Zustimmen und Ablehnen dieselbe Größe, denselben Stil und dasselbe Gewicht.",
+  "dark-consent-asymmetry": "Geben Sie Zustimmen und Ablehnen dieselbe Größe und denselben Stil.",
   "dark-preselected-optin": "Lassen Sie Häkchen für Werbung und Weitergabe leer.",
   "dark-confirmshaming": "Formulieren Sie die Ablehnung schlicht, etwa „Nein danke“, ohne jeden Tadel.",
   "dark-fake-scarcity": [
@@ -1001,7 +1001,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "media-video-descriptions": {
     what: "Ein untertiteltes Video, in dem nichts beschreibt, was zu sehen ist. Untertitel geben nur wieder, was gesagt wird.",
-    ask: "Sehen Sie jedes Video mit geschlossenen Augen an. Entgeht Ihnen etwas, etwa ein Diagramm, eine Vorführung oder eingeblendeter Text, muss der Ton es beschreiben. Eine Textfassung auf der Seite erfüllt nur Stufe A.",
+    ask: "Sehen Sie jedes Video mit geschlossenen Augen an. Entgeht Ihnen etwas, etwa ein Diagramm oder eingeblendeter Text, muss der Ton es beschreiben. Eine Textfassung auf der Seite erfüllt nur Stufe A.",
   },
   "form-error-association": {
     what: "Fehlermeldungen im Formular, die im Code nicht mit ihrem Feld verbunden sind. Ein Screenreader sagt das Feld an, aber nicht den Fehler daneben.",
@@ -1017,7 +1017,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "PDF-Dokumente, auf die diese Seite verlinkt und die die Prüfung nicht geöffnet hat. Eine Seitenprüfung öffnet die ersten zwei auf Ihrer eigenen Website und zählt die übrigen.",
-    ask: "Fügen Sie die Adresse eines Dokuments in die Prüfung ein, um es einzeln zu prüfen. Ein PDF braucht Tags, einen Titel und eine festgelegte Sprache, damit ein Screenreader seine Überschriften, Listen und Tabellen vorlesen kann.",
+    ask: "Fügen Sie die Adresse eines Dokuments in die Prüfung ein, um es einzeln zu prüfen. Ein Screenreader findet Überschriften und Tabellen über die Tags. Außerdem braucht das PDF einen Titel und eine festgelegte Sprache.",
   },
   "pdf-linked-faults": {
     what: "Ein PDF, auf das diese Seite verlinkt. Die Prüfung hat es geöffnet und Fehler gefunden, etwa fehlende Tags oder einen fehlenden Titel. Es sind Fehler des Dokuments, deshalb zählen sie nicht zum Ergebnis dieser Seite.",
@@ -1045,7 +1045,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-gesture-listeners": {
     what: "Die Seite wartet auf Wischen oder Ziehen. Menschen mit Zittern oder mit Sprach- oder Schaltersteuerung schaffen das unter Umständen nicht.",
-    ask: "Bedienen Sie jedes Karussell, jeden Regler und jede Karte nur mit einzelnem Tippen. Was Wischen oder Ziehen verlangt, braucht zusätzlich einen Button, etwa Pfeile neben einem Karussell.",
+    ask: "Bedienen Sie alles, was sich durch Wischen bewegt, etwa ein Karussell oder eine Karte, nur mit einzelnem Tippen. Was Wischen oder Ziehen verlangt, braucht zusätzlich einen Button, etwa Pfeile neben einem Karussell.",
   },
   "interaction-key-shortcuts": {
     what: "Die Seite achtet auf Tastendrücke im ganzen Fenster. Wo ein einzelner Buchstabe ein Kürzel ist, löst ihn jeder aus, der mit seinem Computer spricht.",
@@ -1120,7 +1120,7 @@ export const PRINCIPLES_DE: Record<string, { principleLabel: string; plainTitle:
   "4": {
     principleLabel: "Robust",
     plainTitle: "Wird es weiter funktionieren?",
-    plainDescription: "Ob Ihre Website in anderen Browsern, auf anderen Geräten und mit Screenreadern funktioniert.",
+    plainDescription: "Ob Ihre Website in anderen Browsern und mit Screenreadern funktioniert.",
   },
 };
 

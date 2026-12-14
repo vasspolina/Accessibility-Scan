@@ -174,7 +174,7 @@ const FOCUS_OUTLINE =
 const TARGET_SIZE =
   "Your designer makes these bigger on phones, or spaces them out. Your developer applies it.";
 const TYPE_SETTINGS =
-  "Your designer sets the type size, weight and line spacing. Your developer applies it.";
+  "Your designer sets the type size, weight, line spacing and letter spacing. Your developer applies it.";
 const MARKETING_DECISION =
   "Your marketing or sales team.";
 

@@ -252,7 +252,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     plain: "Un marco incrustado sin título",
     found: (n) =>
       `${n} ${n === 1 ? "marco incrustado no tiene" : "marcos incrustados no tienen"} título, así que se ${n === 1 ? "anuncia" : "anuncian"} solo como «marco».`,
-    impact: "Quien usa un lector de pantalla no sabe si el marco contiene un mapa, un vídeo o un formulario hasta entrar en él.",
+    impact: "Quien usa un lector de pantalla no sabe si el marco contiene un mapa o un formulario hasta entrar en él.",
   },
   "duplicate-id-active": {
     plain: "Dos controles con el mismo id",
@@ -430,7 +430,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al menos un campo de datos personales, como el nombre o el correo, no indica al navegador qué pide. Navegadores y gestores de contraseñas tienen que adivinarlo." : "{n} campos de datos personales, como el nombre o el correo, no indican al navegador qué piden. Navegadores y gestores de contraseñas tienen que adivinarlo.".replace("{n}", String(n))),
     plain: "Los campos impiden el autorrelleno",
     impact:
-      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono. Con temblor, dislexia o problemas de memoria, eso es lento y propenso a errores.",
+      "Todo el mundo vuelve a escribir a mano su nombre, su correo, su dirección y su teléfono. Con temblor o problemas de memoria, eso es lento y propenso a errores.",
   },
   "component-input-type": {
     found: (n) => (n === 1 ? "Al menos un campo que parece pedir un correo o un teléfono no está definido como tal en el código." : "{n} campos que parecen pedir un correo o un teléfono no están definidos como tales en el código.".replace("{n}", String(n))),
@@ -485,7 +485,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "mobile-sticky-coverage": {
     plain: "Las barras fijas ocupan demasiada pantalla del móvil",
     found: () =>
-      `Las cabeceras, avisos o barras de herramientas fijas ocupan más de un tercio de la pantalla en ancho de móvil.`,
+      `Las cabeceras y los avisos fijos ocupan más de un tercio de la pantalla en ancho de móvil.`,
     impact:
       "Las barras tapan parte de la página, y pueden esconder lo que reciba el foco del teclado.",
   },
@@ -884,7 +884,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
   ],
   "text-zoom-horizontal-scroll": "Deje que la página se reajuste cuando se agranda el texto, en vez de irse hacia el lado.",
   "dark-consent-no-reject": "Ponga una opción de rechazar en el aviso de cookies, tan fácil de encontrar como la de aceptar.",
-  "dark-consent-asymmetry": "Dé a aceptar y a rechazar el mismo tamaño, el mismo estilo y la misma presencia.",
+  "dark-consent-asymmetry": "Dé a aceptar y a rechazar el mismo tamaño y el mismo estilo.",
   "dark-preselected-optin": "Deje sin marcar las casillas de publicidad y de compartir datos.",
   "dark-confirmshaming": "Redacte con claridad la opción de rechazo, como «No, gracias», sin nada que regañe.",
   "dark-fake-scarcity": [
@@ -1087,7 +1087,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "media-video-descriptions": {
     what: "Un vídeo subtitulado sin nada que describa lo que se ve. Los subtítulos solo recogen lo que se dice.",
-    ask: "Vea cada vídeo con los ojos cerrados. Si se pierde algo, como un gráfico, una demostración o un texto en pantalla, el audio tiene que describirlo. Una versión escrita en la página solo cumple el nivel A.",
+    ask: "Vea cada vídeo con los ojos cerrados. Si se pierde algo, como un gráfico o un texto en pantalla, el audio tiene que describirlo. Una versión escrita en la página solo cumple el nivel A.",
   },
   "form-error-association": {
     what: "Mensajes de error de formulario que no están unidos a su campo en el código. El lector de pantalla anuncia el campo, pero no el error que está al lado.",
@@ -1103,7 +1103,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "Documentos PDF a los que enlaza esta página y que la comprobación no abrió. Una comprobación de página abre los dos primeros de su propio sitio y cuenta el resto.",
-    ask: "Pegue la dirección de un documento en la comprobación para revisarlo por separado. Un PDF necesita etiquetas, un título y su idioma definido para que un lector de pantalla pueda leer sus títulos, listas y tablas.",
+    ask: "Pegue la dirección de un documento en la comprobación para revisarlo por separado. Un lector de pantalla encuentra los títulos y las tablas de un PDF a través de sus etiquetas. El PDF también necesita un título y el idioma definido.",
   },
   "pdf-linked-faults": {
     what: "Un PDF al que enlaza esta página. La comprobación lo abrió y encontró fallos, como la falta de etiquetas o de título. Son fallos del documento, así que no entran en la puntuación de esta página.",
@@ -1131,7 +1131,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-gesture-listeners": {
     what: "La página espera deslizamientos o arrastres. Las personas con temblor, o que usan control por voz o por pulsador, quizá no puedan hacerlos.",
-    ask: "Pruebe cada carrusel, control deslizante o mapa solo con toques sueltos. Lo que necesite deslizar o arrastrar también necesita un botón, como flechas junto a un carrusel.",
+    ask: "Pruebe todo lo que se mueve deslizando, como un carrusel o un mapa, solo con toques sueltos. Lo que necesite deslizar o arrastrar también necesita un botón, como flechas junto a un carrusel.",
   },
   "interaction-key-shortcuts": {
     what: "La página vigila las pulsaciones de teclas en toda la pantalla. Cuando una letra suelta es un atajo, quien habla a su ordenador lo dispara al hablar.",
@@ -1210,7 +1210,7 @@ export const PRINCIPLES_ES: Record<string, { principleLabel: string; plainTitle:
     principleLabel: "Robusto",
     plainTitle: "¿Va a seguir funcionando?",
     plainDescription:
-      "Si su sitio funciona en otros navegadores, en otros dispositivos y con lectores de pantalla.",
+      "Si su sitio funciona en otros navegadores y con lectores de pantalla.",
   },
 };
 

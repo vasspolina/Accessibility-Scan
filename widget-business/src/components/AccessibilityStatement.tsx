@@ -232,7 +232,7 @@ ${t("Annex V also asks for the following. [Add or link to them here.]")}
   )}*
 
 *${t(
-    'Complete anything in brackets and have it checked before you publish. Two of the three "non-accessible content" headings above are declarations only you can make. A statement is a public, dated, formal declaration. Under the European Accessibility Act, an inaccurate one is itself a legal risk.'
+    'Complete anything in brackets and have it checked before you publish. Two of the three "non-accessible content" headings above are declarations only you can make. A statement is a dated public declaration. Under the European Accessibility Act, an inaccurate one is itself a legal risk.'
   )}*
 `;
 }
