@@ -142,7 +142,7 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
             {mine.lastRunAt
               ? `${t("Last run")} ${when(mine.lastRunAt)}${mine.lastScore !== null ? `, ${t("score")} ${mine.lastScore}` : ""}. `
               : `${t("Not run yet.")} `}
-            {mine.enabled ? `${t("Next")} ${when(mine.nextRunAt)}.` : ""}
+            {mine.enabled ? `${t("Next run")} ${when(mine.nextRunAt)}.` : ""}
             {mine.lastError ? ` ${t("Last run failed:")} ${mine.lastError}` : ""}
             {mine.notifyEmail ? ` ${t("Emails")} ${mine.notifyEmail} ${t("if the score drops or a new finding appears.")}` : ""}
           </span>
@@ -159,11 +159,11 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
         </>
       ) : all !== null ? (
         <form className="a11y-manual-form a11y-schedule-form" onSubmit={create} aria-labelledby={`${id}-label`}>
-          <span className="a11y-settings-state">{t("Scan this page on a schedule. We flag it if the score drops or a new finding appears.")}</span>
+          <span className="a11y-settings-state">{t("Scan this page on a schedule. The latest score shows here. Add your email to hear when the score drops or a new finding appears.")}</span>
           <Select id={`${id}-every`} label={t("How often")} options={everyOptions()} value={every} onChange={(e) => setEvery(e.target.value)} />
           <Input
             id={`${id}-email`}
-            label={t("Email me if it gets worse (optional)")}
+            label={t("Email me if the score drops or a new finding appears (optional)")}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
