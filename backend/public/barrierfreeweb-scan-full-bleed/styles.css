@@ -2395,16 +2395,6 @@ main.wrap > .helper--send { inset: 0 var(--s07) auto; height: 60svh; }
   :root:not(.helpers-type) .helper--plates:not(.helper--offers) > .helper__item:nth-child(n) { font-size: 16px; width: 14em; }
 }
 
-@font-face {
-  font-family: "Roboto";
-  src: url("../fonts/Roboto-Regular-latin.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Roboto";
-  src: url("../fonts/Roboto-Medium-latin.woff2") format("woff2");
-  font-weight: 500; font-style: normal; font-display: swap;
-}
 
 html:not(#_) {
   --g-paper: #e6e6e6; --g-ink: #000; --g-dim: #4d4d4d; --g-rule: #b8b8b8; --g-edge: #707070;
@@ -2453,7 +2443,7 @@ html:not(#_)[data-theme="dark"] {
 
 html:not(#_) body {
   background: var(--g-paper); color: var(--g-ink);
-  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, "DejaVu Sans", sans-serif;
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
   font-size: var(--t24); font-weight: 400; font-style: normal; line-height: 1.24; letter-spacing: 0;
 }
 html:not(#_) body *, html:not(#_) body *::before, html:not(#_) body *::after {
@@ -2466,7 +2456,6 @@ html:not(#_) a:hover { background: none; color: var(--g-link); }
 html:not(#_) .skip { background: var(--g-ink); color: var(--g-paper); border-radius: 0; font-size: var(--t16); }
 
 html:not(#_) .wrap { max-width: none; padding-inline: var(--g-pad); }
-html:not(#_) .helper, html:not(#_) [data-motion-toggle] { display: none; }
 
 html:not(#_) header.wrap {
   background: var(--g-paper); color: var(--g-ink); border: 0; border-image: none; box-shadow: none;
@@ -2778,3 +2767,13 @@ html:not(#_) .plates:not(.plates--hero) .plates__track { width: auto; max-width:
 html:not(#_) { --y: var(--g-b1); --cream: var(--g-field); }
 html:not(#_) .terms :is(dt, dd):nth-child(n) { border: 0; }
 html:not(#_) .terms > div:nth-child(n) { border: 0; border-top: 1px solid var(--g-rule); }
+html:not(#_) .helper { font-size: var(--t16); font-weight: 500; line-height: 1.5; }
+html:not(#_) .helper > .helper__item:nth-child(n) {
+  min-height: 32px; padding: var(--s02) var(--s04); border: 0; border-radius: 0; box-shadow: none;
+  background: var(--g-ink); color: var(--g-paper); font-size: var(--t16); font-weight: 500; line-height: 1.5;
+}
+html:not(#_) .helper > .helper__item--solid:nth-child(n), html:not(#_) .helper > .helper__item--note:nth-child(n) { background: var(--g-link); color: var(--g-paper); }
+@media (min-width: 1056px) {
+  html:not(#_) :is(.plates, .content, .chat, .related) > .helper { inset: 0 auto 0 0; width: calc(100vw - var(--g-pad) * 2); }
+}
+html:not(#_) main.wrap > .helper--send { max-width: none; }
