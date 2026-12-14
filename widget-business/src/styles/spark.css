@@ -5641,3 +5641,18 @@
     border-radius: 16px;
   }
 }
+
+@supports (left: anchor(right)) {
+  @media (min-width: 1100px) {
+    .a11y-widget-biz .a11y-chats > .a11y-chats-brand {
+      anchor-name: --sp-bar-brand;
+      right: auto;
+      left: 94px;
+    }
+    .a11y-widget-biz .a11y-chats:not([data-open]) > .a11y-chats-body {
+      position-anchor: --sp-bar-brand;
+      right: auto;
+      left: calc(anchor(right) + 8px);
+    }
+  }
+}
