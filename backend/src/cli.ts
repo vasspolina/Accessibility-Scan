@@ -197,7 +197,7 @@ export function parseArgs(argv: string[]): Options | { error: string } {
   return { ...(opts as Options), url: positional[0] ?? "", urls: positional };
 }
 
-const HELP = `a11y-scan — accessibility scan for a pipeline
+const HELP = `a11y-scan – accessibility scan for a pipeline
 
   a11y-scan <url> [more urls] [options]
 
@@ -214,8 +214,8 @@ const HELP = `a11y-scan — accessibility scan for a pipeline
   --write-baseline      write the baseline file from this run and exit 0
 
   --json <file>         write the full report as JSON
-  --sarif <file>        write the findings as SARIF 2.1.0 — GitHub shows
-                        these inline on the pull request
+  --sarif <file>        write the findings as SARIF 2.1.0, which GitHub
+                        shows inline on the pull request
   --junit <file>        write the findings as JUnit XML, the test report
                         GitLab, Jenkins and Azure Pipelines read
   --csv <file>          write the findings as a spreadsheet
@@ -284,12 +284,12 @@ function summarise(report: AccessibilityReport, quiet: boolean): void {
       // Said loudly: a score computed from checks that did not all run is
       // not comparable with one that did, and a CI trend built on the two
       // together is measuring the weather.
-      console.log(`  NOTE: these checks did not finish — ${incomplete.join(", ")}`);
+      console.log(`  NOTE: these checks did not finish – ${incomplete.join(", ")}`);
     }
     // What was seen, and nothing about the product: the score above was
     // measured on the page as rendered, overlay script included.
     for (const o of report.meta?.overlays ?? []) {
-      console.log(`  NOTE: accessibility overlay loaded — ${describeOverlay(o)}`);
+      console.log(`  NOTE: accessibility overlay loaded – ${describeOverlay(o)}`);
     }
     for (const f of acc.slice(0, 10)) {
       console.log(`    [${f.severity}] ${f.ruleId ?? f.wcagCriterion ?? ""} ${f.selector ?? ""}`);
@@ -590,7 +590,7 @@ async function main(): Promise<number> {
       return 2;
     }
     if (target.protocol !== "http:" && target.protocol !== "https:") {
-      console.error(`Only http and https URLs can be scanned — got ${target.protocol}`);
+      console.error(`Only http and https URLs can be scanned, not ${target.protocol}`);
       return 2;
     }
   }
@@ -724,7 +724,7 @@ async function main(): Promise<number> {
     };
     for (const [origin, triage] of byOrigin) {
       if (!triage.ok && !opts.quiet) {
-        console.log(`  NOTE: could not read the triage for ${origin} (${triage.error}) — every finding counts`);
+        console.log(`  NOTE: could not read the triage for ${origin} (${triage.error}), so every finding counts`);
       }
     }
     // "Fixed" is a claim the scan can test, and here it is being tested:
@@ -732,13 +732,13 @@ async function main(): Promise<number> {
     // own, and still counts.
     const stillFound = counted.filter((c) => stateOf(c) === "fixed");
     if (stillFound.length && !opts.quiet) {
-      console.log(`  ${stillFound.length} finding${stillFound.length === 1 ? "" : "s"} marked fixed ${stillFound.length === 1 ? "is" : "are"} still found — counted`);
+      console.log(`  ${stillFound.length} finding${stillFound.length === 1 ? "" : "s"} marked fixed ${stillFound.length === 1 ? "is" : "are"} still found, and counted`);
     }
     const setAside = counted.filter((c) => ["ignored", "false-positive"].includes(stateOf(c) ?? ""));
     if (setAside.length) {
       counted = counted.filter((c) => !setAside.includes(c));
       if (!opts.quiet) {
-        console.log(`  ${setAside.length} finding${setAside.length === 1 ? "" : "s"} set aside by the site's triage (ignored or false positive) — not counted against thresholds`);
+        console.log(`  ${setAside.length} finding${setAside.length === 1 ? "" : "s"} set aside by the site's triage (ignored or false positive), not counted against thresholds`);
       }
     }
   }
@@ -786,7 +786,7 @@ async function main(): Promise<number> {
   const failures = verdict.failures;
 
   if (failures.length) {
-    console.error(`FAIL — ${failures.join("; ")}`);
+    console.error(`FAIL – ${failures.join("; ")}`);
     return 1;
   }
   if (failedPages.length) {
@@ -795,14 +795,14 @@ async function main(): Promise<number> {
     // build would say it was. Not 1 either: nothing is known to have got
     // worse.
     console.error(
-      `INCOMPLETE — ${failedPages.length} of ${list.urls.length} pages could not be scanned. The pages that were scanned met every threshold given.`
+      `INCOMPLETE – ${failedPages.length} of ${list.urls.length} pages could not be scanned. The pages that were scanned met every threshold given.`
     );
     return 2;
   }
   console.log(
     opts.minScore === undefined && !opts.failOn && !opts.baseline
-      ? "OK — reported, no thresholds set."
-      : "OK — every threshold met."
+      ? "OK – reported, no thresholds set."
+      : "OK – every threshold met."
   );
   return 0;
 }

@@ -421,7 +421,7 @@ behind a login, are not seen.
 The run prints this when a probe was cut short:
 
 ```
-  NOTE: these checks did not finish — keyboard walk
+  NOTE: these checks did not finish – keyboard walk
 ```
 
 A score computed from checks that did not all run is not comparable with one
@@ -434,7 +434,7 @@ The run prints this when the page loads a third-party accessibility overlay
 it recognises, one line per overlay:
 
 ```
-  NOTE: accessibility overlay loaded — accessiBe (https://acsbapp.com/apps/app/dist/js/app.js), widget on the page during the scan
+  NOTE: accessibility overlay loaded – accessiBe (https://acsbapp.com/apps/app/dist/js/app.js), widget on the page during the scan
 ```
 
 It is a statement of what was seen, not a finding. It has no severity, it
