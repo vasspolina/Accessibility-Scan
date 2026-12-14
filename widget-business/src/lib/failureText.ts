@@ -33,7 +33,7 @@ export function failureText(message: string, reason?: FailureReason): string {
             status: reason.status,
           });
         return tf(
-          "{host} answered with an error (HTTP {status}) instead of the page, so there was nothing to check. Try again later.",
+          "{host} answered with an error (HTTP {status}) instead of the page, so there was nothing to check. Try again in a few minutes.",
           { host: reason.host, status: reason.status }
         );
       case "document-status":

@@ -389,7 +389,7 @@ export function App({
     maxPages: number,
     auth?: AuthConfig
   ): Promise<ScanOutcome> {
-    let outcome: ScanOutcome = { kind: "error", message: t("Something went wrong. Please try again.") };
+    let outcome: ScanOutcome = { kind: "error", message: t("The scan failed for a reason the scanner didn't report. Scan the page again.") };
     setAiRequested(includeAiReview);
     setMode(mode);
     setLoading(true);
@@ -472,7 +472,7 @@ export function App({
         setBlocked(err.message);
         outcome = { kind: "blocked", message: err.message };
       } else {
-        const message = err instanceof ScanError ? err.message : t("Something went wrong. Please try again.");
+        const message = err instanceof ScanError ? err.message : t("The scan failed for a reason the scanner didn't report. Scan the page again.");
         setError(message);
         outcome = { kind: "error", message };
       }

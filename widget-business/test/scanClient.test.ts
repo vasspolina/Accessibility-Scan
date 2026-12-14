@@ -77,7 +77,7 @@ describe("a request that never comes back", () => {
       })) as typeof fetch;
 
     const scan = scanUrl("http://api", "https://example.com", false);
-    const assertion = expect(scan).rejects.toThrow(/stopped responding/i);
+    const assertion = expect(scan).rejects.toThrow(/stopped answering/i);
     // Past the three-minute deadline without waiting three real minutes.
     await vi.advanceTimersByTimeAsync(181_000);
     await assertion;
@@ -93,7 +93,7 @@ describe("a request that never comes back", () => {
     }) as typeof fetch;
 
     await expect(scanUrl("http://api", "https://example.com", false)).rejects.toThrow(
-      /stopped responding/i
+      /stopped answering/i
     );
     // One attempt. Retrying spends another full deadline to say the same thing.
     expect(calls).toBe(1);

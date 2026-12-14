@@ -442,7 +442,7 @@ export async function scanUrl(
       // A deadline is a real answer, not a blip: retrying spends another three
       // minutes to say the same thing.
       if (err instanceof DOMException && err.name === "AbortError") {
-        throw new ScanError(t("The check stopped responding. Please try again."));
+        throw new ScanError(t("The scanner stopped answering partway through the scan. Scan the page again."));
       }
       // Connection failure — the service may just be briefly restarting.
       // Retry a couple of times before giving up.
@@ -450,7 +450,7 @@ export async function scanUrl(
         await delay(1500 * attempt);
         continue;
       }
-      throw new ScanError(t("Couldn't reach the scanner service. Please try again shortly."));
+      throw new ScanError(t("Couldn't reach the scanner. Check your connection, then try again in a minute."));
     }
 
     if (TRANSIENT_STATUSES.has(response.status) && attempt < MAX_ATTEMPTS) {
@@ -485,7 +485,7 @@ export async function scanUrl(
     return response.json();
   }
 
-  throw new ScanError(t("Couldn't reach the scanner service. Please try again shortly."));
+  throw new ScanError(t("Couldn't reach the scanner. Check your connection, then try again in a minute."));
 }
 
 export async function auditSite(
@@ -508,9 +508,9 @@ export async function auditSite(
     );
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
-      throw new ScanError(t("The audit stopped responding. Please try again."));
+      throw new ScanError(t("The scanner stopped answering partway through the site audit. Run the audit again."));
     }
-    throw new ScanError(t("Couldn't reach the scanner service. Please try again shortly."));
+    throw new ScanError(t("Couldn't reach the scanner. Check your connection, then try again in a minute."));
   }
 
   if (response.status === 429) throw new ScanError(t(RATE_LIMITED));
