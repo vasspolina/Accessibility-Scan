@@ -87,7 +87,7 @@ function renderText(report: AccessibilityReport): string {
     // the email and the screen must not disagree about what the number
     // counts. backend/test/scoreCopy.test.ts holds them together.
     "How the score works:",
-    "- Issues cost points by severity, up to a maximum deduction for each level.",
+    "- Each issue costs 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. The maximum deduction is 50 points for serious issues, 30 for moderate and 20 for minor.",
     "- The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.",
     "- A scan finds a third to half of accessibility issues. A person has to check the rest and verify AI findings. The score does not prove legal compliance.",
     "",

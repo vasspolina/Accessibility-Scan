@@ -47,9 +47,9 @@ export const SUMMARIES: Record<"good" | "middling" | "poor", string[]> = {
   // One plain line per band, said beside the number: what the scan found
   // in that range. It names the range itself, so the
   // band needs no label of its own.
-  good: ["A score of 90 or more means the scan found little to fix."],
-  middling: ["A score from 70 to 89 means the scan found problems that make your site harder to use."],
-  poor: ["A score below 70 means the scan found serious problems, or a great many small ones."],
+  good: ["A score of 90 or more means the findings cost 10 points or fewer."],
+  middling: ["A score from 70 to 89 means the findings cost 11 to 30 points."],
+  poor: ["A score below 70 means the findings cost more than 30 points."],
 };
 
 /**
@@ -84,7 +84,7 @@ export function scoreSummary(score: number, seed: string): string {
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
-  "Issues cost points by severity, up to a maximum deduction for each level.",
+  "Each issue costs 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. The maximum deduction is 50 points for serious issues, 30 for moderate and 20 for minor.",
   "The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks and AI findings.",
   "A scan finds a third to half of accessibility issues. A person has to check the rest and verify AI findings. The score does not prove legal compliance.",
 ];
@@ -347,7 +347,7 @@ export function ScoreGauge({
               <div className="a11y-sum-spec-heads" aria-hidden="true">
                 <span>WCAG</span>
                 <span>{t("Issue")}</span>
-                <span>{t("Places")}</span>
+                <span>{t("Elements")}</span>
                 <span>{t("Severity")}</span>
               </div>
             )}
@@ -388,7 +388,7 @@ export function ScoreGauge({
                           <SeverityTag severity={rep.severity} label={t(SEVERITY_LABEL[rep.severity])} />
                         </span>
                         {group.length > 1 && (
-                          <span className="a11y-sum-spec-pill">{tf("{count} places", { count: group.length })}</span>
+                          <span className="a11y-sum-spec-pill">{tf("{count} elements", { count: group.length })}</span>
                         )}
                       </p>
                     </div>
