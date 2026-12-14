@@ -84,9 +84,9 @@ export function scoreSummary(score: number, seed: string): string {
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
-  "Each issue deducts 10 points for critical, 5 for serious, 2 for moderate, or 1 for minor. Total deductions are capped at 50 for serious issues, 30 for moderate, and 20 for minor.",
-  "The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks, and AI findings.",
-  "Automated scans catch about a third to half of accessibility issues. A person has to find the rest and verify AI findings. Assess legal compliance separately.",
+  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues together take off at most 50 points, moderate 30 and minor 20. Critical issues have no limit.",
+  "The score excludes design notes, misleading patterns, AAA criteria, criteria new in WCAG 2.2 and AI findings.",
+  "A scan finds a third to half of accessibility issues, so a person has to look for the rest and verify AI findings. The score does not prove legal compliance.",
 ];
 
 /* A heading in the plain-text summary takes a colon, and French sets a
