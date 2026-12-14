@@ -33,8 +33,8 @@ export function evaluateReadingOrder(signals: ReadingOrderSignals): Accessibilit
     wcagCriterion: "2.4.3",
     wcagLevel: "A" as const,
     selector: row.selector,
-    description: `On this row the keyboard reaches "${row.firstInDom}" first, but "${row.firstOnScreen}" is the one that appears first on screen. CSS (${row.reason}) has reordered them: it moves them on screen without moving them in the page's code. The Tab key follows the code. People moving through by keyboard, or with a screen reader, get them in the opposite order to everyone else.`,
-    suggestedFix: `Put the elements in the document in the order they should be read, and let the layout follow. Avoid writing them in one order and rearranging with ${row.reason}. Sometimes the visual order has to differ, most often in a design that changes at different screen widths. That is what the CSS reading-flow property is being added for, though browser support is not there yet. Until it is, matching the source order to the visual one is the only reliable fix.`,
+    description: `On screen "${row.firstOnScreen}" comes first on this row, but in the page's code "${row.firstInDom}" does. CSS (${row.reason}) reorders them on screen only. The Tab key and screen readers follow the code, so they reach "${row.firstInDom}" first.`,
+    suggestedFix: `Put the elements in the page's code in the order they should be read, and remove ${row.reason}. If the order has to change at different screen widths, the CSS reading-flow property makes the Tab key and screen readers follow the order on screen. Not every browser supports it yet, so for now keep the order on screen and in the code the same.`,
     ruleId: "reading-order-mismatch",
     helpUrl: FOCUS_ORDER_URL,
   }));
