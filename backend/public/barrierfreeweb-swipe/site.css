@@ -154,7 +154,7 @@ main:focus { outline: none; }
 .card__lead { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.12; }
 .card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .card__note { font-size: 18px; line-height: 1.35; color: var(--soft); }
-@media (max-width: 859px) { .card--split { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; } .card__side { gap: 36px; } }
+@media (max-width: 859px) { .card--split { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 24px; } .card__side { gap: 36px; } }
 
 /* Underline field + round go button (Stay in touch) */
 .line { display: flex; align-items: center; gap: 12px; max-width: 600px; border-bottom: 1px solid var(--ink); }
@@ -328,7 +328,7 @@ main:focus { outline: none; }
 .note a:not(.pill) { font-family: var(--serif); font-weight: 300; font-size: 22px; line-height: 1.2; }
 .note__title { font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1.1; }
 .note__label { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
-@media (max-width: 859px) { .duo { grid-template-columns: 1fr; } .note { position: static; } .card--text { padding: 28px 24px; } }
+@media (max-width: 859px) { .duo { grid-template-columns: minmax(0, 1fr); } .note { position: static; } .card--text { padding: 28px 24px; } }
 
 /* Statement: one big tinted card */
 .statement { display: grid; gap: 28px; align-content: space-between; min-height: 300px; padding: 40px;
@@ -449,3 +449,16 @@ main { overflow-x: clip; }
 @media (max-width: 959px) {
   .sticker--deck { max-width: 14em; margin-top: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; font-size: clamp(24px, 6.4vw, 30px); line-height: 1.15; text-wrap: balance; }
 }
+
+/* Card edge and fill: a flat fill, a 1px light edge, no halo; a tinted card is a wash from its tint at the top to a near-white fill */
+:root { --card-end: #f4f4f2; --wash: 40%; --wash-lede: 100%; }
+:root[data-theme="dark"] { --card-end: var(--card); --wash: 28%; --wash-lede: 45%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --card-end: var(--card); --wash: 28%; --wash-lede: 45%; } }
+.glow::before, .deck::before { display: none; }
+.card, .offer, .deck__card, .chat__box, .sheet, .tcard, .ncard, .person, .note { border: 1px solid var(--card-edge); }
+.chat__box { box-shadow: var(--card-lift); }
+.statement, .ncard, .person, .offer--link, .deck__card[data-pos="0"], .deck.is-row .deck__card {
+  background: linear-gradient(162deg, color-mix(in srgb, var(--tint, var(--a1)) var(--wash), var(--card-end)) 8%, var(--card-end) 89%);
+}
+.tcard--lede { border-color: transparent; background: linear-gradient(169deg, color-mix(in srgb, var(--tint, var(--a1)) var(--wash-lede), var(--card-end)) 8%, var(--card-end) 89%); color: var(--ink); }
+@media (max-width: 671px) { .pill { max-width: 100%; white-space: normal; text-align: center; padding-block: 10px; } }
