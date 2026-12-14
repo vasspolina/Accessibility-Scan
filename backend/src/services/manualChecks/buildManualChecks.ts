@@ -242,8 +242,8 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         : []),
       ...(grouped ? ["Find the radio buttons and checkboxes. The question they answer should be written above the group."] : []),
     ],
-    pass: "Each field has a visible label that says what goes in it, required fields say so, and each expected format is written out.",
-    fail: "A field is named only by grey text inside it, a label belongs to a different field, or a required format is stated nowhere.",
+    pass: "Each field has a visible label that says what goes in it and whether it is required. Each expected format is written out.",
+    fail: "A field has no visible label of its own, only grey text inside it or a label that belongs to a different field, or a required format is stated nowhere.",
   });
 
   // Errors. A form of one free-text field with nothing required (a site
@@ -276,7 +276,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         "Check where the cursor is after the form refused: in the first field with an error, or at a list of the errors.",
         ...(errTargets.length > 1 ? ["Repeat for each form in the list."] : []),
       ],
-      pass: "Each error is written beside its field or in a list that links to it, says what is wrong and how to correct it, and the other answers are kept.",
+      pass: "Each error is written beside its field or in a list that links to it, and says what is wrong and how to correct it. The other answers are kept.",
       fail: "The form does nothing, an error is shown by colour alone, a message says only that the input is invalid, or the form is emptied.",
     });
   }
@@ -311,8 +311,8 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
       "Watch for anything that happens before you send it. Moving into a field or changing a value should not load a page or open a window.",
       ...(several ? ["Repeat for each form in the list."] : []),
     ],
-    pass: "Every field is reached, filled in and sent from the keyboard, and the page changes only when you send the form.",
-    fail: "A field, a list or the send button does not work without a mouse, or choosing an option reloads the page.",
+    pass: "Every field can be reached and filled in from the keyboard, and so can the button that sends the form. The page changes only when you send it.",
+    fail: "A text field, a list, a checkbox or the send button does not work without a mouse, or choosing an option reloads the page.",
   });
   return out;
 }
@@ -377,8 +377,8 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
           : []),
         ...(total > 1 ? ["Repeat for each video in the list."] : []),
       ],
-      pass: "Every video with speech has captions that match the words, show who speaks where that is unclear, and include the sounds that matter.",
-      fail: "A video with speech has no captions, the captions are automatic and wrong in places, or they run behind the speech.",
+      pass: "Every video with speech has captions that match the words and show who speaks where that is unclear. The captions include the sounds that matter.",
+      fail: "A video with speech has no captions, or its captions are wrong in places or run behind the speech.",
     });
     out.push({
       id: "media-audio-description",
@@ -390,13 +390,13 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
       ...firstTargets(targets.map((t) => ({ selector: t.selector, label: t.label }))),
       steps: [
         `Play ${named(targets[0], "the first video")} and look away from the screen for two minutes.`,
-        "Watch the same two minutes. Write down what you learned from the picture alone: text on screen, a chart, an action nobody names.",
+        "Watch the same two minutes. Write down what you learned from the picture alone: text on screen, a chart, a map or an action nobody names.",
         "If you wrote nothing down, the video needs no audio description.",
         "If you wrote something down, look beside the player for a version with audio description, or for a text that tells the whole video including what is shown.",
         ...(total > 1 ? ["Repeat for each video in the list."] : []),
       ],
       pass: "What the video shows is also said in its soundtrack, or the page offers a described version or a full text of the video.",
-      fail: "Text, charts or actions on screen carry information that is never spoken, and the page offers no described version and no full text.",
+      fail: "Text, charts, maps or actions on screen carry information that is never spoken, and the page offers no described version and no full text.",
     });
   }
 
@@ -427,7 +427,7 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
         ...(total > 1 ? ["Repeat for each player in the list."] : []),
       ],
       pass: "Each recording has a transcript on the page or one link away that gives everything said and who says it.",
-      fail: "A recording has no transcript, the transcript is a summary, or it is for a different recording.",
+      fail: "A recording has no transcript, or its transcript is only a summary or belongs to a different recording.",
     });
   }
   return out;
@@ -475,8 +475,8 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
         "Where an image shows words or figures, such as a banner or a chart, those words should be in the description.",
         "Check that the description does not repeat the heading or the caption beside the image word for word.",
       ],
-      pass: "Each description gives the information its image gives, a linked image says where it leads, and words shown in an image are in its description.",
-      fail: "A description is one general word such as image or photo, a list of search keywords, or says something the image does not show.",
+      pass: "Each description gives the information its image gives, and a linked image says where it leads. Words shown in an image are in its description.",
+      fail: "A description tells nothing about the image, such as one general word like photo or a list of search keywords, or it says something the image does not show.",
     });
   }
 
@@ -570,8 +570,8 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "Open the dialog again and close it with its own close button. The focus should return the same way.",
         ...(targets.length > 1 ? ["Repeat for each control and dialog in the list."] : []),
       ],
-      pass: "The focus moves into the dialog when it opens, stays inside while it is open, and returns to the control that opened it. Escape closes it.",
-      fail: "Tab reaches the page behind an open dialog, Escape does nothing, or after closing the focus is at the top of the page.",
+      pass: "The focus moves into the dialog when it opens and stays inside while it is open. Escape closes it, and the focus returns to the control that opened it.",
+      fail: "The focus stays behind when the dialog opens, Tab reaches the page behind it, Escape does nothing, or after closing the focus is at the top of the page.",
     });
   }
 
@@ -594,8 +594,8 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "With the mouse, move the pointer over the menu control and then onto the open menu. It should stay open while the pointer is on it.",
         ...(targets.length > 1 ? ["Repeat for each control in the list."] : []),
       ],
-      pass: "Each menu opens and closes from the keyboard, every item in it is reached, and it stays open under the pointer.",
-      fail: "A menu opens only on mouse hover, an item is skipped by Tab and the arrow keys, or the menu closes before the pointer reaches it.",
+      pass: "Each menu opens and closes from the keyboard, and every item in it is reached. It stays open while the pointer is on it.",
+      fail: "A menu opens only on mouse hover, an item is skipped by Tab and the arrow keys, Escape does not close it, or it closes before the pointer reaches it.",
     });
   }
 
@@ -617,7 +617,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "Press Tab. The focus should move into the open panel, not on to the next tab.",
         ...(targets.length > 1 ? ["Repeat for each set of tabs in the list."] : []),
       ],
-      pass: "Every tab is reached and chosen from the keyboard, the panel shown belongs to the chosen tab, and Tab moves into the panel.",
+      pass: "Every tab is reached and chosen from the keyboard, and the panel shown belongs to the chosen tab. Tab moves into that panel.",
       fail: "A tab works only with a click, or the panel on screen belongs to a different tab than the one chosen.",
     });
   }
@@ -641,8 +641,8 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "Check that each slide can be reached with a button. A swipe or a drag must not be the only way.",
         ...(targets.length > 1 ? ["Repeat for each carousel in the list."] : []),
       ],
-      pass: "A carousel that moves by itself can be paused, every slide is reached with buttons from the keyboard, and hidden slides take no focus.",
-      fail: "It moves for more than five seconds with no pause, slides change only on a swipe, or the focus goes to a slide that is off screen.",
+      pass: "A carousel that moves by itself can be paused, and every slide is reached with buttons from the keyboard. Slides off screen take no focus.",
+      fail: "It moves for more than five seconds with no pause, it starts again after being paused, slides change only on a swipe, or the focus goes to a slide that is off screen.",
     });
   }
 
@@ -664,7 +664,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "Type two letters again and press Escape. The list should close and your letters should stay.",
         ...(targets.length > 1 ? ["Repeat for each field in the list."] : []),
       ],
-      pass: "Suggestions are reached with the arrow keys, chosen with Enter and closed with Escape.",
+      pass: "Suggestions are reached with the arrow keys and chosen with Enter. Escape closes the list and keeps what you typed.",
       fail: "A suggestion can be chosen only with a click, or the list stays open over the page after Escape.",
     });
   }
@@ -686,7 +686,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "Press Home and End. The value should go to its lowest and its highest.",
         ...(targets.length > 1 ? ["Repeat for each slider in the list."] : []),
       ],
-      pass: "The slider takes the focus, the arrow keys change its value, and the value shown follows.",
+      pass: "The slider takes the focus, the arrow keys change its value, Home and End go to its lowest and highest, and the number shown follows.",
       fail: "The slider moves only when dragged, or its value changes without the number on screen changing.",
     });
   }
@@ -777,8 +777,8 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
         "Hold Shift and press Tab a few times. The focus should go back through the same stops.",
         ...(walked && stops.length > 5 ? [`Count your stops. The scan recorded ${stops.length}; the first five are in the list.`] : []),
       ],
-      pass: "Every control you can click is also reached by Tab, in the order the page reads, and Tab always moves on.",
-      fail: "The focus jumps about the page, skips a control that works with a mouse, or stops moving.",
+      pass: "Tab reaches every control you can click in the order the page reads, and never stops moving.",
+      fail: "The focus jumps about the page, skips a control that works with a mouse, stops moving, or goes back by different stops with Shift and Tab.",
     });
     out.push({
       id: "focus-visible",
@@ -794,11 +794,11 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       steps: [
         "Tab through the page again, this time looking only for the outline or highlight.",
         "At each stop, find the control that has the focus within a second, without searching.",
-        "Watch the stops near the top and the foot of the window. A fixed header, a cookie banner or a chat button must not cover the control that has the focus.",
+        "Watch the stops near the top and the foot of the window. A fixed header or footer, a cookie banner or a chat button must not cover the control that has the focus.",
         "If the page has a dark theme, switch to it and repeat the first two steps.",
       ],
       pass: "At every stop an outline or highlight shows which control has the focus, and nothing fixed to the window covers it.",
-      fail: "At any stop you cannot tell where the focus is, or the control that has it is under a fixed header, footer or banner.",
+      fail: "At any stop you cannot tell where the focus is, or the control that has it is under a fixed header, footer, banner or chat button.",
     });
   }
 
@@ -830,7 +830,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       "Zoom back to 200%. No text should be cut off or lie over other text.",
     ],
     pass: "At 400% the page is one column that scrolls in one direction, and every text and control of the page is still there.",
-    fail: "You scroll sideways to read a line, text is cut off or overlaps, or a control that is there at 100% is gone.",
+    fail: "You scroll sideways to read a line, text is cut off or overlaps, a control that is there at 100% is gone, or a fixed bar covers most of the window.",
   });
 
   // A screen reader pass, written from what a listener should hear.
@@ -867,8 +867,8 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       ...(describedImage ? [`Move to the image described as ${q(describedImage.alt ?? "", 60)} and listen to how it is read.`] : []),
       "Press Tab through five controls. Each should be read with a name and a kind, such as Search, button.",
     ],
-    pass: "The title, the headings and each control are read with names that make sense without seeing the page.",
-    fail: "The screen reader says button or link with no name, skips content that is on screen, or reads it in a different order from the one on screen.",
+    pass: "The title, the headings, the images and each control are read with words that make sense without seeing the page.",
+    fail: "The screen reader says button or link with no name, or skips content that is on screen or reads it in a different order from the screen.",
   });
   return out;
 }
