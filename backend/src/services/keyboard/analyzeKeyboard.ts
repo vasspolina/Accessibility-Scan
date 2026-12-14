@@ -233,7 +233,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         // on — brief their developer, or check it was done. The specifics
         // follow, addressed to whoever writes the code, so the technical
         // half is clearly not homework for the reader.
-        "Rebuild it as a real button, or as a link if it takes you somewhere. The keyboard reaches buttons and links with no extra code.\n\nIf it has to stay as it is, your developer needs two changes. Add `tabindex=\"0\"` and `role=\"button\"`, so the keyboard can reach it and a screen reader announces it as a button. Then add a keydown handler for Enter and Space, because a click handler on it never runs from the keyboard.",
+        "Rebuild it as a real button, or as a link if it takes you somewhere. The keyboard reaches buttons and links with no extra code.\n\nIf it has to stay as it is, make two changes. Add `tabindex=\"0\"` and `role=\"button\"` so the keyboard reaches it and a screen reader calls it a button. Handle Enter and Space in a keydown handler: a click handler never runs from the keyboard.",
         c.snippet
       )
     );
