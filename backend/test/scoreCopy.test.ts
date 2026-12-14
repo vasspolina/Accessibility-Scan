@@ -31,7 +31,7 @@ describe("how the score works", () => {
   });
 
   it("says each severity can only lower it so far", () => {
-    expect(points.some((p) => /at most/.test(p))).toBe(true);
+    expect(points.some((p) => /capped at/.test(p))).toBe(true);
   });
 
   it("never again claims the score is only what a scan can prove", () => {
