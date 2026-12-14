@@ -283,7 +283,7 @@ async function readPdf(
         "critical",
         "1.3.1",
         "A",
-        "This PDF has no tags, so its structure exists only visually. A screen reader has no headings to navigate by and no reading order it can rely on. It can't tell a heading from a caption.",
+        "This PDF has no tags, so its structure exists only in how it looks. A screen reader cannot tell a heading from a caption, and has no headings to move between and no reading order to rely on.",
         "Re-export it from the original document with tagging turned on. In Word or Google Docs, use real heading styles and export as a tagged PDF rather than printing to PDF. Retagging an existing PDF by hand in Acrobat is possible but far slower than fixing the source.",
         "https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF9"
       )

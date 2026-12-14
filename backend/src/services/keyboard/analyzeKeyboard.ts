@@ -228,12 +228,12 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
         // picture; whoever fixes it will not be short of detail.
         c.focusable
           ? `${c.label ? `"${c.label}"` : "A control on this page"} responds when you click it, and the Tab key does reach it. But pressing Enter or Space there does nothing.`
-          : `${c.label ? `"${c.label}"` : "A control on this page"} responds when you click it, but pressing Tab never reaches it. It is an ordinary piece of the page, not a button or a link, and the keyboard only reaches those.`,
+          : `${c.label ? `"${c.label}"` : "A control on this page"} responds when you click it, but pressing Tab never reaches it. It is not a button, a link or a form field, so the Tab key passes over it.`,
         // Plain instruction first, because that is the one the owner can act
         // on — brief their developer, or check it was done. The specifics
         // follow, addressed to whoever writes the code, so the technical
         // half is clearly not homework for the reader.
-        "Rebuild it as a real button, or as a link if it takes you somewhere. The keyboard reaches buttons and links with no extra code.\n\nIf it has to stay as it is, your developer needs two changes. Add `tabindex=\"0\"` and `role=\"button\"`, so the keyboard can reach it and a screen reader announces it as a button. Then add a keydown handler firing on Enter and Space.\n\nA click handler alone never runs for a keyboard user.",
+        "Rebuild it as a real button, or as a link if it takes you somewhere. The keyboard reaches buttons and links with no extra code.\n\nIf it has to stay as it is, your developer needs two changes. Add `tabindex=\"0\"` and `role=\"button\"`, so the keyboard can reach it and a screen reader announces it as a button. Then add a keydown handler for Enter and Space, because a click handler on it never runs from the keyboard.",
         c.snippet
       )
     );
@@ -296,7 +296,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
       category: "design-clarity",
       selector: first.selector,
       ruleId: "keyboard-positive-tabindex-advisory",
-      description: `${anomalies.positiveTabindex.length === 1 ? "A control uses" : `${anomalies.positiveTabindex.length} controls use`} a positive tabindex (${first.tabindex}). The walk measured no broken order this time, but every new focusable element added to the page will land after the numbered ones, in an order nobody chose.`,
+      description: `${anomalies.positiveTabindex.length === 1 ? "A control uses" : `${anomalies.positiveTabindex.length} controls use`} a positive tabindex (${first.tabindex}). The walk measured no broken order this time, but every focusable element added to the page later will come after the numbered ones in the tab order.`,
       suggestedFix:
         "Remove the positive tabindex values and let the page order carry the tab order.",
       helpUrl: "https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html",

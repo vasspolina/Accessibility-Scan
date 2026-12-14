@@ -261,7 +261,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
           "component-required-cue",
           unmarkedRequired[0].selector,
           `${unmarkedRequired.length} required field${unmarkedRequired.length === 1 ? " is" : "s are"} marked required only in code, with nothing in the visible label to say so. Visitors don't find out a field was mandatory until the form rejects them.`,
-          'Add a visible cue to the label of each required field, in addition to the required attribute. "Email (required)" works, or an asterisk with a "* required" key. People then know before they submit.',
+          'Add a visible cue to the label of each required field, in addition to the required attribute. "Email (required)" works, or an asterisk with a "* required" key.',
           "https://www.w3.org/WAI/tutorials/forms/validation/"
         )
       );
@@ -302,7 +302,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
         "component-nav-labels",
         unlabelledNavs[0].selector,
         `The page has ${navs.length} separate navigation menus, and ${unlabelledNavs.length} of them have no label. A screen reader user hears each one announced only as "navigation". They can't tell the main menu from the footer links or breadcrumbs.`,
-        'Give each navigation an aria-label describing its purpose: aria-label="Main menu", aria-label="Footer links". They\'re then distinguishable when listed.',
+        'Give each navigation an aria-label that names its purpose, such as aria-label="Main menu" or aria-label="Footer links", so a screen reader announces "Main menu navigation" instead of "navigation".',
         "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html",
         "accessibility"
       )

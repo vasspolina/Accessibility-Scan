@@ -128,7 +128,7 @@ export function evaluateForcedColors(
         "serious",
         icon.selector,
         `This ${icon.tag} takes its whole appearance from a background image, and Windows High Contrast Mode removes background images. The control still works, but it renders as an empty box.`,
-        "Use a real `<img>` or an inline `<svg>` instead of a CSS background image, so the icon survives. For SVG, set `fill=\"currentColor\"` so it takes the system colour. Adding visible text is better still. Whatever you choose, keep the label a screen reader reads out. A screen reader user needs it whether or not the picture appears.",
+        "Use a real `<img>` or an inline `<svg>` instead of a CSS background image, so the icon survives. For SVG, set `fill=\"currentColor\"` so it takes the system colour. Visible text is better still. Whichever you choose, keep the label a screen reader reads out.",
         icon.snippet
       )
     );

@@ -680,7 +680,7 @@ export function evaluateDarkPatterns(signals: DarkPatternSignals): Accessibility
           optIn.selector,
           optIn.snippet,
           `This page ticks a marketing opt-in for the visitor before they choose (“${optIn.label.slice(0, 80)}”). Pre-ticked consent boxes are explicitly invalid under GDPR, and people who miss them are signed up without agreeing.${n > 1 ? ` This page has ${n} pre-ticked opt-ins.` : ""}`,
-          "Ship these checkboxes unticked and let people opt in deliberately. Consent has to be an active choice.",
+          "Ship these checkboxes unticked, so that people who want the marketing tick the box themselves.",
           HELP.preselection
         )
       );
