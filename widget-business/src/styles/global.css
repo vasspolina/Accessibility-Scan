@@ -15449,17 +15449,6 @@
   text-transform: none;
 }
 
-/* ── History, statement, report actions, professional, continued ── */
-@media (min-width: 672px) {
-  :where(.a11y-widget-biz .a11y-hist .a11y-hist-cols) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--cds-grid-gutter);
-  }
-}
-:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field) {
-  gap: var(--cds-spacing-03);
-}
-
 /* ── Legal standard, checklist and WCAG 2.2, continued ── */
 :where(.a11y-widget-biz .a11y-legal-cards) {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -15492,6 +15481,17 @@
   :where(.a11y-widget-biz .a11y-settings > .a11y-settings-row > :not(.a11y-settings-label)) {
     justify-self: start;
   }
+}
+
+/* ── History, statement, report actions, professional, continued ── */
+@media (min-width: 672px) {
+  :where(.a11y-widget-biz .a11y-hist .a11y-hist-cols) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--cds-grid-gutter);
+  }
+}
+:where(.a11y-widget-biz .a11y-report-actions .a11y-ra-field) {
+  gap: var(--cds-spacing-03);
 }
 
 /* ── Buttons, fields and shared controls, continued ── */
@@ -16592,6 +16592,11 @@
 /* ── History, statement, report actions, professional, continued ── */
 :where(.a11y-widget-biz .a11y-audit-list > .a11y-audit-row > .a11y-audit-count) {
   font-variation-settings: "wght" 300;
+}
+@media (max-width: 671px) {
+  :where(.a11y-widget-biz .a11y-audit-list > .a11y-audit-row > .a11y-audit-count) {
+    white-space: normal;
+  }
 }
 
 /* ── Scan form and settings, continued ── */

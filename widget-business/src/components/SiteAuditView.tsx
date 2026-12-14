@@ -151,7 +151,7 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
                   <span className="a11y-audit-count">
                     {/* pageCount is never 1: the backend only calls an issue
                         site-wide once two or more pages were scanned. */}
-                    {issue.totalOccurrences}×<em>{tf("on all {count} pages", { count: issue.pageCount })}</em>
+                    {issue.totalOccurrences}<em>{tf("elements on all {count} pages", { count: issue.pageCount })}</em>
                   </span>
                 </li>
               );
@@ -165,7 +165,7 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
       <section className="a11y-section" aria-labelledby="a11y-audit-pages-heading">
         <h2 className="a11y-section-title" id="a11y-audit-pages-heading" data-nav-label={t("Page by page")}>{t("Page by page")}</h2>
         <p className="a11y-section-desc">
-          {t("Scan a page on its own for the full detail.")}
+          {t("Scan a page on its own to see where each problem is and how to fix it.")}
         </p>
         {professional ? (
           /* The core.card composition's page table. The status words obey

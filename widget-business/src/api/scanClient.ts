@@ -521,7 +521,7 @@ export async function auditSite(
     throw new ScanError(
       errBody.error
         ? failureText(errBody.error, errBody.reason)
-        : tf("The audit failed (HTTP {status}). Please try again.", { status: response.status }),
+        : tf("The site audit failed (HTTP {status}). Run the audit again.", { status: response.status }),
       errBody.blocked === true
     );
   }
