@@ -84,7 +84,7 @@ export function scoreSummary(score: number, seed: string): string {
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
-  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues together take off at most 50 points, moderate 30 and minor 20. Critical issues have no limit.",
+  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues take off at most 50 points, moderate 30 and minor 20.",
   "The score excludes design notes, misleading patterns, AAA criteria, criteria new in WCAG 2.2 and AI findings.",
   "A scan finds a third to half of accessibility issues, so a person has to look for the rest and verify AI findings. The score does not prove legal compliance.",
 ];
@@ -424,9 +424,6 @@ export function ScoreGauge({
           {openHandChecks && (
             <section className="a11y-sum-plain a11y-sum-hand" aria-labelledby={handId}>
               <h3 className="a11y-sum-plain-title" id={handId}>{t("Checks by hand")}</h3>
-              <p className="a11y-sum-plain-text">
-                {t("Tests a person makes by hand, written for this page.")}
-              </p>
               <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
                 {t("See the checks")}
               </button>

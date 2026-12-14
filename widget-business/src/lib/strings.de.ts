@@ -2,7 +2,6 @@
 export const STRINGS_DE: Record<string, string> = {
   // Checks by hand (HandChecks)
   "Checks by hand": "Prüfungen von Hand",
-  "Tests a person makes by hand, written for this page.": "Prüfungen, die ein Mensch von Hand macht, für diese Seite geschrieben.",
   "See the checks": "Prüfungen ansehen",
   "There is 1 check to do by hand on this page": "Auf dieser Seite ist 1 Punkt von Hand zu prüfen",
   "There are {count} checks to do by hand on this page": "Auf dieser Seite sind {count} Punkte von Hand zu prüfen",
@@ -279,7 +278,7 @@ export const STRINGS_DE: Record<string, string> = {
   "Did not run": "Nicht ausgeführt",
   "I can't help with that one. Ask me something else, or name a site to check.": "Dabei kann ich nicht helfen. Fragen Sie etwas anderes, oder nennen Sie eine Website zum Prüfen.",
   "The scan failed for a reason the scanner didn't report. Scan the page again.": "Der Scan ist aus einem Grund fehlgeschlagen, den der Scanner nicht gemeldet hat. Scannen Sie die Seite erneut.",
-  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues together take off at most 50 points, moderate 30 and minor 20. Critical issues have no limit.": "Jedes Problem zieht 10 Punkte ab, wenn es kritisch ist, 5 bei schwerwiegend, 2 bei mittel und 1 bei gering. Alle schwerwiegenden Probleme zusammen ziehen höchstens 50 Punkte ab, mittlere 30 und geringe 20. Für kritische Probleme gibt es keine Grenze.",
+  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues take off at most 50 points, moderate 30 and minor 20.": "Jedes Problem zieht 10 Punkte ab, wenn es kritisch ist, 5 bei schwerwiegend, 2 bei mittel und 1 bei gering. Schwerwiegende Probleme ziehen höchstens 50 Punkte ab, mittlere 30 und geringe 20.",
   "The score excludes design notes, misleading patterns, AAA criteria, criteria new in WCAG 2.2 and AI findings.": "Nicht mitgezählt werden Gestaltungshinweise, irreführende Muster, AAA-Kriterien, die in WCAG 2.2 neuen Kriterien und KI-Befunde.",
   "A scan finds a third to half of accessibility issues, so a person has to look for the rest and verify AI findings. The score does not prove legal compliance.": "Ein Scan findet ein Drittel bis die Hälfte der Barrieren. Den Rest und die Funde der KI muss ein Mensch prüfen. Das Ergebnis belegt nicht, dass die Website das Gesetz erfüllt.",
   "How the score works": "So funktioniert das Ergebnis",
@@ -320,8 +319,7 @@ export const STRINGS_DE: Record<string, string> = {
   "No check on this page finished with nothing found.": "Keine Prüfung auf dieser Seite blieb ohne Befund.",
   "The {check} check didn't finish.": "Die Prüfung „{check}“ wurde nicht abgeschlossen.",
   "These checks didn't finish: {checks}.": "Diese Prüfungen wurden nicht abgeschlossen: {checks}.",
-  "The score leaves it out, so it may be too high. Scan the page again.": "Das Ergebnis lässt sie aus und kann daher zu hoch sein. Scannen Sie die Seite noch einmal.",
-  "The score leaves them out, so it may be too high. Scan the page again.": "Das Ergebnis lässt sie aus und kann daher zu hoch sein. Scannen Sie die Seite noch einmal.",
+  "The score may be too high. Scan the page again.": "Das Ergebnis kann zu hoch sein. Scannen Sie die Seite noch einmal.",
   "The AI review didn't run": "Die KI-Prüfung ist nicht gelaufen",
   "It isn't set up on this server, so the findings come from the automated checks alone.": "Sie ist auf diesem Server nicht eingerichtet. Die Befunde stammen daher nur aus den automatischen Prüfungen.",
   "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it.": "Sie war für diesen Scan nicht verfügbar. Die Befunde stammen daher nur aus den automatischen Prüfungen. Scannen Sie später noch einmal, um sie einzubeziehen.",

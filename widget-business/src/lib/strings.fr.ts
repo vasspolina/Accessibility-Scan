@@ -3,7 +3,6 @@
 export const STRINGS_FR: Record<string, string> = {
   // Checks by hand (HandChecks)
   "Checks by hand": "Vérifications à la main",
-  "Tests a person makes by hand, written for this page.": "Des tests qu’une personne fait à la main, écrits pour cette page.",
   "See the checks": "Voir les vérifications",
   "There is 1 check to do by hand on this page": "Cette page demande 1 vérification à la main",
   "There are {count} checks to do by hand on this page": "Cette page demande {count} vérifications à la main",
@@ -281,7 +280,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Did not run": "Non exécuté",
   "I can't help with that one. Ask me something else, or name a site to check.": "Je ne peux pas vous aider sur ce point. Posez une autre question, ou indiquez un site à vérifier.",
   "The scan failed for a reason the scanner didn't report. Scan the page again.": "L’analyse a échoué pour une raison que le scanner n’a pas indiquée. Relancez l’analyse de la page.",
-  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues together take off at most 50 points, moderate 30 and minor 20. Critical issues have no limit.": "Chaque problème coûte 10 points s’il est critique, 5 s’il est grave, 2 s’il est modéré et 1 s’il est mineur. L’ensemble des problèmes graves retire au plus 50 points, les modérés 30 et les mineurs 20. Les problèmes critiques n’ont pas de plafond.",
+  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues take off at most 50 points, moderate 30 and minor 20.": "Chaque problème coûte 10 points s’il est critique, 5 s’il est grave, 2 s’il est modéré et 1 s’il est mineur. Les problèmes graves retirent au plus 50 points, les modérés 30 et les mineurs 20.",
   "The score excludes design notes, misleading patterns, AAA criteria, criteria new in WCAG 2.2 and AI findings.": "Le score exclut les remarques de design, les pratiques trompeuses, les critères AAA, les critères nouveaux dans WCAG 2.2 et les constats de l’IA.",
   "A scan finds a third to half of accessibility issues, so a person has to look for the rest and verify AI findings. The score does not prove legal compliance.": "Une analyse repère un tiers à la moitié des problèmes d’accessibilité, donc une personne doit chercher le reste et vérifier les constats de l’IA. Le score ne prouve pas que le site respecte la loi.",
   "How the score works": "Comment fonctionne le score",
@@ -322,8 +321,7 @@ export const STRINGS_FR: Record<string, string> = {
   "No check on this page finished with nothing found.": "Sur cette page, aucune vérification n’est ressortie sans problème.",
   "The {check} check didn't finish.": "La vérification « {check} » ne s’est pas terminée.",
   "These checks didn't finish: {checks}.": "Ces vérifications ne se sont pas terminées : {checks}.",
-  "The score leaves it out, so it may be too high. Scan the page again.": "Le score ne la compte pas ; il peut donc être trop haut. Relancez l’analyse de la page.",
-  "The score leaves them out, so it may be too high. Scan the page again.": "Le score ne les compte pas ; il peut donc être trop haut. Relancez l’analyse de la page.",
+  "The score may be too high. Scan the page again.": "Le score peut être trop haut. Relancez l’analyse de la page.",
   "The AI review didn't run": "La relecture par IA n’a pas eu lieu",
   "It isn't set up on this server, so the findings come from the automated checks alone.": "Elle n’est pas configurée sur ce serveur : les constats viennent donc des seules vérifications automatiques.",
   "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it.": "Elle n’était pas disponible pour cette analyse : les constats viennent donc des seules vérifications automatiques. Relancez l’analyse plus tard pour l’inclure.",

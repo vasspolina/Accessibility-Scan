@@ -3,7 +3,6 @@
 export const STRINGS_ES: Record<string, string> = {
   // Checks by hand (HandChecks)
   "Checks by hand": "Comprobaciones a mano",
-  "Tests a person makes by hand, written for this page.": "Pruebas que una persona hace a mano, escritas para esta página.",
   "See the checks": "Ver las comprobaciones",
   "There is 1 check to do by hand on this page": "En esta página hay 1 comprobación que hacer a mano",
   "There are {count} checks to do by hand on this page": "En esta página hay {count} comprobaciones que hacer a mano",
@@ -281,7 +280,7 @@ export const STRINGS_ES: Record<string, string> = {
   "Did not run": "No se ejecutó",
   "I can't help with that one. Ask me something else, or name a site to check.": "No puedo ayudar con eso. Pregunte otra cosa o indique un sitio para comprobar.",
   "The scan failed for a reason the scanner didn't report. Scan the page again.": "El análisis falló por un motivo que el escáner no indicó. Vuelva a analizar la página.",
-  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues together take off at most 50 points, moderate 30 and minor 20. Critical issues have no limit.": "Cada problema resta 10 puntos si es crítico, 5 si es grave, 2 si es moderado y 1 si es menor. Todos los problemas graves juntos restan como máximo 50 puntos, los moderados 30 y los menores 20. Los críticos no tienen límite.",
+  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues take off at most 50 points, moderate 30 and minor 20.": "Cada problema resta 10 puntos si es crítico, 5 si es grave, 2 si es moderado y 1 si es menor. Los problemas graves restan como máximo 50 puntos, los moderados 30 y los menores 20.",
   "The score excludes design notes, misleading patterns, AAA criteria, criteria new in WCAG 2.2 and AI findings.": "La puntuación no incluye las notas de diseño, los patrones engañosos, los criterios AAA, los criterios nuevos de WCAG 2.2 ni los hallazgos de la IA.",
   "A scan finds a third to half of accessibility issues, so a person has to look for the rest and verify AI findings. The score does not prove legal compliance.": "Un análisis encuentra entre un tercio y la mitad de los problemas de accesibilidad, así que una persona tiene que buscar el resto y verificar los hallazgos de la IA. La puntuación no demuestra que se cumpla la ley.",
   "How the score works": "Cómo funciona la puntuación",
@@ -322,8 +321,7 @@ export const STRINGS_ES: Record<string, string> = {
   "No check on this page finished with nothing found.": "Ninguna comprobación de esta página salió sin hallazgos.",
   "The {check} check didn't finish.": "La comprobación de {check} no terminó.",
   "These checks didn't finish: {checks}.": "Estas comprobaciones no terminaron: {checks}.",
-  "The score leaves it out, so it may be too high. Scan the page again.": "La puntuación no la incluye, así que puede ser demasiado alta. Vuelva a analizar la página.",
-  "The score leaves them out, so it may be too high. Scan the page again.": "La puntuación no las incluye, así que puede ser demasiado alta. Vuelva a analizar la página.",
+  "The score may be too high. Scan the page again.": "La puntuación puede ser demasiado alta. Vuelva a analizar la página.",
   "The AI review didn't run": "La revisión con IA no se hizo",
   "It isn't set up on this server, so the findings come from the automated checks alone.": "No está configurada en este servidor, así que los hallazgos proceden solo de las comprobaciones automáticas.",
   "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it.": "No estaba disponible en este análisis, así que los hallazgos proceden solo de las comprobaciones automáticas. Vuelva a analizar más tarde para incluirla.",

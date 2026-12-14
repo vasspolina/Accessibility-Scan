@@ -58,11 +58,7 @@ export function incompleteNotice(checks: string[]): { title: string; subtitle: s
     title: one
       ? tf("The {check} check didn't finish.", { check: t(checks[0]) })
       : tf("These checks didn't finish: {checks}.", { checks: checkNames(checks) }),
-    subtitle: t(
-      one
-        ? "The score leaves it out, so it may be too high. Scan the page again."
-        : "The score leaves them out, so it may be too high. Scan the page again."
-    ),
+    subtitle: t("The score may be too high. Scan the page again."),
   };
 }
 
@@ -74,7 +70,6 @@ export function incompleteNotice(checks: string[]): { title: string; subtitle: s
 export const CHROME_KEYS: string[] = [
   // Checks by hand (HandChecks): the labels round the checks the server writes
   "Checks by hand",
-  "Tests a person makes by hand, written for this page.",
   "See the checks",
   "There is 1 check to do by hand on this page",
   "There are {count} checks to do by hand on this page",
@@ -863,8 +858,7 @@ export const CHROME_KEYS: string[] = [
   "No check on this page finished with nothing found.",
   "The {check} check didn't finish.",
   "These checks didn't finish: {checks}.",
-  "The score leaves it out, so it may be too high. Scan the page again.",
-  "The score leaves them out, so it may be too high. Scan the page again.",
+  "The score may be too high. Scan the page again.",
   "The AI review didn't run",
   "It isn't set up on this server, so the findings come from the automated checks alone.",
   "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it.",
@@ -899,7 +893,7 @@ export const CHROME_KEYS: string[] = [
   "Scope",
   "Scan this page only",
   "Scan the whole site",
-  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues together take off at most 50 points, moderate 30 and minor 20. Critical issues have no limit.",
+  "Each issue takes off 10 points if critical, 5 if serious, 2 if moderate and 1 if minor. Serious issues take off at most 50 points, moderate 30 and minor 20.",
   "The score excludes design notes, misleading patterns, AAA criteria, criteria new in WCAG 2.2 and AI findings.",
   "A scan finds a third to half of accessibility issues, so a person has to look for the rest and verify AI findings. The score does not prove legal compliance.",
   "How the score works",
