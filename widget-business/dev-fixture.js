@@ -416,7 +416,7 @@
           criterion: "3.2.3",
           ruleId: "nav-order-inconsistent",
           title: "The menu is in a different order on some pages",
-          description: "The menu on the home page lists its links in one order, and 2 other pages list the same links in a different one. People who navigate by position \u2014 by memory, by keyboard, or with a screen magnifier showing part of the screen at a time \u2014 have to find the menu again on every page.",
+          description: "The menu on the home page lists its links in one order, and 2 other pages list the same links in a different one. People who remember a link's place or count Tab presses to reach it land on the wrong link. With a screen magnifier, the menu has to be searched again on every page.",
           pages: ["https://example.com/", "https://example.com/about", "https://example.com/shop"],
         },
         {
