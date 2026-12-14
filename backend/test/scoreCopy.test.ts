@@ -30,8 +30,8 @@ describe("how the score works", () => {
     expect(mail).toContain('"How the score works:"');
   });
 
-  it("says each severity can only lower it so far", () => {
-    expect(points.some((p) => /capped at/.test(p))).toBe(true);
+  it("gives the points each severity costs", () => {
+    expect(points[0]).toMatch(/critical 10, serious 5, moderate 2, minor 1/);
   });
 
   it("never again claims the score is only what a scan can prove", () => {

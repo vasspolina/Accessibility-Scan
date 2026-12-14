@@ -89,9 +89,9 @@ function renderText(report: AccessibilityReport): string {
     // the email and the screen must not disagree about what the number
     // counts. backend/test/scoreCopy.test.ts holds them together.
     "How the score works:",
-    "- Each issue deducts 10 points for critical, 5 for serious, 2 for moderate, or 1 for minor. Total deductions are capped at 50 for serious issues, 30 for moderate, and 20 for minor.",
-    "- The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks, and AI findings.",
-    "- Automated scans catch about a third to half of accessibility issues. A person has to find the rest and verify AI findings. Assess legal compliance separately.",
+    "- Each issue deducts points: critical 10, serious 5, moderate 2, minor 1.",
+    "- The score excludes design notes, misleading patterns, AAA and WCAG 2.2 checks, and AI findings.",
+    "- A scan catches a third to half of issues. A person has to find the rest and verify AI findings.",
     "",
     `This address was entered in the accessibility scanner to receive the report for ${report.url}.`
   );

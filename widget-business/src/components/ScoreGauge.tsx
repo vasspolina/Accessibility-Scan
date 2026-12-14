@@ -79,14 +79,14 @@ export function scoreSummary(score: number, seed: string): string {
    left out is what scoreFindings and summarizeSeverity leave out: design
    notes, dark patterns, AAA, WCAG 2.2-only criteria, and every AI review
    finding (one repair would be billed twice when the model retold a rule's
-   finding). computeScore caps each severity's penalty, which is why the
-   first point says so. English keys; the screen and the plain-text summary render them through
+   finding). computeScore caps each severity's penalty; the note leaves the caps
+   out to stay short. English keys; the screen and the plain-text summary render them through
    t(), the email stays English for now. Keep
    backend/src/services/mail/sendReport.ts in step. */
 export const SCORE_POINTS = [
-  "Each issue deducts 10 points for critical, 5 for serious, 2 for moderate, or 1 for minor. Total deductions are capped at 50 for serious issues, 30 for moderate, and 20 for minor.",
-  "The score excludes design notes, misleading patterns, AAA checks, WCAG 2.2 checks, and AI findings.",
-  "Automated scans catch about a third to half of accessibility issues. A person has to find the rest and verify AI findings. Assess legal compliance separately.",
+  "Each issue deducts points: critical 10, serious 5, moderate 2, minor 1.",
+  "The score excludes design notes, misleading patterns, AAA and WCAG 2.2 checks, and AI findings.",
+  "A scan catches a third to half of issues. A person has to find the rest and verify AI findings.",
 ];
 
 /* A heading in the plain-text summary takes a colon, and French sets a
@@ -214,12 +214,9 @@ export function ScoreGauge({
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
   const openHandChecks = useContext(ScoreHandChecks);
-  const handId = inChat ? "a11y-sum-hand-heading-chat" : "a11y-sum-hand-heading";
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
-  const countsId = inChat ? "a11y-sum-counts-heading-chat" : "a11y-sum-counts-heading";
-  const warningId = inChat ? "a11y-sum-warning-heading-chat" : "a11y-sum-warning-heading";
   const issuesId = inChat ? "a11y-sum-issues-heading-chat" : "a11y-sum-issues-heading";
 
   /* "Do this first" — the one fix that settles the most at once.
@@ -401,34 +398,29 @@ export function ScoreGauge({
           </section>
         )}
 
-        {/* How the score works and the warning are plain text under
-            titles: no ground, no corners, no icon. Each title is
-            set as a report section's title; the points are prose under it,
-            one line apart. Side by side where there is room. The warning
-            is a status, so it waits its turn to be read. */}
+        {/* What the score counts, the warning and the way to the checks by
+            hand are one short list with no titles. The warning is a
+            status, so it waits its turn to be read. */}
         <div className="a11y-sum-plains">
-          {/* Its words in the serif, the warning's in the sans. */}
-          <section className="a11y-sum-plain a11y-sum-counts" aria-labelledby={countsId}>
-            <h3 className="a11y-sum-plain-title" id={countsId}>{t("How the score works")}</h3>
-            {SCORE_POINTS.map((point) => (
-              <p key={point} className="a11y-sum-plain-text">{t(point)}</p>
-            ))}
-          </section>
-          {warning && (
-            <section className="a11y-sum-plain" role="status" aria-labelledby={warningId}>
-              <h3 className="a11y-sum-plain-title" id={warningId}>{t("Warning")}</h3>
-              <p className="a11y-sum-plain-text">{warning.title}</p>
-              <p className="a11y-sum-plain-text">{warning.subtitle}</p>
-            </section>
-          )}
-          {openHandChecks && (
-            <section className="a11y-sum-plain a11y-sum-hand" aria-labelledby={handId}>
-              <h3 className="a11y-sum-plain-title" id={handId}>{t("Checks by hand")}</h3>
-              <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
-                {t("See the checks")}
-              </button>
-            </section>
-          )}
+          <div className="a11y-sum-plain">
+            <ul className="a11y-sum-notes" aria-label={t("How the score works")}>
+              {SCORE_POINTS.map((point) => (
+                <li key={point} className="a11y-sum-plain-text">{t(point)}</li>
+              ))}
+              {warning && (
+                <li className="a11y-sum-plain-text">
+                  <span role="status" className="a11y-sum-plain-text">{warning.title} {warning.subtitle}</span>
+                </li>
+              )}
+              {openHandChecks && (
+                <li className="a11y-sum-plain-text a11y-sum-hand">
+                  <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
+                    {t("Checks to do by hand")}
+                  </button>
+                </li>
+              )}
+            </ul>
+          </div>
         </div>
       </div>
     </div>
