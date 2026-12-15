@@ -28,6 +28,8 @@ import {
 import { Icon } from "./Icon";
 import { getLang } from "../lib/i18n";
 
+const SPARK = import.meta.env.MODE === "spark";
+
 export const severityLabel: Record<AccessibilityFinding["severity"], string> = {
   critical: "Fix first",
   serious: "Fix soon",
@@ -701,9 +703,13 @@ export function FindingDetails({
       {/* Three hints, three paragraphs. Each answers something different — who
           does the work, whether you can check it without them, and where the
           finding came from — so each gets its own line and its own label. */}
-      <div className="a11y-method-hint" data-size={tileSize(fixHint(rep))}>
-        <strong>{t("Who fixes this")}</strong> <TileBody text={fixHint(rep)} />
-      </div>
+      {/* In the spark build the row's tag already names the desk, so the
+          line shows only where a rule has a sentence of its own. */}
+      {!(SPARK && fixHint(rep) === fix.hint) && (
+        <div className="a11y-method-hint" data-size={tileSize(fixHint(rep))}>
+          <strong>{t("Who fixes this")}</strong> <TileBody text={fixHint(rep)} />
+        </div>
+      )}
       {keyboardCheck && (
         <div className="a11y-method-hint" data-size={tileSize(keyboardHint())}>
           <strong>{t("Check it yourself")}</strong> <TileBody text={keyboardHint()} />

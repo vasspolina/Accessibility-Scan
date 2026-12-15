@@ -889,7 +889,7 @@ export const CHROME_KEYS: string[] = [
   "Scan this page only",
   "Scan the whole site",
   "Each issue deducts points: critical 10, serious 5, moderate 2, minor 1.",
-  "The score excludes design notes, misleading patterns, AAA and WCAG 2.2 checks, and AI findings.",
+  "Not scored: design notes, misleading patterns, AAA, WCAG 2.2 and AI findings.",
   "A scan catches a third to half of issues. A person has to find the rest and verify AI findings.",
   "How the score works",
   "Did not finish",

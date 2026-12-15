@@ -5981,3 +5981,16 @@
     font-size: 15px;
   }
 }
+.a11y-widget-biz .a11y-chat :is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd > .a11y-fd-col > .a11y-finding-impact > .a11y-fd-title,
+.a11y-widget-biz .a11y-chat :is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd .a11y-code-fix > .a11y-code-fix-label > strong,
+.a11y-widget-biz .a11y-chat :is(.a11y-dt-expand-row, .a11y-finding-details, .a11y-dn-detail) .a11y-fd .a11y-tech-details > .a11y-tech-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

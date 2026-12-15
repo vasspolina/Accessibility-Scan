@@ -90,7 +90,7 @@ function renderText(report: AccessibilityReport): string {
     // counts. backend/test/scoreCopy.test.ts holds them together.
     "How the score works:",
     "- Each issue deducts points: critical 10, serious 5, moderate 2, minor 1.",
-    "- The score excludes design notes, misleading patterns, AAA and WCAG 2.2 checks, and AI findings.",
+    "- Not scored: design notes, misleading patterns, AAA, WCAG 2.2 and AI findings.",
     "- A scan catches a third to half of issues. A person has to find the rest and verify AI findings.",
     "",
     `This address was entered in the accessibility scanner to receive the report for ${report.url}.`

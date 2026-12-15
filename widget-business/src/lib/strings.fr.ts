@@ -281,7 +281,7 @@ export const STRINGS_FR: Record<string, string> = {
   "I can't help with that one. Ask me something else, or name a site to check.": "Je ne peux pas vous aider sur ce point. Posez une autre question, ou indiquez un site à vérifier.",
   "The scan failed for a reason the scanner didn't report. Scan the page again.": "L’analyse a échoué pour une raison que le scanner n’a pas indiquée. Relancez l’analyse de la page.",
   "Each issue deducts points: critical 10, serious 5, moderate 2, minor 1.": "Chaque problème retire des points : critique 10, grave 5, modéré 2, mineur 1.",
-  "The score excludes design notes, misleading patterns, AAA and WCAG 2.2 checks, and AI findings.": "Le score exclut les remarques de design, les pratiques trompeuses, les vérifications AAA et WCAG 2.2 et les constats de l’IA.",
+  "Not scored: design notes, misleading patterns, AAA, WCAG 2.2 and AI findings.": "Non comptés : remarques de design, pratiques trompeuses, AAA, WCAG 2.2 et constats de l’IA.",
   "A scan catches a third to half of issues. A person has to find the rest and verify AI findings.": "Une analyse repère un tiers à la moitié des problèmes. Une personne doit chercher le reste et vérifier les constats de l’IA.",
   "How the score works": "Comment fonctionne le score",
   "Fixing “{title}” resolves {settles} of the {outOf} most serious findings.": "Corriger « {title} » règle {settles} des {outOf} constats les plus graves.",

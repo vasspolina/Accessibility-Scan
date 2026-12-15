@@ -43,7 +43,7 @@ describe("how the score works", () => {
   // Since 22 Nov 2026 no AI judgement moves the score (scoring.ts), and the
   // copy has to say so rather than the rule it replaced.
   it("says the AI review's findings do not count, and need a person", () => {
-    expect(points.find((p) => /excludes/.test(p))).toMatch(/AI findings/);
+    expect(points.find((p) => /Not scored/.test(p))).toMatch(/AI findings/);
     expect(points.find((p) => /verify AI findings/.test(p))).toMatch(/person/);
     expect(widget).not.toMatch(/count too when/);
   });
