@@ -442,7 +442,7 @@ main { overflow-x: clip; }
   .deck__topic, .card__sub, .foot__label, .note__label, .terms dd, .foot a, .foot label, .field label, .field > span, .offer__title { font-size: 16px; }
 }
 .sect__title, .card__title, .card__lead, .deck__text, .statement__text, .svc__name, .offer__lede, .tcard__lede { letter-spacing: -0.01em; }
-:where(p, li, dd, blockquote) { hyphens: auto; hyphenate-limit-chars: 7 3 3; hyphenate-limit-lines: 2; text-wrap: wrap; }
+:where(p, li, dd, blockquote) { hyphens: manual; text-wrap: wrap; }
 :where(h1, h2, h3, .hero__title, .phero__title, .sect__title, .card__title, .deck__text, .statement__text, .tcard__term, .tcard__lede, .offer__lede, .sticker, .pill, .tags li) { hyphens: manual; }
 :where(.deck__text, .statement__text, .card__lead, .prose__body, .card--text > p, blockquote) { hanging-punctuation: first last; }
 :where(.prose__body, .card--text > p, .chat__text, .tcard__text, .ncard p) { font-variant-numeric: oldstyle-nums proportional-nums; }
@@ -487,8 +487,8 @@ main { overflow-x: clip; }
 }
 .tcard :is(.tcard__lede, .tcard__term, .tcard__num), .offer .offer__title, .person .person__name, .ncard .deck__topic, .terms--cards dt, .offer .terms dt { margin-bottom: 4px; color: var(--blue); font-family: var(--serif); font-weight: 300; font-variation-settings: normal; }
 .tcard .tcard__num, .tcard__text .tcard__num { margin: 0; }
-:root { --tile-text: 23px; }
-@media (max-width: 671px) { :root { --tile-text: 20px; } }
+:root { --tile-text: clamp(18px, 1.6vw, 23px); }
+@media (max-width: 671px) { :root { --tile-text: 18px; } }
 .offer .terms { gap: 0; margin-top: 1.2em; padding-top: 0; border-top: 0; }
 .offer .terms dt ~ dt { margin-top: 1.2em; }
 .offer .terms dd { font-size: inherit; line-height: inherit; color: inherit; }
@@ -924,3 +924,4 @@ main { overflow-x: clip; }
 .chat > .sect__title { max-width: 34em; margin-bottom: 32px; color: var(--ink); font-family: var(--serif); font-weight: 300; font-size: clamp(21px, 2vw, 26px); line-height: 1.38; letter-spacing: 0; text-wrap: pretty; hanging-punctuation: first last; }
 .sticker--chat { position: static; display: block; width: fit-content; margin: 28px 0 0 auto; }
 @media (max-width: 671px) { .sticker--chat { margin: 28px 0 0; } }
+@media (max-width: 399px) { .foot__cols > .foot__col { grid-column: 1 / -1; } }
