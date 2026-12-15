@@ -2256,7 +2256,13 @@ export function ScanChat({
                         second column beside How the score works explains them
                         over a button that opens them. */}
                     {turn.section === "score" && availableSections.includes("handchecks") ? (
-                      <ScoreHandChecks.Provider value={() => showSection("handchecks", { takeFocus: true })}>
+                      <ScoreHandChecks.Provider
+                        value={{
+                          open: () => showSection("handchecks", { takeFocus: true }),
+                          checks: report?.manualChecks ?? [],
+                          pageUrl: report?.url,
+                        }}
+                      >
                         {body}
                       </ScoreHandChecks.Provider>
                     ) : (

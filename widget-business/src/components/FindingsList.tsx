@@ -44,9 +44,13 @@ export function groupFindings(findings: AccessibilityFinding[]): AccessibilityFi
 export function FindingsList({
   findings,
   asNotes = false,
+  printCopy = true,
 }: {
   findings: AccessibilityFinding[];
   asNotes?: boolean;
+  /** False where the same findings are printed elsewhere in the report, so
+      their cards (and the ids in them) are not in the document twice. */
+  printCopy?: boolean;
 }) {
   const { professional } = useReportView();
 
@@ -103,11 +107,13 @@ export function FindingsList({
       {/* The printed report's own copy, always in the DOM, hidden on screen —
           see FindingGroup's comment for why a table's expand state can't
           stand in for it. */}
-      <ul className="a11y-findings-list a11y-print-cards">
-        {grouped.map((group) => (
-          <FindingGroup key={group[0].id} findings={group} asNotes={asNotes} />
-        ))}
-      </ul>
+      {printCopy && (
+        <ul className="a11y-findings-list a11y-print-cards">
+          {grouped.map((group) => (
+            <FindingGroup key={group[0].id} findings={group} asNotes={asNotes} />
+          ))}
+        </ul>
+      )}
     </>
   );
 }

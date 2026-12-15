@@ -107,12 +107,18 @@ export function HandChecks({
   checks,
   pageUrl,
   site = false,
+  idBase,
+  bare = false,
 }: {
   checks: Array<ManualCheck | SiteManualCheck>;
   /** The scanned page, for the exported file. */
   pageUrl?: string;
   /** A site audit: each check lists the pages it applies to. */
   site?: boolean;
+  /** Ids for a second copy in the same document, such as the one in the score's drawer. */
+  idBase?: string;
+  /** The list alone, with no section or title: the drawer it opens in names it. */
+  bare?: boolean;
 }) {
   // Folded to the first three on screen, as the designer-and-developer list
   // is. Every row stays in the DOM, so the printed report carries them all.
@@ -128,17 +134,9 @@ export function HandChecks({
     });
   // French sets a space before the colon.
   const colon = getLang() === "fr" ? " :" : ":";
-  const headingId = site ? "a11y-hand-site-heading" : "a11y-hand-heading";
+  const headingId = idBase ?? (site ? "a11y-hand-site-heading" : "a11y-hand-heading");
   if (checks.length === 0) return null;
-  return (
-    <section className="a11y-section" aria-labelledby={headingId}>
-      <div className="a11y-section-head">
-        <h2 className="a11y-section-title" id={headingId} data-nav-label={t("Checks by hand")}>
-          {site
-            ? countTitle(checks.length, "There is 1 kind of check to do by hand on this site", "There are {count} kinds of check to do by hand on this site")
-            : countTitle(checks.length, "There is 1 check to do by hand on this page", "There are {count} checks to do by hand on this page")}
-        </h2>
-      </div>
+  const ledger = (
       <div className="a11y-undecided-ledger">
         <ol className="a11y-undecided-table" aria-label={t("Checks to do by hand")}>
           {checks.map((c, i) => {
@@ -238,6 +236,18 @@ export function HandChecks({
           {t("Download the list as CSV")} <span aria-hidden="true">{"→"}</span>
         </button>
       </div>
+  );
+  if (bare) return <div className="a11y-hand-inline">{ledger}</div>;
+  return (
+    <section className="a11y-section" aria-labelledby={headingId}>
+      <div className="a11y-section-head">
+        <h2 className="a11y-section-title" id={headingId} data-nav-label={t("Checks by hand")}>
+          {site
+            ? countTitle(checks.length, "There is 1 kind of check to do by hand on this site", "There are {count} kinds of check to do by hand on this site")
+            : countTitle(checks.length, "There is 1 check to do by hand on this page", "There are {count} checks to do by hand on this page")}
+        </h2>
+      </div>
+      {ledger}
     </section>
   );
 }

@@ -23,7 +23,7 @@ import { ProSummary, type ProView } from "./components/ProSummary";
 import { Tabs } from "./components/Tabs";
 import { Notification, ProgressBar } from "./components/Feedback";
 import { OverlayNotes } from "./components/OverlayNotes";
-import { groupFindings } from "./components/FindingsList";
+import { FindingsList, groupFindings } from "./components/FindingsList";
 import { SCAN_DURATION } from "./lib/scanDuration";
 import { ScanChat, type ChatApi, type ScanOutcome } from "./components/ScanChat";
 import { PAGE_ORDER, type SectionKey } from "./lib/sections";
@@ -550,7 +550,29 @@ export function App({
            get past the cookie banner, that fact outranks the score —
            nothing else is reachable for them. role=alert announces it once,
            on render. */
-        return report.findings.some((f) => f.ruleId === "consent-blocks-reader") ? (
+      {
+        const blockers = report.findings.filter((f) => f.ruleId === "consent-blocks-reader");
+        if (blockers.length === 0) return null;
+        /* In the conversation the finding opens in place, as the same drawer
+           the findings list uses. The alert holds only the two sentences, so
+           the drawer's table is not read out with them. The professional
+           reading draws no findings table on screen, so it keeps the jump. */
+        if (inChat && !(professional && !isDocument)) {
+          return (
+            <div className="a11y-blockflag a11y-blockflag-drawer">
+              <div className="a11y-blockflag-words" role="alert">
+                <p className="a11y-blockflag-title">
+                  {t("A screen reader can't get past your cookie banner")}
+                </p>
+                <p className="a11y-blockflag-body">
+                  {t("The banner hides the page and never takes keyboard focus.")}
+                </p>
+              </div>
+              <FindingsList findings={blockers} printCopy={false} />
+            </div>
+          );
+        }
+        return (
           <div className="a11y-blockflag" role="alert">
             <p className="a11y-blockflag-title">
               {t("A screen reader can't get past your cookie banner")}
@@ -570,7 +592,8 @@ export function App({
               {t("See the finding")}
             </button>
           </div>
-        ) : null;
+        );
+      }
 
       case "score": {
         /* The score only counts checks that ran, so a scan where some fell

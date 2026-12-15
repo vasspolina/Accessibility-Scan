@@ -2,7 +2,9 @@ import { t, tf } from "../lib/strings";
 import { getLang } from "../lib/i18n";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { SeverityTag } from "./SeverityTag";
-import type { AccessibilityFinding } from "../api/scanClient";
+import type { AccessibilityFinding, ManualCheck } from "../api/scanClient";
+import { HandChecks } from "./HandChecks";
+import { Icon } from "./Icon";
 import { groupFindings } from "./FindingsList";
 import { plainForRule } from "../lib/wcagPlain";
 import { openFinding } from "../lib/openFinding";
@@ -14,7 +16,10 @@ const SPARK = import.meta.env.MODE === "spark";
 /* The way to the checks by hand, given by the chat, which owns the
    section. When set, How the score works gets a second column explaining
    the checks over a button that opens them. */
-export const ScoreHandChecks = createContext<(() => void) | null>(null);
+/* In the chat: the way to the checks by hand under the score. `open` shows
+   the Checks by hand section in the thread; the spark look opens `checks`
+   in place, as a drawer. */
+export const ScoreHandChecks = createContext<{ open: () => void; checks: ManualCheck[]; pageUrl?: string } | null>(null);
 
 const SEVERITY_LABEL: Record<AccessibilityFinding["severity"], string> = {
   critical: "Fix first",
@@ -213,7 +218,8 @@ export function ScoreGauge({
   const { inChat } = useReportView();
   const [copied, setCopied] = useState(false);
   const grouped = groupFindings(findings);
-  const openHandChecks = useContext(ScoreHandChecks);
+  const handChecks = useContext(ScoreHandChecks);
+  const [handOpen, setHandOpen] = useState(false);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
@@ -412,9 +418,9 @@ export function ScoreGauge({
                   <span role="status" className="a11y-sum-plain-text">{warning.title} {warning.subtitle}</span>
                 </li>
               )}
-              {openHandChecks && (
+              {handChecks && !SPARK && (
                 <li className="a11y-sum-plain-text a11y-sum-hand">
-                  <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={openHandChecks}>
+                  <button type="button" className="a11y-btn a11y-chat-handchecks" onClick={handChecks.open}>
                     {t("Checks to do by hand")}
                   </button>
                 </li>
@@ -422,6 +428,23 @@ export function ScoreGauge({
             </ul>
           </div>
         </div>
+        {handChecks && SPARK && (
+          <div className="a11y-hand-drawer" data-open={handOpen ? "" : undefined}>
+            <button
+              type="button"
+              className="a11y-hand-drawer-q"
+              aria-expanded={handOpen}
+              aria-controls="a11y-hand-score-body"
+              onClick={() => setHandOpen((v) => !v)}
+            >
+              <span className="a11y-hand-drawer-title">{t("Checks to do by hand")}</span>
+              <Icon name="caret--down" className="a11y-hand-drawer-caret" />
+            </button>
+            <div className="a11y-hand-drawer-body" id="a11y-hand-score-body" hidden={!handOpen}>
+              <HandChecks checks={handChecks.checks} pageUrl={handChecks.pageUrl} idBase="a11y-hand-score" bare />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

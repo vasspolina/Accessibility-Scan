@@ -349,7 +349,7 @@
 .a11y-widget-biz .a11y-findings-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--gap); }
 .a11y-widget-biz .a11y-findings-csv { font-size: var(--small); margin-bottom: 1lh; }
 .a11y-widget-biz .a11y-blockflag { color: var(--red); }
-.a11y-widget-biz .a11y-blockflag > p { flex: 0 0 100%; margin: 0; }
+.a11y-widget-biz .a11y-blockflag > :is(p, .a11y-blockflag-words) { flex: 0 0 100%; margin: 0; }
 .a11y-widget-biz .a11y-blockflag-body { color: var(--ink); }
 
 .a11y-widget-biz .a11y-sum-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1lh 32px; }

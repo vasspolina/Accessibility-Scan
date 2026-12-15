@@ -609,7 +609,7 @@
 .a11y-widget-biz .a11y-sum-plain > button { margin-top: 16px; }
 .a11y-widget-biz .a11y-note > svg { float: inline-end; }
 .a11y-widget-biz .a11y-blockflag { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.a11y-widget-biz .a11y-blockflag > p { flex: 0 0 100%; margin: 0; }
+.a11y-widget-biz .a11y-blockflag > :is(p, .a11y-blockflag-words) { flex: 0 0 100%; margin: 0; }
 .a11y-widget-biz .a11y-blockflag-title { color: var(--red); margin: 0; }
 .a11y-widget-biz[data-theme="dark"] .a11y-blockflag-title { color: var(--red); }
 
