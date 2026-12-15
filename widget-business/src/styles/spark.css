@@ -5771,13 +5771,13 @@
 .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec {
   padding-inline: 28px;
   border-radius: 999px;
-  background: rgb(73 220 95 / 0.7);
+  background: rgb(73 220 95 / 0.4);
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec:nth-child(3n+2) {
-  background: linear-gradient(90deg, rgb(73 220 95 / 0.25), rgb(73 220 95 / 0.8));
+  background: linear-gradient(90deg, rgb(73 220 95 / 0.12), rgb(73 220 95 / 0.45));
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec:nth-child(3n) {
-  background: rgb(18 160 43 / 0.55);
+  background: rgb(18 160 43 / 0.3);
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec .a11y-sum-spec-title::after {
   border-radius: 999px;
@@ -5790,7 +5790,7 @@
 }
 @media (hover: hover) {
   .a11y-widget-biz .a11y-chat .a11y-sum-specs > .a11y-sum-spec:hover {
-    background: rgb(18 160 43 / 0.75);
+    background: rgb(18 160 43 / 0.45);
   }
 }
 @media (prefers-color-scheme: dark) {
