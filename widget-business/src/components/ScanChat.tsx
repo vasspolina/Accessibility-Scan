@@ -1017,6 +1017,8 @@ export function ScanChat({
    *  question, as after any fresh start. */
   function openChat(chat: SavedChat) {
     onLeaveBarrier?.();
+    // The conversation already on screen is a choice too: the drawer shuts.
+    shutPanelAfterChoice();
     if (chat.id === chatId) return;
     const restored = (chat.turns as Turn[]).map((x) => ({ ...settleTurn(x), id: nextId++ }) as Turn);
     opened.current = restored;
@@ -1035,7 +1037,6 @@ export function ScanChat({
     history.current = historyFromTurns(restored);
     sharedScan.current = null;
     setBackTo(null);
-    shutPanelAfterChoice();
     focusInput();
   }
 
@@ -2221,7 +2222,15 @@ export function ScanChat({
         {/* Report a barrier sits under New chat, the panel's other way to start
             something. */}
         {onReportBarrier && (
-          <button type="button" className="a11y-chats-new a11y-chats-barrier" onClick={onReportBarrier} disabled={switchLocked}>
+          <button
+            type="button"
+            className="a11y-chats-new a11y-chats-barrier"
+            onClick={() => {
+              shutPanelAfterChoice();
+              onReportBarrier();
+            }}
+            disabled={switchLocked}
+          >
             {t("Report a barrier")}
           </button>
         )}
