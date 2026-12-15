@@ -735,7 +735,11 @@ export function ScanChat({
   const currentKeyRef = useRef(currentKey);
   currentKeyRef.current = currentKey;
   const availableRef = useRef(availableSections);
-  availableRef.current = availableSections;
+  // The spark look opens the checks by hand in a drawer under the score, so
+  // its chat offers no separate section for them: no chip, no menu entry,
+  // and the assistant cannot show one.
+  const chatSections = SPARK ? availableSections.filter((k) => k !== "handchecks") : availableSections;
+  availableRef.current = chatSections;
   const focusInput = () => rootRef.current?.querySelector<HTMLTextAreaElement>("#a11y-chat-input")?.focus();
 
   /** Back to the composer after a turn — unless focus has gone somewhere on
@@ -1595,7 +1599,7 @@ export function ScanChat({
   // still to see.
   const offered = SHOWABLE.filter(
     (s) =>
-      availableSections.includes(s.key) &&
+      chatSections.includes(s.key) &&
       !turns.some((x) => x.who === "block" && x.section === s.key && x.resultKey === currentKey)
   );
   // On the opening screen the box is the one way in, for an address or a
