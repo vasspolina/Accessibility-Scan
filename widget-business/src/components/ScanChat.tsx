@@ -555,7 +555,7 @@ export function stepResult(step: string, report: AccessibilityReport): string | 
   const found = (n: number) =>
     unfinished
       ? n
-        ? `${n} ${t("found")} — ${t("Did not finish")}`
+        ? `${n} ${t("found")}. ${t("Did not finish")}`
         : t("Did not finish")
       : n
         ? `${n} ${t("found")}`
@@ -587,7 +587,7 @@ export function stepResult(step: string, report: AccessibilityReport): string | 
       if (unfinished && cut && !otherUnfinished) {
         const n = count(isKeyboard);
         const first = t("first {n} Tab stops checked").replace("{n}", String(cut));
-        return `${n ? `${n} ${t("found")}` : t("Nothing found")} — ${first}`;
+        return `${n ? `${n} ${t("found")}` : t("Nothing found")} (${first})`;
       }
       return found(count(isKeyboard));
     }
@@ -2212,7 +2212,7 @@ export function ScanChat({
                         .sort((a, b) => narrationIndex(a.id) - narrationIndex(b.id))
                         .map((s) => {
                           // A scan that failed stopped at its last step: that
-                          // line says so, or "Loading your page" stands over
+                          // line says so, or "Page load" stands over
                           // the failure looking as if the load went fine.
                           const result = fresh
                             ? stepResult(s.id, fresh)

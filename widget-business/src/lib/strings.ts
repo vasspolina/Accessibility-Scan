@@ -292,15 +292,12 @@ export const CHROME_KEYS: string[] = [
   "Each finding with its WCAG number, selector and code",
   // The scan's narration (lib/scanNarration.ts) — one flat sentence per
   // milestone the pipeline crosses. Ids and order live with the backend.
-  "Loading your page",
-  "Running the automated rules",
-  "Reading the page as a screen reader announces it",
-  "Taking pictures of the problems",
-  "Pressing Tab through the page",
-  "Enlarging the text",
-  "Trying it at phone width",
-  "The AI review reads the page",
-  "Writing the report",
+  "Page load",
+  "Automated rules",
+  "Screenshots",
+  "Keyboard",
+  "Text at 200%",
+  "Phone width",
   // The design-notes lead (DesignNotesPanel).
   // The conversational front (ScanChat).
   "Ask anything, or name a site to check",

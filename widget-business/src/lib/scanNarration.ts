@@ -5,20 +5,21 @@ import { t } from "./strings";
  *
  * Ids arrive over /api/scan/progress/:id as the pipeline crosses each
  * boundary — see backend services/progress/milestones.ts, which this list
- * must match. The sentences are flat statements of what is happening,
- * deliberately: the playfulness of the waiting screen is typographic, not
- * verbal, and every line is true at the moment it is shown.
+ * must match. Each label names the step in a word or two, so the line
+ * reads the same while the step runs and with its result beside it, and
+ * every line is true at the moment it is shown. The screen reader step is
+ * named as the simulation it is.
  */
 export const NARRATION_STEPS = [
-  { id: "load", label: () => t("Loading your page") },
-  { id: "rules", label: () => t("Running the automated rules") },
-  { id: "screen-reader", label: () => t("Reading the page as a screen reader announces it") },
-  { id: "photograph", label: () => t("Taking pictures of the problems") },
-  { id: "keyboard", label: () => t("Pressing Tab through the page") },
-  { id: "text-resize", label: () => t("Enlarging the text") },
-  { id: "phone", label: () => t("Trying it at phone width") },
-  { id: "ai-review", label: () => t("The AI review reads the page") },
-  { id: "report", label: () => t("Writing the report") },
+  { id: "load", label: () => t("Page load") },
+  { id: "rules", label: () => t("Automated rules") },
+  { id: "screen-reader", label: () => t("Screen reader simulation") },
+  { id: "photograph", label: () => t("Screenshots") },
+  { id: "keyboard", label: () => t("Keyboard") },
+  { id: "text-resize", label: () => t("Text at 200%") },
+  { id: "phone", label: () => t("Phone width") },
+  { id: "ai-review", label: () => t("AI review") },
+  { id: "report", label: () => t("Report") },
 ] as const;
 
 export type NarrationStepId = (typeof NARRATION_STEPS)[number]["id"];
