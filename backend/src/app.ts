@@ -83,6 +83,9 @@ export async function buildApp() {
     root: path.join(__dirname, "../public"),
     prefix: "/",
   });
+  // The spark demo became the scanner at demo.html; links to its old page
+  // land there.
+  app.get("/demo-spark.html", (_req, reply) => reply.redirect("/demo.html", 301));
 
   app.setErrorHandler(errorHandler);
 

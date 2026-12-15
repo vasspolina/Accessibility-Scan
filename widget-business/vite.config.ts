@@ -25,7 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // in the studio site's design. It keeps the product's markup.
 //
 // `--mode spark` writes widget-business-spark.js, for
-// backend/public/demo-spark.html, the demo laid out as a chat app.
+// backend/public/demo.html, the scanner laid out as a chat app.
 // styles/spark.css takes global.css whole, for the type and the report's
 // blocks, and lays the shell out again over it. It keeps the product's markup.
 const THEMES: Record<string, { styles: string; file: string }> = {
