@@ -26,23 +26,31 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="phero phero--deck">
-  <div class="phero__text"><h1 class="phero__title">We’re a design studio in Berlin building websites that work for everyone.</h1></div>
-  <div class="deckbox" aria-roledescription="carousel" aria-label="About us" data-deck>
-  <div class="deck" data-deck-stack>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="1 of 4"><p class="deck__topic">Access</p><p class="deck__text">If everyone can’t use the door, <em>is it truly an entrance?</em></p></article>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="2 of 4"><p class="deck__topic">Law</p><p class="deck__text">The European Accessibility Act <em>is here.</em></p></article>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="3 of 4"><p class="deck__topic">Human rights</p><p class="deck__text">Accessibility is <em>a human right.</em></p></article>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="4 of 4"><p class="deck__topic">Design</p><p class="deck__text">Good design <em>works for everyone.</em></p></article>
+<section class="slides" data-slides aria-roledescription="carousel" aria-label="About">
+  <div class="slides__track" tabindex="0" aria-label="About, 5 slides. Use the arrow keys to move.">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><h1 class="phero__title slide__text">We’re a design studio in Berlin building websites that work for everyone.</h1></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><p class="slide__text">If everyone can’t use the door, <em>is it truly an entrance?</em></p></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><p class="slide__text">The European Accessibility Act <em>is here.</em></p></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><p class="slide__text">Accessibility is <em>a human right.</em></p></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><p class="slide__text">Good design <em>works for everyone.</em></p></div>
   </div>
-  <div class="deck__bar"><button type="button" class="round" data-deck-prev aria-label="Previous">&larr;</button><span class="deck__count" aria-hidden="true" data-deck-count>1/4</span><button type="button" class="round" data-deck-next aria-label="Next">&rarr;</button></div>
-  <p class="sr-only" role="status" data-deck-status></p>
-</div>
+  <div class="slides__bar"><button type="button" class="round" data-slides-prev aria-label="Previous"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><span class="slides__count" aria-hidden="true">1/5</span><button type="button" class="round" data-slides-next aria-label="Next"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+  <p class="slides__status sr-only" role="status"></p>
 </section>
 
-<section class="sect duo duo--solo" aria-labelledby="our-approach">
-  <div class="glow card card--text"><h2 class="card__title" id="our-approach">Our approach</h2><p>Most studios design a beautiful website first, then try to make it accessible later.</p><p>That’s like building a house and adding the foundation afterward. We start with accessibility. Because good design should work for everyone from day one.</p><p>With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive.</p></div>
-</section>
+<div class="sect svcs">
+  <section class="svc" aria-labelledby="our-approach" data-rail>
+    <div class="svc__head">
+      <h2 class="svc__name" id="our-approach">Our approach</h2>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Our approach"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Our approach"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+    </div>
+    <ul class="rail" role="list" tabindex="0" aria-label="Our approach, 3 cards. Swipe or scroll sideways." data-rail-track>
+      <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num">01</span></p><p class="tcard__desc">Most studios design a beautiful website first, then try to make it accessible later.</p></div></li>
+      <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num">02</span></p><p class="tcard__desc">That’s like building a house and adding the foundation afterward. We start with accessibility. Because good design should work for everyone from day one.</p></div></li>
+      <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num">03</span></p><p class="tcard__desc">With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive.</p></div></li>
+    </ul>
+  </section>
+</div>
 
 <section class="sect team" aria-labelledby="our-team">
   <h2 class="sect__title" id="our-team">Our team</h2>
@@ -50,24 +58,22 @@
   <div class="team__foot"><p>Contact: <a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p><p><span class="note__label">Why it matters</span> <a href="accessibility.html">Accessibility is a human right</a></p></div>
 </section>
 
-<section class="sect duo" aria-labelledby="band-request">
-  <div class="glow card card--text"><h2 class="card__title" id="band-request">Request a quote or a free accessibility audit</h2><p>Write what you need in one sentence. We ask up to three questions and reply by email.</p></div>
-  <aside class="note note--form" style="--tint: var(--a1)">
-    <form class="stack-form" action="mailto:gf@barrierfreeweb.de" method="post" enctype="text/plain" aria-labelledby="band-request">
-      <div class="field"><label for="about-email">Email</label><input class="line__input" id="about-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="about-request">Your request</label><input class="line__input" id="about-request" name="request" type="text" maxlength="2000" required></div>
-      <button class="pill pill--blue pill--wide" type="submit">Send request</button>
-    </form>
-  </aside>
+<section class="sect duo duo--solo" aria-labelledby="band-request">
+  <div class="glow card card--text"><h2 class="card__title" id="band-request">Request a quote or a free accessibility audit</h2><p>Write what you need in one sentence. We ask up to three questions and reply by email.</p>
+    <form class="stack-form stack-form--plain" action="mailto:gf@barrierfreeweb.de" method="post" enctype="text/plain" aria-labelledby="band-request">
+        <div class="field"><label for="about-email">Email</label><input class="line__input" id="about-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="about-request">Your request</label><input class="line__input" id="about-request" name="request" type="text" maxlength="2000" required></div>
+        <button class="arrow-link" type="submit">Send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button>
+      </form>
+  </div>
 </section>
 
-<section class="sect duo" aria-labelledby="background">
+<section class="sect duo duo--solo" aria-labelledby="background">
   <div class="glow card card--text"><h2 class="card__title" id="background">Background</h2><p>Our practice sits between language, design, and technology.</p><p>Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence – and that every project, no matter the scale, deserves both.</p></div>
-  <aside class="note" style="--tint: var(--a3)"><p class="note__label">What we do with it</p><p><a href="services.html">Services</a></p></aside>
 </section>
 
 <section class="sect offers" aria-labelledby="offers-title" data-rail>
-  <div class="offers__head"><h2 class="sect__title" id="offers-title">What we offer</h2><div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous services">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next services">&rarr;</button></div></div>
+  <div class="offers__head"><h2 class="sect__title" id="offers-title">What we offer</h2><div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous services"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next services"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div></div>
   <ul class="rail" role="list" tabindex="0" aria-label="Services. Scroll sideways for more." data-rail-track>
     <li class="glow offer offer--link" style="--tint: var(--a1)"><h3 class="offer__title"><a href="services.html#svc-design">Design and typography</a></h3><p class="offer__lede">We make sure your content works everywhere, for everyone.</p></li>
     <li class="glow offer offer--link" style="--tint: #ebe5fd"><h3 class="offer__title"><a href="services.html#svc-uxui">UX/UI design</a></h3><p class="offer__lede">We build interfaces that actually work.</p></li>

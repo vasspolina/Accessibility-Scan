@@ -33,6 +33,24 @@
   }
 
   // Header turns solid once the page scrolls.
+  // On this page: a row of links under the menu, one per section heading of the page (words taken from the headings)
+  (() => {
+    const head = $("[data-bar]");
+    const heads = $$("main h2[id]").filter((h) => !h.closest("dialog, form, .svc") && h.textContent.trim());
+    if (!head || heads.length < 2) return;
+    const nav = document.createElement("nav");
+    nav.className = "toc";
+    nav.setAttribute("aria-label", "On this page");
+    const ul = document.createElement("ul");
+    ul.setAttribute("role", "list");
+    heads.forEach((h) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + h.id; a.textContent = h.textContent.trim();
+      li.append(a); ul.append(li);
+    });
+    nav.append(ul);
+    head.append(nav);
+  })();
   const bar = $("[data-bar]");
   const onScroll = () => bar.classList.toggle("is-stuck", scrollY > 24);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -64,86 +82,30 @@
     sheet.addEventListener("close", () => opener && opener.focus());
   }
 
-  // Swipe stacks: drag the top card sideways, or use the buttons / arrow keys.
-  $$("[data-deck]").forEach((deckRoot) => {
-    const stack = $("[data-deck-stack]", deckRoot);
-    const cards = $$(".deck__card", stack);
-    const count = $("[data-deck-count]", deckRoot);
-    const status = $("[data-deck-status]", deckRoot);
-    const n = cards.length;
-    let top = 0;
-    const wide = matchMedia("(min-width: 960px)");
-    const layout = (announce) => {
-      if (wide.matches) {
-        // a flat row: every card is in view and read in order
-        stack.classList.add("is-row");
-        deckRoot.removeAttribute("aria-roledescription");
-        cards.forEach((c) => { c.removeAttribute("data-pos"); c.removeAttribute("aria-hidden"); c.removeAttribute("aria-roledescription"); c.style.removeProperty("--dx"); c.style.removeProperty("--rot"); });
-        return;
-      }
-      stack.classList.remove("is-row");
-      deckRoot.setAttribute("aria-roledescription", "carousel");
-      cards.forEach((c) => c.setAttribute("aria-roledescription", "slide"));
-      cards.forEach((c, i) => {
-        const pos = (i - top + n) % n;
-        c.dataset.pos = String(Math.min(pos, 3));
-        c.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
-        c.style.removeProperty("--dx"); c.style.removeProperty("--rot");
-      });
-      count.textContent = `${top + 1}/${n}`;
-      if (announce) status.textContent = `${top + 1} of ${n}: ${cards[top].querySelector(".deck__text").textContent}`;
-    };
-    const go = (dir, announce = true) => {
-      const card = cards[top];
-      if (!reduce.matches) {
-        card.style.setProperty("--dx", dir * 140 + "%");
-        card.style.setProperty("--rot", dir * 18 + "deg");
-      }
-      const finish = () => { top = (top + (dir > 0 ? 1 : n - 1)) % n; layout(announce); };
-      reduce.matches ? finish() : setTimeout(finish, 220);
-    };
-    $("[data-deck-next]", deckRoot).addEventListener("click", () => go(1));
-    $("[data-deck-prev]", deckRoot).addEventListener("click", () => go(-1));
-    deckRoot.addEventListener("keydown", (e) => {
-      if (wide.matches) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-    });
-    let startX = 0, dx = 0, dragging = null;
-    stack.addEventListener("pointerdown", (e) => {
-      const card = e.target.closest('.deck__card[data-pos="0"]');
-      if (!card || e.button !== 0) return;
-      dragging = card; startX = e.clientX; dx = 0;
-      card.classList.add("is-drag"); card.setPointerCapture(e.pointerId);
-    });
-    stack.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      dx = e.clientX - startX;
-      dragging.style.setProperty("--dx", dx + "px");
-      dragging.style.setProperty("--rot", dx / 18 + "deg");
-    });
-    const end = () => {
-      if (!dragging) return;
-      const card = dragging; dragging = null;
-      card.classList.remove("is-drag");
-      if (Math.abs(dx) > 90) go(dx > 0 ? 1 : -1);
-      else { card.style.removeProperty("--dx"); card.style.removeProperty("--rot"); }
-    };
-    stack.addEventListener("pointerup", end);
-    stack.addEventListener("pointercancel", end);
-    wide.addEventListener("change", () => layout(false));
-    layout(false);
-  });
-
   // Swipe rows: touch and trackpads scroll them natively; a mouse can drag them.
   $$("[data-rail]").forEach((rail) => {
     const track = $("[data-rail-track]", rail);
     if (!track) return;
     const prev = $("[data-rail-prev]", rail), next = $("[data-rail-next]", rail);
     const step = () => { const c = track.firstElementChild; return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 24) : 320; };
+    // the count between the arrows: the first card in view over all cards (the last, once the row is at its end); screen readers hear the list's own label instead
+    let count = null;
+    if (prev && next) {
+      count = document.createElement("span");
+      count.className = "rail__count";
+      count.setAttribute("aria-hidden", "true");
+      prev.after(count);
+    }
     const sync = () => {
+      const atEnd = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      rail.classList.toggle("rail--still", track.scrollWidth <= track.clientWidth + 4);
       if (prev) prev.disabled = track.scrollLeft < 4;
-      if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      if (next) next.disabled = atEnd;
+      if (count) {
+        const n = track.children.length;
+        const i = atEnd ? n : Math.min(n, Math.round(track.scrollLeft / step()) + 1);
+        count.textContent = i + "/" + n;
+      }
     };
     const by = (d) => track.scrollBy({ left: d * step(), behavior: reduce.matches ? "auto" : "smooth" });
     prev && prev.addEventListener("click", () => by(-1));
@@ -251,3 +213,59 @@
     send.disabled = true;
   });
 })();
+
+// Services opening slides: the track scrolls natively (swipe, trackpad, the
+// arrow keys once focused); the buttons step one slide and the count follows.
+// Nothing moves by itself.
+document.querySelectorAll("[data-slides]").forEach((root) => {
+  const track = root.querySelector(".slides__track");
+  const slides = [...track.children];
+  const count = root.querySelector(".slides__count");
+  const status = root.querySelector(".slides__status");
+  let current = 0;
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (i) => {
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: reduce() ? "auto" : "smooth" });
+    status.textContent = `${current + 1} of ${slides.length}: ${slides[current].textContent.trim()}`;
+  };
+  const sync = () => {
+    current = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    count.textContent = `${current + 1}/${slides.length}`;
+  };
+  let t;
+  track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(sync, 60); });
+  root.querySelector("[data-slides-prev]").addEventListener("click", () => show(current - 1));
+  root.querySelector("[data-slides-next]").addEventListener("click", () => show(current + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+  });
+  sync();
+});
+
+// Pause motion: the home wheels turn for as long as the page is open, so the
+// footer button holds them (WCAG 2.2.2). The choice is kept between visits.
+// The button only shows where something moves and motion is allowed.
+(() => {
+  const btn = document.querySelector("[data-motion-toggle]");
+  if (!btn || !document.querySelector(".wheel")) return;
+  const root = document.documentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const set = (paused) => {
+    if (paused) root.dataset.motion = "paused"; else delete root.dataset.motion;
+    btn.setAttribute("aria-pressed", String(paused));
+    btn.textContent = paused ? "Play motion" : "Pause motion";
+  };
+  let saved = null;
+  try { saved = localStorage.getItem("bfw-motion"); } catch (e) {}
+  set(saved === "paused");
+  const show = () => { btn.hidden = still.matches; };
+  show(); still.addEventListener("change", show);
+  btn.addEventListener("click", () => {
+    const paused = root.dataset.motion !== "paused";
+    set(paused);
+    try { localStorage.setItem("bfw-motion", paused ? "paused" : "on"); } catch (e) {}
+  });
+})();
+

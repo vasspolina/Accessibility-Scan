@@ -26,33 +26,35 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="phero phero--deck">
-  <div class="phero__text"><h1 class="phero__title">Building websites that work for everyone.</h1></div>
-  <div class="deckbox" aria-roledescription="carousel" aria-label="Services" data-deck>
-  <div class="deck" data-deck-stack>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="1 of 4"><p class="deck__topic">Reading</p><p class="deck__text">Type that stays readable <em>at 400% zoom.</em></p></article>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="2 of 4"><p class="deck__topic">Keyboard</p><p class="deck__text">Every menu, form and button works <em>from the keyboard alone.</em></p></article>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="3 of 4"><p class="deck__topic">Structure</p><p class="deck__text">Pages a screen reader can move through <em>heading by heading.</em></p></article>
-    <article class="deck__card" role="group" aria-roledescription="slide" aria-label="4 of 4"><p class="deck__topic">Testing</p><p class="deck__text">Checked by people who use <em>assistive technology every day.</em></p></article>
+<section class="slides" data-slides aria-roledescription="carousel" aria-label="Services">
+  <div class="slides__track" tabindex="0" aria-label="Services, 5 slides. Use the arrow keys to move.">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><h1 class="phero__title slide__text">Building websites that work for everyone.</h1></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><p class="slide__text">Type that stays readable <em>at 400% zoom.</em></p></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><p class="slide__text">Every menu, form and button works <em>from the keyboard alone.</em></p></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><p class="slide__text">Pages a screen reader can move through <em>heading by heading.</em></p></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><p class="slide__text">Checked by people who use <em>assistive technology every day.</em></p></div>
   </div>
-  <div class="deck__bar"><button type="button" class="round" data-deck-prev aria-label="Previous">&larr;</button><span class="deck__count" aria-hidden="true" data-deck-count>1/4</span><button type="button" class="round" data-deck-next aria-label="Next">&rarr;</button></div>
-  <p class="sr-only" role="status" data-deck-status></p>
-</div>
+  <div class="slides__bar"><button type="button" class="round" data-slides-prev aria-label="Previous"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><span class="slides__count" aria-hidden="true">1/5</span><button type="button" class="round" data-slides-next aria-label="Next"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+  <p class="slides__status sr-only" role="status"></p>
 </section>
 
-<section class="sect duo duo--solo">
-  <div class="glow card statement" style="--tint: var(--a1)"><p class="statement__text">We specialize in accessible web design, brand development, and content strategy. <em>Your website should be future-proof and usable by all.</em></p></div>
-</section>
+<div class="sect svcs">
+  <section class="svc svc--text svc--intro">
+    <div class="svc__body">
+      <p>We specialize in accessible web design, brand development, and content strategy. Your website should be future-proof and usable by all.</p>
+    </div>
+  </section>
+</div>
 
 <section class="sect svcs" aria-labelledby="svcs-title">
   <h2 class="sect__title" id="svcs-title">What we offer</h2>
   <section class="svc" id="svc-design" aria-labelledby="svc-design-title" data-rail style="--tint: var(--a1)">
     <div class="svc__head">
       <h3 class="svc__name" id="svc-design-title">Design and typography</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Design and typography">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Design and typography">&rarr;</button></div>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Design and typography"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Design and typography"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="Design and typography, 5 cards. Swipe or scroll sideways." data-rail-track>
-      <li class="tcard tcard--lede"><p class="tcard__lede">We make sure your content works everywhere, for everyone.</p></li>
+    <p class="svc__lede">We make sure your content works everywhere, for everyone.</p>
+    <ul class="rail" role="list" tabindex="0" aria-label="Design and typography, 4 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Text reflow</p><p class="tcard__desc">Content resizes smoothly across all screen sizes</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Fluid design</p><p class="tcard__desc">Flexible layouts that adapt without breaking losing meaning</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> Semantic markup</p><p class="tcard__desc">Content organized so screen readers can understand it</p></div></li>
@@ -62,10 +64,10 @@
   <section class="svc" id="svc-uxui" aria-labelledby="svc-uxui-title" data-rail style="--tint: #ebe5fd">
     <div class="svc__head">
       <h3 class="svc__name" id="svc-uxui-title">UX/UI design</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, UX/UI design">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, UX/UI design">&rarr;</button></div>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, UX/UI design"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, UX/UI design"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="UX/UI design, 5 cards. Swipe or scroll sideways." data-rail-track>
-      <li class="tcard tcard--lede"><p class="tcard__lede">We build interfaces that actually work.</p></li>
+    <p class="svc__lede">We build interfaces that actually work.</p>
+    <ul class="rail" role="list" tabindex="0" aria-label="UX/UI design, 4 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Accessible components</p><p class="tcard__desc">User interface elements with clear names, roles, and states</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Robust code</p><p class="tcard__desc">Compatible with all browsers and assistive technologies</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> Status messages</p><p class="tcard__desc">Updates and alerts that don’t interfere with assistive technologies</p></div></li>
@@ -75,10 +77,10 @@
   <section class="svc" id="svc-brand" aria-labelledby="svc-brand-title" data-rail style="--tint: var(--a3)">
     <div class="svc__head">
       <h3 class="svc__name" id="svc-brand-title">Brand development</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Brand development">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Brand development">&rarr;</button></div>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Brand development"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Brand development"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="Brand development, 8 cards. Swipe or scroll sideways." data-rail-track>
-      <li class="tcard tcard--lede"><p class="tcard__lede">Brand identities that are clear, memorable, and work for everyone.</p></li>
+    <p class="svc__lede">Brand identities that are clear, memorable, and work for everyone.</p>
+    <ul class="rail" role="list" tabindex="0" aria-label="Brand development, 7 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Logo and visual identity</p><p class="tcard__desc">Key elements that are memorable and convey your core values</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Brand voice</p><p class="tcard__desc">Tone and language that’s authentic to your company and resonates with your audience</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> Brand guidelines</p><p class="tcard__desc">Comprehensive instructions for maintaining consistency across all touchpoints</p></div></li>
@@ -91,10 +93,10 @@
   <section class="svc" id="svc-content" aria-labelledby="svc-content-title" data-rail style="--tint: var(--a4)">
     <div class="svc__head">
       <h3 class="svc__name" id="svc-content-title">Content strategy</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Content strategy">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Content strategy">&rarr;</button></div>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Content strategy"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Content strategy"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="Content strategy, 7 cards. Swipe or scroll sideways." data-rail-track>
-      <li class="tcard tcard--lede"><p class="tcard__lede">Structure and strategy that makes your content work better with assistive technologies.</p></li>
+    <p class="svc__lede">Structure and strategy that makes your content work better with assistive technologies.</p>
+    <ul class="rail" role="list" tabindex="0" aria-label="Content strategy, 6 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Clear, logical structure</p><p class="tcard__desc">Content organized with descriptive headings and intuitive flow</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Consistent navigation</p><p class="tcard__desc">Predictable, easy-to-understand paths through your site</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> Input assistance</p><p class="tcard__desc">Clear instructions, error recognition, and helpful correction suggestions</p></div></li>
@@ -106,10 +108,10 @@
   <section class="svc" id="svc-copy" aria-labelledby="svc-copy-title" data-rail style="--tint: var(--a5)">
     <div class="svc__head">
       <h3 class="svc__name" id="svc-copy-title">Copywriting</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Copywriting">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Copywriting">&rarr;</button></div>
+      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Copywriting"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Copywriting"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="Copywriting, 7 cards. Swipe or scroll sideways." data-rail-track>
-      <li class="tcard tcard--lede"><p class="tcard__lede">We believe in simplicity.</p><p class="tcard__intro">Good copy should be:</p></li>
+    <p class="svc__lede">We believe in simplicity. Good copy should be:</p>
+    <ul class="rail" role="list" tabindex="0" aria-label="Copywriting, 6 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Clear</p><p class="tcard__desc">Concise language without jargon</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Accessible</p><p class="tcard__desc">Easy to grasp for a broad audience</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> Scannable</p><p class="tcard__desc">Short paragraphs with logical breaks and clear bullet points</p></div></li>
@@ -118,69 +120,132 @@
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">06</span> Screen reader-friendly</p><p class="tcard__desc">Logical flow without visual cues like “see below”</p></div></li>
     </ul>
   </section>
-  <section class="svc" id="svc-testing" aria-labelledby="svc-testing-title" data-rail style="--tint: #d6e4ff">
+  <section class="svc svc--text" id="svc-testing" aria-labelledby="svc-testing-title" style="--tint: #d6e4ff">
     <div class="svc__head">
       <h3 class="svc__name" id="svc-testing-title">Accessibility testing</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Accessibility testing">&larr;</button><button type="button" class="round" data-rail-next aria-label="Next, Accessibility testing">&rarr;</button></div>
     </div>
-    <ul class="rail" role="list" tabindex="0" aria-label="Accessibility testing, 4 cards. Swipe or scroll sideways." data-rail-track>
-      <li class="tcard tcard--lede"><p class="tcard__lede">But can’t I just use AI?</p></li>
-      <li class="tcard glow tcard--para"><p class="tcard__text"><span class="tcard__num" aria-hidden="true">01</span> No. AI’s great for breakup texts or visa forms – not accessibility compliance.</p></li>
-      <li class="tcard glow tcard--para"><p class="tcard__text"><span class="tcard__num" aria-hidden="true">02</span> It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p></li>
-      <li class="tcard glow tcard--para"><p class="tcard__text"><span class="tcard__num" aria-hidden="true">03</span> In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p></li>
-    </ul>
+    <p class="svc__lede">But can’t I just use AI?</p>
+    <div class="svc__body">
+      <p>No. AI’s great for breakup texts or visa forms – not accessibility compliance.</p>
+      <p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p>
+      <p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p>
+    </div>
   </section>
 </section>
 
-<section class="sect duo duo--solo">
-  <div class="glow card card--text"><p>Think of it this way: A door that only opens if you’re exactly 5′10″ isn’t a broken door – it’s a badly designed one. <em>Good design works for everyone.</em></p></div>
+<section class="sect bigline">
+  <p class="bigline__text">Think of it this way: A door that only opens if you’re exactly 5′10″ isn’t a broken door – it’s a badly designed one. <em>Good design works for everyone.</em></p>
 </section>
 
 <section class="sect duo duo--solo" aria-labelledby="our-approach">
   <div class="glow card card--text"><h2 class="card__title" id="our-approach">Our approach</h2><dl class="terms terms--cards"><div><dt>Focused</dt><dd>Messages are clear, obvious, and impactful</dd></div><div><dt>User-centered</dt><dd>Navigation is smooth, intuitive, and inclusive</dd></div><div><dt>Future-proof</dt><dd>Content is purposeful, adaptable, and cost-effective</dd></div></dl></div>
 </section>
 
-<section class="sect duo">
-  <div class="glow card statement" style="--tint: #ebe5fd"><p class="deck__topic">Standards</p><p class="statement__text">Our principles follow the Web Content Accessibility Guidelines (WCAG), <em>the international standard for accessible websites.</em></p></div>
-  <aside class="note"><p>The four principles behind it</p><p><a href="accessibility.html#what-makes-a-website-accessible">What makes a website accessible?</a></p></aside>
-</section>
+<div class="sect svcs">
+  <section class="svc svc--text" aria-labelledby="standards">
+    <div class="svc__head">
+      <h2 class="svc__name" id="standards">Standards</h2>
+    </div>
+    <div class="svc__body">
+      <p>Our principles follow the Web Content Accessibility Guidelines (WCAG), the international standard for accessible websites.</p>
+    </div>
+  </section>
+  <section class="svc svc--text" aria-labelledby="mobile-first-design">
+    <div class="svc__head">
+      <h2 class="svc__name" id="mobile-first-design">Mobile-first design</h2>
+    </div>
+    <div class="svc__body">
+      <p>Most EU residents visit websites on their phones first. Since mobile drives the majority of e-commerce, we prioritize mobile experience to improve usability and increase conversions.</p>
+    </div>
+  </section>
+  <section class="svc svc--text" aria-labelledby="why-not-just-fix-your-current-site">
+    <div class="svc__head">
+      <h2 class="svc__name" id="why-not-just-fix-your-current-site">Why not just fix your current site?</h2>
+    </div>
+    <div class="svc__body">
+      <p>Legacy code and inaccessible design make true WCAG compliance nearly impossible. Most websites need redesigning every 3–5 years anyway to stay competitive. Delaying this risks excluding users and falling out of compliance.</p>
+    </div>
+  </section>
+  <section class="svc svc--text" aria-labelledby="redesign">
+    <div class="svc__head">
+      <h2 class="svc__name" id="redesign">Redesign</h2>
+    </div>
+    <div class="svc__body">
+      <p>Retrofitting older websites – especially those built on HTML 4 or earlier – is like trying to make a flip phone run Instagram. Technically possible? Maybe. Worth it? No.</p>
+    </div>
+  </section>
+</div>
 
-<section class="sect duo" aria-labelledby="mobile-first-design">
-  <div class="glow card card--text"><h2 class="card__title" id="mobile-first-design">Mobile-first design</h2><p>Most EU residents visit websites on their phones first. <em>Since mobile drives the majority of e-commerce, we prioritize mobile experience to improve usability and increase conversions.</em></p></div>
-  <aside class="note" style="--tint: var(--a4)"><p>Who else this helps:</p><p><a href="accessibility.html#who-needs-accessibility">Who needs accessibility?</a></p></aside>
-</section>
+<div class="sect svcs">
+  <section class="svc svc--text" aria-labelledby="the-eaa-deadline-has-passed">
+    <div class="svc__head">
+      <h2 class="svc__name" id="the-eaa-deadline-has-passed">The EAA deadline has passed.</h2>
+    </div>
+    <div class="svc__body">
+      <p>As of 28 June 2025, the European Accessibility Act requires EU websites to meet accessibility standards. Fines for non-compliance can reach €100,000.</p>
+    </div>
+    <h3 class="cardrow__label" id="whos-affected">Who’s affected</h3>
+    <ul class="cardrow cardrow--who" role="list" aria-labelledby="whos-affected">
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Software, SaaS, and digital services</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Fintech and financial services</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> E-commerce, fashion, and retail</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">04</span> Education and online learning</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">05</span> Branding and marketing agencies</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">06</span> Art galleries and museums</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">07</span> Architecture and design firms</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">08</span> Travel, restaurants, and hospitality</p></div></li>
+    </ul>
+  </section>
+</div>
 
-<section class="sect duo duo--solo" aria-labelledby="why-not-just-fix-your-current-site">
-  <div class="glow card card--text"><h2 class="card__title" id="why-not-just-fix-your-current-site">Why not just fix your current site?</h2><p>Legacy code and inaccessible design make true WCAG compliance nearly impossible. <em>Most websites need redesigning every 3–5 years anyway to stay competitive. Delaying this risks excluding users and falling out of compliance.</em></p></div>
-</section>
+<div class="sect svcs">
+  <section class="svc svc--text" aria-labelledby="human-rights">
+    <div class="svc__head">
+      <h2 class="svc__name" id="human-rights">Human rights</h2>
+    </div>
+    <div class="svc__body">
+      <p>The European Accessibility Act is here. Accessibility is a human right.</p>
+    </div>
+  </section>
+</div>
 
-<section class="sect duo">
-  <div class="glow card statement" style="--tint: var(--a3)"><p class="deck__topic">Redesign</p><p class="statement__text">Retrofitting older websites – especially those built on HTML 4 or earlier – is like trying to make a flip phone run Instagram. <em>Technically possible? Maybe. Worth it? No.</em></p></div>
-  <aside class="note"><p>Not sure where your site stands?</p><p><a class="pill pill--blue" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request a free accessibility audit</a></p></aside>
-</section>
+<div class="sect svcs">
+  <section class="svc svc--text" aria-labelledby="but-cant-i-just-use-ai">
+    <div class="svc__head">
+      <h2 class="svc__name" id="but-cant-i-just-use-ai">But can’t I just use AI?</h2>
+    </div>
+    <div class="svc__body">
+      <p>No. AI’s great for breakup texts or visa forms – not accessibility compliance.</p>
+      <p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p>
+    </div>
+  </section>
+</div>
 
-<section class="sect duo" aria-labelledby="the-eaa-deadline-has-passed">
-  <div class="glow card card--text"><h2 class="card__title" id="the-eaa-deadline-has-passed">The EAA deadline has passed.</h2><p>As of 28 June 2025, the European Accessibility Act requires EU websites to meet accessibility standards. <em>Fines for non-compliance can reach €100,000.</em></p><h3 class="card__sub">Who’s affected</h3><ul class="tags" role="list"><li>Software, SaaS, and digital services</li><li>Fintech and financial services</li><li>E-commerce, fashion, and retail</li><li>Education and online learning</li><li>Branding and marketing agencies</li><li>Art galleries and museums</li><li>Architecture and design firms</li><li>Travel, restaurants, and hospitality</li></ul></div>
-  <aside class="note" style="--tint: var(--a5)"><p>Companies with fewer than 10 employees and annual revenue under €2 million are exempt.</p><p>This exemption does not apply to companies that offer products subject to accessibility requirements, such as:<br>– websites, apps, and e-commerce platforms<br>– consumer electronics (e.g., smartphones, ATMs, e-book readers, and similar devices).</p></aside>
-</section>
+<div class="sect svcs">
+  <section class="svc svc--text" aria-labelledby="testing">
+    <div class="svc__head">
+      <h2 class="svc__name" id="testing">Testing</h2>
+    </div>
+    <div class="svc__body">
+      <p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p>
+    </div>
+  </section>
+</div>
 
-<section class="sect duo duo--solo">
-  <div class="glow card statement" style="--tint: var(--a3)"><p class="deck__topic">Human rights</p><p class="statement__text">The European Accessibility Act is here. <em>Accessibility is a human right.</em></p></div>
-</section>
-
-<section class="sect duo duo--solo" aria-labelledby="but-cant-i-just-use-ai">
-  <div class="glow card card--text"><h2 class="card__title" id="but-cant-i-just-use-ai">But can’t I just use AI?</h2><p>No. <em>AI’s great for breakup texts or visa forms – not accessibility compliance.</em></p><p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p></div>
-</section>
-
-<section class="sect duo">
-  <div class="glow card statement" style="--tint: #d6e4ff"><p class="deck__topic">Testing</p><p class="statement__text">In the end, real people with real disabilities test your site. <em>Their verdict depends on how it feels to use, not how many boxes a machine ticks.</em></p></div>
-  <aside class="note"><p>The K-pop example runs through our newsletter</p><p><a href="newsletters.html#newsletter-1-perceivable">Perceivable content</a></p></aside>
-</section>
-
-<section class="sect duo" aria-labelledby="benefits-of-accessibility-compliance">
-  <div class="glow card card--text"><h2 class="card__title" id="benefits-of-accessibility-compliance">Benefits of accessibility compliance</h2><ul class="tags" role="list"><li>Legal protection</li><li>Improved SEO and discoverability</li><li>Expanded audience reach</li><li>Enhanced brand reputation</li><li>Modern, contemporary design</li></ul></div>
-  <aside class="note" style="--tint: var(--a1)"><h2 class="note__title" id="what-you-get">What you get</h2><p>A beautifully designed website, brand identity, and content strategy that meets EAA accessibility standards – verified through thorough testing.</p><p><a class="pill pill--blue" href="mailto:gf@barrierfreeweb.de?subject=Quote">Request a quote today</a></p></aside>
-</section>
+<div class="sect svcs">
+  <section class="svc" aria-labelledby="benefits-of-accessibility-compliance">
+    <div class="svc__head">
+      <h2 class="svc__name" id="benefits-of-accessibility-compliance">Benefits of accessibility compliance</h2>
+    </div>
+    <ul class="cardrow cardrow--who cardrow--five" role="list" aria-labelledby="benefits-of-accessibility-compliance">
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Legal protection</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Improved SEO and discoverability</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">03</span> Expanded audience reach</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">04</span> Enhanced brand reputation</p></div></li>
+      <li class="tcard tcard--big glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">05</span> Modern, contemporary design</p></div></li>
+    </ul>
+  </section>
+</div>
 </main>
 
 <footer class="foot">
