@@ -766,9 +766,10 @@ main { overflow-x: clip; }
 /* A service whose content is one answer: text, not a row of cards */
 .svc--text .svc__body { display: grid; gap: 1em; max-width: 34em; padding-block: 16px 48px; font-family: var(--serif); font-weight: 300; font-size: clamp(21px, 2vw, 26px); line-height: 1.38; hanging-punctuation: first last; font-variant-numeric: oldstyle-nums proportional-nums; }
 
-/* Reading card: a screenshot of a page reflowed at 400% zoom fills the space under the statement */
-.deck__shot { display: block; flex: 1 1 0; min-height: 0; width: 100%; margin-top: 20px; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px var(--tile-edge); pointer-events: none; }
-@media (min-width: 672px) { .deck.is-row .deck__shot { margin-block: 16px; } .deck.is-row .deck__card:has(.deck__shot) .deck__text { order: 1; } }
+/* The 400% zoom slide: a screenshot of a page reflowed at that zoom beside the line, under it on phones */
+.slide--shot { justify-content: space-between; gap: 48px; }
+.slide__shot { flex: none; width: min(34%, 340px); height: auto; border: 1px solid var(--line-grey); border-radius: 12px; pointer-events: none; }
+@media (max-width: 671px) { .slide--shot { flex-direction: column; gap: 24px; } .slide__shot { width: min(60%, 220px); } }
 
 /* A line of text at the opening title's size, across the full width of the page */
 .bigline { padding-block: 56px; }
@@ -781,7 +782,6 @@ main { overflow-x: clip; }
   :is(.deckbox, .sect--deck) .deck.is-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g); width: 100%; aspect-ratio: auto; touch-action: auto; }
   .deck.is-row .deck__card { position: relative; inset: auto; transform: none; transition: none; cursor: auto; user-select: auto; -webkit-user-select: auto; opacity: 1; z-index: auto; }
   .deck.is-row .deck__card > * { visibility: visible; }
-  .deck.is-row .deck__card:has(.deck__shot) { min-height: var(--card-h); }
   .deck.is-row + .deck__bar { display: none; }
   :is(.deckbox, .sect--deck):has(.deck.is-row) { justify-items: stretch; }
 }
