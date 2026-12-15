@@ -1,5 +1,5 @@
 import { chatWhen, WHEN_GAP_MS } from "../lib/chatWhen";
-import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type FormEvent, type MutableRefObject, type ReactNode } from "react";
 import { t, tf } from "../lib/strings";
 import { getLang, LANG_NAMES, SUPPORTED_LANGS } from "../lib/i18n";
 import { CAPS_RUN, smarten } from "../lib/typography";
@@ -147,6 +147,42 @@ export interface ChatApi {
 const CHAT_APP = import.meta.env.MODE === "chat-app";
 // The spark demo names the tool in its top bar; the product does not.
 const SPARK = import.meta.env.MODE === "spark";
+/** The spark panel takes this long to open and shut; its stylesheet's
+ *  --sp-panel-time is the same figure. */
+const PANEL_MS = 350;
+/** Under this width the spark panel is a drawer over the page; from it up,
+ *  a column beside the conversation. The stylesheet's breakpoint. */
+const DRAWER_QUERY = "(max-width: 760px)";
+/** Whether the wide panel was left open, so a reload finds it as it was. */
+const PANEL_KEY = "a11y-chats-open";
+
+function matches(query: string): boolean {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+}
+
+/** True while the window matches the query; false where there is no
+ *  matchMedia to ask. */
+function useMatches(query: string): boolean {
+  const [hit, setHit] = useState(() => matches(query));
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const list = window.matchMedia(query);
+    const sync = () => setHit(list.matches);
+    sync();
+    list.addEventListener("change", sync);
+    return () => list.removeEventListener("change", sync);
+  }, [query]);
+  return hit;
+}
+
+function storedPanelOpen(): boolean {
+  if (!SPARK || matches(DRAWER_QUERY)) return false;
+  try {
+    return window.localStorage.getItem(PANEL_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 const MAX_HISTORY_MESSAGES = 50;
 const MAX_HISTORY_CHARS = 300_000;
@@ -719,7 +755,19 @@ export function ScanChat({
   const [chatId, setChatId] = useState<string | null>(null);
   /** On a phone the panel is folded behind a toggle; on a wider screen it
    *  is always open and the toggle is not drawn. */
-  const [panelOpen, setPanelOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(storedPanelOpen);
+  /** The spark panel is kept drawn while it shuts, so it moves out of view
+   *  before it goes. aria-expanded follows panelOpen at once. */
+  const [panelLeaving, setPanelLeaving] = useState(false);
+  const panelWasOpen = useRef(panelOpen);
+  const panelRef = useRef<HTMLElement>(null);
+  const panelToggleRef = useRef<HTMLButtonElement>(null);
+  /** A finger moving the drawer: where it went down, and whether the move
+   *  has turned out sideways (true), up and down (false) or neither yet. */
+  const panelDrag = useRef<{ x: number; y: number; at: number; scale: number; width: number; sideways: boolean | null } | null>(null);
+  const panelIsDrawer = useMatches(DRAWER_QUERY) && SPARK;
+  // The drawer covers the page, so the page behind it takes no focus.
+  const behindDrawer = panelIsDrawer && panelOpen ? { inert: "" } : {};
   // The phone's Sections drawer at the top of the screen.
   const [sectionsOpen, setSectionsOpen] = useState(false);
   /** The thread just opened from the panel: saving it again unchanged
@@ -864,6 +912,88 @@ export function ScanChat({
   }, []);
 
   /** Clears the screen for a new conversation; the old one stays listed. */
+  useLayoutEffect(() => {
+    if (!SPARK) return;
+    if (panelOpen) {
+      panelWasOpen.current = true;
+      setPanelLeaving(false);
+      return;
+    }
+    if (!panelWasOpen.current) return;
+    panelWasOpen.current = false;
+    if (matches("(prefers-reduced-motion: reduce)")) return;
+    setPanelLeaving(true);
+    const done = window.setTimeout(() => setPanelLeaving(false), PANEL_MS);
+    return () => window.clearTimeout(done);
+  }, [panelOpen]);
+
+  useEffect(() => {
+    if (!SPARK || panelIsDrawer) return;
+    try {
+      window.localStorage.setItem(PANEL_KEY, panelOpen ? "1" : "0");
+    } catch {
+      // Private browsing: the panel opens shut next time.
+    }
+  }, [panelOpen, panelIsDrawer]);
+
+  /** Choosing a conversation shuts the drawer; the wide spark panel is a
+   *  column beside the conversation and stays as it is. */
+  function shutPanelAfterChoice() {
+    if (SPARK && !matches(DRAWER_QUERY)) return;
+    setPanelOpen(false);
+  }
+
+  function onPanelKeyDown(e: ReactKeyboardEvent<HTMLElement>) {
+    if (e.key !== "Escape" || !panelIsDrawer || !panelOpen) return;
+    e.stopPropagation();
+    setPanelOpen(false);
+    panelToggleRef.current?.focus();
+  }
+
+  /** The drawer follows a finger moving left and shuts when let go a third
+   *  of the way out, or sooner on a quick flick. Up and down is the list's
+   *  own scroll. */
+  function onPanelPointerDown(e: ReactPointerEvent<HTMLElement>) {
+    if (!panelIsDrawer || !panelOpen || e.pointerType === "mouse") return;
+    const body = panelRef.current?.querySelector<HTMLElement>(".a11y-chats-body");
+    if (!body) return;
+    const width = body.getBoundingClientRect().width;
+    // The phone layout is drawn scaled; a finger's distance is in screen px.
+    const scale = body.offsetWidth > 0 ? width / body.offsetWidth : 1;
+    panelDrag.current = { x: e.clientX, y: e.clientY, at: e.timeStamp, scale, width, sideways: null };
+  }
+
+  function onPanelPointerMove(e: ReactPointerEvent<HTMLElement>) {
+    const drag = panelDrag.current;
+    const panel = panelRef.current;
+    if (!drag || !panel) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (drag.sideways === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      drag.sideways = Math.abs(dx) > Math.abs(dy);
+      if (drag.sideways) panel.setAttribute("data-dragging", "");
+    }
+    if (!drag.sideways) return;
+    const out = Math.max(0, -dx);
+    panel.style.setProperty("--sp-drag", `${-out / drag.scale}px`);
+    panel.style.setProperty("--sp-drag-part", String(Math.min(1, out / drag.width)));
+  }
+
+  function endPanelDrag(e: ReactPointerEvent<HTMLElement>, cancelled: boolean) {
+    const drag = panelDrag.current;
+    const panel = panelRef.current;
+    panelDrag.current = null;
+    if (!drag || !panel || !drag.sideways) return;
+    panel.removeAttribute("data-dragging");
+    panel.style.removeProperty("--sp-drag");
+    panel.style.removeProperty("--sp-drag-part");
+    if (cancelled) return;
+    const out = Math.max(0, drag.x - e.clientX);
+    const speed = out / Math.max(1, e.timeStamp - drag.at);
+    if (out > drag.width / 3 || (out > 24 && speed > 0.5)) setPanelOpen(false);
+  }
+
   function newChat() {
     opened.current = null;
     openingId.current = null;
@@ -876,7 +1006,7 @@ export function ScanChat({
     setAttached([]);
     setAttachNote("");
     setPicks((last) => pickOpeningPrompts(Math.random, last));
-    setPanelOpen(false);
+    shutPanelAfterChoice();
     onLeaveBarrier?.();
     focusInput();
   }
@@ -905,7 +1035,7 @@ export function ScanChat({
     history.current = historyFromTurns(restored);
     sharedScan.current = null;
     setBackTo(null);
-    setPanelOpen(false);
+    shutPanelAfterChoice();
     focusInput();
   }
 
@@ -2011,10 +2141,22 @@ export function ScanChat({
       {/* The conversations panel, on the left. A second navigation beside the
           report's Sections rail, but the two never show together: this one
           lives in the chat, the rail in the form's report. */}
-      <nav className="a11y-chats" aria-label={t("Conversations")} data-open={panelOpen ? "" : undefined}>
+      <nav
+        className="a11y-chats"
+        aria-label={t("Conversations")}
+        ref={panelRef}
+        data-open={panelOpen || panelLeaving ? "" : undefined}
+        data-leaving={panelLeaving ? "" : undefined}
+        onKeyDown={onPanelKeyDown}
+        onPointerDown={onPanelPointerDown}
+        onPointerMove={onPanelPointerMove}
+        onPointerUp={(e) => endPanelDrag(e, false)}
+        onPointerCancel={(e) => endPanelDrag(e, true)}
+      >
         <button
           type="button"
           className="a11y-chats-toggle"
+          ref={panelToggleRef}
           aria-expanded={panelOpen}
           aria-controls="a11y-chats-body"
           onClick={() => setPanelOpen((open) => !open)}
@@ -2026,7 +2168,7 @@ export function ScanChat({
         {/* The language, the panel's first row, over New chat. Outside the
             folding body so it stays beside the Conversations toggle on a
             phone. */}
-        <div className="a11y-chats-foot">
+        <div className="a11y-chats-foot" {...behindDrawer}>
           <LanguageMenu value={language} onChange={onLanguageChange} />
         </div>
         {/* On a phone the report's sections are a drawer at the top of the
@@ -2035,7 +2177,7 @@ export function ScanChat({
             under the box is not; a pill shows its section and shuts the
             drawer. */}
         {offered.length > 0 && (
-          <div className="a11y-chats-sections" data-open={sectionsOpen ? "" : undefined}>
+          <div className="a11y-chats-sections" data-open={sectionsOpen ? "" : undefined} {...behindDrawer}>
             <button
               type="button"
               className="a11y-chats-toggle a11y-chats-sections-toggle"
@@ -2069,6 +2211,9 @@ export function ScanChat({
             </div>
           </div>
         )}
+        {/* The dimmed page behind the phone's drawer; a press on it shuts
+            the drawer. The toggle and Escape do the same for a keyboard. */}
+        {SPARK && <div className="a11y-chats-scrim" aria-hidden="true" onClick={() => setPanelOpen(false)} />}
         <div className="a11y-chats-body" id="a11y-chats-body">
         <button type="button" className="a11y-chats-new" onClick={newChat} disabled={switchLocked}>
           {t("New chat")}
@@ -2119,7 +2264,7 @@ export function ScanChat({
         )}
         </div>
       </nav>
-    <div className="a11y-chat" ref={rootRef} onFocus={keepFocusClear}>
+    <div className="a11y-chat" ref={rootRef} onFocus={keepFocusClear} {...behindDrawer}>
       {/* The title and the intro open an empty conversation. Once there is
           one, they would sit above it saying "New scan" over a scan that
           has run — the top bar's New scan button is the way back. */}
