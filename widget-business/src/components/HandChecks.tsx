@@ -23,6 +23,12 @@ import { Icon } from "./Icon";
  * and print the same; only the lists inside an opened row are this file's.
  * The check's own sentences come from the server in English. The labels
  * round them are the widget's and are translated.
+ *
+ * An opened row holds what the tester acts on: what the scan saw, what to
+ * have ready, where to look, the steps, and what passes and fails. The
+ * row's head gives the criteria by number; their names and levels are in
+ * the exported file, and why the scan could not settle the check is in the
+ * assistant's copy and the server's Markdown document.
  */
 
 function criteriaIds(check: ManualCheck): string {
@@ -171,10 +177,6 @@ export function HandChecks({
                   <p className="a11y-undecided-lede">{c.found}</p>
                   <div className="a11y-undecided-parts">
                     <div className="a11y-undecided-part">
-                      <strong className="a11y-undecided-label">{t("Why a person checks this")}</strong>
-                      <p className="a11y-undecided-ask">{c.why}</p>
-                    </div>
-                    <div className="a11y-undecided-part">
                       <strong className="a11y-undecided-label">{t("What you need")}</strong>
                       <p className="a11y-undecided-ask">{c.needs}</p>
                     </div>
@@ -216,10 +218,6 @@ export function HandChecks({
                     <div className="a11y-undecided-part">
                       <strong className="a11y-undecided-label">{t("Fails when")}</strong>
                       <p className="a11y-undecided-ask">{c.fail}</p>
-                    </div>
-                    <div className="a11y-undecided-part">
-                      <strong className="a11y-undecided-label">WCAG</strong>
-                      <p className="a11y-undecided-ask">{criteriaFull(c)}</p>
                     </div>
                   </div>
                 </div>

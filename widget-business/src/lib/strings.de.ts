@@ -8,7 +8,6 @@ export const STRINGS_DE: Record<string, string> = {
   "There is 1 kind of check to do by hand on this site": "Auf dieser Website ist 1 Art von Prüfung von Hand nötig",
   "There are {count} kinds of check to do by hand on this site": "Auf dieser Website sind {count} Arten von Prüfung von Hand nötig",
   "Checks to do by hand": "Von Hand zu prüfende Punkte",
-  "Why a person checks this": "Warum ein Mensch das prüft",
   "What you need": "Was Sie brauchen",
   "Where on the page": "Wo auf der Seite",
   "Steps": "Schritte",

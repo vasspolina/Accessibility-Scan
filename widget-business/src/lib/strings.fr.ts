@@ -9,7 +9,6 @@ export const STRINGS_FR: Record<string, string> = {
   "There is 1 kind of check to do by hand on this site": "Ce site demande 1 type de vérification à la main",
   "There are {count} kinds of check to do by hand on this site": "Ce site demande {count} types de vérification à la main",
   "Checks to do by hand": "Vérifications à faire à la main",
-  "Why a person checks this": "Pourquoi une personne le vérifie",
   "What you need": "Ce qu’il vous faut",
   "Where on the page": "Où sur la page",
   "Steps": "Étapes",

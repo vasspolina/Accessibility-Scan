@@ -226,24 +226,25 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
     id: "form-labels",
     title: "Read each form label against its field",
     criteria: criteria("3.3.2", "2.4.6", "2.5.3"),
-    found: `The scan found ${formsWord} with ${plural(all.length, "visible field", "visible fields")} on this page and checked that each field has a label in the code.`,
-    why: "A label can be in the code and still describe the wrong field, or leave out the format the field expects.",
+    found: `The scan found ${formsWord} with ${plural(all.length, "visible field", "visible fields")} and checked each for a label in the code.`,
+    why: "A label in the code can still describe the wrong field or leave out the format.",
     needs: "A mouse and a few minutes for each form.",
     ...firstTargets(targets),
     steps: [
-      `Go to ${named(first, "the form")}${several ? ", then repeat for each form in the list" : ""}. Read the label of each field: ${listNames(firstFields.map((f) => q(fieldName(f), 32)), 6)}.`,
-      "Check that each label says what to type and stays on screen while you type. Grey text inside the field that disappears is not a label.",
-      "Click the words of each label. The cursor should move into that label's field.",
+      `In ${named(first, "the form")}, read the label of each field: ${listNames(firstFields.map((f) => q(fieldName(f), 32)), 6)}.`,
+      "Each label should say what to type and stay on screen while you type. Grey text that disappears is not a label.",
+      "Click each label. The cursor should move into its field.",
       ...(required > 0
-        ? [`${plural(required, "field is", "fields are")} required. Check that each one says so in words, or with a symbol the form explains.`]
+        ? [`${plural(required, "field is", "fields are")} required. Each should say so in words, or with a symbol the form explains.`]
         : []),
       ...(formatted.length > 0
-        ? [`Check that the expected format is written beside ${listNames(formatted.map((f) => q(fieldName(f), 32)), 3)}, for example the order of day and month or the length of a password.`]
+        ? [`The format should be written beside ${listNames(formatted.map((f) => q(fieldName(f), 32)), 3)}, such as the order of day and month or the length of a password.`]
         : []),
-      ...(grouped ? ["Find the radio buttons and checkboxes. The question they answer should be written above the group."] : []),
+      ...(grouped ? ["The question a group of radio buttons or checkboxes answers should be written above it."] : []),
+      ...(several ? ["Repeat for each form in the list."] : []),
     ],
-    pass: "Each field has a visible label that says what goes in it and whether it is required. Each expected format is written out.",
-    fail: "A field has no visible label of its own, only grey text inside it or a label that belongs to a different field, or a required format is stated nowhere.",
+    pass: "Each field has a visible label that says what goes in it and whether it is required. Each format is written out.",
+    fail: "A field has only grey text inside it or the label of a different field, or a format is stated nowhere.",
   });
 
   // Errors. A form of one free-text field with nothing required (a site
@@ -264,16 +265,16 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         probed.length > 0
           ? `The scan sent ${plural(probed.length, "form", "forms")} on this page empty, with the network blocked, and read what appeared.`
           : `The scan found ${plural(withErrors.length, "form", "forms")} on this page that can be filled in wrongly and did not send ${withErrors.length === 1 ? "it" : "them"}.`,
-      why: "The scan sends a form empty and does not type a wrong value. It cannot tell whether an error message names the field and says how to correct it.",
+      why: "The scan types no wrong value and cannot tell whether an error message says how to correct it.",
       needs: "A mouse and a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
       ...firstTargets(errTargets),
       steps: [
         `In ${named(errTargets[0], "the form")}, leave every field empty and press the button that sends it.`,
-        "Read what appears. There should be a message for each field that was required, written in words and not shown by a red border alone.",
+        "Each required field should get a message in words. A red border alone is not a message.",
         ...(wrong ? [wrong] : ["Fill in one field with an answer that cannot be right and send the form again."]),
-        "Read the new message. It should name the field and say how to correct the answer, for example by giving the format.",
-        "Check that the answers you typed in the other fields are still there.",
-        "Check where the cursor is after the form refused: in the first field with an error, or at a list of the errors.",
+        "The new message should name the field and say how to correct the answer.",
+        "The answers in the other fields should still be there.",
+        "The cursor should be in the first field with an error, or at a list of the errors.",
         ...(errTargets.length > 1 ? ["Repeat for each form in the list."] : []),
       ],
       pass: "Each error is written beside its field or in a list that links to it, and says what is wrong and how to correct it. The other answers are kept.",
@@ -294,12 +295,12 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
       (actsOnChange > 0
         ? ` ${plural(actsOnChange, "control looks", "controls look")} built to act as soon as the value changes.`
         : ""),
-    why: "Typing into a form on a live site can send it, so the scan does not type. A tester has to fill in each field to find out whether it takes an answer from the keyboard.",
+    why: "Typing into a live form can send it, so the scan does not type.",
     needs: "A keyboard only. Use made-up answers, and do not send a form that places an order or a booking.",
     ...firstTargets(targets),
     steps: [
       `Click the page above ${named(first, "the form")}, then put the mouse away.`,
-      `Press Tab until the cursor is in ${firstField}. Fill in each field in turn, with Tab to move on.`,
+      `Press Tab to ${firstField}, then fill in each field, with Tab to move on.`,
       ...(grouped ? ["In a group of radio buttons use the arrow keys. Tick a checkbox with the Space bar."] : []),
       ...(selects.length > 0
         ? [`Open ${q(fieldName(selects[0]), 32)} with the Space bar or the Down arrow, move with the arrow keys and choose with Enter. The page must stay as it is while you move through the options.`]
@@ -308,11 +309,11 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         ? [`Type the value into ${q(fieldName(dates[0]), 32)}. A calendar that opens must also work with the arrow keys and close with Escape.`]
         : []),
       "Press Enter in a text field, or Tab to the button that sends the form and press Enter. The form should be sent or show its errors.",
-      "Watch for anything that happens before you send it. Moving into a field or changing a value should not load a page or open a window.",
+      "Moving into a field or changing a value should not load a page or open a window.",
       ...(several ? ["Repeat for each form in the list."] : []),
     ],
-    pass: "Every field can be reached and filled in from the keyboard, and so can the button that sends the form. The page changes only when you send it.",
-    fail: "A text field, a list, a checkbox or the send button does not work without a mouse, or choosing an option reloads the page.",
+    pass: "Every field and the send button work from the keyboard. The page changes only when you send the form.",
+    fail: "A field or the send button needs a mouse, or choosing an option reloads the page.",
   });
   return out;
 }
@@ -364,27 +365,27 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
         (videos.length > 0 ? `, ${withTrack} of ${videos.length} on the page itself with a captions track` : "") +
         (videoEmbeds.length > 0 ? `, ${videoEmbeds.length} embedded from another site` : "") +
         ".",
-      why: "A scan sees whether a captions file is attached. It does not hear the video, so it cannot tell whether anybody speaks or whether the captions match.",
+      why: "The scan sees whether a captions file is attached. It does not hear the video.",
       needs: "Sound on, and about three minutes for each video.",
       ...firstTargets(targets),
       steps: [
-        `Play ${named(targets[0], "the first video")} with the sound on. If nobody speaks and no sound matters, it needs no captions: note that and go to the next video.`,
+        `Play ${named(targets[0], "the first video")} with the sound on. If nobody speaks and no sound matters, it needs no captions.`,
         "Turn the captions on with the player's CC or subtitles button.",
         "Watch a minute from the middle. The captions should give the same words as the speech, at the same time.",
-        "Check that a change of speaker is shown, and that a sound that matters is written, such as [door closes].",
+        "A change of speaker should be shown, and a sound that matters written, such as [door closes].",
         ...(auto > 0
           ? [`${plural(auto, "video has", "videos have")} automatic captions only. Read those closely at names, numbers and technical words.`]
           : []),
         ...(total > 1 ? ["Repeat for each video in the list."] : []),
       ],
-      pass: "Every video with speech has captions that match the words and show who speaks where that is unclear. The captions include the sounds that matter.",
+      pass: "Every video with speech has captions that match the words and show who speaks. They include the sounds that matter.",
       fail: "A video with speech has no captions, or its captions are wrong in places or run behind the speech.",
     });
     out.push({
       id: "media-audio-description",
       title: "Listen to each video without watching",
       criteria: criteria("1.2.3", "1.2.5"),
-      found: `This check is for the same ${plural(total, "video", "videos")}.`,
+      found: `The scan found ${plural(total, "video", "videos")} with sound on this page.`,
       why: "The scan cannot tell what a video shows that its soundtrack does not say.",
       needs: "Sound on, and a way to cover the screen.",
       ...firstTargets(targets.map((t) => ({ selector: t.selector, label: t.label }))),
@@ -392,7 +393,7 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
         `Play ${named(targets[0], "the first video")} and look away from the screen for two minutes.`,
         "Watch the same two minutes. Write down what you learned from the picture alone: text on screen, a chart, a map or an action nobody names.",
         "If you wrote nothing down, the video needs no audio description.",
-        "If you wrote something down, look beside the player for a version with audio description, or for a text that tells the whole video including what is shown.",
+        "Otherwise, look beside the player for a version with audio description, or a text of the whole video that includes what is shown.",
         ...(total > 1 ? ["Repeat for each video in the list."] : []),
       ],
       pass: "What the video shows is also said in its soundtrack, or the page offers a described version or a full text of the video.",
@@ -417,7 +418,7 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Find the transcript of each audio recording",
       criteria: criteria("1.2.1"),
       found: `The scan found ${plural(total, "audio player", "audio players")} on this page.`,
-      why: "A transcript is ordinary text. Nothing in the code marks it as the transcript of a recording, so the scan cannot tell whether one is there.",
+      why: "A transcript is ordinary text. Nothing in the code marks it as one.",
       needs: "Sound on.",
       ...firstTargets(targets),
       steps: [
@@ -461,9 +462,9 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Read each image description against its image",
       criteria: criteria("1.1.1", "1.4.5"),
       found:
-        `${plural(described.length, "image on this page has", "images on this page have")} a description. The scan read each one and reports a file name or a placeholder as a finding.` +
+        `${plural(described.length, "image on this page has", "images on this page have")} a description.` +
         (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
-      why: "The scan does not judge whether a description says what its image shows on this page.",
+      why: "The scan reports a file name or a placeholder as a finding. It does not judge whether a description says what its image shows.",
       needs: "The page open beside this list.",
       ...firstTargets(targets),
       steps: [
@@ -473,10 +474,10 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
           ? [`For the ${plural(linked, "image", "images")} inside a link or a button, the description should say where the link goes or what the button does.`]
           : []),
         "Where an image shows words or figures, such as a banner or a chart, those words should be in the description.",
-        "Check that the description does not repeat the heading or the caption beside the image word for word.",
+        "The description should not repeat the heading or the caption beside the image word for word.",
       ],
       pass: "Each description gives the information its image gives, and a linked image says where it leads. Words shown in an image are in its description.",
-      fail: "A description tells nothing about the image, such as one general word like photo or a list of search keywords, or it says something the image does not show.",
+      fail: "A description is one general word such as photo, is a list of search keywords, or says something the image does not show.",
     });
   }
 
@@ -495,7 +496,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
       found:
         `${plural(empty.length, "image on this page has", "images on this page have")} an empty description, which tells a screen reader to skip the image.` +
         (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
-      why: "An empty description is correct only for decoration. The scan cannot tell decoration from an image that gives information.",
+      why: "The scan cannot tell decoration from an image that gives information.",
       needs: "The page open beside this list.",
       ...firstTargets(targets),
       steps: [
@@ -503,7 +504,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
         "If it is a divider, a background shape, or a photo that repeats the text beside it, the empty description is right.",
         "If it shows a product, a chart, or a person the text does not name, it needs a description.",
         ...(linked > 0
-          ? ["Where the image is the only thing inside a link or a button, the link has no name without a description: give it one."]
+          ? ["An image that is the only thing inside a link or a button needs a description, or the link has no name."]
           : []),
       ],
       pass: "Every image with an empty description is decoration, and the page tells the same without it.",
@@ -583,15 +584,15 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Open each menu by keyboard",
       criteria: criteria("2.1.1", "4.1.2", "1.4.13"),
       found: `The scan found ${plural(menus.length, "control that opens a menu", "controls that open a menu")} on this page.`,
-      why: "The scan presses a few controls and reads their state. It does not try to reach and choose every item in an opened menu.",
+      why: "The scan does not try to reach every item in an opened menu.",
       needs: "A keyboard, then a mouse for the last step.",
       ...firstTargets(targets),
       steps: [
         `Press Tab until the focus is on ${named(targets[0], "the menu control")}, then press Enter or the Space bar. The menu should open.`,
         "Move through its items with Tab or the arrow keys. Every item should take the focus in turn.",
-        "Press Escape. The menu should close and the focus should be back on the control that opened it.",
+        "Press Escape. The menu should close and the focus return to its control.",
         "Narrow the window to the width of a phone. If a menu button appears, repeat the steps with it.",
-        "With the mouse, move the pointer over the menu control and then onto the open menu. It should stay open while the pointer is on it.",
+        "Move the mouse pointer from the menu control onto the open menu. It should stay open.",
         ...(targets.length > 1 ? ["Repeat for each control in the list."] : []),
       ],
       pass: "Each menu opens and closes from the keyboard, and every item in it is reached. It stays open while the pointer is on it.",
@@ -629,7 +630,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       id: "widget-carousel",
       title: "Pause and step through each carousel",
       criteria: criteria("2.2.2", "2.1.1", "2.5.1"),
-      found: `The scan found ${plural(carousels.length, "carousel", "carousels")} on this page, by its markup or by the class name of a carousel library.`,
+      found: `The scan found ${plural(carousels.length, "carousel", "carousels")} on this page.`,
       why: "The scan does not wait to see whether a carousel moves by itself, and it does not swipe.",
       needs: "A keyboard, and a touch screen or a mouse for the last step.",
       ...firstTargets(targets),
@@ -638,7 +639,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         "If it moves by itself, look for a pause button and press it. The movement should stop and stay stopped.",
         "Press Tab until the focus is on its next and previous buttons, and press Enter on each. The slide should change.",
         "Keep pressing Tab through the carousel. The focus should never go to a link on a slide that is off screen.",
-        "Check that each slide can be reached with a button. A swipe or a drag must not be the only way.",
+        "Each slide should be reachable with a button. A swipe or a drag must not be the only way.",
         ...(targets.length > 1 ? ["Repeat for each carousel in the list."] : []),
       ],
       pass: "A carousel that moves by itself can be paused, and every slide is reached with buttons from the keyboard. Slides off screen take no focus.",
@@ -677,7 +678,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "Move each slider by keyboard",
       criteria: criteria("2.1.1", "4.1.2", "2.5.7"),
       found: `The scan found ${plural(sliders.length, "slider", "sliders")} built from the page's own code on this page.`,
-      why: "A slider built from the page's own code works with the keyboard only if that code handles the keys. The scan does not drag it or press keys on it.",
+      why: "The scan does not drag the slider or press keys on it.",
       needs: "A keyboard only.",
       ...firstTargets(targets),
       steps: [
@@ -702,7 +703,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       found:
         `The scan found ${plural(disclosures.length, "control that shows or hides a section", "controls that show or hide a section")} on this page.` +
         (pressed > 0 ? ` It pressed ${pressed} and compared the state each one reports with what happened.` : ""),
-      why: "The scan presses a few of these and reads their state. It does not check that the opened section is the next thing Tab reaches.",
+      why: "The scan does not check that the opened section is the next thing Tab reaches.",
       needs: "A keyboard only.",
       ...firstTargets(targets),
       steps: [
@@ -772,8 +773,8 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
         skip
           ? `Press Tab once. The focus should be on the skip link ${q(skip.text, 40)}. Press Enter, then Tab: the focus should now be in the main content.`
           : "Press Tab once and note where the focus is.",
-        "Keep pressing Tab to the end of the page. At each stop, check that it is the next thing you would read.",
-        "Press Enter or the Space bar on each control you reach, to check that the keyboard works it.",
+        "Keep pressing Tab to the end of the page. Each stop should be the next thing you would read.",
+        "Press Enter or the Space bar on each control. It should work as it does with a click.",
         "Hold Shift and press Tab a few times. The focus should go back through the same stops.",
         ...(walked && stops.length > 5 ? [`Count your stops. The scan recorded ${stops.length}; the first five are in the list.`] : []),
       ],
@@ -792,7 +793,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       targets: [],
       targetCount: 0,
       steps: [
-        "Tab through the page again, this time looking only for the outline or highlight.",
+        "Tab through the page again and look only for the outline or highlight.",
         "At each stop, find the control that has the focus within a second, without searching.",
         "Watch the stops near the top and the foot of the window. A fixed header or footer, a cookie banner or a chat button must not cover the control that has the focus.",
         "If the page has a dark theme, switch to it and repeat the first two steps.",
@@ -813,7 +814,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
     found:
       "The scan measured this page at a width of 320 pixels and with its text at 200%." +
       (tables > 0 ? ` The page has ${plural(tables, "data table", "data tables")}.` : ""),
-    why: "The scan measures what overflows and what is cut off. It does not use the page at that size, so it cannot tell whether a menu or a form still works there.",
+    why: "The scan measures what overflows and what is cut off. It does not use the page at that size.",
     needs: "A desktop browser and a window 1280 pixels wide.",
     targets: [],
     targetCount: 0,
@@ -826,7 +827,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       ...(forms.length > 0
         ? [`Type into ${q(fieldName(fieldsOf(forms[0])[0]), 32)}. The field, its label and the button that sends the form should all be reachable.`]
         : []),
-      "Check that no header, banner or button that stays fixed to the window covers most of the window.",
+      "No header, banner or button fixed to the window should cover most of it.",
       "Zoom back to 200%. No text should be cut off or lie over other text.",
     ],
     pass: "At 400% the page is one column that scrolls in one direction, and every text and control of the page is still there.",
@@ -845,9 +846,8 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
     title: "Listen to the page with a screen reader",
     criteria: criteria("1.3.1", "2.4.6", "4.1.2", "2.4.2"),
     found:
-      `The scan read this page's code and found ${plural(headings.length, "heading", "headings")} and ${plural(s.dom.landmarks.length, "landmark", "landmarks")}.` +
-      " The report's screen reader simulation is built from the same code, not from a screen reader.",
-    why: "A screen reader can read the code differently from the simulation, and only a listener can say whether what is read makes sense.",
+      `The scan read this page's code and found ${plural(headings.length, "heading", "headings")} and ${plural(s.dom.landmarks.length, "landmark", "landmarks")}.`,
+    why: "The report's screen reader simulation is built from the page's code. A screen reader can read that code differently, and only a listener can say whether what is read makes sense.",
     needs: "A screen reader: VoiceOver on a Mac (Cmd and F5) or an iPhone, NVDA on Windows, TalkBack on Android.",
     targets: headings.slice(0, 5).map((h) => ({ selector: h.selector, label: `heading level ${h.level}, ${q(h.text, 60)}` })),
     targetCount: headings.length,
