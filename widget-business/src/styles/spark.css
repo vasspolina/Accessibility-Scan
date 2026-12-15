@@ -5940,3 +5940,47 @@
 .a11y-widget-biz .a11y-chat .a11y-hand-inline .a11y-undecided-table {
   margin-bottom: 20px;
 }
+
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) {
+  position: absolute;
+  top: 0;
+  right: 72px;
+  left: auto;
+  bottom: auto;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  margin: 0;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 16px;
+  font-size: 16px;
+  line-height: 1;
+  transform: rotate(-3deg);
+}
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method):nth-child(2n) {
+  transform: rotate(2deg);
+}
+@media (max-width: 671px) {
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) {
+    right: 56px;
+    gap: 6px;
+  }
+  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method) {
+    height: 32px;
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+}
