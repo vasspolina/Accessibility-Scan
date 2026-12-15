@@ -786,7 +786,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       title: "See where the focus is at each stop",
       criteria: criteria("2.4.7", "2.4.11"),
       found: walked
-        ? `The scan measured the colours of the focus indicator at each of the ${plural(stops.length, "stop", "stops")} it recorded.`
+        ? `The scan measured the colours of the focus indicator at ${stops.length === 1 ? "the 1 stop" : `each of the ${stops.length} stops`} it recorded.`
         : "The scan's Tab walk did not finish on this page, so no focus indicator was measured.",
       why: "An outline that measures enough contrast can still be hard to see on a photo, or be covered by a bar that stays fixed to the window.",
       needs: "A keyboard only.",

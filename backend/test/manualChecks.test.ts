@@ -450,6 +450,13 @@ describe("the page as a whole", () => {
     expect(order.criteria.map((c) => c.id)).toContain("2.4.1");
     expect(order.targets[0]).toEqual({ selector: "a.skip", label: 'stop 1, "Skip to content"' });
     expect(byId(checks, "focus-visible").found).toContain("each of the 3 stops");
+    const one = buildManualChecks(
+      signals(
+        { interactiveElements: [{ type: "link", selector: "a.more", accessibleName: "Learn more", hasVisibleText: true }] },
+        { keyboard: { stops: [stop("a.more")], truncated: false } }
+      )
+    );
+    expect(byId(one, "focus-visible").found).toContain("at the 1 stop it recorded");
   });
 
   it("names a stop by its field's label, and an unnamed one by what it is", () => {
