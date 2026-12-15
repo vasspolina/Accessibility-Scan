@@ -352,7 +352,7 @@ main:focus { outline: none; }
 .svc { min-width: 0; }
 .svcs > .sect__title { margin-bottom: 24px; }
 .svc { position: relative; isolation: isolate; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
-.svc__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.svc__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px 32px; }
 .svc__name { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
 .svc .rail { margin-top: 8px; margin-bottom: -32px; }
 .tcard {
