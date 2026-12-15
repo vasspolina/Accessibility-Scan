@@ -207,15 +207,15 @@ const UNPICTURABLE_NOTES: Record<
   string
 > = {
   hidden:
-    "No picture: this element was hidden when we scanned, for example inside a closed menu. Open that part of the page to see it. The technical details for this finding identify the exact element.",
+    "No picture: this element was hidden when we scanned, for example inside a closed menu. The technical details for this finding identify the exact element.",
   offscreen:
     "No picture: this sits off the edge of the screen until the keyboard reaches it or a slider brings it into view.",
   "no-usable-image":
-    "No picture: the element is there, but its photograph came out blank or showed something covering it, such as a cookie banner. The technical details for this finding identify the exact element.",
+    "No picture: the photograph came out blank, or something covered the element. The technical details for this finding identify the exact element.",
   "too-large":
     "No picture: this covers a whole region of the page, not one component. The technical details for this finding identify the exact element.",
   missing:
-    "No picture: the element was on the page when we checked it, and gone when we went back to photograph it.",
+    "No picture: the element was gone when we went back to photograph it.",
   "not-attempted":
     "No picture: the scan reached its limit of pictures before this one. The technical details for this finding identify the exact element.",
   unreachable:

@@ -720,7 +720,7 @@ export function FindingDetails({
       {worded && (
         <div className="a11y-method-hint" data-size="l">
           <strong>{t("Where this came from")}</strong>{" "}
-          <TileBody text={tf("A rule check found this. {model}, our own language model, wrote the words. The check set the severity.", { model: worded.model })} />
+          <TileBody text={tf("A rule check found this and set the severity. {model}, our own language model, wrote the words.", { model: worded.model })} />
         </div>
       )}
       {/* A row like its siblings, its label the note's own lead ("No picture",

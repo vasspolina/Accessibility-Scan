@@ -119,7 +119,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "reflow-height-pinned": {
     plain: "Pinned bars leave no reading room",
-    impact: "People who zoom in to read see only the bars. No line of the page fits between them.",
+    impact: "People who zoom in see only the bars, with no room for the page.",
   },
   "reflow-height-pinned-advisory": {
     plain: "Pinned bars squeeze the zoomed page",
@@ -167,7 +167,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "aria-required-parent": {
     plain: "List item outside its list",
     found: (n) =>
-      `${n} ${n === 1 ? "element is labelled as a piece" : "elements are labelled as pieces"} of a larger control: a tab, a menu item, an option, a row. ${n === 1 ? "It does not sit" : "None sits"} inside the control ${n === 1 ? "it belongs" : "they belong"} to.`,
+      `${n} ${n === 1 ? "element is marked as part" : "elements are marked as parts"} of a larger control, such as a tab, but ${n === 1 ? "sits" : "sit"} outside it.`,
     impact:
       "Screen readers can't say which one of how many it is, and the arrow keys have nothing to move through.",
   },
@@ -225,14 +225,14 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Image description repeats nearby text",
     found: (n) =>
       `${n} ${n === 1 ? "image repeats, in its alt text, the words already printed beside it" : "images repeat, in their alt text, the words already printed beside them"}.`,
-    impact: "Screen reader users hear the same words twice, which slows them down.",
+    impact: "Screen reader users hear the same words twice.",
   },
   "color-contrast": {
     research:
       "Low-contrast text is the most common failure in WebAIM's yearly check of a million homepages.",
     plain: "Text too faint to read",
     found: (n) =>
-      `${n} ${n === 1 ? "piece" : "pieces"} of text on this page ${n === 1 ? "sits" : "sit"} too close in colour to the background behind ${n === 1 ? "it" : "them"}.`,
+      `${n} ${n === 1 ? "piece of text is" : "pieces of text are"} too close in colour to ${n === 1 ? "its" : "their"} background.`,
     impact:
       "Bright light, a cheap screen, a dim room or weak eyesight make it hard to read.",
   },
@@ -241,21 +241,20 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Images with no description are among the most common failures in WebAIM's yearly check of a million homepages.",
     plain: "Images have no description",
     found: (n) =>
-      `${n} ${n === 1 ? "image has" : "images have"} no alt text, not even an empty one to mark ${n === 1 ? "it" : "them"} decorative.`,
-    impact:
-      "Screen reader users hear nothing for these images, and search engines can't tell what they show.",
+      `${n} ${n === 1 ? "image has" : "images have"} no alt text.`,
+    impact: "Screen reader users hear nothing for these images.",
   },
   "svg-img-alt": {
     plain: "Icons have no description",
     found: (n) =>
-      `${n} ${n === 1 ? "icon is" : "icons are"} marked in the code as ${n === 1 ? "a picture" : "pictures"} but ${n === 1 ? "carries" : "carry"} no words saying what ${n === 1 ? "it shows" : "they show"}.`,
+      `${n} ${n === 1 ? "icon marked as a picture has" : "icons marked as pictures have"} no description.`,
     impact:
       "Where the icon is a control's only label, a screen reader has nothing to announce.",
   },
   "input-image-alt": {
     plain: "Image button has no description",
     found: (n) =>
-      `${n} ${n === 1 ? "image used as a button has" : "images used as buttons have"} no alt text, so there is nothing to announce.`,
+      `${n} ${n === 1 ? "image used as a button has" : "images used as buttons have"} no alt text.`,
     impact: "Screen reader users can't tell what the button does, so they can't finish.",
   },
   "link-name": {
@@ -286,7 +285,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages.",
     plain: "Buttons have no label",
     found: (n) =>
-      `${n} ${n === 1 ? "button has" : "buttons have"} no label: no words inside and no name in the code.`,
+      `${n} ${n === 1 ? "button has" : "buttons have"} no words inside and no name in the code.`,
     impact: "Screen reader users can't tell what it does before pressing it.",
   },
   label: {
@@ -295,14 +294,13 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     plain: "Form fields have no label",
     found: (n) =>
       `${n} form ${n === 1 ? "field is" : "fields are"} not joined to a label in the code.`,
-    impact:
-      "Screen reader users don't know what goes in each box, so forms get abandoned, checkout included.",
+    impact: "Screen reader users don't know what goes in each box.",
   },
   "select-name": {
     plain: "A dropdown has no label",
     found: (n) =>
       `${n} ${n === 1 ? "dropdown has" : "dropdowns have"} no label in the code.`,
-    impact: "People can't tell what they are choosing, so they choose wrongly or leave the form.",
+    impact: "People can't tell what they are choosing.",
   },
   "document-title": {
     plain: "The page has no title",
@@ -315,7 +313,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "A missing document language is one of the few failures WebAIM finds on a majority of the web.",
     plain: "The page declares no language",
     found: () => `The page does not declare what language it is written in.`,
-    impact: "People hear the content in the wrong accent, which is hard to follow.",
+    impact: "Screen readers read the page in the wrong accent.",
   },
   "html-lang-valid": {
     plain: "The declared language is invalid",
@@ -361,7 +359,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "frame-title": {
     plain: "An embedded frame has no title",
     found: (n) =>
-      `${n} embedded ${n === 1 ? "frame has" : "frames have"} no title, so ${n === 1 ? "it is" : "they are"} announced only as "frame".`,
+      `${n} embedded ${n === 1 ? "frame has" : "frames have"} no title.`,
     impact: "Screen reader users can't tell whether the frame holds a map or a form without going into it.",
   },
   "duplicate-id-active": {
@@ -385,7 +383,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "aria-required-attr": {
     plain: "A control missing a required state",
     found: (n) =>
-      `${n} ${n === 1 ? "control is" : "controls are"} labelled as something with a state: checked, expanded, selected, a value on a scale. ${n === 1 ? "It never says" : "None of them says"} what that state is.`,
+      `${n} ${n === 1 ? "control has" : "controls have"} a state, such as checked or expanded, but never ${n === 1 ? "says" : "say"} what it is.`,
     impact: "Screen reader users can't tell what state it's in, or how to work it.",
   },
   "aria-hidden-focus": {
@@ -424,13 +422,13 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "landmark-one-main": {
     plain: "Nothing marks the main content",
     found: () =>
-      `The page has no main region marking where the content starts, so there is nothing to skip to.`,
+      `The page has no main region marking where the content starts.`,
     impact: "Screen reader users sit through the whole menu on every page.",
   },
   tabindex: {
     plain: "Tab order jumps around",
     found: (n) =>
-      `${n} ${n === 1 ? "element uses" : "elements use"} a positive tabindex. It forces ${n === 1 ? "the element" : "them"} to the front of the tab order, wherever ${n === 1 ? "it sits" : "they sit"} on the page.`,
+      `${n} ${n === 1 ? "element uses" : "elements use"} a positive tabindex, which puts ${n === 1 ? "it" : "them"} first in the tab order.`,
     impact: "People who can't use a mouse are moved around the page out of order.",
   },
   "scrollable-region-focusable": {
@@ -476,8 +474,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "reading-order-mismatch": {
     plain: "Tab order differs from the order on screen",
-    impact:
-      "The Tab key moves in the order of the code, which here differs from the order on screen. On a pair like Cancel and Submit, the keyboard can be on the other button.",
+    impact: "Keyboard users reach things in a different order from the one they see. On a pair like Cancel and Submit, they can press the wrong one.",
   },
 
   // Forced Colors Mode — Windows High Contrast. Checked by switching the mode
@@ -489,8 +486,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "forced-colors-icon-lost": {
     plain: "Icon button vanishes in High Contrast",
-    impact:
-      "That mode removes the icon, a background image, and leaves an empty box.",
+    impact: "High Contrast mode removes the icon and leaves an empty box.",
   },
   "keyboard-faint-focus": {
     // "The outline" assumed the reader already knew which outline was meant.
@@ -605,8 +601,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "mobile-horizontal-scroll": {
     plain: "The page scrolls sideways on phones",
-    impact:
-      "Most visitors are on phones. Many leave when they have to swipe sideways to read each line.",
+    impact: "People have to swipe sideways to read each line.",
   },
   "reflow-clipped-text": {
     plain: "Text cut off on narrow screens",
@@ -633,8 +628,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "text-zoom-horizontal-scroll": {
     plain: "Enlarged text scrolls sideways",
-    impact:
-      "The reader has to scroll sideways on every line, which is tiring.",
+    impact: "The reader has to scroll sideways on every line.",
   },
 
   // Dark patterns — manipulative marketing/UX. These don't affect the
@@ -744,8 +738,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "typo-lowercase-letterspaced": {
     plain: "Extra space forced between letters",
-    impact:
-      "Extra space between lowercase letters breaks up the word shapes people recognise, and that slows everyone down.",
+    impact: "Extra space between lowercase letters breaks up the word shapes people read by.",
   },
   "typo-negative-letterspacing": {
     plain: "Letters squeezed until they touch",
@@ -914,7 +907,7 @@ export function principleText(info: PrincipleInfo): {
 export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "reflow-height-unreachable": ["Let the panel scroll inside itself, or stop pinning it in a short window.", "Put its buttons above the long text so they are what shows."],
   "reflow-height-pinned": ["Stop pinning the top and bottom bars when the window is short.", "Or let the header scroll away and come back when scrolling up."],
-  "reflow-height-pinned-advisory": "Stop pinning the bars when the window is short, so the page has the room.",
+  "reflow-height-pinned-advisory": "Stop pinning the bars when the window is short.",
   "contrast-over-image": ["Put a solid or semi-transparent panel behind the text.", "Or darken the picture where the text sits, or move the text off it."],
   "form-error-silent": ["Say what is wrong next to each field, in words.", "Mark the field as invalid, link the message to it, and move focus to the first error."],
   // ── Written for the business report, not for the person who will type the
@@ -953,7 +946,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Mark the others as ordinary sections.",
   ],
   "landmark-banner-is-top-level":
-    "Move the site header out to the top level, beside the main content rather than inside it.",
+    "Move the site header out to the top level of the page.",
   "svg-img-alt": [
     "Write a short description for each icon that carries meaning.",
     "Hide the purely decorative ones from screen readers instead.",
@@ -964,7 +957,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "aria-dialog-name": "Give the pop-up a name that says what it is for.",
   "nested-interactive": [
-    "Take the inner control out, so one thing is clickable rather than two.",
+    "Take the inner control out.",
     "Where both are needed, put them side by side instead of one inside the other.",
   ],
   "presentation-role-conflict": "Remove the marking that calls this decoration.",
@@ -1035,7 +1028,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "component-nav-labels": "Name each menu for what it holds, such as \"Main menu\" or \"Footer links\".",
   "component-skip-link": [
     "Add a link at the top that jumps to the main content.",
-    "Show it when it receives keyboard focus, so people know it is there.",
+    "Show it when it receives keyboard focus.",
   ],
   "mobile-target-spacing":
     "Put a little space between buttons and links, so a thumb can't hit two at once.",
@@ -1066,7 +1059,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Let containers grow when the reader enlarges the text.",
     "Check the page at twice its normal text size.",
   ],
-  "text-zoom-horizontal-scroll": "Let the page reflow when text is enlarged, rather than running off to the side.",
+  "text-zoom-horizontal-scroll": "Let the page reflow when text is enlarged.",
   "dark-consent-no-reject": "Put a refuse option on the cookie banner, as easy to find as the accept one.",
   "dark-consent-asymmetry": "Give accept and refuse the same size and style.",
   "dark-preselected-optin": "Leave marketing and sharing boxes unticked.",
@@ -1085,14 +1078,14 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Let Escape close it and return to the page.",
   ],
   "dialog-no-escape": "Let the Escape key close the pop-up.",
-  "dialog-focus-not-moved": "Move the cursor into the pop-up when it opens, so keyboard users start inside it.",
+  "dialog-focus-not-moved": "Move the cursor into the pop-up when it opens.",
   "dialog-focus-lost-on-close": "Put the cursor back on whatever opened the pop-up when it closes.",
   "dialog-no-close": [
     "Give every pop-up a visible close button.",
     "Let Escape close it as well.",
   ],
   "dialog-missing-role": [
-    "Mark the overlay as a dialog, so it is announced when it opens.",
+    "Mark the overlay as a dialog.",
     "Give it a name that says what it is for.",
     "Keep the keyboard inside it while it is open.",
     "Return the keyboard to whatever opened it when it closes.",
@@ -1152,7 +1145,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Keep one site footer, at the top level of the page.",
     "Turn the others into ordinary containers.",
   ],
-  "landmark-contentinfo-is-top-level": "Move the site footer out so it sits at the top level of the page, not inside another area.",
+  "landmark-contentinfo-is-top-level": "Move the site footer out to the top level of the page.",
   "skip-link": [
     "Point the skip link at the main content, and check that target exists.",
     "Make sure the keyboard lands there when the link is used.",
@@ -1301,7 +1294,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
     ask: "Ask your designer to underline these links. A colour 3:1 apart from the text also passes, if the link is underlined on hover and keyboard focus.",
   },
   "video-caption": {
-    what: "A video on the page. The checker cannot play it, so it cannot tell whether captions exist or whether they match what is said.",
+    what: "A video on the page. The checker cannot play it, so it cannot check the captions.",
     ask: "Play it with captions on. If anyone speaks, every word should appear, corrected by a person. Auto-generated captions alone do not count.",
   },
   // The four media rows. Each says what was counted and what to ask,
@@ -1335,15 +1328,15 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   // twenty words.
   "pdf-linked-not-checked": {
     what: "PDF documents this page links to that the scan did not open. A page scan opens the first two on your own site and counts the rest.",
-    ask: "Paste a document's address into the scan to check it on its own. A screen reader finds a PDF's headings and tables through its tags. The PDF also needs a title and a set language.",
+    ask: "Paste a document's address into the scan to check it on its own.",
   },
   "pdf-linked-faults": {
-    what: "A PDF this page links to. The scan opened it and found faults, such as no tags or no title. They are the document's faults, so they are not in this page's score.",
+    what: "A PDF this page links to. The scan opened it and found faults, such as no tags or no title. They are not in this page's score.",
     ask: "Paste the document's address into the scan for its own report. Then ask whoever made it to fix the original file and upload it again.",
   },
   "office-linked-not-checked": {
     what: "Word, Excel or PowerPoint files this page links to. The scan counts them and never opens them.",
-    ask: "Open each one and run the accessibility checker built into Office, under Review. A web page is easier to read than an Office file, so put the content on one where you can.",
+    ask: "Open each one and run the accessibility checker built into Office, under Review.",
   },
   // Three rows about what the page listens for. A listener leaves no mark on
   // the page, so the checker can say one is there and nothing about what it

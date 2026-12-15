@@ -554,7 +554,7 @@ export function App({
         const blockers = report.findings.filter((f) => f.ruleId === "consent-blocks-reader");
         if (blockers.length === 0) return null;
         /* In the conversation the finding opens in place, as the same drawer
-           the findings list uses. The alert holds only the two sentences, so
+           the findings list uses. The alert holds only the title, so
            the drawer's table is not read out with them. The professional
            reading draws no findings table on screen, so it keeps the jump. */
         if (inChat && !(professional && !isDocument)) {
@@ -563,9 +563,6 @@ export function App({
               <div className="a11y-blockflag-words" role="alert">
                 <p className="a11y-blockflag-title">
                   {t("A screen reader can't get past your cookie banner")}
-                </p>
-                <p className="a11y-blockflag-body">
-                  {t("The banner hides the page and never takes keyboard focus.")}
                 </p>
               </div>
               <FindingsList findings={blockers} printCopy={false} />

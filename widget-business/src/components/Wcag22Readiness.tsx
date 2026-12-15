@@ -70,7 +70,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
         /* No "1 would fail today" in the head: the failing row below
            carries that call itself. */
         description={tf(
-          "Not required yet. The {total} new criteria become required once EN 301 549 adopts WCAG 2.2.",
+          "Not required until EN 301 549 adopts WCAG 2.2.",
           { total }
         )}
         descriptionId="a11y-w22-desc"

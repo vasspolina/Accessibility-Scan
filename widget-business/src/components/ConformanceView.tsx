@@ -242,13 +242,10 @@ export function ConformanceView({
         {/* The band. Its claim is the one thing in this section a reader must
             not miss, which is why it is a card of its own rather than a line
             of prose. */}
-        <div className="a11y-legal-band" aria-labelledby="a11y-legal-band-heading">
-          <h3 className="a11y-legal-eyebrow" id="a11y-legal-band-heading">
-            {t("What “Nothing found” means")}
-          </h3>
+        <div className="a11y-legal-band">
           <div className="a11y-legal-card">
             <p className="a11y-legal-lead">
-              {t("The scan saw no failure, but software can't confirm a pass.")}
+              {t("“Nothing found” means the scan saw no failure. Software can't confirm a pass.")}
             </p>
           </div>
         </div>
@@ -284,10 +281,7 @@ export function ConformanceView({
       </div>
 
       <div className="a11y-legal-grid">
-        <div className="a11y-legal-results" aria-labelledby="a11y-legal-results-heading">
-          <h3 className="a11y-legal-eyebrow" id="a11y-legal-results-heading">
-            {t("Automated check results")}
-          </h3>
+        <div className="a11y-legal-results" role="group" aria-label={t("Automated check results")}>
           <div className="a11y-legal-thead" aria-hidden="true">
             <span className="a11y-legal-col-result">{t("Result")}</span>
             <span className="a11y-legal-col-items">{t("Criteria")}</span>

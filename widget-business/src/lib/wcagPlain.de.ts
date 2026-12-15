@@ -9,7 +9,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   },
   "reflow-height-pinned": {
     plain: "Fixierte Leisten lassen keinen Leseplatz",
-    impact: "Wer zum Lesen heranzoomt, sieht nur die Leisten. Keine Zeile der Seite passt dazwischen.",
+    impact: "Wer heranzoomt, sieht nur die Leisten. Für die Seite bleibt kein Platz.",
   },
   "reflow-height-pinned-advisory": {
     plain: "Fixierte Leisten engen die Seite ein",
@@ -55,7 +55,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "aria-required-parent": {
     plain: "Listeneintrag außerhalb seiner Liste",
     found: (n) =>
-      `${n} ${n === 1 ? "Element ist als Teil eines größeren Bedienelements ausgezeichnet: ein Reiter, ein Menüpunkt, eine Listenoption. Es steht nicht in dem Bedienelement, zu dem es gehört." : "Elemente sind als Teile eines größeren Bedienelements ausgezeichnet: Reiter, Menüpunkte, Listenoptionen. Keines steht in dem Bedienelement, zu dem es gehört."}`,
+      `${n} ${n === 1 ? "Element ist als Teil eines größeren Bedienelements ausgezeichnet, etwa als Reiter, steht" : "Elemente sind als Teile eines größeren Bedienelements ausgezeichnet, etwa als Reiter, stehen"} aber außerhalb davon.`,
     impact: "Screenreader können nicht sagen, der wievielte von wie vielen er ist, und die Pfeiltasten haben nichts, wodurch sie gehen könnten.",
   },
   "landmark-unique": {
@@ -110,32 +110,32 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Bildbeschreibung wiederholt den Text daneben",
     found: (n) =>
       `${n} ${n === 1 ? "Bild wiederholt" : "Bilder wiederholen"} im Alt-Text die Wörter, die schon daneben stehen.`,
-    impact: "Wer einen Screenreader nutzt, hört dieselben Wörter zweimal und verliert Zeit.",
+    impact: "Wer einen Screenreader nutzt, hört dieselben Wörter zweimal.",
   },
   "color-contrast": {
     research: "Zu blasser Text ist der häufigste Fehler in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Text zu blass zum Lesen",
     found: (n) =>
-      `${n} ${n === 1 ? "Textstelle auf dieser Seite liegt" : "Textstellen auf dieser Seite liegen"} farblich zu nah am Hintergrund dahinter.`,
+      `${n} ${n === 1 ? "Textstelle liegt" : "Textstellen liegen"} farblich zu nah am Hintergrund.`,
     impact: "Dieser Text ist schwer zu lesen bei hellem Licht, auf einem billigen Bildschirm oder mit nicht perfekten Augen.",
   },
   "image-alt": {
     research: "Bilder ohne Beschreibung gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Bilder ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} keinen Alt-Text, auch keinen leeren, der ${n === 1 ? "es" : "sie"} als Schmuck kennzeichnet.`,
-    impact: "Wer einen Screenreader nutzt, hört zu diesen Bildern nichts, und Suchmaschinen wissen nicht, was darauf zu sehen ist.",
+      `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} keinen Alt-Text.`,
+    impact: "Wer einen Screenreader nutzt, hört zu diesen Bildern nichts.",
   },
   "svg-img-alt": {
     plain: "Symbole ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Symbol ist im Code als Bild gekennzeichnet, sagt aber mit keinem Wort, was es zeigt." : "Symbole sind im Code als Bilder gekennzeichnet, sagen aber mit keinem Wort, was sie zeigen."}`,
+      `${n} ${n === 1 ? "Symbol ist als Bild gekennzeichnet, hat" : "Symbole sind als Bilder gekennzeichnet, haben"} aber keine Beschreibung.`,
     impact: "Ist das Symbol die einzige Beschriftung eines Bedienelements, hat ein Screenreader nichts anzusagen.",
   },
   "input-image-alt": {
     plain: "Bild-Schaltfläche ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild, das als Schaltfläche dient, hat" : "Bilder, die als Schaltflächen dienen, haben"} keinen Alt-Text. Es gibt nichts anzusagen.`,
+      `${n} ${n === 1 ? "Bild, das als Schaltfläche dient, hat" : "Bilder, die als Schaltflächen dienen, haben"} keinen Alt-Text.`,
     impact: "Wer einen Screenreader nutzt, erfährt nicht, was die Schaltfläche tut, und kommt nicht ans Ziel.",
   },
   "link-name": {
@@ -160,7 +160,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     research: "Schaltflächen ohne Beschriftung stehen weit oben in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Schaltflächen ohne Beschriftung",
     found: (n) =>
-      `${n} ${n === 1 ? "Schaltfläche hat" : "Schaltflächen haben"} gar keine Beschriftung: keine Wörter darin und keinen Namen im Code.`,
+      `${n} ${n === 1 ? "Schaltfläche hat" : "Schaltflächen haben"} keine Wörter darin und keinen Namen im Code.`,
     impact: "Wer einen Screenreader nutzt, weiß vor dem Klick nicht, was die Schaltfläche tut.",
   },
   label: {
@@ -168,13 +168,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Formularfelder ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Formularfeld ist" : "Formularfelder sind"} im Code nicht mit einer Beschriftung verbunden.`,
-    impact: "Wer einen Screenreader nutzt, weiß nicht, was in welches Feld gehört. Deshalb werden Formulare abgebrochen, auch an der Kasse.",
+    impact: "Wer einen Screenreader nutzt, weiß nicht, was in welches Feld gehört.",
   },
   "select-name": {
     plain: "Ein Auswahlfeld ohne Beschriftung",
     found: (n) =>
       `${n} ${n === 1 ? "Auswahlfeld hat" : "Auswahlfelder haben"} im Code keine Beschriftung.`,
-    impact: "Menschen wissen nicht, was sie wählen, und wählen deshalb falsch oder brechen das Formular ab.",
+    impact: "Menschen wissen nicht, was sie wählen.",
   },
   "document-title": {
     plain: "Die Seite hat keinen Titel",
@@ -186,7 +186,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     research: "Eine fehlende Sprachangabe ist einer der wenigen Fehler, die WebAIM auf der Mehrheit des Web findet.",
     plain: "Die Seite nennt keine Sprache",
     found: () => `Die Seite gibt nicht an, in welcher Sprache sie geschrieben ist.`,
-    impact: "Ihre Inhalte werden mit dem falschen Akzent vorgelesen, und das ist schwer zu verstehen.",
+    impact: "Screenreader lesen die Seite mit dem falschen Akzent vor.",
   },
   "html-lang-valid": {
     plain: "Die angegebene Sprache ist ungültig",
@@ -231,7 +231,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "frame-title": {
     plain: "Ein eingebetteter Rahmen ohne Titel",
     found: (n) =>
-      `${n} ${n === 1 ? "eingebetteter Rahmen hat keinen Titel und wird nur als „Frame“ angesagt." : "eingebettete Rahmen haben keinen Titel und werden nur als „Frame“ angesagt."}`,
+      `${n} ${n === 1 ? "eingebetteter Rahmen hat" : "eingebettete Rahmen haben"} keinen Titel.`,
     impact: "Wer einen Screenreader nutzt, erfährt erst beim Hineingehen, ob der Rahmen eine Karte oder ein Formular enthält.",
   },
   "duplicate-id-active": {
@@ -255,7 +255,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "aria-required-attr": {
     plain: "Ein Bedienelement ohne den nötigen Zustand",
     found: (n) =>
-      `${n} ${n === 1 ? "Bedienelement ist" : "Bedienelemente sind"} als etwas ausgezeichnet, das einen Zustand hat: angehakt, aufgeklappt, ein Wert auf einer Skala. ${n === 1 ? "Es sagt nie" : "Keines davon sagt"}, welcher Zustand das ist.`,
+      `${n} ${n === 1 ? "Bedienelement hat" : "Bedienelemente haben"} einen Zustand, etwa angehakt oder aufgeklappt, ${n === 1 ? "sagt" : "sagen"} aber nie, welchen.`,
     impact: "Wer einen Screenreader nutzt, erfährt weder den Zustand noch, wie sich das Element bedienen lässt.",
   },
   "aria-hidden-focus": {
@@ -291,13 +291,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "landmark-one-main": {
     plain: "Nichts kennzeichnet den Hauptinhalt",
     found: () =>
-      `Die Seite hat keinen Hauptbereich, der markiert, wo der Inhalt beginnt. Es gibt also nichts, wohin man springen könnte.`,
+      `Die Seite hat keinen Hauptbereich, der markiert, wo der Inhalt beginnt.`,
     impact: "Wer einen Screenreader nutzt, hört auf jeder Seite das ganze Menü ab.",
   },
   tabindex: {
     plain: "Die Tab-Reihenfolge springt",
     found: (n) =>
-      `${n} ${n === 1 ? "Element benutzt" : "Elemente benutzen"} einen positiven tabindex. Das zwingt ${n === 1 ? "es" : "sie"} an den Anfang der Tab-Reihenfolge, egal wo auf der Seite ${n === 1 ? "es steht" : "sie stehen"}.`,
+      `${n} ${n === 1 ? "Element benutzt" : "Elemente benutzen"} einen positiven tabindex. Das setzt ${n === 1 ? "es" : "sie"} an den Anfang der Tab-Reihenfolge.`,
     impact: "Wer keine Maus benutzen kann, springt in falscher Reihenfolge über die Seite.",
   },
   "scrollable-region-focusable": {
@@ -331,7 +331,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "reading-order-mismatch": {
     found: (n) => (n === 1 ? "In einer Reihe nebeneinanderliegender Bedienelemente folgt die Tab-Taste nicht der Reihenfolge auf dem Bildschirm. Die Gestaltung stellt sie um, der Code nicht." : "In {n} Reihen nebeneinanderliegender Bedienelemente folgt die Tab-Taste nicht der Reihenfolge auf dem Bildschirm. Die Gestaltung stellt sie um, der Code nicht.".replace("{n}", String(n))),
     plain: "Tab-Reihenfolge widerspricht dem Sichtbaren",
-    impact: "Die Tab-Taste folgt der Reihenfolge im Code, und die weicht hier von der auf dem Bildschirm ab. Bei einem Paar wie Abbrechen und Senden kann die Tastatur auf dem anderen Knopf stehen.",
+    impact: "Mit der Tastatur erreicht man die Dinge in anderer Reihenfolge, als man sie sieht. Bei einem Paar wie Abbrechen und Senden drückt man leicht den falschen Knopf.",
   },
 
   "forced-colors-focus-lost": {
@@ -342,7 +342,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "forced-colors-icon-lost": {
     found: (n) => (n === 1 ? "Ein Bedienelement ohne Text besteht nur aus einem Hintergrundbild. Im Modus für hohen Kontrast unter Windows verschwindet das Bild, und ein leerer Kasten bleibt." : "{n} Bedienelemente ohne Text bestehen nur aus einem Hintergrundbild. Im Modus für hohen Kontrast unter Windows verschwindet das Bild, und leere Kästen bleiben.".replace("{n}", String(n))),
     plain: "Symbol-Schaltfläche verschwindet im hohen Kontrast",
-    impact: "Dieser Modus entfernt das Symbol, ein Hintergrundbild, und lässt einen leeren Kasten zurück.",
+    impact: "Der Modus für hohen Kontrast entfernt das Symbol und lässt einen leeren Kasten zurück.",
   },
   "keyboard-faint-focus": {
     found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung." : "Bei {n} Bedienelementen ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung.".replace("{n}", String(n))),
@@ -444,7 +444,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "In Handybreite ragt ein Element über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts." : "In Handybreite ragen {n} Elemente über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts.".replace("{n}", String(n))),
     plain: "Die Seite scrollt auf dem Handy seitwärts",
-    impact: "Die meisten Menschen sind am Handy unterwegs. Viele gehen, wenn sie für jede Zeile seitwärts wischen müssen.",
+    impact: "Man muss für jede Zeile seitwärts wischen.",
   },
   "reflow-clipped-text": {
     found: (n) => (n === 1 ? "Bei 320 px Breite ragt ein Text über den Rand hinaus und wird abgeschnitten. Die Seite scrollt nicht dorthin." : "Bei 320 px Breite ragen {n} Texte über den Rand hinaus und werden abgeschnitten. Die Seite scrollt nicht dorthin.".replace("{n}", String(n))),
@@ -470,7 +470,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "text-zoom-horizontal-scroll": {
     found: (n) => (n === 1 ? "Bei doppelter Schriftgröße wird die Seite breiter als das Fenster. Wer liest, muss seitwärts scrollen." : "An {n} Stellen ragt die Seite bei doppelter Schriftgröße über das Fenster hinaus. Wer liest, muss seitwärts scrollen.".replace("{n}", String(n))),
     plain: "Vergrößerter Text scrollt seitwärts",
-    impact: "Wer liest, muss in jeder Zeile seitwärts scrollen, und das ist anstrengend.",
+    impact: "Wer liest, muss in jeder Zeile seitwärts scrollen.",
   },
 
   "dark-consent-no-reject": {
@@ -575,7 +575,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "typo-lowercase-letterspaced": {
     found: (n) => (n === 1 ? "Ein Teil des Fließtexts hat zusätzlichen Abstand zwischen den Kleinbuchstaben." : "{n} Textblöcke im Fließtext haben zusätzlichen Abstand zwischen den Kleinbuchstaben.".replace("{n}", String(n))),
     plain: "Zusätzlicher Abstand zwischen den Buchstaben",
-    impact: "Zusätzlicher Abstand zwischen Kleinbuchstaben zerbricht die Wortbilder, die wir erkennen, und das bremst alle.",
+    impact: "Zusätzlicher Abstand zwischen Kleinbuchstaben zerbricht die Wortbilder, die wir erkennen.",
   },
   "typo-negative-letterspacing": {
     found: (n) => (n === 1 ? "Text auf dieser Seite ist enger gesetzt, als die Schrift es vorsieht. Die Buchstaben können sich dabei berühren." : "An {n} Stellen auf dieser Seite ist Text enger gesetzt, als die Schrift es vorsieht. Die Buchstaben können sich dabei berühren.".replace("{n}", String(n))),
@@ -668,7 +668,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
 export const FIXES_DE: Record<string, string | string[]> = {
   "reflow-height-unreachable": ["Lassen Sie das Fenster in sich scrollen, oder fixieren Sie es in einem niedrigen Fenster nicht.", "Setzen Sie die Knöpfe über den langen Text, damit sie sichtbar bleiben."],
   "reflow-height-pinned": ["Fixieren Sie die Leisten oben und unten nicht, wenn das Fenster niedrig ist.", "Oder lassen Sie die Kopfzeile wegscrollen und beim Hochscrollen zurückkommen."],
-  "reflow-height-pinned-advisory": "Fixieren Sie die Leisten in einem niedrigen Fenster nicht, damit die Seite den Platz bekommt.",
+  "reflow-height-pinned-advisory": "Fixieren Sie die Leisten in einem niedrigen Fenster nicht.",
   "contrast-over-image": ["Legen Sie eine volle oder halbtransparente Fläche hinter den Text.", "Oder dunkeln Sie das Bild unter dem Text ab, oder nehmen Sie den Text vom Bild."],
   "form-error-silent": ["Sagen Sie neben jedem Feld in Worten, was fehlt.", "Markieren Sie das Feld als ungültig, verknüpfen Sie die Meldung damit und setzen Sie den Fokus auf den ersten Fehler."],
   "keyboard-mouse-only": [
@@ -692,7 +692,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Behalten Sie einen Hauptbereich pro Seite.",
     "Kennzeichnen Sie die anderen als gewöhnliche Abschnitte.",
   ],
-  "landmark-banner-is-top-level": "Setzen Sie den Seitenkopf auf die oberste Ebene, neben den Hauptinhalt statt hinein.",
+  "landmark-banner-is-top-level": "Setzen Sie den Seitenkopf auf die oberste Ebene der Seite.",
   "svg-img-alt": [
     "Schreiben Sie zu jedem Symbol mit Bedeutung eine kurze Beschreibung.",
     "Rein schmückende Symbole verstecken Sie stattdessen vor Screenreadern.",
@@ -703,7 +703,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   ],
   "aria-dialog-name": "Geben Sie dem Pop-up einen Namen, der sagt, wozu es da ist.",
   "nested-interactive": [
-    "Nehmen Sie das innere Bedienelement heraus, damit eine Sache anklickbar ist statt zwei.",
+    "Nehmen Sie das innere Bedienelement heraus.",
     "Wo beide gebraucht werden, stellen Sie sie nebeneinander statt ineinander.",
   ],
   "presentation-role-conflict": "Entfernen Sie die Kennzeichnung, die das hier als Schmuck ausgibt.",
@@ -768,7 +768,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "component-nav-labels": "Benennen Sie jedes Menü nach dem, was darin steht, etwa „Hauptmenü“ oder „Links in der Fußzeile“.",
   "component-skip-link": [
     "Setzen Sie ganz oben einen Link, der direkt zum Hauptinhalt springt.",
-    "Zeigen Sie ihn, sobald er den Tastaturfokus bekommt, damit die Leute von ihm wissen.",
+    "Zeigen Sie ihn, sobald er den Tastaturfokus bekommt.",
   ],
   "mobile-target-spacing": "Lassen Sie etwas Platz zwischen Knöpfen und Links, damit ein Daumen nicht zwei auf einmal trifft.",
   "consent-blocks-reader": [
@@ -797,7 +797,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Lassen Sie Container wachsen, wenn der Text vergrößert wird.",
     "Prüfen Sie die Seite bei doppelter Schriftgröße.",
   ],
-  "text-zoom-horizontal-scroll": "Lassen Sie die Seite umbrechen, wenn der Text größer wird, statt seitlich hinauszulaufen.",
+  "text-zoom-horizontal-scroll": "Lassen Sie die Seite umbrechen, wenn der Text größer wird.",
   "dark-consent-no-reject": "Geben Sie dem Cookie-Banner eine Ablehnen-Option, die so leicht zu finden ist wie das Zustimmen.",
   "dark-consent-asymmetry": "Geben Sie Zustimmen und Ablehnen dieselbe Größe und denselben Stil.",
   "dark-preselected-optin": "Lassen Sie Häkchen für Werbung und Weitergabe leer.",
@@ -816,14 +816,14 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Lassen Sie Escape es schließen und zur Seite zurückkehren.",
   ],
   "dialog-no-escape": "Lassen Sie die Escape-Taste das Pop-up schließen.",
-  "dialog-focus-not-moved": "Setzen Sie den Fokus beim Öffnen in das Pop-up, damit man mit der Tastatur darin beginnt.",
+  "dialog-focus-not-moved": "Setzen Sie den Fokus beim Öffnen in das Pop-up.",
   "dialog-focus-lost-on-close": "Setzen Sie den Fokus beim Schließen zurück auf das, was das Pop-up geöffnet hat.",
   "dialog-no-close": [
     "Geben Sie jedem Pop-up einen sichtbaren Schließen-Knopf.",
     "Lassen Sie Escape es ebenfalls schließen.",
   ],
   "dialog-missing-role": [
-    "Kennzeichnen Sie die Einblendung als Dialog, damit sie beim Öffnen angesagt wird.",
+    "Kennzeichnen Sie die Einblendung als Dialog.",
     "Geben Sie ihr einen Namen, der sagt, wozu sie da ist.",
     "Halten Sie die Tastatur darin, solange sie offen ist, und geben Sie sie beim Schließen zurück.",
   ],
@@ -881,7 +881,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Behalten Sie einen Seitenfuß, auf der obersten Ebene der Seite.",
     "Machen Sie aus den anderen gewöhnliche Container.",
   ],
-  "landmark-contentinfo-is-top-level": "Setzen Sie den Seitenfuß auf die oberste Ebene der Seite, nicht in einen anderen Bereich.",
+  "landmark-contentinfo-is-top-level": "Setzen Sie den Seitenfuß auf die oberste Ebene der Seite.",
   "skip-link": [
     "Richten Sie den Sprunglink auf den Hauptinhalt und prüfen Sie, ob es dieses Ziel gibt.",
     "Sorgen Sie dafür, dass die Tastatur dort ankommt, wenn der Link benutzt wird.",
@@ -992,7 +992,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
     ask: "Bitten Sie Ihr Designteam, diese Links zu unterstreichen. Ein Farbunterschied von 3:1 zum umgebenden Text reicht auch, wenn der Link bei Mauszeiger und Tastaturfokus eine Unterstreichung bekommt.",
   },
   "video-caption": {
-    what: "Ein Video auf der Seite. Die Prüfung kann es nicht abspielen und weiß deshalb nicht, ob es Untertitel gibt und ob sie zum Gesprochenen passen.",
+    what: "Ein Video auf der Seite. Die Prüfung kann es nicht abspielen und deshalb die Untertitel nicht prüfen.",
     ask: "Spielen Sie es mit eingeschalteten Untertiteln ab. Spricht jemand, sollte jedes Wort erscheinen, von einem Menschen korrigiert. Automatische Untertitel allein zählen nicht.",
   },
   "media-video-captions": {
@@ -1017,15 +1017,15 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "pdf-linked-not-checked": {
     what: "PDF-Dokumente, auf die diese Seite verlinkt und die die Prüfung nicht geöffnet hat. Eine Seitenprüfung öffnet die ersten zwei auf Ihrer eigenen Website und zählt die übrigen.",
-    ask: "Fügen Sie die Adresse eines Dokuments in die Prüfung ein, um es einzeln zu prüfen. Ein Screenreader findet Überschriften und Tabellen über die Tags. Außerdem braucht das PDF einen Titel und eine festgelegte Sprache.",
+    ask: "Fügen Sie die Adresse eines Dokuments in die Prüfung ein, um es einzeln zu prüfen.",
   },
   "pdf-linked-faults": {
-    what: "Ein PDF, auf das diese Seite verlinkt. Die Prüfung hat es geöffnet und Fehler gefunden, etwa fehlende Tags oder einen fehlenden Titel. Es sind Fehler des Dokuments, deshalb zählen sie nicht zum Ergebnis dieser Seite.",
+    what: "Ein PDF, auf das diese Seite verlinkt. Die Prüfung hat es geöffnet und Fehler gefunden, etwa fehlende Tags oder einen fehlenden Titel. Sie zählen nicht zum Ergebnis dieser Seite.",
     ask: "Fügen Sie die Adresse des Dokuments in die Prüfung ein, dann erhalten Sie einen eigenen Bericht dazu. Bitten Sie danach die Person, die es erstellt hat, die Originaldatei zu korrigieren und neu hochzuladen.",
   },
   "office-linked-not-checked": {
     what: "Word-, Excel- oder PowerPoint-Dateien, auf die diese Seite verlinkt. Die Prüfung zählt sie und öffnet sie nie.",
-    ask: "Öffnen Sie jede Datei und starten Sie die Barrierefreiheitsprüfung, die in Office im Menü Überprüfen eingebaut ist. Eine Webseite ist leichter zu lesen als eine Office-Datei. Stellen Sie den Inhalt also wo möglich auf eine Webseite.",
+    ask: "Öffnen Sie jede Datei und starten Sie die Barrierefreiheitsprüfung, die in Office im Menü Überprüfen eingebaut ist.",
   },
   "consent-layer-in-frame": {
     what: "Das Cookie-Banner kommt in einem Frame von der Website eines anderen Unternehmens. Der Scan kann daher nicht prüfen, was ein Screenreader darin vorliest.",

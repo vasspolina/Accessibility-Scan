@@ -227,7 +227,7 @@ export function ScanHistory({
                     { then: last.score, now: current.score }
                   )
                 : t(
-                    "Not comparable – since your last scan the score also counts skip links, menu labels, pop-up close buttons and markup errors."
+                    "Not comparable – the score counts more checks now than at your last scan."
                   )} />
             </li>
             <li className="a11y-hist-fact">
@@ -245,11 +245,10 @@ export function ScanHistory({
           </ul>
           </div>
 
-          {/* A card of its own, like the one above: the label on a black
-              pill, the promise as a sentence, and the control that undoes
-              it inside the same card, under the words that promise it. */}
+          {/* A card of its own, like the one above: the promise as a
+              sentence, and the control that undoes it inside the same
+              card, under the words that promise it. */}
           <div className="a11y-hist-card">
-          <h3 className="a11y-hist-head">{t("Where this is kept")}</h3>
           <p className="a11y-hist-promise">{t("Kept in this browser only.")}</p>
           {/* The design writes "Delete this history at any time" as a line
               of prose. It is the one genuinely destructive action here, so

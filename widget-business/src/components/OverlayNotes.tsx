@@ -37,7 +37,7 @@ export function OverlayNotes({ overlays }: { overlays?: DetectedOverlay[] }) {
             <>
               {t(
                 o.widgetOnPage
-                  ? "It was running during the scan, so every finding was measured with it on."
+                  ? "Every finding was measured with it running."
                   : "Its script is on the page, but its widget hadn't started when we scanned."
               )}
               {o.scriptUrl && (
