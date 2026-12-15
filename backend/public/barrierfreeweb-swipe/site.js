@@ -55,15 +55,25 @@
   const onScroll = () => bar.classList.toggle("is-stuck", scrollY > 24);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // Small-screen menu.
-  const menu = $("[data-menu]"), nav = $("#main-nav");
-  menu.addEventListener("click", () => {
-    const open = menu.getAttribute("aria-expanded") !== "true";
-    menu.setAttribute("aria-expanded", String(open));
-    nav.classList.toggle("is-open", open);
-  });
+  // The menu of page tiles: the ••• button in the title line, the Menu button on small screens.
+  const menu = $("[data-menu]"), nav = $("#main-nav"), panel = $("#site-menu");
+  const toggles = $$("[data-menu], [data-more]");
+  let lastToggle = null;
+  const setMenu = (open, from) => {
+    if (!panel) return;
+    panel.hidden = !open;
+    toggles.forEach((b) => b.setAttribute("aria-expanded", String(open)));
+    if (from) lastToggle = from;
+  };
+  toggles.forEach((b) => b.addEventListener("click", () => setMenu(panel.hidden, b)));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) { menu.click(); menu.focus(); }
+    if (e.key === "Escape" && panel && !panel.hidden) { setMenu(false); (lastToggle || menu).focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (panel && !panel.hidden && !panel.contains(e.target) && !e.target.closest("[data-menu], [data-more]")) setMenu(false);
+  });
+  if (panel) panel.addEventListener("focusout", (e) => {
+    if (!panel.hidden && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest("[data-menu], [data-more]")) setMenu(false);
   });
 
   // Request sheet.
@@ -72,7 +82,7 @@
   $$("[data-open-request]").forEach((a) => a.addEventListener("click", (e) => {
     if (!sheet || typeof sheet.showModal !== "function") return; // fall back to the mailto link
     e.preventDefault(); opener = a;
-    if (nav.classList.contains("is-open")) menu.click();
+    setMenu(false);
     sheet.showModal();
     $("#req-email", sheet).focus();
   }));
@@ -269,3 +279,11 @@ document.querySelectorAll("[data-slides]").forEach((root) => {
   });
 })();
 
+
+(() => {
+  const bar = document.querySelector(".bar");
+  if (!bar || !document.querySelector(".hero")) return;
+  const set = () => document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  set();
+  new ResizeObserver(set).observe(bar);
+})();

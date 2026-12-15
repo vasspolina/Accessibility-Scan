@@ -17,10 +17,19 @@
 <header class="bar" data-bar>
   <div class="bar__in">
     <a class="brand" href="index.html">BarrierFreeWeb</a>
-    <button type="button" class="bar__menu" aria-expanded="false" aria-controls="main-nav" data-menu>Menu</button>
+    <button type="button" class="bar__menu" aria-expanded="false" aria-controls="site-menu" data-menu>Menu <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul>
+      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li class="nav__more"><button type="button" class="bar__more" aria-expanded="false" aria-controls="site-menu" data-more><span class="bar__word">Menu</span> <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button></li><li><a href="newsletters.html">Newsletters</a></li></ul>
     </nav>
+  <div class="menu" id="site-menu" hidden>
+    <ul class="menu__tiles" role="list">
+        <li><a class="menu__tile" href="services.html"><span class="menu__label">Services</span><span class="menu__text">Building websites that work for everyone.</span></a></li>
+        <li><a class="menu__tile" href="accessibility.html"><span class="menu__label">Accessibility</span><span class="menu__text">Accessibility is a human right. No exceptions.</span></a></li>
+        <li><a class="menu__tile" href="about.html"><span class="menu__label">About</span><span class="menu__text">We’re a design studio in Berlin building websites that work for everyone.</span></a></li>
+        <li><a class="menu__tile" href="newsletters.html"><span class="menu__label">Newsletters</span><span class="menu__text">Perceivable, Operable, Understandable and Robust.</span></a></li>
+        <li><a class="menu__tile" href="https://a11y-checker-v2-production.up.railway.app/demo.html"><span class="menu__label">Scanner</span><span class="menu__text">Check if you need to make your website accessible.</span></a></li>
+    </ul>
+  </div>
     <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request</a>
   </div>
 </header>
@@ -30,7 +39,8 @@
   <!-- Hero: one headline, one call to action -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__body">
-      <h1 class="hero__title" id="hero-title">We’re a design studio in Berlin building websites that everyone can use, <a class="arrow-link" href="mailto:gf@barrierfreeweb.de" data-open-request>send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a></h1>
+      <h1 class="hero__title" id="hero-title">We’re a design studio in Berlin building websites that everyone can use.</h1>
+      <p class="hero__cta"><a class="arrow-link" href="mailto:gf@barrierfreeweb.de" data-open-request>send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a></p>
     </div>
   </section>
 
