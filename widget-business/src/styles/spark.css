@@ -5937,3 +5937,6 @@
     transition: none;
   }
 }
+.a11y-widget-biz .a11y-chat .a11y-hand-inline .a11y-undecided-table {
+  margin-bottom: 20px;
+}
