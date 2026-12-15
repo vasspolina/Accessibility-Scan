@@ -661,8 +661,8 @@ export function App({
                 title={t("The AI review didn't run")}
                 subtitle={t(
                   report.meta.aiReviewStatus === "skipped_no_key"
-                    ? "It isn't set up on this server, so the findings come from the automated checks alone."
-                    : "It wasn't available for this scan, so the findings come from the automated checks alone. Scan again later to include it."
+                    ? "It isn't set up on this server."
+                    : "It wasn't available for this scan. Scan again later to include it."
                 )}
               />
             )}

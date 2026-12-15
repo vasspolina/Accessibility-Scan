@@ -367,7 +367,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "duplicate-id-active": {
     plain: "Two controls share one code id",
     found: (n) =>
-      `${n} ${n === 1 ? "id is" : "ids are"} used more than once on controls, so labels and references can point at the wrong element.`,
+      `${n} ${n === 1 ? "id is" : "ids are"} used more than once on controls.`,
     impact: "Screen readers can read the wrong label, and the wrong element can respond to a click.",
   },
   list: {

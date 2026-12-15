@@ -390,7 +390,6 @@
 .a11y-widget-biz .a11y-sum-dial circle { stroke: var(--accent); }
 .a11y-widget-biz .a11y-sum-dial-face { position: absolute; inset: 0; display: grid; place-items: center; }
 .a11y-widget-biz .a11y-sum-dial-num { font-size: 24px; line-height: 29px; }
-.a11y-widget-biz .a11y-sum-verdict { margin: 0; }
 .a11y-widget-biz .a11y-sum-specs > li { margin: 0; padding: 9px 0 10px; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-sum-specs > li:first-child { border-top: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-sum-spec { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 2px 18px; align-items: start; }

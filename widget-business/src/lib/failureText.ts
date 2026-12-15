@@ -15,12 +15,12 @@ export function failureText(message: string, reason?: FailureReason): string {
     switch (reason.code) {
       case "refused":
         return tf(
-          "{host} refused our scanner (HTTP {status}). Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is.",
+          "{host} refused our scanner (HTTP {status}). This says nothing about how accessible the site is.",
           { host: reason.host, status: reason.status }
         );
       case "challenge":
         return tf(
-          '{host} showed "{label}" instead of the page. Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is.',
+          "{host} showed “{label}” instead of the page. This says nothing about how accessible the site is.",
           { host: reason.host, label: reason.label }
         );
       case "page-status":
@@ -33,7 +33,7 @@ export function failureText(message: string, reason?: FailureReason): string {
             status: reason.status,
           });
         return tf(
-          "{host} answered with an error (HTTP {status}) instead of the page, so there was nothing to check. Try again in a few minutes.",
+          "{host} answered with an error (HTTP {status}). Try again in a few minutes.",
           { host: reason.host, status: reason.status }
         );
       case "document-status":

@@ -572,15 +572,6 @@
   font-variation-settings: var(--thin);
   color: var(--blue);
 }
-.a11y-widget-biz .a11y-sum-verdict {
-  margin-top: 24px;
-  color: var(--blue);
-  font-size: var(--big);
-  line-height: 1.1;
-  letter-spacing: 0;
-  font-variation-settings: var(--thin);
-  text-wrap: balance;
-}
 .a11y-widget-biz .a11y-sum-label { padding-bottom: 12px; margin-bottom: 0; border-bottom: 1px solid var(--edge); }
 .a11y-widget-biz .a11y-sum-spec { position: relative; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .a11y-widget-biz .a11y-sum-spec-body { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--gutter); }

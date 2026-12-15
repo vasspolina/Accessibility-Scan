@@ -237,7 +237,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "duplicate-id-active": {
     plain: "Zwei Bedienelemente teilen sich eine id",
     found: (n) =>
-      `${n} ${n === 1 ? "id wird" : "ids werden"} bei Bedienelementen mehrfach verwendet. Beschriftungen und Verweise können deshalb auf das falsche Element zeigen.`,
+      `${n} ${n === 1 ? "id wird" : "ids werden"} bei Bedienelementen mehrfach verwendet.`,
     impact: "Screenreader können die falsche Beschriftung vorlesen, und beim Klick kann das falsche Element reagieren.",
   },
   list: {

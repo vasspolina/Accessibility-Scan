@@ -93,7 +93,7 @@ export function describeScanFailure(err: unknown): ScanFailure {
   if (err instanceof TimeoutError || (err as { name?: string } | null)?.name === "TimeoutError") {
     return {
       message:
-        "This page took too long to load, so the check stopped. Very heavy pages sometimes need a second attempt.",
+        "This page took too long to load. Scan it again.",
       status: 504,
       timedOut: true,
       logLevel: "info",
@@ -114,7 +114,7 @@ export function describeScanFailure(err: unknown): ScanFailure {
   // the one above, because a typo is not the likely cause here.
   if (/ERR_CONNECTION_REFUSED|ERR_CONNECTION_RESET|ERR_ADDRESS_UNREACHABLE/i.test(String(err))) {
     return {
-      message: "That address exists, but the site did not answer. It may be down right now.",
+      message: "The site did not answer. It may be down.",
       status: 502,
       logLevel: "info",
     };
@@ -124,7 +124,7 @@ export function describeScanFailure(err: unknown): ScanFailure {
   if (/target crashed|page crashed|browser has been closed/i.test(String(err))) {
     return {
       message:
-        "The checker ran out of memory on this page. This happens with very heavy pages. Please try again.",
+        "The checker ran out of memory on this page. Scan it again.",
       status: 503,
       logLevel: "warn",
     };

@@ -257,7 +257,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "duplicate-id-active": {
     plain: "Deux contrôles partagent un même id",
     found: (n) =>
-      `${n} ${n === 1 ? "id est utilisé" : "id sont utilisés"} plus d’une fois sur des contrôles : les libellés et les renvois peuvent désigner le mauvais élément.`,
+      `${n} ${n === 1 ? "id est utilisé" : "id sont utilisés"} plus d’une fois sur des contrôles.`,
     impact: "Les lecteurs d’écran peuvent lire le mauvais libellé, et le mauvais élément peut réagir au clic.",
   },
   list: {

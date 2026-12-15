@@ -5644,9 +5644,6 @@
   background: var(--sp-fd-card);
   box-shadow: var(--sp-soft);
 }
-.a11y-widget-biz .a11y-chat .a11y-score .a11y-sum-run > .a11y-sum-verdict {
-  margin-bottom: 0;
-}
 @media (max-width: 671px) {
   .a11y-widget-biz .a11y-chat .a11y-score .a11y-sum-run {
     padding: 16px;

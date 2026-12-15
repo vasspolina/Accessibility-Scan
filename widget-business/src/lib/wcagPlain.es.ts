@@ -257,7 +257,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "duplicate-id-active": {
     plain: "Dos controles con el mismo id",
     found: (n) =>
-      `${n} ${n === 1 ? "id se usa" : "ids se usan"} más de una vez en controles, así que las etiquetas y las referencias pueden apuntar al elemento equivocado.`,
+      `${n} ${n === 1 ? "id se usa" : "ids se usan"} más de una vez en controles.`,
     impact: "Los lectores de pantalla pueden leer la etiqueta equivocada, y el elemento equivocado puede responder a un clic.",
   },
   list: {

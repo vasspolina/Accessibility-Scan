@@ -3950,8 +3950,8 @@ export class SiteBlockedError extends Error {
   ) {
     super(
       reason.kind === "refused"
-        ? `${host} refused our scanner (HTTP ${reason.status}). Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is.`
-        : `${host} showed "${reason.label}" instead of the page. Its protection against automated visitors keeps tools like ours out, so this says nothing about how accessible the site is.`
+        ? `${host} refused our scanner (HTTP ${reason.status}). This says nothing about how accessible the site is.`
+        : `${host} showed "${reason.label}" instead of the page. This says nothing about how accessible the site is.`
     );
     this.name = "SiteBlockedError";
   }

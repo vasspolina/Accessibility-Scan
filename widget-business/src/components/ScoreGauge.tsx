@@ -33,46 +33,6 @@ const SEVERITY_LABEL: Record<AccessibilityFinding["severity"], string> = {
 // scan in the time it takes to look at the dial next to it.
 const PREVIEW_LIMIT = 3;
 
-// Each line states a judgement and stops. The number above has already made
-// the point, and a sentence that softens it reads as an apology for the
-// measurement.
-//
-// The register is British deadpan: understatement, mock formality, the
-// occasional absurd comparison delivered perfectly straight. One rule holds
-// across all of it, and it is not negotiable. The joke is always at the
-// expense of the design, or of the comfortable assumption behind it. It is
-// never at the expense of the people the site turns away, who are the reason
-// any of this exists and are not a punchline.
-//
-// The top band carries a second constraint. A scan reaches perhaps half of
-// what is wrong, so "faultless" and "nobody is turned away" were claims this
-// tool is not entitled to make on the evidence it has. The good lines say what
-// was looked for and found clean, and stop there.
-export const SUMMARIES: Record<"good" | "middling" | "poor", string[]> = {
-  // One plain line per band, said beside the number: what the scan found
-  // in that range. It names the range itself, so the
-  // band needs no label of its own.
-  good: ["A score of 90 or more means the findings cost 10 points or fewer."],
-  middling: ["A score from 70 to 89 means the findings cost 11 to 30 points."],
-  poor: ["A score below 70 means the findings cost more than 30 points."],
-};
-
-/**
- * Picks one line for this report.
- *
- * Deterministic on the scan timestamp rather than random, and that matters:
- * Math.random() here would deal a new verdict on every React re-render, so the
- * headline would change each time someone expanded a finding. Keyed this way
- * it is fixed for a given report and different for the next one.
- */
-export function scoreSummary(score: number, seed: string): string {
-  const band = score >= 90 ? "good" : score >= 70 ? "middling" : "poor";
-  const lines = SUMMARIES[band];
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) | 0;
-  return lines[Math.abs(hash) % lines.length];
-}
-
 /* The score caveat is a honesty fixture — single-sourced so the business
    card and the professional summary can never drift apart on what the
    number means. */
@@ -138,7 +98,6 @@ export function buildPlainSummary({
     tf("Scanned {date}", { date: scannedAt }),
     "",
     tf("Score: {score}/100", { score }),
-    t(scoreSummary(score, seed)),
     "",
   ];
   if (grouped.length === 0) {
@@ -333,8 +292,6 @@ export function ScoreGauge({
             </span>
           </div>
 
-          {/* What the range means, the line under the number. */}
-          <p className="a11y-sum-verdict">{t(scoreSummary(score, seed))}</p>
         </section>
 
         {preview.length === 0 ? (
