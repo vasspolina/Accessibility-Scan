@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility – BarrierFreeWeb</title>
+<meta name="description" content="Accessibility is a human right. No exceptions.">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mark" aria-hidden="true"><span>B</span><span>F</span></div>
+<header class="bar" data-bar>
+  <a class="bar__home" href="index.html">BarrierFreeWeb</a>
+  <button type="button" class="bar__menu" aria-expanded="false" aria-controls="menu" data-menu-button><span data-menu-label>Menu</span> <span class="bar__caret" aria-hidden="true">▼</span></button>
+  <div class="bar__end">
+    <button type="button" class="bar__search" aria-expanded="false" aria-controls="search" data-search-button><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 10.2 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">Search</span></button>
+    <a class="bar__contact" href="mailto:gf@barrierfreeweb.de">Contact</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden data-menu>
+      <ul><li><a href="index.html">Home</a></li></ul>
+      <ul><li><a href="services.html">Services</a></li><li><a href="services.html#design-and-typography">Design and typography</a></li><li><a href="services.html#ux-ui">UX/UI design</a></li><li><a href="services.html#brand-development">Brand development</a></li><li><a href="services.html#content-strategy">Content strategy</a></li><li><a href="services.html#copywriting">Copywriting</a></li><li><a href="services.html#ai">Accessibility testing</a></li></ul>
+      <ul><li><a href="accessibility.html" aria-current="page">Accessibility</a></li><li><a href="accessibility.html#legal">The legal landscape</a></li><li><a href="accessibility.html#what">What makes a website accessible?</a></li><li><a href="accessibility.html#applies">Does this apply to my business?</a></li></ul>
+      <ul><li><a href="about.html">About</a></li><li><a href="about.html#team">Our team</a></li><li><a href="about.html#background">Background</a></li></ul>
+      <ul><li><a href="newsletters.html">Newsletters</a></li><li><a href="newsletters.html#perceivable">Perceivable</a></li><li><a href="newsletters.html#operable">Operable</a></li><li><a href="newsletters.html#understandable">Understandable</a></li><li><a href="newsletters.html#robust">Robust</a></li></ul>
+      <ul><li><a href="index.html#index">Index</a></li><li><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></li></ul>
+  </nav>
+  <form class="search" id="search" role="search" action="index.html#index" method="get" hidden data-search>
+    <label class="visually-hidden" for="search-q">Search this site</label>
+    <input id="search-q" type="search" name="q" placeholder="Search" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+</header>
+<main id="main">
+  <div class="head">
+    <h1 class="head__title">Accessibility</h1>
+    <p class="head__lede">Accessibility is a human right. No exceptions.</p>
+    <p class="head__intro">Life has moved online. We depend on the internet for work, connection, and daily necessities. It’s our entertainment, but it’s also essential. Everyone needs to be able to use it.</p>
+  </div>
+  <ol class="rows">
+    <li class="row row--first row--quote"><span class="row__group" aria-hidden="true"></span><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Remember: When you build a house, you don’t make the door optional. The same goes for digital access—everyone needs a way in.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="benefits-everyone">Accessibility benefits everyone.</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>You’ve probably used accessible features without realizing it. Ever turn on captions while watching TV in a noisy room? That’s accessibility. Dictate a text message while driving? Also accessibility. Use voice commands when your hands are full? You get the idea.</p><p>These features weren’t designed exclusively for people with disabilities—they were designed for situations we all face. Curb cuts help wheelchair users, but they also help parents with strollers, travelers with luggage, and delivery workers with hand trucks.</p><p>Good accessible design doesn’t just help some users—it creates a better experience for everyone.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="legal">The legal landscape</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>As of June 28, 2025, accessibility isn’t optional anymore—it’s the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK enforces accessibility through the Equality Act 2010. All of these require websites to meet WCAG 2.1 Level AA standards.</p><p>What happens if you don’t comply? Fines can reach €100,000. up to €100,000 in Germany, and over €1,000,000 in some EU countries.<br>Plus, consumers and advocacy groups can request inspections and take legal action if accessibility problems aren’t fixed.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="who">Who needs accessibility?</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Here’s the thing: accessibility isn’t just for people with permanent disabilities. At some point, we all need these features.</p></div></li>
+    <li class="row" id="motor-limitations"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Motor limitations</h3><div class="row__text"><p>Broken arms, carrying groceries, holding a baby</p></div></li>
+    <li class="row" id="visual-limitations"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Visual limitations</h3><div class="row__text"><p>Forgot your glasses, cracked phone screen, sun glare on your laptop</p></div></li>
+    <li class="row" id="auditory-limitations"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Auditory limitations</h3><div class="row__text"><p>Loud café, ear infection, dead headphone battery</p></div></li>
+    <li class="row" id="cognitive-limitations"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Cognitive limitations</h3><div class="row__text"><p>Tired after a long day, stressed and distracted, trying to multitask</p></div></li>
+    <li class="row"><span class="row__group" aria-hidden="true"></span><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Sound familiar? That’s because accessible design helps all of us.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="what">What makes a website accessible?</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Accessible websites follow four core principles from the Web Content Accessibility Guidelines (WCAG):</p></div></li>
+    <li class="row" id="perceivable"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Perceivable</h3><div class="row__text"><p>Everyone can access your information, even if they can’t use all their senses</p></div></li>
+    <li class="row" id="operable"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Operable</h3><div class="row__text"><p>All your website’s functions work for everyone, no exceptions</p></div></li>
+    <li class="row" id="understandable"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Understandable</h3><div class="row__text"><p>Your content is clear and your navigation makes sense</p></div></li>
+    <li class="row" id="robust"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Robust</h3><div class="row__text"><p>Your site works on any device with any assistive technology, today, tomorrow, and for the foreseeable future</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="applies">Does this apply to my business?</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Short answer: Probably yes.</p><p>If you operate in the EU and your website does any of the following, you need to comply:</p><ul><li>Sells products or services online</li><li>Allows users to book appointments or reservations</li><li>Provides banking, transport, or media services</li><li>Was updated or published after June 28, 2025</li></ul><p>This includes e-commerce sites, booking platforms, SaaS companies, restaurants with online ordering, and more.</p><p>The only exemption: Companies with fewer than 10 employees and annual revenue under €2 million.</p><p>But even small businesses aren’t always exempt. If you sell products like smartphones, tablets, or e-readers, you must comply regardless of company size.</p><p>Not sure if this applies to you? <a href="mailto:gf@barrierfreeweb.de?subject=Free%20accessibility%20audit">Request a free accessibility audit</a> and we’ll help you figure it out.</p></div></li>
+  </ol>
+</main>
+<footer class="foot">
+  <ol class="rows">
+    <li class="row row--first"><p class="row__group">BarrierFreeWeb</p><p class="row__term">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p><div class="row__text"><nav aria-label="Pages"><ul class="foot__links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></nav></div></li>
+  </ol>
+</footer>
+</body>
+</html>

@@ -41,7 +41,7 @@ function checkSection(check: ManualCheck, number: number): string[] {
   lines.push(`WCAG ${criteriaLine(check)}`, "");
   lines.push(`**What the scan saw:** ${plain(check.found)}`, "");
   lines.push(`**Why a person:** ${check.why}`, "");
-  lines.push(`**You need:** ${check.needs}`, "");
+  lines.push(check.needs, "");
   if (check.targets.length > 0) {
     const more = check.targetCount - check.targets.length;
     lines.push(`**Where** (${check.targets.length} of ${check.targetCount}):`, "");

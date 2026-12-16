@@ -99,7 +99,7 @@ describe("pictureNoteText", () => {
   // the translation up by. They must stay word for word the same.
   it("matches the backend's English notes", () => {
     const backend = fs.readFileSync(path.resolve(__dirname, "../../backend/src/services/scanPipeline.ts"), "utf8");
-    const reasons = ["hidden", "offscreen", "no-usable-image", "too-large", "missing", "unreachable"] as const;
+    const reasons = ["hidden", "offscreen", "no-usable-image", "too-large", "unreachable"] as const;
     for (const reason of reasons) {
       const text = pictureNoteText(finding({ pictureReason: reason }))!;
       // t() sets a straight apostrophe as ’ on screen;

@@ -686,9 +686,9 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "A screen reader user is never told it opened. A keyboard user has to tab through the entire page underneath before reaching it.",
   },
   "dialog-focus-lost-on-close": {
-    plain: "Closing a pop-up loses your place",
+    plain: "Keyboard starts over after a pop-up",
     impact:
-      "Anyone who had tabbed halfway down has to start again.",
+      "People who use a keyboard instead of a mouse are sent back to the top of the page. Blind people using a screen reader are not told where they are.",
   },
   "dialog-no-close": {
     plain: "No obvious close button",
@@ -1078,8 +1078,8 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Let Escape close it and return to the page.",
   ],
   "dialog-no-escape": "Let the Escape key close the pop-up.",
-  "dialog-focus-not-moved": "Move the cursor into the pop-up when it opens.",
-  "dialog-focus-lost-on-close": "Put the cursor back on whatever opened the pop-up when it closes.",
+  "dialog-focus-not-moved": "When the pop-up opens, move the keyboard into it.",
+  "dialog-focus-lost-on-close": "When the pop-up closes, send the keyboard back to the button or link that opened it.",
   "dialog-no-close": [
     "Give every pop-up a visible close button.",
     "Let Escape close it as well.",

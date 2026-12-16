@@ -657,6 +657,8 @@ export function ScanChat({
   onScan,
   onSignInForm,
   onReportBarrier,
+  audience,
+  onAudienceChange,
   barrier = null,
   onLeaveBarrier,
   renderSection,
@@ -683,6 +685,10 @@ export function ScanChat({
   /** Opens Report a barrier, the assistive-technology pilot's conversation.
    *  Optional: without it the panel shows no entry for it. */
   onReportBarrier?: () => void;
+  /** Which reading of the report is on screen, and the switch for it in the
+   *  top menu. */
+  audience?: "business" | "professional";
+  onAudienceChange?: (mode: "business" | "professional") => void;
   /** Report a barrier, open: it takes the conversation's place inside the chat,
    *  so the Conversations panel and the language stay beside it, and the thread
    *  underneath is kept for the way back. */
@@ -1299,9 +1305,18 @@ export function ScanChat({
       history.current = appendUser(history.current, [toolResult]);
       // A finished scan gets no reply: the blocks already show the score and
       // the findings. The result stays in the history, and the next question
-      // joins that user turn.
+      // joins that user turn. The exception is a request made before the
+      // address ("turn a finding into a ticket", then "tinder.com"): the
+      // assistant named it in the call, and answers it now, from the report.
       if (!failed) {
         showResult(outcome);
+        if (result.scan.then) {
+          await assistantTurn(history.current);
+          return;
+        }
+        // Nothing else is said, so the last thing announced would still be
+        // "Thinking…" from before the call.
+        setAnnouncement(outcomeLine(outcome));
         return;
       }
       try {
@@ -2250,6 +2265,28 @@ export function ScanChat({
           >
             {t("Report a barrier")}
           </button>
+        )}
+        {/* The report's two readings, in the menu: free and instant, so two
+            pressed buttons, not a setting to go and find. */}
+        {onAudienceChange && (
+          <div className="a11y-chats-reading" role="group" aria-label={t("Report style")}>
+            <button
+              type="button"
+              className="a11y-chats-pill"
+              aria-pressed={audience !== "professional"}
+              onClick={() => onAudienceChange("business")}
+            >
+              {t("For everyone")}
+            </button>
+            <button
+              type="button"
+              className="a11y-chats-pill"
+              aria-pressed={audience === "professional"}
+              onClick={() => onAudienceChange("professional")}
+            >
+              {t("Professional")}
+            </button>
+          </div>
         )}
         {chats.length > 0 && (
           <>

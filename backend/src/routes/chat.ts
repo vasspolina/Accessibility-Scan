@@ -163,6 +163,7 @@ const scanInputSchema = z.object({
   url: z.string().min(1).max(2_000),
   scope: z.enum(["page", "site"]),
   ai_review: z.boolean(),
+  then: z.string().max(500).optional(),
 });
 
 // The opening of the report digest the widget attaches as a text block
@@ -357,7 +358,7 @@ export async function chatRoutes(app: FastifyInstance) {
         return;
       }
 
-      let scan: { toolUseId: string; url: string; scope: "page" | "site"; aiReview: boolean } | null = null;
+      let scan: { toolUseId: string; url: string; scope: "page" | "site"; aiReview: boolean; then?: string } | null = null;
       const show: Array<{ toolUseId: string; section: (typeof SECTIONS)[number] }> = [];
       for (const block of content) {
         if (block.type === "tool_use" && block.name === "show_section") {
@@ -376,6 +377,9 @@ export async function chatRoutes(app: FastifyInstance) {
               url: input.data.url,
               scope: input.data.scope,
               aiReview: input.data.ai_review,
+              // A request made before the address: the widget asks for one
+              // more reply once the scan has finished, and only then.
+              ...(input.data.then?.trim() ? { then: input.data.then.trim() } : {}),
             };
           }
         }

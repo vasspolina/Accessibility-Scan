@@ -46,7 +46,7 @@ export function failureText(message: string, reason?: FailureReason): string {
 // The capture pass's reasons for a finding with no picture, in English. The
 // last sentence of some is left off when the element sits in a consent
 // frame, because the frame's own sentence says where to look instead.
-const PICTURE_NOTES: Record<NonNullable<AccessibilityFinding["pictureReason"]>, string> = {
+const PICTURE_NOTES: Record<Exclude<NonNullable<AccessibilityFinding["pictureReason"]>, "missing">, string> = {
   hidden:
     "No picture: this element was hidden when we scanned, for example inside a closed menu.",
   offscreen:
@@ -55,8 +55,6 @@ const PICTURE_NOTES: Record<NonNullable<AccessibilityFinding["pictureReason"]>, 
     "No picture: the photograph came out blank, or something covered the element.",
   "too-large":
     "No picture: this covers a whole region of the page, not one component.",
-  missing:
-    "No picture: the element was gone when we went back to photograph it.",
   "not-attempted":
     "No picture: the scan reached its limit of pictures before this one.",
   unreachable:
@@ -72,7 +70,7 @@ export function pictureNoteText(finding: AccessibilityFinding): string | undefin
   // The scan's own budget running out is not something the reader can act on,
   // and the note would fill the opened finding where What we found belongs. No
   // note at all.
-  if (reason === "not-attempted") return undefined;
+  if (reason === "not-attempted" || reason === "missing") return undefined;
   if (!reason) return finding.pictureNote;
   const note = t(PICTURE_NOTES[reason]);
   if (finding.pictureFrame) {
