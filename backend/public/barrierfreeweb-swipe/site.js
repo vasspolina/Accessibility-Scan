@@ -66,6 +66,44 @@
     if (from) lastToggle = from;
   };
   toggles.forEach((b) => b.addEventListener("click", () => setMenu(panel.hidden, b)));
+
+  // Each menu tile shows its page live, loaded the first time the menu opens.
+  // The view is a picture: hidden from assistive technology, out of the tab order, not clickable.
+  // Narrow tiles get the page at phone width, wider tiles the desktop page.
+  let webBuilt = false;
+  const fitWeb = (box) => {
+    const w = box.clientWidth; if (!w) return;
+    const vw = w < 420 ? 390 : 1280;
+    box.style.setProperty("--w", vw + "px");
+    box.style.setProperty("--s", String(w / vw));
+    const f = box.firstElementChild;
+    if (f) f.style.height = Math.ceil(box.clientHeight * vw / w) + "px";
+  };
+  const webFit = "ResizeObserver" in window ? new ResizeObserver((es) => es.forEach((e) => fitWeb(e.target))) : null;
+  const buildWeb = () => {
+    if (webBuilt || !panel) return;
+    webBuilt = true;
+    $$(".menu__tile", panel).forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      const src = /\/demo\.html$/.test(href) ? "../demo.html" : href;
+      const box = document.createElement("div");
+      box.className = "menu__web";
+      box.setAttribute("aria-hidden", "true");
+      box.inert = true;
+      const f = document.createElement("iframe");
+      f.tabIndex = -1;
+      f.loading = "lazy";
+      f.title = "";
+      f.setAttribute("scrolling", "no");
+      f.addEventListener("load", () => box.classList.add("is-loaded"), { once: true });
+      f.src = src;
+      box.append(f);
+      a.after(box);
+      fitWeb(box);
+      if (webFit) webFit.observe(box);
+    });
+  };
+  toggles.forEach((b) => b.addEventListener("click", () => { if (!panel.hidden) buildWeb(); }));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && panel && !panel.hidden) { setMenu(false); (lastToggle || menu).focus(); }
   });
