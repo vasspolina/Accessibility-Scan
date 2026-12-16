@@ -849,6 +849,8 @@ export const CHROME_KEYS: string[] = [
   "Checked against WCAG 2.1 AA",
   "1 page",
   "{count} fix first",
+  "1 critical fix",
+  "{count} critical fixes",
   "See the findings",
   "Issues ({count})",
   "Critical",
