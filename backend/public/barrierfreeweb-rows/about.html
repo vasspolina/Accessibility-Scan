@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About – BarrierFreeWeb</title>
+<meta name="description" content="We’re a design studio in Berlin building websites that work for everyone.">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mark" aria-hidden="true"><span>B</span><span>F</span></div>
+<header class="bar" data-bar>
+  <a class="bar__home" href="index.html">BarrierFreeWeb</a>
+  <button type="button" class="bar__menu" aria-expanded="false" aria-controls="menu" data-menu-button><span data-menu-label>Menu</span> <span class="bar__caret" aria-hidden="true">▼</span></button>
+  <div class="bar__end">
+    <button type="button" class="bar__search" aria-expanded="false" aria-controls="search" data-search-button><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 10.2 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">Search</span></button>
+    <a class="bar__contact" href="mailto:gf@barrierfreeweb.de">Contact</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden data-menu>
+      <ul><li><a href="index.html">Home</a></li></ul>
+      <ul><li><a href="services.html">Services</a></li><li><a href="services.html#design-and-typography">Design and typography</a></li><li><a href="services.html#ux-ui">UX/UI design</a></li><li><a href="services.html#brand-development">Brand development</a></li><li><a href="services.html#content-strategy">Content strategy</a></li><li><a href="services.html#copywriting">Copywriting</a></li><li><a href="services.html#ai">Accessibility testing</a></li></ul>
+      <ul><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#legal">The legal landscape</a></li><li><a href="accessibility.html#what">What makes a website accessible?</a></li><li><a href="accessibility.html#applies">Does this apply to my business?</a></li></ul>
+      <ul><li><a href="about.html" aria-current="page">About</a></li><li><a href="about.html#team">Our team</a></li><li><a href="about.html#background">Background</a></li></ul>
+      <ul><li><a href="newsletters.html">Newsletters</a></li><li><a href="newsletters.html#perceivable">Perceivable</a></li><li><a href="newsletters.html#operable">Operable</a></li><li><a href="newsletters.html#understandable">Understandable</a></li><li><a href="newsletters.html#robust">Robust</a></li></ul>
+      <ul><li><a href="index.html#index">Index</a></li><li><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></li></ul>
+  </nav>
+  <form class="search" id="search" role="search" action="index.html#index" method="get" hidden data-search>
+    <label class="visually-hidden" for="search-q">Search this site</label>
+    <input id="search-q" type="search" name="q" placeholder="Search" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+</header>
+<main id="main">
+  <div class="head">
+    <h1 class="head__title">About</h1>
+    <p class="head__lede">We’re a design studio in Berlin building websites that work for everyone.</p>
+  </div>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="about">About BarrierFreeWeb</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Our approach: Most studios design a beautiful website first, then try to make it accessible later. That’s like building a house and adding the foundation afterward. We start with accessibility. Because good design should work for everyone from day one.</p><p>With experience across US and EU markets, we understand the legal requirements and design standards on both sides of the Atlantic. We help businesses meet accessibility compliance while creating digital experiences that are functional, future-proof, and inclusive.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first" id="ernest-a-bryant-iii"><h2 class="row__group" id="team">Our team</h2><h3 class="row__term"><a href="https://www.linkedin.com/in/ernest-a-bryant-iii-58716222/">Ernest A. Bryant III</a></h3><div class="row__text"><p>Shapes content strategy and plain, accessible copy.</p></div></li>
+    <li class="row" id="irina-morozova"><span class="row__group" aria-hidden="true"></span><h3 class="row__term"><a href="https://www.linkedin.com/in/irina-morozova1/">Irina Morozova</a></h3><div class="row__text"><p>Runs accessibility testing and audits on client projects.</p></div></li>
+    <li class="row" id="polina-vasilieva"><span class="row__group" aria-hidden="true"></span><h3 class="row__term"><a href="https://www.linkedin.com/in/polina-vasilyeva-265aa031/">Polina Vasilieva</a></h3><div class="row__text"><p>Co-Founder &amp; Designer: leads design and accessible interfaces.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="background">Background</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Our practice sits between language, design, and technology.</p><p>Educated in criticism and art writing at the School of Visual Arts and design at Yale, we’ve since worked with Apple, Google, Verizon, and McKinsey, translating complex systems into clear, accessible experiences. We believe precision and empathy belong in the same sentence — and that every project, no matter the scale, deserves both.</p></div></li>
+  </ol>
+  <ol class="rows">
+    <li class="row row--first"><h2 class="row__group" id="contact">Contact</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p></div></li>
+  </ol>
+</main>
+<footer class="foot">
+  <ol class="rows">
+    <li class="row row--first"><p class="row__group">BarrierFreeWeb</p><p class="row__term">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p><div class="row__text"><nav aria-label="Pages"><ul class="foot__links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></nav></div></li>
+  </ol>
+</footer>
+</body>
+</html>
