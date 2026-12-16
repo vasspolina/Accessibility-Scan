@@ -584,9 +584,9 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Una ventana emergente se cerró con Escape, pero después el foco no quedó en ningún elemento. Volvió a la página en su conjunto." : "{n} ventanas emergentes se cerraron con Escape, pero después el foco no quedó en ningún elemento. Volvió a la página en su conjunto.".replace("{n}", String(n))),
-    plain: "La ventana emergente se cierra sin devolver el foco",
+    plain: "El teclado empieza de nuevo tras la ventana emergente",
     impact:
-      "Quien usa el teclado tiene que recorrer la página otra vez desde arriba para volver a donde estaba.",
+      "Quien usa el teclado en lugar del ratón vuelve al principio de la página. A las personas ciegas con lector de pantalla no se les dice dónde están.",
   },
   "dialog-no-close": {
     found: (n) => (n === 1 ? "Al menos una ventana emergente no tiene un botón de cerrar reconocible. Ningún botón dentro lleva una palabra como «Cerrar» ni una cruz." : "{n} ventanas emergentes no tienen un botón de cerrar reconocible. Ningún botón dentro lleva una palabra como «Cerrar» ni una cruz.".replace("{n}", String(n))),
@@ -894,8 +894,8 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Deje que Escape la cierre y devuelva a la página.",
   ],
   "dialog-no-escape": "Deje que la tecla Escape cierre la ventana emergente.",
-  "dialog-focus-not-moved": "Cuando la ventana emergente se abra, lleve a ella el foco del teclado.",
-  "dialog-focus-lost-on-close": "Cuando la ventana emergente se cierre, devuelva el foco del teclado al botón o enlace que la abrió.",
+  "dialog-focus-not-moved": "Cuando la ventana emergente se abra, lleve el teclado a ella.",
+  "dialog-focus-lost-on-close": "Cuando la ventana emergente se cierre, devuelva el teclado al botón o enlace que la abrió.",
   "dialog-no-close": [
     "Dé a cada ventana emergente un botón de cerrar visible.",
     "Deje que Escape la cierre también.",

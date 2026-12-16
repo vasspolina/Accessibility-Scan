@@ -291,8 +291,8 @@ export function ScoreGauge({
                 {t("Your score")}
               </span>
               <span className="a11y-sum-poster-num" style={{ fontSize: "max(22px, 8cqi)" }}>{score}</span>
-              {/* The spark disc sets what the number is out of, and how many
-                  faults are critical, as lines under it. */}
+              {/* Under the spark score: what the number is out of, and how
+                  many faults are critical. */}
               {SPARK && (
                 <span className="a11y-sum-poster-note">
                   <span>{t("out of 100")}</span>

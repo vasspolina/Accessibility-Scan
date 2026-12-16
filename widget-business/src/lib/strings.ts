@@ -292,15 +292,12 @@ export const CHROME_KEYS: string[] = [
   "Each finding with its WCAG number, selector and code",
   // The scan's narration (lib/scanNarration.ts) — one flat sentence per
   // milestone the pipeline crosses. Ids and order live with the backend.
-  "Loading your page",
-  "Running the automated rules",
-  "Reading the page as a screen reader announces it",
-  "Taking pictures of the problems",
-  "Pressing Tab through the page",
-  "Enlarging the text",
-  "Trying it at phone width",
-  "The AI review reads the page",
-  "Writing the report",
+  "Page load",
+  "Automated rules",
+  "Screenshots",
+  "Keyboard",
+  "Text at 200%",
+  "Phone width",
   // The design-notes lead (DesignNotesPanel).
   // The conversational front (ScanChat).
   "Ask anything, or name a site to check",
@@ -825,7 +822,7 @@ export const CHROME_KEYS: string[] = [
   "With the pop-up open, press Escape, then Tab. One of them should take you out of it.",
   "With the pop-up open, press Escape. It should close.",
   "When the pop-up opens, press Tab once. Focus should land inside the pop-up.",
-  "Close the pop-up with Escape, then press Tab once. Focus should stay where the pop-up was opened from.",
+  "Close the pop-up with the Escape key, then press Tab once. You should still be where you were on the page.",
   "Press Tab through this part of the page. Focus should move in the order the items appear on screen.",
   "Turn on High Contrast in Windows, then press Tab to this element. Its outline should still show.",
   "Fixing “{title}” resolves {settles} of the {outOf} most serious findings.",
@@ -966,7 +963,6 @@ export const CHROME_KEYS: string[] = [
   "No picture: this sits off the edge of the screen until the keyboard reaches it or a slider brings it into view.",
   "No picture: the photograph came out blank, or something covered the element.",
   "No picture: this covers a whole region of the page, not one component.",
-  "No picture: this element was no longer on the page when the pictures were taken.",
   "No picture: the scan reached its limit of pictures before this one.",
   "No picture: this element couldn't be found again on the return visit.",
   "The technical details for this finding identify the exact element.",

@@ -526,8 +526,8 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Ein Pop-up schloss sich mit Escape, aber danach lag der Fokus auf keinem Element mehr. Er fiel auf die Seite als Ganzes zurück." : "{n} Pop-ups schlossen sich mit Escape, aber danach lag der Fokus jeweils auf keinem Element mehr. Er fiel auf die Seite als Ganzes zurück.".replace("{n}", String(n))),
-    plain: "Pop-up schließt, ohne den Fokus zurückzugeben",
-    impact: "Wer die Tastatur nutzt, muss wieder vom Seitenanfang durchtabben, um an die alte Stelle zu kommen.",
+    plain: "Tastatur beginnt nach dem Pop-up von vorn",
+    impact: "Wer die Tastatur statt der Maus nutzt, landet wieder am Seitenanfang. Blinde Menschen mit Screenreader erfahren nicht, wo sie sind.",
   },
   "dialog-no-close": {
     found: (n) => (n === 1 ? "Mindestens ein Pop-up hat keinen erkennbaren Schließen-Knopf. Kein Knopf darin trägt ein Wort wie „Schließen“ oder ein Kreuz." : "{n} Pop-ups haben keinen erkennbaren Schließen-Knopf. Kein Knopf darin trägt ein Wort wie „Schließen“ oder ein Kreuz.".replace("{n}", String(n))),
@@ -816,8 +816,8 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Lassen Sie Escape es schließen und zur Seite zurückkehren.",
   ],
   "dialog-no-escape": "Lassen Sie die Escape-Taste das Pop-up schließen.",
-  "dialog-focus-not-moved": "Setzen Sie den Tastaturfokus beim Öffnen in das Pop-up.",
-  "dialog-focus-lost-on-close": "Setzen Sie den Tastaturfokus beim Schließen zurück auf den Knopf oder Link, der das Pop-up geöffnet hat.",
+  "dialog-focus-not-moved": "Holen Sie die Tastatur beim Öffnen in das Pop-up.",
+  "dialog-focus-lost-on-close": "Schicken Sie die Tastatur beim Schließen zurück zu dem Knopf oder Link, der das Pop-up geöffnet hat.",
   "dialog-no-close": [
     "Geben Sie jedem Pop-up einen sichtbaren Schließen-Knopf.",
     "Lassen Sie Escape es ebenfalls schließen.",
