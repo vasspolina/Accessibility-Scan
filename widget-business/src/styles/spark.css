@@ -6281,3 +6281,81 @@
   display: block;
   margin-top: 8px;
 }
+
+.a11y-widget-biz .a11y-chat .a11y-sum-poster {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 540px);
+  min-width: 0;
+  max-width: none !important;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: #2236ff;
+  color: #40f050;
+  text-align: center;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num, .a11y-sum-poster-note) {
+  flex-basis: 100%;
+  max-width: 80%;
+  margin: 0;
+  color: #40f050;
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: max(24px, 10.5cqi) !important;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  white-space: normal;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
+  content: none;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-title {
+  color: #000;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note > span {
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .a11y-widget-biz .a11y-chat .a11y-sum-poster {
+    animation: sp-menu-in 0.8s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
+  }
+  .a11y-widget-biz .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num, .a11y-sum-poster-note) {
+    animation: sp-score-text-in 0.5s 0.45s ease-out both;
+  }
+}
+@keyframes sp-score-text-in {
+  from { opacity: 0; transform: translateY(0.3em); }
+  to { opacity: 1; transform: none; }
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note > :first-child {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note > :nth-child(2) {
+  margin-top: 0;
+}
+.a11y-widget-biz .a11y-chat .a11y-score .a11y-sum-run {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
