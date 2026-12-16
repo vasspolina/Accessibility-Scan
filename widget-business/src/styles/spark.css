@@ -3822,7 +3822,7 @@
   align-items: baseline;
   justify-content: center;
   box-sizing: border-box;
-  width: min(100%, 440px);
+  width: min(100%, 540px);
   min-width: 0;
   max-width: none !important;
   aspect-ratio: 1;
@@ -3830,40 +3830,38 @@
   padding: 0;
   border: 1px solid transparent;
   border-radius: 50%;
-  background: #0000ff;
+  background: #2236ff;
   color: #40f050;
   text-align: center;
 }
-.a11y-widget-biz .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num) {
+.a11y-widget-biz .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num, .a11y-sum-poster-note) {
+  flex-basis: 100%;
+  max-width: 80%;
+  margin: 0;
   color: #40f050;
+  font-family: "Jokker", "DejaVu Sans", sans-serif;
+  font-size: max(24px, 10.5cqi) !important;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  white-space: normal;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster::after {
   content: none;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-title {
-  flex-basis: 100%;
-  margin: 0 0 0.2em;
-  font-size: 8cqi !important;
-  text-align: center;
-}
-.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-num {
-  flex-basis: 100%;
-  font-size: 36cqi !important;
-  line-height: 0.9;
-  text-align: center;
+  color: #000;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note {
   display: flex;
-  flex-basis: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 0.15em;
-  margin-top: 0.35em;
-  color: #40f050;
-  font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: max(16px, 8cqi);
-  line-height: 1.05;
-  white-space: normal;
+}
+.a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note > span {
+  text-transform: uppercase;
 }
 @media (prefers-reduced-motion: no-preference) {
   .a11y-widget-biz .a11y-chat .a11y-sum-poster {
@@ -5763,8 +5761,10 @@
 }
 
 .a11y-widget-biz .a11y-chat .a11y-score .a11y-sum-run {
-  border-color: #1f1f1f;
-  background: #1f1f1f;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .a11y-widget-biz {

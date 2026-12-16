@@ -292,11 +292,15 @@ export function ScoreGauge({
               </span>
               <span className="a11y-sum-poster-num" style={{ fontSize: "max(22px, 8cqi)" }}>{score}</span>
               {/* The spark disc sets what the number is out of, and how many
-                  faults carry Fix first, as lines under it. */}
+                  faults are critical, as lines under it. */}
               {SPARK && (
                 <span className="a11y-sum-poster-note">
                   <span>{t("out of 100")}</span>
-                  {fixFirst > 0 && <span>{tf("{count} fix first", { count: fixFirst })}</span>}
+                  {fixFirst > 0 && (
+                    <span>
+                      {fixFirst === 1 ? t("1 critical fix") : tf("{count} critical fixes", { count: fixFirst })}
+                    </span>
+                  )}
                 </span>
               )}
             </span>
