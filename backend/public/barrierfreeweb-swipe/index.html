@@ -11,26 +11,27 @@
 <link rel="stylesheet" href="site.css">
 <script src="theme.js"></script>
 </head>
-<body class="home">
+<body class="home page-split">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" data-bar>
   <div class="bar__in">
     <a class="brand" href="index.html">BarrierFreeWeb</a>
     <button type="button" class="bar__menu" aria-expanded="false" aria-controls="site-menu" data-menu>Menu <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button>
-    <nav class="nav" id="main-nav" aria-label="Main">
-      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li class="nav__more"><button type="button" class="bar__more" aria-expanded="false" aria-controls="site-menu" data-more><span class="bar__word">Menu</span> <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button></li><li><a href="newsletters.html">Newsletters</a></li></ul>
-    </nav>
-  <div class="menu" id="site-menu" hidden>
+    <div class="nav" id="main-nav">
+      <ul role="list"><li class="nav__more"><button type="button" class="bar__more" aria-expanded="false" aria-controls="site-menu" data-more><span class="bar__word">Menu</span> <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button></li></ul>
+    </div>
+  <nav class="menu" id="site-menu" aria-label="Main" hidden>
     <ul class="menu__tiles" role="list">
         <li><a class="menu__tile" href="services.html"><span class="menu__label">Services</span><span class="menu__text">Building websites that work for everyone.</span></a></li>
         <li><a class="menu__tile" href="accessibility.html"><span class="menu__label">Accessibility</span><span class="menu__text">Accessibility is a human right. No exceptions.</span></a></li>
         <li><a class="menu__tile" href="about.html"><span class="menu__label">About</span><span class="menu__text">We’re a design studio in Berlin building websites that work for everyone.</span></a></li>
         <li><a class="menu__tile" href="newsletters.html"><span class="menu__label">Newsletters</span><span class="menu__text">Perceivable, Operable, Understandable and Robust.</span></a></li>
         <li><a class="menu__tile" href="https://a11y-checker-v2-production.up.railway.app/demo.html"><span class="menu__label">Scanner</span><span class="menu__text">Check if you need to make your website accessible.</span></a></li>
+        <li class="menu__cta"><a class="pill pill--menu" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a></li>
     </ul>
-  </div>
-    <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request</a>
+  </nav>
+    <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a>
   </div>
 </header>
 
@@ -55,30 +56,28 @@
         <p>Not sure if your site is compliant? We can help.</p>
         <p><a class="arrow-link" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request accessibility audit<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a></p>
       </div>
+      <div class="deckbox svcs__deck">
+      <div class="deck is-row">
+        <article class="deck__card" data-topic="Access">
+          <p class="deck__topic">Access</p>
+          <p class="deck__text">If everyone can’t use the door, <em>is it truly an entrance?</em></p>
+        </article>
+        <article class="deck__card" data-topic="Law">
+          <p class="deck__topic">Law</p>
+          <p class="deck__text">The European Accessibility Act <em>is here.</em></p>
+        </article>
+        <article class="deck__card" data-topic="Human rights">
+          <p class="deck__topic">Human rights</p>
+          <p class="deck__text">Accessibility is <em>a human right.</em></p>
+        </article>
+        <article class="deck__card" data-topic="Design">
+          <p class="deck__topic">Design</p>
+          <p class="deck__text">Good design <em>works for everyone.</em></p>
+        </article>
+      </div>
+      </div>
     </section>
   </div>
-
-  <!-- Statements -->
-  <section class="sect sect--deck" aria-label="Statements">
-    <div class="deck is-row">
-      <article class="deck__card" data-topic="Access">
-        <p class="deck__topic">Access</p>
-        <p class="deck__text">If everyone can’t use the door, <em>is it truly an entrance?</em></p>
-      </article>
-      <article class="deck__card" data-topic="Law">
-        <p class="deck__topic">Law</p>
-        <p class="deck__text">The European Accessibility Act <em>is here.</em></p>
-      </article>
-      <article class="deck__card" data-topic="Human rights">
-        <p class="deck__topic">Human rights</p>
-        <p class="deck__text">Accessibility is <em>a human right.</em></p>
-      </article>
-      <article class="deck__card" data-topic="Design">
-        <p class="deck__topic">Design</p>
-        <p class="deck__text">Good design <em>works for everyone.</em></p>
-      </article>
-    </div>
-  </section>
 
   <!-- Chat -->
   <section class="sect chat" id="chat" aria-labelledby="chat-label" data-chat data-api-base="https://a11y-checker-v2-production.up.railway.app">
@@ -105,11 +104,13 @@
 <section class="sect svcs" aria-labelledby="offers-title">
   <h2 class="sect__title" id="offers-title">What we offer</h2>
   <section class="svc" id="svc-design" aria-labelledby="svc-design-title" data-rail style="--tint: var(--a1)">
-    <div class="svc__head">
-      <h3 class="svc__name" id="svc-design-title">Design and typography</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Design and typography"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Design and typography"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
-    </div>
-    <p class="svc__lede">We make sure your content works everywhere, for everyone.</p>
+    <div class="svc__text">
+      <div class="svc__head">
+        <h3 class="svc__name" id="svc-design-title">Design and typography</h3>
+        <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Design and typography"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Design and typography"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+      </div>
+      <p class="svc__lede">We make sure your content works everywhere, for everyone.</p>
+      </div>
     <ul class="rail" role="list" tabindex="0" aria-label="Design and typography, 4 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Text reflow</p><p class="tcard__desc">Content resizes smoothly across all screen sizes</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Fluid design</p><p class="tcard__desc">Flexible layouts that adapt without breaking losing meaning</p></div></li>
@@ -118,11 +119,13 @@
     </ul>
   </section>
   <section class="svc" id="svc-uxui" aria-labelledby="svc-uxui-title" data-rail style="--tint: #ebe5fd">
-    <div class="svc__head">
-      <h3 class="svc__name" id="svc-uxui-title">UX/UI design</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, UX/UI design"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, UX/UI design"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
-    </div>
-    <p class="svc__lede">We build interfaces that actually work.</p>
+    <div class="svc__text">
+      <div class="svc__head">
+        <h3 class="svc__name" id="svc-uxui-title">UX/UI design</h3>
+        <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, UX/UI design"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, UX/UI design"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+      </div>
+      <p class="svc__lede">We build interfaces that actually work.</p>
+      </div>
     <ul class="rail" role="list" tabindex="0" aria-label="UX/UI design, 4 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Accessible components</p><p class="tcard__desc">User interface elements with clear names, roles, and states</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Robust code</p><p class="tcard__desc">Compatible with all browsers and assistive technologies</p></div></li>
@@ -131,11 +134,13 @@
     </ul>
   </section>
   <section class="svc" id="svc-brand" aria-labelledby="svc-brand-title" data-rail style="--tint: var(--a3)">
-    <div class="svc__head">
-      <h3 class="svc__name" id="svc-brand-title">Brand development</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Brand development"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Brand development"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
-    </div>
-    <p class="svc__lede">Brand identities that are clear, memorable, and work for everyone.</p>
+    <div class="svc__text">
+      <div class="svc__head">
+        <h3 class="svc__name" id="svc-brand-title">Brand development</h3>
+        <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Brand development"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Brand development"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+      </div>
+      <p class="svc__lede">Brand identities that are clear, memorable, and work for everyone.</p>
+      </div>
     <ul class="rail" role="list" tabindex="0" aria-label="Brand development, 7 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Logo and visual identity</p><p class="tcard__desc">Key elements that are memorable and convey your core values</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Brand voice</p><p class="tcard__desc">Tone and language that’s authentic to your company and resonates with your audience</p></div></li>
@@ -147,11 +152,13 @@
     </ul>
   </section>
   <section class="svc" id="svc-content" aria-labelledby="svc-content-title" data-rail style="--tint: var(--a4)">
-    <div class="svc__head">
-      <h3 class="svc__name" id="svc-content-title">Content strategy</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Content strategy"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Content strategy"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
-    </div>
-    <p class="svc__lede">Structure and strategy that makes your content work better with assistive technologies.</p>
+    <div class="svc__text">
+      <div class="svc__head">
+        <h3 class="svc__name" id="svc-content-title">Content strategy</h3>
+        <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Content strategy"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Content strategy"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+      </div>
+      <p class="svc__lede">Structure and strategy that makes your content work better with assistive technologies.</p>
+      </div>
     <ul class="rail" role="list" tabindex="0" aria-label="Content strategy, 6 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Clear, logical structure</p><p class="tcard__desc">Content organized with descriptive headings and intuitive flow</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Consistent navigation</p><p class="tcard__desc">Predictable, easy-to-understand paths through your site</p></div></li>
@@ -162,11 +169,13 @@
     </ul>
   </section>
   <section class="svc" id="svc-copy" aria-labelledby="svc-copy-title" data-rail style="--tint: var(--a5)">
-    <div class="svc__head">
-      <h3 class="svc__name" id="svc-copy-title">Copywriting</h3>
-      <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Copywriting"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Copywriting"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
-    </div>
-    <p class="svc__lede">We believe in simplicity. Good copy should be:</p>
+    <div class="svc__text">
+      <div class="svc__head">
+        <h3 class="svc__name" id="svc-copy-title">Copywriting</h3>
+        <div class="offers__nav"><button type="button" class="round" data-rail-prev aria-label="Previous, Copywriting"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M21 12H3"/><path d="M11 4l-8 8 8 8"/></svg></button><button type="button" class="round" data-rail-next aria-label="Next, Copywriting"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></button></div>
+      </div>
+      <p class="svc__lede">We believe in simplicity. Good copy should be:</p>
+      </div>
     <ul class="rail" role="list" tabindex="0" aria-label="Copywriting, 6 cards. Swipe or scroll sideways." data-rail-track>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">01</span> Clear</p><p class="tcard__desc">Concise language without jargon</p></div></li>
       <li class="tcard glow"><div><p class="tcard__term"><span class="tcard__num" aria-hidden="true">02</span> Accessible</p><p class="tcard__desc">Easy to grasp for a broad audience</p></div></li>

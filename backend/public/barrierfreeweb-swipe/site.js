@@ -89,7 +89,8 @@
   if (sheet) {
     $("[data-close]", sheet).addEventListener("click", () => sheet.close());
     sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
-    sheet.addEventListener("close", () => opener && opener.focus());
+    // The request button inside the menu is gone once the menu shuts: focus goes back to the Menu button instead.
+    sheet.addEventListener("close", () => opener && (opener.offsetParent ? opener : menu).focus());
   }
 
   // Swipe rows: touch and trackpads scroll them natively; a mouse can drag them.
@@ -106,9 +107,14 @@
       count.setAttribute("aria-hidden", "true");
       prev.after(count);
     }
+    // a row with every card in view is no scroll area: no Tab stop, and its label drops the swipe hint
+    const label = track.getAttribute("aria-label") || "";
     const sync = () => {
       const atEnd = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-      rail.classList.toggle("rail--still", track.scrollWidth <= track.clientWidth + 4);
+      const still = track.scrollWidth <= track.clientWidth + 4;
+      rail.classList.toggle("rail--still", still);
+      if (still) track.removeAttribute("tabindex"); else track.tabIndex = 0;
+      if (label) track.setAttribute("aria-label", still ? label.replace(/\s*(Swipe or scroll sideways|Scroll sideways for more)\.$/, "") : label);
       if (prev) prev.disabled = track.scrollLeft < 4;
       if (next) next.disabled = atEnd;
       if (count) {

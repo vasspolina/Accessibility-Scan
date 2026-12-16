@@ -986,3 +986,74 @@ main { overflow-x: clip; }
 @media (min-width: 860px) and (max-width: 959px) { .bar__more .bar__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; } }
 @media (max-width: 859px) { .bar__in { align-items: center; padding-bottom: 12px; } .bar__in > .brand, .bar__in > .bar__menu, .bar__in > .pill--bar { align-self: center; margin-top: 0; margin-bottom: 0; } }
 @media (max-width: 859px) { .bar__in > .pill--bar { margin-left: 16px; } }
+
+/* Home statement cards: larger type */
+.sect--deck .deck .deck__card .deck__topic { font-size: clamp(22px, 1.9vw, 28px); }
+.sect--deck .deck .deck__card .deck__text, .sect--deck:has(.deck.is-row) .deck .deck__text { font-size: clamp(28px, 2.5vw, 38px); line-height: 1.15; }
+@media (max-width: 671px) { .sect--deck .deck .deck__card .deck__topic { font-size: 22px; } .sect--deck .deck .deck__card .deck__text, .sect--deck:has(.deck.is-row) .deck .deck__text { font-size: 28px; } }
+
+/* Title line without Newsletters: Menu closes the line, beside the request button. The button is the scanner's black pill with an arrow.
+   Menu tiles in the page's two faces: Serrif label, Jokker regular text. Phones: one column of compact tiles, the request button inside the menu. */
+@media (min-width: 860px) {
+  .nav li.nav__more { justify-content: flex-end; width: auto; margin-left: 0; }
+  .bar__more .bar__word { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; }
+}
+.pill--bar, .pill--menu { gap: 0.45em; border-color: var(--ink); background: var(--ink); box-shadow: none; color: var(--paper); white-space: nowrap; }
+.pill--bar:hover, .pill--menu:hover { border-color: var(--blue); background: var(--blue); color: var(--paper); }
+:is(.pill--bar, .pill--menu) .arr { flex: none; width: 0.95em; height: 0.95em; stroke-width: 1.5; }
+:is(.pill--bar, .pill--menu) .arr path { vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: no-preference) { :is(.pill--bar, .pill--menu) .arr { transition: transform 0.15s ease-out; } }
+@media (hover: hover) { :is(.pill--bar, .pill--menu):hover .arr { transform: translateX(3px); } }
+@media (forced-colors: active) { .pill--bar, .pill--menu { border-color: ButtonText; } }
+.menu__tile { gap: 4px; }
+.menu__label, .menu__tile[aria-current="page"] .menu__label { font-family: var(--serif); font-weight: 300; font-variation-settings: normal; font-size: 1.3em; line-height: 1.15; }
+.menu__text { font-weight: 400; font-variation-settings: "wght" 400; }
+.menu__tiles > .menu__cta { display: none; }
+@media (max-width: 859px) { .bar__in > .pill--bar { padding: 0 18px; } }
+@media (max-width: 671px) {
+  .menu__tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .menu__tile { padding: 12px 16px 14px; font-size: 16px; }
+}
+@media (max-width: 559px) {
+  .bar__in > .pill--bar { display: none; }
+  .menu__tiles > .menu__cta { display: flex; margin-top: 4px; }
+  .pill--menu { flex: 1; min-height: 52px; font-size: 18px; }
+}
+
+/* Every page: type in three sizes, 16, 24 and 38px. From 1056px each section's title sits in a column a quarter wide on the left, and its words and cards on the right, three cards to a row. */
+.page-split { --tile-text: 24px; --title: 38px; }
+.page-split :is(.phero__title, .hero__title, .hero__cta, .slide .slide__text, .svc__name, .sect__title, .card__title, .bigline__text) { font-size: 38px; line-height: 1.15; }
+.page-split .phero--center { display: block; place-items: normal; min-height: 0; padding-block: 64px 0; text-align: left; }
+.page-split .phero__title, .page-split .phero--center .phero__title { max-width: 20ch; margin-inline: 0; text-wrap: balance; }
+.page-split .phero + .sect.svcs { padding-block: 32px 0; }
+.page-split .phero + .sect.svcs + .sect.svcs { padding-top: 0; }
+.page-split .svc--intro { padding-top: 0; }
+.page-split .svcs > .sect__title ~ .svc .svc__name, .page-split .chat > .sect__title, .page-split .cardrow__label { font-size: 24px; line-height: 1.25; }
+.page-split :is(.svc__lede, .svc__body, .svc__after, .card__lead, .line__input, .foot__col--wide p, .card--text > p, .offer__lede, .chat__box textarea, .slides + .sect .svc__body) { font-size: 24px; line-height: 1.35; }
+.page-split .tcard .tcard__term, .page-split .tcard--big .tcard__term, .page-split .cardrow .tcard__term, .page-split .cardrow--who .tcard__term, .page-split .deck .deck__card .deck__text, .page-split .deck.is-row .deck__card .deck__text, .page-split .sect--deck .deck .deck__card .deck__text, .page-split .ncard .ncard__subject, .page-split .person .person__name, .page-split .terms--cards dt, .page-split .offer .offer__title { font-size: 24px; line-height: 1.2; }
+.page-split .tcard .tcard__desc, .page-split .deck .deck__card .deck__topic, .page-split .ncard .deck__topic, .page-split .person .person__duty, .page-split .terms--cards dd, .page-split .foot__col, .page-split .brand--small, .page-split .team__foot, .page-split .chip--prompt, .page-split .chat__send, .page-split .field label { font-size: 16px; }
+.page-split .svc__text .svc__lede { max-width: 34em; }
+.page-split .svc > .deckbox { padding-top: 32px; }
+.page-split .deck.is-row .deck__card, .page-split .rail > .tcard { min-height: 220px; }
+.page-split .slide { min-height: clamp(200px, 30svh, 320px); }
+.page-split .slide .slide__text { max-width: 20ch; }
+.page-split .bigline__text { max-width: 30ch; }
+.page-split .hero { min-height: clamp(320px, 50svh, 480px); }
+.page-split .hero .hero__title { max-width: 24ch; }
+@media (min-width: 1056px) {
+  .page-split :is(.svc, .card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--g); row-gap: 0; align-items: start; }
+  .page-split :is(.svc, .card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) > *, .page-split .svc__text > * { grid-column: 2; margin-top: 24px; }
+  .page-split .svc__text { display: contents; }
+  .page-split :is(.svc .svc__head, :is(.card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) > :first-child) { grid-column: 1; grid-row: 1 / span 40; margin-top: 0; }
+  .page-split :is(.svc__head, :is(.card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) > :first-child) + * { margin-top: 0; }
+  .page-split .svc :is(.svc__body, .svc__after, .svc__lede, .cardrow__label) { max-width: 40em; padding-block: 0; }
+  .page-split .svc :is(.rail, .deckbox, .cardrow) { margin-bottom: 0; }
+  .page-split .svc > .svc__after { margin-top: 32px; }
+  .page-split .card--text > p, .page-split .chat__wrap { max-width: none; }
+  .page-split .card--text > * + * { margin-top: 20px; }
+  .page-split .svc__head .offers__nav, .page-split .offers__head .offers__nav { display: none; }
+  .page-split :is(.svc, .sect.offers, .phero--split) .rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none; cursor: auto; }
+  .page-split .svc .deckbox .deck.is-row, .page-split .team__grid, .page-split .cardrow, .page-split .card--text .terms--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); width: 100%; }
+  .page-split .svc .deckbox { padding-top: 0; }
+  .page-split .svcs { padding-bottom: 96px; }
+}
