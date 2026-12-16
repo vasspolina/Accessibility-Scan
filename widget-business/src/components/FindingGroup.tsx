@@ -711,8 +711,8 @@ export function FindingDetails({
         </div>
       )}
       {keyboardCheck && (
-        <div className="a11y-method-hint" data-size={tileSize(keyboardHint())}>
-          <strong>{t("Check it yourself")}</strong> <TileBody text={keyboardHint()} />
+        <div className="a11y-method-hint" data-size={tileSize(keyboardHint(rep))}>
+          <strong>{t("Check it yourself")}</strong> <TileBody text={keyboardHint(rep)} />
         </div>
       )}
       {fromAi && !badged && (

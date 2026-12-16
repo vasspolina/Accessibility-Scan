@@ -113,7 +113,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "serious",
           "accessibility",
           r.selector,
-          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}, but focus went back to the top of the document. The next Tab press starts from the beginning of the page, so a keyboard user loses their place.`,
+          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}. Keyboard focus was left on no element. The next Tab press starts from the top of the page.`,
           "On close, put focus back on the control that opened the dialog. Where the dialog was open from the start and has no trigger, move focus to the main content instead. Its heading or first control is a sensible spot for tabbing to carry on from."
         )
       );
@@ -174,7 +174,7 @@ export function evaluateDialogOpeners(
           "serious",
           "accessibility",
           r.dialogSelector,
-          `${opened} closed ${r.closedByEscape ? "on Escape" : `with its "${r.closedBy}" button`}, but focus went to the page itself, not back to "${r.openerText || "the button"}". The next Tab press starts again from the top of the page.`,
+          `${opened} closed ${r.closedByEscape ? "on Escape" : `with its "${r.closedBy}" button`}. Keyboard focus did not return to "${r.openerText || "the button"}". The next Tab press starts from the top of the page.`,
           `On close, put focus back on the control that opened the dialog ("${r.openerText || "the button"}").`,
           { criterion: "2.4.3", level: "A" }
         )

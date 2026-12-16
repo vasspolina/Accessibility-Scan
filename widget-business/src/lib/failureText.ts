@@ -56,7 +56,7 @@ const PICTURE_NOTES: Record<NonNullable<AccessibilityFinding["pictureReason"]>, 
   "too-large":
     "No picture: this covers a whole region of the page, not one component.",
   missing:
-    "No picture: the element was gone when we went back to photograph it.",
+    "No picture: this element was no longer on the page when the pictures were taken.",
   "not-attempted":
     "No picture: the scan reached its limit of pictures before this one.",
   unreachable:

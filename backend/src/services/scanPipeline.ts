@@ -215,7 +215,7 @@ const UNPICTURABLE_NOTES: Record<
   "too-large":
     "No picture: this covers a whole region of the page, not one component. The technical details for this finding identify the exact element.",
   missing:
-    "No picture: the element was gone when we went back to photograph it.",
+    "No picture: this element was no longer on the page when the pictures were taken.",
   "not-attempted":
     "No picture: the scan reached its limit of pictures before this one. The technical details for this finding identify the exact element.",
   unreachable:
