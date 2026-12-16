@@ -1299,9 +1299,18 @@ export function ScanChat({
       history.current = appendUser(history.current, [toolResult]);
       // A finished scan gets no reply: the blocks already show the score and
       // the findings. The result stays in the history, and the next question
-      // joins that user turn.
+      // joins that user turn. The exception is a request made before the
+      // address ("turn a finding into a ticket", then "tinder.com"): the
+      // assistant named it in the call, and answers it now, from the report.
       if (!failed) {
         showResult(outcome);
+        if (result.scan.then) {
+          await assistantTurn(history.current);
+          return;
+        }
+        // Nothing else is said, so the last thing announced would still be
+        // "Thinking…" from before the call.
+        setAnnouncement(outcomeLine(outcome));
         return;
       }
       try {

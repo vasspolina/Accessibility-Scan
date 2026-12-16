@@ -6266,3 +6266,16 @@
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat:has(> .a11y-prompts) > .a11y-chat-dock::before {
   content: none;
 }
+@media (min-width: 672px) {
+  .a11y-widget-biz .a11y-chat-layout:has(.a11y-chat-thread > .a11y-chat-turn)::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 4;
+    height: 68px;
+    background: var(--paper);
+    pointer-events: none;
+  }
+}

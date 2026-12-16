@@ -20,6 +20,10 @@ export interface ScanRequest {
   url: string;
   scope: "page" | "site";
   aiReview: boolean;
+  /** What the person asked for before giving the address (a ticket, a
+   *  fix): the assistant replies once the scan finishes. Absent when they
+   *  only wanted the page checked. */
+  then?: string;
 }
 
 /** The assistant asked for a section of the report to be shown in the
