@@ -100,7 +100,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "serious",
           "accessibility",
           r.selector,
-          `${what} appeared, but focus did not move into it. A screen reader user hears nothing about it. A keyboard user must tab through the whole page behind it to reach the thing now covering their screen.`,
+          `${what} appeared, but the keyboard did not move into it. A screen reader says nothing about it. A keyboard user must go through the whole page behind it to reach it.`,
           "When the dialog opens, move focus to it: the dialog container itself, or the first control inside it. Remember where focus was, so you can put it back when the dialog closes."
         )
       );
@@ -113,7 +113,7 @@ function evaluateDialogKeyboard(results: DialogKeyboardResult[]): AccessibilityF
           "serious",
           "accessibility",
           r.selector,
-          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}. Keyboard focus was left on no element. The next Tab press starts from the top of the page.`,
+          `${what} closed ${r.closedByEscape ? "on Escape" : `with its "${r.keyboardExit}" button`}. The keyboard was left on no element. The next Tab press starts from the top of the page.`,
           "On close, put focus back on the control that opened the dialog. Where the dialog was open from the start and has no trigger, move focus to the main content instead. Its heading or first control is a sensible spot for tabbing to carry on from."
         )
       );
@@ -162,7 +162,7 @@ export function evaluateDialogOpeners(
           "serious",
           "accessibility",
           r.dialogSelector,
-          `${opened} appeared, but focus stayed behind it. A screen reader user hears nothing about it, and a keyboard user must tab through the page to reach it.`,
+          `${opened} appeared, but the keyboard stayed behind it. A screen reader says nothing about it. A keyboard user must go through the page to reach it.`,
           "When the dialog opens, move focus to it: the dialog container itself, or the first control inside it."
         )
       );

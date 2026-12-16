@@ -31,20 +31,20 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Quien siga leyendo, o esté a mitad del formulario, vuelve al principio sin aviso.",
   },
   "aria-allowed-role": {
-    plain: "Un rol que el elemento no puede tener",
+    plain: "Elemento anunciado como lo que no es",
     found: (n) =>
       `${n} ${n === 1 ? "elemento está etiquetado" : "elementos están etiquetados"} en el código con un rol que su tipo de elemento no permite.`,
     impact:
       "Los lectores de pantalla anuncian algo equivocado, como un botón que en realidad es un enlace.",
   },
   "aria-allowed-attr": {
-    plain: "Un ajuste de lector de pantalla en el elemento equivocado",
+    plain: "Un ajuste que el elemento no puede usar",
     found: (n) =>
       `${n} ${n === 1 ? "elemento lleva ajustes" : "elementos llevan ajustes"} que su tipo de elemento no puede tener.`,
     impact: "Los lectores de pantalla pueden anunciar palabras equivocadas, o saltarse el elemento.",
   },
   "aria-prohibited-attr": {
-    plain: "Una etiqueta que los lectores de pantalla deben ignorar",
+    plain: "Una etiqueta que nunca se lee",
     found: (n) =>
       `${n} ${n === 1 ? "elemento lleva" : "elementos llevan"} un nombre que el código no permite en ese tipo de elemento.`,
     impact:
@@ -116,7 +116,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "image-redundant-alt": {
     plain: "La descripción repite el texto de al lado",
     found: (n) =>
-      `${n} ${n === 1 ? "imagen repite, en su texto alternativo, las palabras que ya están escritas a su lado" : "imágenes repiten, en su texto alternativo, las palabras que ya están escritas a su lado"}.`,
+      `${n} ${n === 1 ? "imagen repite, en su descripción, las palabras que ya están escritas a su lado" : "imágenes repiten, en sus descripciones, las palabras que ya están escritas a su lado"}.`,
     impact: "Quien usa un lector de pantalla oye las mismas palabras dos veces.",
   },
   "color-contrast": {
@@ -133,7 +133,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Las imágenes sin descripción están entre los fallos más comunes de la revisión anual de WebAIM de un millón de páginas de inicio.",
     plain: "Las imágenes no tienen descripción",
     found: (n) =>
-      `${n} ${n === 1 ? "imagen no tiene" : "imágenes no tienen"} texto alternativo.`,
+      `${n} ${n === 1 ? "imagen no tiene" : "imágenes no tienen"} descripción en el código.`,
     impact: "Quien usa un lector de pantalla no oye nada de estas imágenes.",
   },
   "svg-img-alt": {
@@ -146,7 +146,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "input-image-alt": {
     plain: "Botón de imagen sin descripción",
     found: (n) =>
-      `${n} ${n === 1 ? "imagen usada como botón no tiene" : "imágenes usadas como botón no tienen"} texto alternativo.`,
+      `${n} ${n === 1 ? "imagen usada como botón no tiene" : "imágenes usadas como botón no tienen"} descripción.`,
     impact: "Quien usa un lector de pantalla no sabe qué hace el botón, así que no puede terminar.",
   },
   "link-name": {
@@ -213,7 +213,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "heading-order": {
     plain: "Los encabezados saltan niveles",
     found: (n) =>
-      `En ${n} ${n === 1 ? "sitio" : "sitios"} se salta un nivel de encabezado, por ejemplo un h2 seguido directamente de un h4.`,
+      `En ${n} ${n === 1 ? "sitio" : "sitios"} se salta un nivel de encabezado, por ejemplo un encabezado de segundo nivel seguido directamente de uno de cuarto nivel.`,
     impact: "La mayoría de quienes usan un lector de pantalla se mueve por los encabezados. Con niveles saltados, no ven cómo está organizada la página.",
   },
   "page-has-heading-one": {
@@ -253,9 +253,9 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     impact: "Quien usa un lector de pantalla no sabe si el marco contiene un mapa o un formulario hasta entrar en él.",
   },
   "duplicate-id-active": {
-    plain: "Dos controles con el mismo id",
+    plain: "Dos controles con el mismo nombre en el código",
     found: (n) =>
-      `${n} ${n === 1 ? "id se usa" : "ids se usan"} más de una vez en controles.`,
+      `${n} ${n === 1 ? "nombre en el código se usa" : "nombres en el código se usan"} más de una vez en controles.`,
     impact: "Los lectores de pantalla pueden leer la etiqueta equivocada, y el elemento equivocado puede responder a un clic.",
   },
   list: {
@@ -271,13 +271,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     impact: "A quien usa un lector de pantalla no se le indica que los elementos van juntos.",
   },
   "aria-required-attr": {
-    plain: "Un control sin un estado obligatorio",
+    plain: "Un control que nunca dice su estado",
     found: (n) =>
       `${n} ${n === 1 ? "control tiene" : "controles tienen"} un estado, como marcado o desplegado, pero nunca ${n === 1 ? "dice" : "dicen"} cuál es.`,
     impact: "Quien usa un lector de pantalla no sabe en qué estado está, ni cómo manejarlo.",
   },
   "aria-hidden-focus": {
-    plain: "Elementos ocultos que aún reciben el foco",
+    plain: "El teclado se detiene en elementos ocultos",
     found: (n) =>
       `${n} ${n === 1 ? "elemento está oculto" : "elementos están ocultos"} para los lectores de pantalla y aun así se ${n === 1 ? "alcanza" : "alcanzan"} con el teclado.`,
     impact: "Quien avanza con el tabulador aterriza en un control del que su lector de pantalla no dice nada.",
@@ -318,7 +318,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   tabindex: {
     plain: "El orden de tabulación da saltos",
     found: (n) =>
-      `${n} ${n === 1 ? "elemento usa" : "elementos usan"} un tabindex positivo, que ${n === 1 ? "lo pone" : "los pone"} al principio del orden de tabulación.`,
+      `${n} ${n === 1 ? "elemento lleva" : "elementos llevan"} un número que ${n === 1 ? "lo pone" : "los pone"} en primer lugar cuando se pulsa el tabulador.`,
     impact: "Quien no puede usar el ratón recorre la página en desorden.",
   },
   "scrollable-region-focusable": {
@@ -340,7 +340,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Al recorrer la página con el tabulador, hay controles que no cambian a la vista. Ni contorno ni resalte muestran dónde se está." : "{n} controles no cambian a la vista cuando el tabulador llega a ellos. Ni contorno ni resalte muestran dónde se está.".replace("{n}", String(n))),
     plain: "Nada muestra dónde está el teclado",
     impact:
-      "Quien usa el teclado no sabe en qué punto de la página está.",
+      "Las personas que usan el teclado en vez del ratón no saben en qué punto de la página están.",
   },
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "El texto de esta página exige más o menos nivel universitario. Se mide por la longitud de frases y palabras." : "{n} textos de esta página exigen más o menos nivel universitario. Se mide por la longitud de frases y palabras.".replace("{n}", String(n))),
@@ -361,18 +361,18 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
 
   "forced-colors-focus-lost": {
-    found: (n) => (n === 1 ? "En al menos un control, la marca del foco es solo una sombra o un cambio de color. Por eso desaparece en el modo de alto contraste de Windows." : "En {n} controles, la marca del foco es solo una sombra o un cambio de color. Por eso desaparece en el modo de alto contraste de Windows.".replace("{n}", String(n))),
-    plain: "La marca del foco desaparece en Alto contraste",
+    found: (n) => (n === 1 ? "En al menos un control, la marca del teclado es solo una sombra o un cambio de color. Por eso desaparece en el modo de alto contraste de Windows." : "En {n} controles, la marca del teclado es solo una sombra o un cambio de color. Por eso desaparece en el modo de alto contraste de Windows.".replace("{n}", String(n))),
+    plain: "La marca del teclado desaparece en Alto contraste",
     impact:
-      "El modo de alto contraste quita las sombras y los colores con los que se dibuja este resalte de foco. Quien usa ese modo no ve dónde está el teclado.",
+      "Alto contraste es un ajuste de Windows para personas con baja visión. Quita las sombras y los colores con los que se dibuja esta marca, así que no ven dónde está el teclado.",
   },
   "forced-colors-icon-lost": {
     found: (n) => (n === 1 ? "Un control sin texto es solo una imagen de fondo. En el modo de alto contraste de Windows la imagen desaparece y queda una caja vacía." : "{n} controles sin texto son solo una imagen de fondo. En el modo de alto contraste de Windows la imagen desaparece y quedan cajas vacías.".replace("{n}", String(n))),
     plain: "El botón de icono desaparece en Alto contraste",
-    impact: "El modo de alto contraste quita el icono y deja una caja vacía.",
+    impact: "Alto contraste es un ajuste de Windows para personas con baja visión. Quita el icono y deja una caja vacía.",
   },
   "keyboard-faint-focus": {
-    found: (n) => (n === 1 ? "En al menos un control, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG." : "En {n} controles, el contorno que marca el foco del teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "En al menos un control, el contorno que marca dónde está el teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG." : "En {n} controles, el contorno que marca dónde está el teclado es demasiado tenue. Su contraste con el fondo no llega a 3:1, el mínimo que piden las WCAG.".replace("{n}", String(n))),
     plain: "La marca del teclado apenas se ve",
     impact:
       "Quien usa el teclado no sabe qué está a punto de activar.",
@@ -380,13 +380,13 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "keyboard-focus-order": {
     plain: "El orden de tabulación salta hacia atrás",
     impact: "Quien usa el teclado pierde el sitio en cada salto, y puede pasar por alto parte de la página sin saberlo.",
-    found: () => "Al recorrer la página con el tabulador, el foco salta hacia atrás. Llega a un elemento que está más arriba en la página que el anterior.",
+    found: () => "Al recorrer la página con el tabulador, el teclado salta hacia atrás. Llega a un elemento que está más arriba en la página que el anterior.",
   },
   "keyboard-focus-trap": {
-    found: (n) => (n === 1 ? "En un punto, el foco se queda atascado al pulsar el tabulador. Se queda en un elemento o va y viene entre dos, y no llega al resto de la página." : "En {n} puntos, el foco se queda atascado al pulsar el tabulador. Se queda en un elemento o va y viene entre dos, y no llega al resto de la página.".replace("{n}", String(n))),
-    plain: "El foco del teclado se queda atrapado",
+    found: (n) => (n === 1 ? "En un punto, el teclado se queda atascado al pulsar el tabulador. Se queda en un elemento o va y viene entre dos, y no llega al resto de la página." : "En {n} puntos, el teclado se queda atascado al pulsar el tabulador. Se queda en un elemento o va y viene entre dos, y no llega al resto de la página.".replace("{n}", String(n))),
+    plain: "El teclado se queda atascado",
     impact:
-      "Quien llega hasta aquí con el teclado no puede seguir.",
+      "Las personas que usan el teclado en vez del ratón llegan hasta aquí y no pueden seguir.",
   },
 
   // Las comprobaciones de nombres para lectores de pantalla. Cada una es una
@@ -474,16 +474,16 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "consent-blocks-reader": {
     plain: "El aviso de cookies bloquea los lectores de pantalla",
     found: () =>
-      `La capa de consentimiento marca como oculta para los lectores de pantalla toda la página que queda detrás, y el foco del teclado nunca llega a la propia capa.`,
+      `La capa de consentimiento marca como oculta para los lectores de pantalla toda la página que queda detrás, y el teclado nunca llega a la propia capa.`,
     impact:
-      "Quien usa un lector de pantalla no oye nada de la página y no encuentra el aviso para quitarlo.",
+      "Las personas ciegas que usan un lector de pantalla no oyen nada de la página y no encuentran el aviso.",
   },
   "mobile-sticky-coverage": {
     plain: "Las barras fijas ocupan demasiada pantalla del móvil",
     found: () =>
       `Las cabeceras y los avisos fijos ocupan más de un tercio de la pantalla en ancho de móvil.`,
     impact:
-      "Las barras tapan parte de la página, y pueden esconder lo que reciba el foco del teclado.",
+      "Las barras tapan parte de la página, y pueden esconder aquello a lo que haya llegado el teclado.",
   },
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "En ancho de móvil, un elemento sobresale del borde de la pantalla. Toda la página se desplaza de lado." : "En ancho de móvil, {n} elementos sobresalen del borde de la pantalla. Toda la página se desplaza de lado.".replace("{n}", String(n))),
@@ -565,7 +565,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Quien usa un lector de pantalla solo oye «botón» y no sabe cómo cerrar la ventana emergente.",
   },
   "dialog-keyboard-trap": {
-    found: (n) => (n === 1 ? "Una ventana emergente no deja salir con el teclado. Escape no la cierra, y tras quince pulsaciones del tabulador el foco sigue dentro." : "{n} ventanas emergentes no dejan salir con el teclado. Escape no las cierra, y tras quince pulsaciones del tabulador el foco sigue dentro.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Una ventana emergente no deja salir con el teclado. Escape no la cierra, y tras quince pulsaciones del tabulador el teclado sigue dentro." : "{n} ventanas emergentes no dejan salir con el teclado. Escape no las cierra, y tras quince pulsaciones del tabulador el teclado sigue dentro.".replace("{n}", String(n))),
     plain: "Una ventana emergente atrapa el teclado",
     impact:
       "Escape no la cierra y el tabulador solo da vueltas dentro, así que quien usa el teclado no puede salir. En un aviso de cookies, eso pasa antes de haber visto nada.",
@@ -574,16 +574,16 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Una ventana emergente siguió abierta al pulsar Escape. Con el tabulador sí se puede salir de ella." : "{n} ventanas emergentes siguieron abiertas al pulsar Escape. Con el tabulador sí se puede salir de ellas.".replace("{n}", String(n))),
     plain: "La ventana emergente ignora la tecla Escape",
     impact:
-      "Quien usa el teclado prueba primero Escape, y no pasa nada. El tabulador todavía saca el foco.",
+      "Las personas que usan el teclado pulsan primero Escape, y no pasa nada. El tabulador todavía las saca de la ventana emergente.",
   },
   "dialog-focus-not-moved": {
-    found: (n) => (n === 1 ? "Apareció una ventana emergente, pero el foco del teclado no entró en ella. Se quedó fuera, en la página." : "Aparecieron {n} ventanas emergentes, pero el foco del teclado no entró en ninguna. Se quedó fuera, en la página.".replace("{n}", String(n))),
-    plain: "La ventana emergente se abre sin tomar el foco",
+    found: (n) => (n === 1 ? "Apareció una ventana emergente, pero el teclado no entró en ella. Se quedó fuera, en la página." : "Aparecieron {n} ventanas emergentes, pero el teclado no entró en ninguna. Se quedó fuera, en la página.".replace("{n}", String(n))),
+    plain: "El teclado se queda detrás de la ventana emergente abierta",
     impact:
-      "A quien usa un lector de pantalla nunca se le dice que se ha abierto. Quien usa el teclado tiene que recorrer con el tabulador toda la página de debajo antes de llegar a él.",
+      "A las personas ciegas que usan un lector de pantalla nunca se les dice que se ha abierto. Quienes usan el teclado deben recorrer antes toda la página de detrás.",
   },
   "dialog-focus-lost-on-close": {
-    found: (n) => (n === 1 ? "Una ventana emergente se cerró con Escape, pero después el foco no quedó en ningún elemento. Volvió a la página en su conjunto." : "{n} ventanas emergentes se cerraron con Escape, pero después el foco no quedó en ningún elemento. Volvió a la página en su conjunto.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Una ventana emergente se cerró con Escape, pero después el teclado no quedó en ningún elemento. Volvió a la página en su conjunto." : "{n} ventanas emergentes se cerraron con Escape, pero después el teclado no quedó en ningún elemento. Volvió a la página en su conjunto.".replace("{n}", String(n))),
     plain: "El teclado empieza de nuevo tras la ventana emergente",
     impact:
       "Quien usa el teclado en lugar del ratón vuelve al principio de la página. A las personas ciegas con lector de pantalla no se les dice dónde están.",
@@ -596,7 +596,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "dialog-missing-role": {
     found: (n) => (n === 1 ? "Al menos una capa se superpone a la página como una ventana emergente. El código no la marca como diálogo." : "{n} capas se superponen a la página como ventanas emergentes. El código no las marca como diálogo.".replace("{n}", String(n))),
-    plain: "La capa superpuesta no está marcada como diálogo",
+    plain: "Ventana emergente que no se anuncia como tal",
     impact:
       "Los lectores de pantalla no anuncian que se ha abierto, y la gente pasa con el tabulador a la página escondida de detrás.",
   },
@@ -724,7 +724,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "keyboard-positive-tabindex-advisory": {
     plain: "Orden de tabulación fijado con números",
     impact: "Quien usa el teclado salta por la página en un orden sin sentido.",
-    found: (n) => (n === 1 ? "Al menos un control tiene su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el foco no saltó hacia atrás." : "{n} controles tienen su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el foco no saltó hacia atrás.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Al menos un control tiene su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el teclado no saltó hacia atrás." : "{n} controles tienen su lugar en el orden de tabulación fijado con un número. En lo que recorrió el análisis con el tabulador, el teclado no saltó hacia atrás.".replace("{n}", String(n))),
   },
   "activation-stale-state": {
     plain: "Un control anuncia el estado anterior",
@@ -743,7 +743,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "reflow-height-pinned": ["No fije las barras de arriba y abajo cuando la ventana es baja.", "O deje que la cabecera desaparezca al bajar y vuelva al subir."],
   "reflow-height-pinned-advisory": "No fije las barras en una ventana baja.",
   "contrast-over-image": ["Ponga un fondo sólido o semitransparente detrás del texto.", "O oscurezca la imagen donde está el texto, o saque el texto de la imagen."],
-  "form-error-silent": ["Diga con palabras, junto a cada campo, qué falta.", "Marque el campo como no válido, enlace el mensaje con él y lleve el foco al primer error."],
+  "form-error-silent": ["Diga con palabras, junto a cada campo, qué falta.", "Marque el campo como no válido, enlace el mensaje con él y lleve el teclado al primer error."],
   "keyboard-mouse-only": [
     "Conviértalo en un botón o un enlace de verdad.",
     "Compruébelo apartando el ratón y recorriendo la página con el tabulador.",
@@ -797,20 +797,20 @@ export const FIXES_ES: Record<string, string | string[]> = {
   ],
   "forced-colors-focus-lost": [
     "Pruebe la página en el modo de alto contraste de Windows.",
-    "Deje que el contorno del foco tome el color del propio sistema en vez de uno fijo.",
+    "Deje que el contorno del teclado tome el color del propio sistema en vez de uno fijo.",
   ],
   "forced-colors-icon-lost": [
     "Pruebe la página en el modo de alto contraste de Windows.",
     "Dé a los botones de solo icono un borde real o texto, para que sigan visibles en ese modo.",
   ],
-  "keyboard-focus-order": "Pida a su equipo de desarrollo que el orden de tabulación siga el orden de la página. Lo habitual es que el CSS reordene el contenido solo a la vista, o que un script mueva el foco.",
+  "keyboard-focus-order": "Pida a su equipo de desarrollo que el orden de tabulación siga el orden de la página. Lo habitual es que el CSS reordene el contenido solo a la vista, o que un script cambie el sitio donde está el teclado.",
   "keyboard-focus-trap": [
     "Asegúrese de que el tabulador siempre puede seguir, y de que Escape siempre saca.",
     "Compruébelo apartando el ratón y usando solo el teclado.",
   ],
   "sr-filename-alt": [
     "Sustituya cada nombre de archivo por una frase que diga qué muestra la imagen.",
-    "Marque las imágenes puramente decorativas con un texto alternativo vacío, para que los lectores de pantalla las salten.",
+    "Deje vacía la descripción de las imágenes puramente decorativas, para que los lectores de pantalla las salten.",
   ],
   "sr-vague-link-name": [
     "Nombre cada enlace por su destino. «Ver precios», no «haga clic aquí».",
@@ -825,7 +825,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "El aspecto de solo icono puede quedarse: las palabras se añaden de forma invisible, solo para lectores de pantalla.",
   ],
   "form-field-placeholder-label": [
-    "Dé a cada campo una etiqueta visible, unida a él con for e id.",
+    "Dé a cada campo una etiqueta visible, unida al campo en el código.",
     "Deje el texto de ejemplo como muestra del formato, nunca como única etiqueta.",
   ],
   "component-form-autocomplete":
@@ -844,12 +844,12 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "component-nav-labels": "Nombre cada menú por lo que contiene, como «Menú principal» o «Enlaces del pie».",
   "component-skip-link": [
     "Añada arriba del todo un enlace que salte directo al contenido principal.",
-    "Muéstrelo cuando reciba el foco del teclado.",
+    "Muéstrelo cuando el teclado llegue a él.",
   ],
   "mobile-target-spacing":
     "Deje algo de espacio entre los botones y los enlaces, para que un pulgar no pueda dar en dos a la vez.",
   "consent-blocks-reader": [
-    "Lleve el foco del teclado al aviso en cuanto se abra.",
+    "Lleve el teclado al aviso en cuanto se abra.",
     "Manténgalo ahí hasta que se elija. Solo entonces se puede esconder la página de detrás.",
     "O deje de esconder la página: un aviso abajo no lo necesita.",
   ],
@@ -901,7 +901,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Deje que Escape la cierre también.",
   ],
   "dialog-missing-role": [
-    "Marque la capa superpuesta como diálogo.",
+    "Marque la ventana emergente como diálogo en el código.",
     "Dele un nombre que diga para qué es.",
     "Mantenga el teclado dentro mientras esté abierta, y devuélvalo al cerrar.",
   ],
@@ -969,7 +969,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Apunte el enlace de salto al contenido principal, y compruebe que ese destino existe.",
     "Asegúrese de que el teclado aterriza ahí cuando se usa el enlace.",
   ],
-  "image-redundant-alt": "Dé a la imagen un alt vacío (alt=\"\") cuando el texto de al lado ya diga lo mismo.",
+  "image-redundant-alt": "Deje vacía la descripción de la imagen cuando el texto de al lado ya diga lo mismo.",
   "color-contrast": [
     "Oscurezca el texto, o aclare lo que tiene detrás.",
     "El texto normal necesita una proporción de contraste de al menos 4,5:1.",
@@ -1012,12 +1012,12 @@ export const FIXES_ES: Record<string, string | string[]> = {
   "html-has-lang": "Diga a la página en qué idioma está escrita.",
   "html-lang-valid": "Corrija el ajuste de idioma de la página con un código de idioma real, como es para el español o de para el alemán.",
   "heading-order": "Use los encabezados en orden, sin saltarse ningún nivel.",
-  "page-has-heading-one": "Añada un <h1> cerca de arriba que diga de qué trata la página.",
+  "page-has-heading-one": "Añada un encabezado principal cerca de arriba que diga de qué trata la página.",
   "empty-heading": "Ponga texto en el encabezado, o quite la etiqueta de encabezado vacía.",
   "link-in-text-block": "Dé a los enlaces dentro del texto una segunda señal visual además del color, normalmente el subrayado.",
   "meta-viewport": "Quite el ajuste que bloquea la ampliación.",
   "frame-title": "Dé a cada marco incrustado un nombre que diga qué contiene, como «Mapa de la ubicación».",
-  "duplicate-id-active": "Haga único cada id de la página.",
+  "duplicate-id-active": "Dé a cada control su propio nombre en el código. No puede haber dos con el mismo.",
   list: "Marque como listas las listas de verdad, con cada elemento dentro de la misma lista.",
   listitem: "Ponga cada elemento de lista dentro de una lista.",
   "aria-required-attr": [
@@ -1025,15 +1025,15 @@ export const FIXES_ES: Record<string, string | string[]> = {
     "Indique en el código si está marcado o sin marcar, abierto o cerrado.",
     "Un control que informa de un valor en una escala también debe indicar el valor.",
   ],
-  "aria-hidden-focus": "O deje de esconderlo, o sáquelo también del orden de tabulación.",
+  "aria-hidden-focus": "O muéstrelo a los lectores de pantalla, o impida también que el teclado llegue a él.",
   region: "Ponga cada parte de la página dentro de una zona con nombre: cabecera, navegación, contenido principal, pie.",
   "landmark-one-main": "Marque el contenido principal de la página como su zona principal, y use solo una por página.",
-  tabindex: 'Quite los valores positivos de tabindex (tabindex="1" o mayores) y deje que el orden natural de la página fije el orden del foco.',
-  "scrollable-region-focusable": 'Añada tabindex="0" al contenedor desplazable.',
+  tabindex: "Pida a su equipo de desarrollo que quite los números que fijan a mano el orden de tabulación.",
+  "scrollable-region-focusable": "Deje que el teclado llegue a la zona con desplazamiento, para que las flechas puedan desplazarla.",
   "keyboard-positive-tabindex-advisory": "Pida a su equipo de desarrollo que quite los números que fijan a mano el orden de tabulación.",
   "nav-name-inconsistent": "Dé a cada enlace del menú un solo nombre, «Cesta» o «Carrito», y úselo en todas las páginas.",
   "color-contrast-mobile": [
-    "Busque la media query de ancho de móvil que cambia el color del texto o del fondo.",
+    "Busque el estilo de ancho de móvil que cambia el color del texto o del fondo.",
     "Compruebe esa pareja con la misma regla: el texto normal necesita al menos 4,5:1.",
   ],
   "color-contrast-dark": [
@@ -1051,8 +1051,8 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
     ask: "Pida a su desarrollador que marque cada campo con error como no válido. Enlace el mensaje con aria-describedby para que se lean juntos.",
   },
   "form-error-unannounced": {
-    what: "Un formulario muestra errores sin mover el foco ni anunciarlos. No se envió nada al sitio.",
-    ask: "Pida a su equipo de desarrollo que lleve el foco al primer error o a una lista de errores sobre el formulario. Poner los mensajes en una región dinámica también vale.",
+    what: "Un formulario muestra errores sin llevar el teclado a ellos ni anunciarlos. No se envió nada al sitio.",
+    ask: "Pida a su equipo de desarrollo que lleve el teclado al primer error o a una lista de errores sobre el formulario. Hacer que los mensajes se lean en voz alta al aparecer también vale.",
   },
   "media-embed-no-captions": {
     what: "Un vídeo incrustado de YouTube o Vimeo no tiene subtítulos, según su propio sitio. Un vídeo mudo no los necesita.",
@@ -1068,7 +1068,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "link-in-text-block": {
     what: "Enlaces dentro de párrafos que solo se distinguen por el color, sin subrayado. La comprobación no pudo medir si su color se diferencia lo bastante del texto que los rodea.",
-    ask: "Pida a su diseñador que subraye estos enlaces. Una diferencia de color de 3:1 con el texto de alrededor también vale, si el enlace se subraya al pasar el ratón y con el foco del teclado.",
+    ask: "Pida a su diseñador que subraye estos enlaces. Una diferencia de color de 3:1 con el texto de alrededor también vale, si el enlace se subraya al pasar el ratón o al llegar con el teclado.",
   },
   "video-caption": {
     what: "Un vídeo en la página. La comprobación no puede reproducirlo, así que no puede revisar los subtítulos.",
@@ -1112,7 +1112,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "consent-layer-unheralded": {
     what: "Un banner de cookies del que nunca se avisa al lector de pantalla. No tiene rol de diálogo ni nombre, y la tecla Tab nunca llega a él.",
-    ask: "Pida a su equipo de desarrollo que marque el banner como diálogo, le dé un nombre como «Ajustes de cookies» y lleve el foco del teclado a él cuando se abra.",
+    ask: "Pida a su equipo de desarrollo que marque el banner como diálogo, le dé un nombre como «Ajustes de cookies» y lleve el teclado a él cuando se abra.",
   },
   "consent-trap-unnamed": {
     what: "La tecla Tab se queda dentro del banner de cookies, pero el banner nunca dice qué es.",
@@ -1136,7 +1136,7 @@ export const UNDECIDED_ES: Record<string, { what: string; ask: string }> = {
   },
   "interaction-title-tooltip": {
     what: "Información emergente que solo aparece al pasar el ratón por encima. Quien usa teclado o pantalla táctil nunca la ve, y desaparece al acercarse a ella.",
-    ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página. O haga que el texto emergente se abra también con el foco del teclado y se cierre con Escape.",
+    ask: "Pase el ratón por cada una y léala. Si dice algo que un visitante necesita, ponga ese texto en la página. O haga que el texto emergente se abra también cuando el teclado llegue a él y se cierre con Escape.",
   },
   "interaction-orientation-lock": {
     what: "Los estilos de la página la giran de vuelta o la ocultan cuando se gira el móvil. Probablemente está bloqueada en una orientación.",

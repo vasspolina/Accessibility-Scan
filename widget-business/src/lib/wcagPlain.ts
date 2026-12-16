@@ -139,20 +139,20 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Anyone still reading, or part way through the form, is sent back to the start with no warning.",
   },
   "aria-allowed-role": {
-    plain: "A role the element can't have",
+    plain: "Element announced as the wrong thing",
     found: (n) =>
       `${n} ${n === 1 ? "element is" : "elements are"} given a role in the code that ${n === 1 ? "its" : "their"} type of element does not allow.`,
     impact:
       "Screen readers announce the wrong thing, such as a button that is really a link.",
   },
   "aria-allowed-attr": {
-    plain: "Screen-reader setting on the wrong element",
+    plain: "Setting the element can't use",
     found: (n) =>
       `${n} ${n === 1 ? "element carries settings its" : "elements carry settings their"} kind of tag is not allowed to have.`,
     impact: "Screen readers can announce the wrong words, or skip the element.",
   },
   "aria-prohibited-attr": {
-    plain: "A label screen readers must ignore",
+    plain: "A label that is never read",
     found: (n) =>
       `${n} ${n === 1 ? "element carries" : "elements carry"} a label the code does not allow on that kind of tag.`,
     impact:
@@ -224,7 +224,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "image-redundant-alt": {
     plain: "Image description repeats nearby text",
     found: (n) =>
-      `${n} ${n === 1 ? "image repeats, in its alt text, the words already printed beside it" : "images repeat, in their alt text, the words already printed beside them"}.`,
+      `${n} ${n === 1 ? "image repeats, in its description, the words already printed beside it" : "images repeat, in their descriptions, the words already printed beside them"}.`,
     impact: "Screen reader users hear the same words twice.",
   },
   "color-contrast": {
@@ -241,7 +241,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Images with no description are among the most common failures in WebAIM's yearly check of a million homepages.",
     plain: "Images have no description",
     found: (n) =>
-      `${n} ${n === 1 ? "image has" : "images have"} no alt text.`,
+      `${n} ${n === 1 ? "image has" : "images have"} no description in the code.`,
     impact: "Screen reader users hear nothing for these images.",
   },
   "svg-img-alt": {
@@ -254,7 +254,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "input-image-alt": {
     plain: "Image button has no description",
     found: (n) =>
-      `${n} ${n === 1 ? "image used as a button has" : "images used as buttons have"} no alt text.`,
+      `${n} ${n === 1 ? "image used as a button has" : "images used as buttons have"} no description.`,
     impact: "Screen reader users can't tell what the button does, so they can't finish.",
   },
   "link-name": {
@@ -323,7 +323,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "heading-order": {
     plain: "Headings skip levels",
     found: (n) =>
-      `In ${n} ${n === 1 ? "place" : "places"} a heading level is skipped, such as an h2 followed by an h4.`,
+      `In ${n} ${n === 1 ? "place" : "places"} a heading level is skipped, such as a second-level heading followed by a fourth-level one.`,
     impact: "Most screen reader users navigate by headings. With levels out of order, they can't tell how the page is organised.",
   },
   "page-has-heading-one": {
@@ -363,9 +363,9 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact: "Screen reader users can't tell whether the frame holds a map or a form without going into it.",
   },
   "duplicate-id-active": {
-    plain: "Two controls share one code id",
+    plain: "Two controls share one code name",
     found: (n) =>
-      `${n} ${n === 1 ? "id is" : "ids are"} used more than once on controls.`,
+      `${n} ${n === 1 ? "code name is" : "code names are"} used more than once on controls.`,
     impact: "Screen readers can read the wrong label, and the wrong element can respond to a click.",
   },
   list: {
@@ -381,13 +381,13 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact: "Screen reader users are not told that the items belong together.",
   },
   "aria-required-attr": {
-    plain: "A control missing a required state",
+    plain: "A control never says its state",
     found: (n) =>
       `${n} ${n === 1 ? "control has" : "controls have"} a state, such as checked or expanded, but never ${n === 1 ? "says" : "say"} what it is.`,
     impact: "Screen reader users can't tell what state it's in, or how to work it.",
   },
   "aria-hidden-focus": {
-    plain: "Hidden items still catch keyboard focus",
+    plain: "Keyboard stops on hidden items",
     found: (n) =>
       `${n} ${n === 1 ? "element is" : "elements are"} hidden from screen readers while still reachable by keyboard.`,
     impact: "People tabbing through land on a control their screen reader says nothing about.",
@@ -428,7 +428,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   tabindex: {
     plain: "Tab order jumps around",
     found: (n) =>
-      `${n} ${n === 1 ? "element uses" : "elements use"} a positive tabindex, which puts ${n === 1 ? "it" : "them"} first in the tab order.`,
+      `${n} ${n === 1 ? "element carries" : "elements carry"} a number that puts ${n === 1 ? "it" : "them"} first when people press Tab.`,
     impact: "People who can't use a mouse are moved around the page out of order.",
   },
   "scrollable-region-focusable": {
@@ -454,7 +454,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "keyboard-no-visible-focus": {
     plain: "You can't see which item has keyboard focus",
     impact:
-      "Keyboard users can't tell where they are on the page.",
+      "People who use a keyboard instead of a mouse can't tell where they are on the page.",
   },
   "readability-dense-prose": {
     plain: "The writing needs university-level reading",
@@ -480,13 +480,13 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   // Forced Colors Mode — Windows High Contrast. Checked by switching the mode
   // on and seeing what disappears.
   "forced-colors-focus-lost": {
-    plain: "Focus marker vanishes in High Contrast",
+    plain: "Keyboard marker vanishes in High Contrast",
     impact:
-      "High Contrast mode removes the shadows and colours this focus highlight is drawn with. People who use that mode can't see where the keyboard is.",
+      "High Contrast is a Windows setting for people with low vision. It removes the shadows and colours this marker is drawn with, so they can't see where the keyboard is.",
   },
   "forced-colors-icon-lost": {
     plain: "Icon button vanishes in High Contrast",
-    impact: "High Contrast mode removes the icon and leaves an empty box.",
+    impact: "High Contrast is a Windows setting for people with low vision. It removes the icon and leaves an empty box.",
   },
   "keyboard-faint-focus": {
     // "The outline" assumed the reader already knew which outline was meant.
@@ -506,9 +506,9 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "A keyboard user loses their place at each jump, and can pass over part of the page without knowing it.",
   },
   "keyboard-focus-trap": {
-    plain: "Keyboard focus gets stuck",
+    plain: "The keyboard gets stuck",
     impact:
-      "A keyboard user who reaches this point can't go further.",
+      "People who use a keyboard instead of a mouse reach this point and can't go further.",
   },
 
   // Component design suggestions (forms, menus) — from the ARIA Authoring
@@ -588,16 +588,16 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "consent-blocks-reader": {
     plain: "The cookie banner blocks screen readers",
     found: () =>
-      `The consent layer marks the whole page behind it as hidden for screen readers. Keyboard focus never lands in the layer itself.`,
+      `The consent layer marks the whole page behind it as hidden for screen readers. The keyboard never gets into the layer itself.`,
     impact:
-      "A screen reader user hears nothing of the page and can't find the banner to clear it.",
+      "Blind people using a screen reader hear nothing of the page and can't find the banner.",
   },
   "mobile-sticky-coverage": {
     plain: "Pinned bars crowd the phone screen",
     found: () =>
       `Pinned headers and banners hold more than a third of the screen at phone width.`,
     impact:
-      "The bars cover part of the page, and can hide whatever the keyboard focuses.",
+      "The bars cover part of the page, and can hide whatever the keyboard has reached.",
   },
   "mobile-horizontal-scroll": {
     plain: "The page scrolls sideways on phones",
@@ -678,12 +678,12 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   "dialog-no-escape": {
     plain: "Pop-up ignores the Escape key",
     impact:
-      "Keyboard users try Escape first, and nothing happens. Tab still moves focus away.",
+      "People who use a keyboard press Escape first, and nothing happens. Tab still takes them out of the pop-up.",
   },
   "dialog-focus-not-moved": {
-    plain: "Pop-up opens without taking focus",
+    plain: "Keyboard stays behind an opened pop-up",
     impact:
-      "A screen reader user is never told it opened. A keyboard user has to tab through the entire page underneath before reaching it.",
+      "Blind people using a screen reader are never told it opened. People using a keyboard must go through the whole page behind it first.",
   },
   "dialog-focus-lost-on-close": {
     plain: "Keyboard starts over after a pop-up",
@@ -696,7 +696,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "If clicking outside is the only way out, keyboard users get stuck behind it.",
   },
   "dialog-missing-role": {
-    plain: "Overlay not marked as a dialog",
+    plain: "Pop-up not announced as one",
     impact:
       "Screen readers don't announce it opened, and people tab straight off into the hidden page behind.",
   },
@@ -909,7 +909,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "reflow-height-pinned": ["Stop pinning the top and bottom bars when the window is short.", "Or let the header scroll away and come back when scrolling up."],
   "reflow-height-pinned-advisory": "Stop pinning the bars when the window is short.",
   "contrast-over-image": ["Put a solid or semi-transparent panel behind the text.", "Or darken the picture where the text sits, or move the text off it."],
-  "form-error-silent": ["Say what is wrong next to each field, in words.", "Mark the field as invalid, link the message to it, and move focus to the first error."],
+  "form-error-silent": ["Say what is wrong next to each field, in words.", "Mark the field as invalid, link the message to it, and send the keyboard to the first error."],
   // ── Written for the business report, not for the person who will type the
   // code. Every one of these rules used to fall through to the engineer's own
   // remediation text, which is how a site owner ended up reading "add
@@ -978,7 +978,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "forced-colors-focus-lost": [
     "Test the page in Windows High Contrast mode.",
-    "Let the focus outline take the system's own colour rather than a fixed one.",
+    "Let the keyboard outline take the system's own colour rather than a fixed one.",
   ],
   "forced-colors-icon-lost": [
     "Test the page in Windows High Contrast mode.",
@@ -986,7 +986,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "keyboard-focus-order": [
     "Ask your developer to make the tab order follow the order of the page.",
-    "The usual causes are styles that move content on screen only, and scripts that move focus.",
+    "The usual causes are styles that move content on screen only, and scripts that move the keyboard's place.",
   ],
   "keyboard-focus-trap": [
     "Make sure Tab can always move on, and Escape always gets out.",
@@ -994,7 +994,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "sr-filename-alt": [
     "Replace each filename with a sentence saying what the image shows.",
-    "Mark purely decorative images with an empty alt so screen readers skip them.",
+    "Leave the description empty for purely decorative images, so screen readers skip them.",
   ],
   "sr-vague-link-name": [
     "Name each link for its destination. \"View pricing\", not \"click here\".",
@@ -1009,7 +1009,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "The icon-only look can stay: the words go on invisibly, for screen readers only.",
   ],
   "form-field-placeholder-label": [
-    "Give each field a visible label tied to it with for and id.",
+    "Give each field a visible label, joined to the field in the code.",
     "Keep the placeholder as a format example, never as the only label.",
   ],
   "component-form-autocomplete":
@@ -1028,12 +1028,12 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "component-nav-labels": "Name each menu for what it holds, such as \"Main menu\" or \"Footer links\".",
   "component-skip-link": [
     "Add a link at the top that jumps to the main content.",
-    "Show it when it receives keyboard focus.",
+    "Show it when the keyboard reaches it.",
   ],
   "mobile-target-spacing":
     "Put a little space between buttons and links, so a thumb can't hit two at once.",
   "consent-blocks-reader": [
-    "Move keyboard focus into the banner when it opens, and keep it there until a choice is made.",
+    "Send the keyboard into the banner when it opens, and keep it there until a choice is made.",
     "Only then may the page behind it be hidden.",
     "Or stop hiding the page: a banner at the bottom does not need it.",
   ],
@@ -1085,7 +1085,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Let Escape close it as well.",
   ],
   "dialog-missing-role": [
-    "Mark the overlay as a dialog.",
+    "Mark the pop-up as a dialog in the code.",
     "Give it a name that says what it is for.",
     "Keep the keyboard inside it while it is open.",
     "Return the keyboard to whatever opened it when it closes.",
@@ -1154,7 +1154,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Point the skip link at the main content, and check that target exists.",
     "Make sure the keyboard lands there when the link is used.",
   ],
-  "image-redundant-alt": "Give the image an empty alt (alt=\"\") when the text beside it already says the same thing.",
+  "image-redundant-alt": "Leave the image's description empty when the text beside it already says the same thing.",
   "color-contrast":
     [
     "Darken the text, or lighten what sits behind it.",
@@ -1199,12 +1199,12 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   "html-has-lang": "Tell the page which language it is written in.",
   "html-lang-valid": "Correct the page's language setting to a real language code, such as en for English or de for German.",
   "heading-order": "Use headings in order, without skipping a level.",
-  "page-has-heading-one": "Add one <h1> near the top that states what the page is about.",
+  "page-has-heading-one": "Add one main heading near the top that states what the page is about.",
   "empty-heading": "Put text in the heading, or remove the empty heading tag.",
   "link-in-text-block": "Give in-text links a second visual cue besides colour, usually an underline.",
   "meta-viewport": "Remove the setting that blocks zooming.",
   "frame-title": "Give each embedded frame a name saying what it holds, such as \"Location map\".",
-  "duplicate-id-active": "Make every id on the page unique.",
+  "duplicate-id-active": "Give every control its own code name. No two may share one.",
   list: "Mark real lists up as lists, with each item inside the same list.",
   listitem: "Put every list item inside a list.",
   "aria-required-attr": [
@@ -1212,15 +1212,15 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
     "Say in the code whether it is checked or unchecked, open or closed.",
     "A control that reports a value on a scale also has to state the value.",
   ],
-  "aria-hidden-focus": "Either unhide it, or take it out of the tab order as well.",
+  "aria-hidden-focus": "Either show it to screen readers, or stop the keyboard reaching it as well.",
   region: "Put every part of the page inside a named area: header, navigation, main content, footer.",
   "landmark-one-main": "Mark the primary content of the page as its main area, and use only one per page.",
-  tabindex: 'Remove positive tabindex values (tabindex="1" or higher) and let the natural page order set focus order.',
-  "scrollable-region-focusable": 'Add tabindex="0" to the scrollable container.',
+  tabindex: "Ask your developer to remove the numbers that set the tab order by hand.",
+  "scrollable-region-focusable": "Let the keyboard reach the scrolling area, so the arrow keys can scroll it.",
   "keyboard-positive-tabindex-advisory": "Ask your developer to remove the numbers that set the tab order by hand.",
   "nav-name-inconsistent": "Give each menu link one name, \"Basket\" or \"Cart\" but not both, and use it on every page.",
   "color-contrast-mobile": [
-    "Find the phone-width media query that changes the text or background colour.",
+    "Find the phone-width style that changes the text or background colour.",
     "Check that pairing against the same rule: ordinary text needs at least 4.5 to 1.",
   ],
   "color-contrast-dark": [
@@ -1274,8 +1274,8 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
     ask: "Ask your developer to mark each field in error as invalid. Connect its message with aria-describedby, so a screen reader reads both together.",
   },
   "form-error-unannounced": {
-    what: "A form shows errors without moving focus or announcing them. Nothing was sent to the site.",
-    ask: "Ask your developer to move focus to the first error, or to a list of errors above the form. Putting the messages in a live region works too.",
+    what: "A form shows errors without sending the keyboard to them or announcing them. Nothing was sent to the site.",
+    ask: "Ask your developer to send the keyboard to the first error, or to a list of errors above the form. Having the messages read out as they appear works too.",
   },
   "media-embed-no-captions": {
     what: "An embedded YouTube or Vimeo video has no captions, its own site says. A silent or music-only video needs none.",
@@ -1291,7 +1291,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "link-in-text-block": {
     what: "Links inside paragraphs marked out by colour alone, with no underline. The checker could not measure whether their colour differs enough from the text around them.",
-    ask: "Ask your designer to underline these links. A colour 3:1 apart from the text also passes, if the link is underlined on hover and keyboard focus.",
+    ask: "Ask your designer to underline these links. A colour 3:1 apart from the text also passes, if the link is underlined under the mouse or the keyboard.",
   },
   "video-caption": {
     what: "A video on the page. The checker cannot play it, so it cannot check the captions.",
@@ -1350,7 +1350,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "consent-layer-unheralded": {
     what: "A cookie banner a screen reader is never told about. It has no dialog role and no name, and pressing Tab never reaches it.",
-    ask: "Ask your developer to mark the banner as a dialog named, for example, ‘Cookie settings’. Keyboard focus should move into it when it opens.",
+    ask: "Ask your developer to mark the banner as a dialog named, for example, ‘Cookie settings’. The keyboard should move into it when it opens.",
   },
   "consent-trap-unnamed": {
     what: "Pressing Tab stays inside the cookie banner, but the banner never says what it is.",
@@ -1374,7 +1374,7 @@ export const UNDECIDED_EXPLANATIONS: Record<string, { what: string; ask: string 
   },
   "interaction-title-tooltip": {
     what: "Tooltips that appear only when a mouse hovers over something. Keyboard and touchscreen users never see them, and they vanish when you move towards them.",
-    ask: "Hover over each one and read it. If it says anything a visitor needs, put that text on the page. Or make the tooltip open on keyboard focus too, and close with Escape.",
+    ask: "Hover over each one and read it. If it says anything a visitor needs, put that text on the page. Or make the tooltip open when the keyboard reaches it too, and close with Escape.",
   },
   "interaction-orientation-lock": {
     what: "The page's styles turn it back or hide it when the phone is rotated. It is probably locked to one orientation.",
