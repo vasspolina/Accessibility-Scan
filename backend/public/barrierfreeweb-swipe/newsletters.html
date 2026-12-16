@@ -11,35 +11,33 @@
 <link rel="stylesheet" href="site.css">
 <script src="theme.js"></script>
 </head>
-<body class="sub">
+<body class="sub page-split">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" data-bar>
   <div class="bar__in">
     <a class="brand" href="index.html">BarrierFreeWeb</a>
     <button type="button" class="bar__menu" aria-expanded="false" aria-controls="site-menu" data-menu>Menu <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button>
-    <nav class="nav" id="main-nav" aria-label="Main">
-      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li class="nav__more"><button type="button" class="bar__more" aria-expanded="false" aria-controls="site-menu" data-more><span class="bar__word">Menu</span> <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button></li><li><a href="newsletters.html" aria-current="page">Newsletters</a></li></ul>
-    </nav>
-  <div class="menu" id="site-menu" hidden>
+    <div class="nav" id="main-nav">
+      <ul role="list"><li class="nav__more"><button type="button" class="bar__more" aria-expanded="false" aria-controls="site-menu" data-more><span class="bar__word">Menu</span> <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span></button></li></ul>
+    </div>
+  <nav class="menu" id="site-menu" aria-label="Main" hidden>
     <ul class="menu__tiles" role="list">
         <li><a class="menu__tile" href="services.html"><span class="menu__label">Services</span><span class="menu__text">Building websites that work for everyone.</span></a></li>
         <li><a class="menu__tile" href="accessibility.html"><span class="menu__label">Accessibility</span><span class="menu__text">Accessibility is a human right. No exceptions.</span></a></li>
         <li><a class="menu__tile" href="about.html"><span class="menu__label">About</span><span class="menu__text">We’re a design studio in Berlin building websites that work for everyone.</span></a></li>
         <li><a class="menu__tile" href="newsletters.html" aria-current="page"><span class="menu__label">Newsletters</span><span class="menu__text">Perceivable, Operable, Understandable and Robust.</span></a></li>
         <li><a class="menu__tile" href="https://a11y-checker-v2-production.up.railway.app/demo.html"><span class="menu__label">Scanner</span><span class="menu__text">Check if you need to make your website accessible.</span></a></li>
+        <li class="menu__cta"><a class="pill pill--menu" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a></li>
     </ul>
-  </div>
-    <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request</a>
+  </nav>
+    <a class="pill pill--bar" href="mailto:gf@barrierfreeweb.de" data-open-request>Send request<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" aria-hidden="true" focusable="false"><path d="M3 12h18"/><path d="M13 4l8 8-8 8"/></svg></a>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-<section class="phero">
-  <h1 class="phero__title">Newsletters</h1>
-</section>
-
-<section class="sect" aria-label="The four newsletters" data-rail>
+<section class="phero phero--split" aria-labelledby="newsletters-title" data-rail>
+  <h1 class="phero__title" id="newsletters-title">Newsletters</h1>
   <ul class="rail rail--toc" role="list" tabindex="0" aria-label="The four newsletters. Scroll sideways for more." data-rail-track><li class="glow ncard" style="--tint: var(--a1)"><p class="deck__topic">Perceivable</p><p class="ncard__subject"><a href="#newsletter-1-perceivable">If you can’t see it, it’s not there.</a></p></li><li class="glow ncard" style="--tint: #ebe5fd"><p class="deck__topic">Operable</p><p class="ncard__subject"><a href="#newsletter-2-operable">If it’s impossible to click, it’s not a button.</a></p></li><li class="glow ncard" style="--tint: var(--a3)"><p class="deck__topic">Understandable</p><p class="ncard__subject"><a href="#newsletter-3-understandable">Confusion isn’t a design feature.</a></p></li><li class="glow ncard" style="--tint: var(--a5)"><p class="deck__topic">Robust</p><p class="ncard__subject"><a href="#newsletter-4-robust">Future-proof or future problem?</a></p></li></ul>
 </section>
 
