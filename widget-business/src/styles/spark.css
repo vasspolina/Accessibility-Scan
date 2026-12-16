@@ -6190,65 +6190,6 @@
   }
 }
 
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-panel {
-  --sp-band: #0a2aff;
-  --sp-band-ink: #fff;
-  padding-block: 64px;
-  background: var(--sp-band);
-  box-shadow: 0 0 0 100vmax var(--sp-band);
-  clip-path: inset(0 -100vmax);
-  color: var(--sp-band-ink);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-panel > .a11y-ra-head,
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-email-form > .a11y-ra-field > .a11y-ra-field-label,
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-email-form > .a11y-ra-field:has(> .a11y-ra-email-input:placeholder-shown:not(:focus)) > .a11y-ra-field-label,
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-email-form > .a11y-ra-note {
-  color: var(--sp-band-ink);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-email-form > .a11y-ra-field > .a11y-ra-email-input {
-  border-color: var(--sp-band-ink);
-  color: var(--sp-band-ink);
-  caret-color: var(--sp-band-ink);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-email-form > .a11y-ra-field > .a11y-ra-email-input::placeholder {
-  color: rgb(255 255 255 / 0.8);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-email-form > .a11y-ra-field > .a11y-ra-email-input:focus {
-  border-color: var(--sp-band-ink);
-  box-shadow: inset 0 0 0 1px var(--sp-band-ink);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-send {
-  color: var(--sp-band-ink);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-pdf {
-  border-color: var(--sp-band-ink);
-  background: transparent;
-  color: var(--sp-band-ink);
-}
-.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body :is(.a11y-ra-send, .a11y-ra-pdf):focus-visible {
-  outline: 2px solid var(--sp-band-ink);
-  outline-offset: 2px;
-}
-@media (hover: hover) {
-  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-email-form > .a11y-ra-send:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.2);
-    color: var(--sp-band-ink);
-  }
-  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-body > .a11y-ra-pdf:hover:not(:disabled) {
-    border-color: var(--sp-band-ink);
-    background: var(--sp-band-ink);
-    color: var(--sp-band);
-  }
-}
-@media print {
-  .a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-ra-panel {
-    --sp-band: transparent;
-    --sp-band-ink: #000;
-    box-shadow: none;
-    clip-path: none;
-  }
-}
-
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat > .a11y-chat-dock {
   background: transparent;
 }
