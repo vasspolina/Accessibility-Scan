@@ -295,6 +295,30 @@ export function isAiFinding(finding: AccessibilityFinding): boolean {
 export const AI_HINT =
   "Our AI wrote this. Check the element first.";
 
+/** The test a reader can make at the keyboard, written for the rule. */
+export const KEYBOARD_STEPS: Record<string, string> = {
+  "keyboard-focus-trap":
+    "Press Tab until you reach this element, then keep pressing. Focus should move on to the next item.",
+  "keyboard-mouse-only":
+    "Press Tab through the page. Focus should stop on this element, and Enter should activate it.",
+  "keyboard-no-visible-focus":
+    "Press Tab until you reach this element. A visible outline should show where you are.",
+  "keyboard-faint-focus":
+    "Press Tab until you reach this element. Its outline should be easy to see against the background.",
+  "dialog-keyboard-trap":
+    "With the pop-up open, press Escape, then Tab. One of them should take you out of it.",
+  "dialog-no-escape":
+    "With the pop-up open, press Escape. It should close.",
+  "dialog-focus-not-moved":
+    "When the pop-up opens, press Tab once. Focus should land inside the pop-up.",
+  "dialog-focus-lost-on-close":
+    "Close the pop-up with Escape, then press Tab once. Focus should stay where the pop-up was opened from.",
+  "reading-order-mismatch":
+    "Press Tab through this part of the page. Focus should move in the order the items appear on screen.",
+  "forced-colors-focus-lost":
+    "Turn on High Contrast in Windows, then press Tab to this element. Its outline should still show.",
+};
+
 export const KEYBOARD_HINT =
   "Without the mouse, move through the page with Tab, Enter and Escape.";
 
@@ -306,8 +330,8 @@ export function aiHint(): string {
   return t(AI_HINT);
 }
 
-export function keyboardHint(): string {
-  return t(KEYBOARD_HINT);
+export function keyboardHint(finding?: AccessibilityFinding): string {
+  return t(KEYBOARD_STEPS[finding?.ruleId ?? ""] ?? KEYBOARD_HINT);
 }
 
 export function isKeyboardCheck(finding: AccessibilityFinding): boolean {
