@@ -230,9 +230,6 @@
   padding: 0;
   transition: grid-template-columns 0.25s var(--sp-ease);
 }
-.a11y-widget-biz .a11y-chat-layout:has(> .a11y-chats[data-open]) {
-  grid-template-columns: var(--sp-drawer) minmax(0, 1fr);
-}
 
 .a11y-widget-biz :is(
   .a11y-chats-toggle,
@@ -5904,14 +5901,27 @@
 .a11y-widget-biz {
   --sp-panel-time: 0.35s;
   --sp-panel-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --sp-panel-edge: #d1d1d6;
+}
+@media (prefers-color-scheme: dark) {
+  .a11y-widget-biz:not([data-theme="light"]) {
+    --sp-panel-edge: #48484a;
+  }
+}
+.a11y-widget-biz[data-theme="dark"] {
+  --sp-panel-edge: #48484a;
 }
 .a11y-widget-biz .a11y-chats > .a11y-chats-scrim {
   display: none;
 }
 
 @media (min-width: 761px) {
-  .a11y-widget-biz .a11y-chat-layout:has(> .a11y-chats[data-leaving]) {
-    grid-template-columns: var(--sp-rail) minmax(0, 1fr);
+  .a11y-widget-biz .a11y-chat-layout > .a11y-chats {
+    width: var(--sp-rail);
+  }
+  .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open]:not([data-leaving]) {
+    width: var(--sp-drawer);
+    box-shadow: var(--sp-hair) 0 0 var(--sp-panel-edge);
   }
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open] > .a11y-chats-body {
     align-self: flex-start;
@@ -5930,11 +5940,8 @@
   }
 }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .a11y-widget-biz .a11y-chat-layout {
-    transition: grid-template-columns var(--sp-panel-time) var(--sp-panel-ease);
-  }
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats {
-    transition: padding var(--sp-panel-time) var(--sp-panel-ease);
+    transition: width var(--sp-panel-time) var(--sp-panel-ease), padding var(--sp-panel-time) var(--sp-panel-ease), box-shadow var(--sp-panel-time) var(--sp-panel-ease);
   }
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open]:not([data-leaving]) > :is(.a11y-chats-body, .a11y-chats-foot) {
     animation: sp-panel-in var(--sp-panel-time) var(--sp-panel-ease) both;
@@ -6009,4 +6016,8 @@
   .a11y-widget-biz .a11y-chat-layout > .a11y-chats[data-open][data-dragging]:not([data-leaving]) > :is(.a11y-chats-body, .a11y-chats-scrim) {
     transition: none;
   }
+}
+
+.a11y-widget-biz .a11y-chat-layout .a11y-chats[data-open] .a11y-chats-open {
+  text-transform: uppercase;
 }

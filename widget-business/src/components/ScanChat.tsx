@@ -150,8 +150,9 @@ const SPARK = import.meta.env.MODE === "spark";
 /** The spark panel takes this long to open and shut; its stylesheet's
  *  --sp-panel-time is the same figure. */
 const PANEL_MS = 350;
-/** Under this width the spark panel is a drawer over the page; from it up,
- *  a column beside the conversation. The stylesheet's breakpoint. */
+/** Under this width the spark panel is a drawer over a dimmed page; from it
+ *  up, a column that opens over the page's left edge and leaves the
+ *  conversation where it is. The stylesheet's breakpoint. */
 const DRAWER_QUERY = "(max-width: 760px)";
 /** Whether the wide panel was left open, so a reload finds it as it was. */
 const PANEL_KEY = "a11y-chats-open";
@@ -936,10 +937,26 @@ export function ScanChat({
     }
   }, [panelOpen, panelIsDrawer]);
 
-  /** Choosing a conversation shuts the drawer; the wide spark panel is a
-   *  column beside the conversation and stays as it is. */
+  /** Whether the open panel lies over the conversation's own column, as it
+   *  does in a window too narrow to hold both side by side. */
+  function panelCoversChat(): boolean {
+    const panel = panelRef.current;
+    const dock = dockRef.current;
+    if (!panel || !dock) return false;
+    return panel.getBoundingClientRect().right > dock.getBoundingClientRect().left;
+  }
+
+  /** A panel left open in a wider window is not restored over the words. */
+  useLayoutEffect(() => {
+    if (!SPARK || !panelOpen || !panelCoversChat()) return;
+    panelWasOpen.current = false;
+    setPanelOpen(false);
+  }, []);
+
+  /** Choosing a conversation shuts the drawer, and the wide spark panel
+   *  where it lies over the conversation; with room beside it, it stays. */
   function shutPanelAfterChoice() {
-    if (SPARK && !matches(DRAWER_QUERY)) return;
+    if (SPARK && !matches(DRAWER_QUERY) && !panelCoversChat()) return;
     setPanelOpen(false);
   }
 
