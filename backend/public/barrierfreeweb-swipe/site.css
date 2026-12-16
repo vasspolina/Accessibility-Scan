@@ -1057,3 +1057,53 @@ main { overflow-x: clip; }
   .page-split .svc .deckbox { padding-top: 0; }
   .page-split .svcs { padding-bottom: 96px; }
 }
+
+/* Every page centred: 200px side margins from 1056px, one column, titles and words centred, the large type back */
+.page-split { --gutter: 200px; --tile-text: clamp(18px, 1.6vw, 23px); }
+@media (max-width: 1311px) { .page-split { --gutter: 120px; } }
+@media (max-width: 1055px) { .page-split { --gutter: 48px; } }
+@media (max-width: 671px) { .page-split { --gutter: 16px; } }
+.page-split main { text-align: center; }
+.page-split :is(.phero__title, .hero__title, .hero__cta, .slide .slide__text) { max-width: 18ch; margin-inline: auto; font-size: clamp(42px, 6.4vw, 104px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+.page-split :is(.svc__name, .sect__title, .card__title, .bigline__text, .svcs > .sect__title ~ .svc .svc__name, .chat > .sect__title) { max-width: 22ch; margin-inline: auto; font-size: clamp(34px, 4.4vw, 68px); line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+.page-split .chat > .sect__title { max-width: 30ch; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.12; }
+.page-split :is(.svc__lede, .svc__body, .svc__after, .card__lead, .foot__col--wide p, .card--text > p, .offer__lede, .slides + .sect .svc__body, .cardrow__label) { max-width: 32em; margin-inline: auto; font-size: clamp(21px, 2vw, 28px); line-height: 1.35; text-wrap: pretty; }
+.page-split :is(.tcard .tcard__term, .tcard--big .tcard__term, .cardrow .tcard__term, .cardrow--who .tcard__term, .deck .deck__card .deck__text, .deck.is-row .deck__card .deck__text, .sect--deck .deck .deck__card .deck__text, .ncard .ncard__subject, .person .person__name, .terms--cards dt, .offer .offer__title) { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+.page-split :is(.tcard .tcard__desc, .deck .deck__card .deck__topic, .ncard .deck__topic, .person .person__duty, .terms--cards dd) { font-size: clamp(17px, 1.4vw, 20px); }
+.page-split .phero--center { padding-block: 96px 32px; text-align: center; }
+.page-split :is(.hero__body, .slide, .svc__text) { align-items: center; text-align: center; }
+.page-split .hero__body { margin-inline: auto; }
+.page-split .slide { justify-content: center; }
+.page-split .slide--shot { flex-direction: column; justify-content: center; gap: 32px; }
+.page-split .slide__shot { width: min(60%, 320px); }
+.page-split .slides__bar, .page-split .hero__notes, .page-split :is(.svc__head, .offers__head) { justify-content: center; }
+.page-split :is(.card__action, .card__foot, .stack-form--plain) { justify-items: center; margin-inline: auto; }
+.page-split :is(.arrow-link, .stack-form--plain .arrow-link) { justify-self: center; }
+.page-split .stack-form--plain .field { text-align: left; }
+.page-split .deck .deck__card .deck__topic { align-self: center; }
+.page-split .tcard, .page-split .deck__card, .page-split .person, .page-split .ncard { text-align: center; align-items: center; }
+.page-split .tags { justify-content: center; }
+.page-split .sticker--chat { margin-inline: auto; }
+.page-split .wheel--c { margin-inline: auto; }
+.page-split .svc + .svc, .page-split .sect + .sect { padding-top: 96px; }
+@media (min-width: 1056px) {
+  .page-split :is(.svc, .card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .page-split :is(.svc, .card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) > *, .page-split .svc__text > *, .page-split :is(.svc .svc__head, :is(.card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) > :first-child) { grid-column: 1; grid-row: auto; width: 100%; }
+  .page-split :is(.svc__head, :is(.card--text, .sect.team, .sect.offers, .phero--split, .sect.chat) > :first-child) + * { margin-top: 32px; }
+  .page-split .svc :is(.svc__body, .svc__after, .svc__lede, .cardrow__label) { max-width: 32em; }
+  .page-split .card--text > p, .page-split .chat__wrap { max-width: 32em; }
+  .page-split .chat__wrap { margin-inline: auto; }
+  .page-split :is(.svc, .sect.offers, .phero--split) .rail, .page-split .svc .deckbox .deck.is-row, .page-split .team__grid, .page-split .cardrow, .page-split .card--text .terms--cards { width: 100%; }
+}
+.page-split .chat__prompts { justify-content: center; align-items: center; }
+.page-split .chat__thread { text-align: left; }
+@media (min-width: 1056px) { .page-split .svc .deckbox .deck.is-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+@media (min-width: 1056px) { .page-split :is(.svc, .sect.offers, .phero--split) .rail { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.page-split .news { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; text-align: center; }
+.page-split .news .card__side { align-items: center; }
+.page-split .news .line { width: 100%; margin-inline: auto; }
+.page-split .news .line__input { text-align: center; }
+.page-split .news { justify-items: stretch; }
+.page-split .news > * { min-width: 0; }
+.page-split .news .card__side { align-items: stretch; }
+.page-split .news .line { max-width: 380px; }
