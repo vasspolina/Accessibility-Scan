@@ -228,7 +228,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
     criteria: criteria("3.3.2", "2.4.6", "2.5.3"),
     found: `The scan found ${formsWord} with ${plural(all.length, "visible field", "visible fields")} and checked each for a label in the code.`,
     why: "A label in the code can still describe the wrong field or leave out the format.",
-    needs: "A mouse and a few minutes for each form.",
+    needs: "You need a mouse and a few minutes for each form.",
     ...firstTargets(targets),
     steps: [
       `In ${named(first, "the form")}, read the label of each field: ${listNames(firstFields.map((f) => q(fieldName(f), 32)), 6)}.`,
@@ -266,7 +266,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
           ? `The scan sent ${plural(probed.length, "form", "forms")} on this page empty, with the network blocked, and read what appeared.`
           : `The scan found ${plural(withErrors.length, "form", "forms")} on this page that can be filled in wrongly and did not send ${withErrors.length === 1 ? "it" : "them"}.`,
       why: "The scan types no wrong value and cannot tell whether an error message says how to correct it.",
-      needs: "A mouse and a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
+      needs: "You need a mouse and a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
       ...firstTargets(errTargets),
       steps: [
         `In ${named(errTargets[0], "the form")}, leave every field empty and press the button that sends it.`,
@@ -296,7 +296,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         ? ` ${plural(actsOnChange, "control looks", "controls look")} built to act as soon as the value changes.`
         : ""),
     why: "Typing into a live form can send it, so the scan does not type.",
-    needs: "A keyboard only. Use made-up answers, and do not send a form that places an order or a booking.",
+    needs: "You need to use a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
     ...firstTargets(targets),
     steps: [
       `Click the page above ${named(first, "the form")}, then put the mouse away.`,
@@ -366,7 +366,7 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
         (videoEmbeds.length > 0 ? `, ${videoEmbeds.length} embedded from another site` : "") +
         ".",
       why: "The scan sees whether a captions file is attached. It does not hear the video.",
-      needs: "Sound on, and about three minutes for each video.",
+      needs: "You need the sound on, and about three minutes for each video.",
       ...firstTargets(targets),
       steps: [
         `Play ${named(targets[0], "the first video")} with the sound on. If nobody speaks and no sound matters, it needs no captions.`,
@@ -387,7 +387,7 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("1.2.3", "1.2.5"),
       found: `The scan found ${plural(total, "video", "videos")} with sound on this page.`,
       why: "The scan cannot tell what a video shows that its soundtrack does not say.",
-      needs: "Sound on, and a way to cover the screen.",
+      needs: "You need the sound on, and a way to cover the screen.",
       ...firstTargets(targets.map((t) => ({ selector: t.selector, label: t.label }))),
       steps: [
         `Play ${named(targets[0], "the first video")} and look away from the screen for two minutes.`,
@@ -419,7 +419,7 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("1.2.1"),
       found: `The scan found ${plural(total, "audio player", "audio players")} on this page.`,
       why: "A transcript is ordinary text. Nothing in the code marks it as one.",
-      needs: "Sound on.",
+      needs: "You need the sound on.",
       ...firstTargets(targets),
       steps: [
         `Find ${named(targets[0], "the first audio player")} on the page.`,
@@ -465,7 +465,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
         `${plural(described.length, "image on this page has", "images on this page have")} a description.` +
         (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
       why: "The scan reports a file name or a placeholder as a finding. It does not judge whether a description says what its image shows.",
-      needs: "The page open beside this list.",
+      needs: "You need the page open beside this list.",
       ...firstTargets(targets),
       steps: [
         "Find each image in the list on the page and read its description beside it.",
@@ -497,7 +497,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
         `${plural(empty.length, "image on this page has", "images on this page have")} an empty description, which tells a screen reader to skip the image.` +
         (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
       why: "The scan cannot tell decoration from an image that gives information.",
-      needs: "The page open beside this list.",
+      needs: "You need the page open beside this list.",
       ...firstTargets(targets),
       steps: [
         "Find each image in the list on the page.",
@@ -558,7 +558,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         (probed > 0 ? ` It pressed Escape and Tab in ${plural(probed, "dialog that was", "dialogs that were")} open when the page loaded.` : "") +
         (triggers.length + closed > 0 ? " A dialog that opens on a click was not opened." : ""),
       why: "The scan does not click a control to open a dialog, so where the focus goes when one opens and closes is not measured.",
-      needs: "A keyboard only.",
+      needs: "You need to use a keyboard.",
       ...firstTargets(targets),
       steps: [
         triggers.length > 0
@@ -585,7 +585,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("2.1.1", "4.1.2", "1.4.13"),
       found: `The scan found ${plural(menus.length, "control that opens a menu", "controls that open a menu")} on this page.`,
       why: "The scan does not try to reach every item in an opened menu.",
-      needs: "A keyboard, then a mouse for the last step.",
+      needs: "You need a keyboard, then a mouse for the last step.",
       ...firstTargets(targets),
       steps: [
         `Press Tab until the focus is on ${named(targets[0], "the menu control")}, then press Enter or the Space bar. The menu should open.`,
@@ -609,7 +609,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("2.1.1", "4.1.2"),
       found: `The scan found ${plural(tabs.length, "set of tabs", "sets of tabs")} on this page and ran its rules inside the panels it could open.`,
       why: "The scan does not test which keys move between tabs, or whether the panel shown belongs to the chosen tab.",
-      needs: "A keyboard only.",
+      needs: "You need to use a keyboard.",
       ...firstTargets(targets),
       steps: [
         `Press Tab until the focus is in ${named(targets[0], "the tabs")}. It should land on the tab that is selected.`,
@@ -632,7 +632,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("2.2.2", "2.1.1", "2.5.1"),
       found: `The scan found ${plural(carousels.length, "carousel", "carousels")} on this page.`,
       why: "The scan does not wait to see whether a carousel moves by itself, and it does not swipe.",
-      needs: "A keyboard, and a touch screen or a mouse for the last step.",
+      needs: "You need a keyboard, and a touch screen or a mouse for the last step.",
       ...firstTargets(targets),
       steps: [
         `Find ${named(targets[0], "the carousel")} and watch it for ten seconds without touching anything.`,
@@ -656,7 +656,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("2.1.1", "4.1.2", "4.1.3"),
       found: `The scan found ${plural(comboboxes.length, "field that offers suggestions", "fields that offer suggestions")} on this page and did not type into ${comboboxes.length === 1 ? "it" : "them"}.`,
       why: "The list of suggestions exists only after a person types, so the scan never sees it.",
-      needs: "A keyboard only.",
+      needs: "You need to use a keyboard.",
       ...firstTargets(targets),
       steps: [
         `Press Tab until the cursor is in ${named(targets[0], "the field")} and type two letters.`,
@@ -679,7 +679,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("2.1.1", "4.1.2", "2.5.7"),
       found: `The scan found ${plural(sliders.length, "slider", "sliders")} built from the page's own code on this page.`,
       why: "The scan does not drag the slider or press keys on it.",
-      needs: "A keyboard only.",
+      needs: "You need to use a keyboard.",
       ...firstTargets(targets),
       steps: [
         `Press Tab until the focus is on ${named(targets[0], "the slider")}.`,
@@ -704,7 +704,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
         `The scan found ${plural(disclosures.length, "control that shows or hides a section", "controls that show or hide a section")} on this page.` +
         (pressed > 0 ? ` It pressed ${pressed} and compared the state each one reports with what happened.` : ""),
       why: "The scan does not check that the opened section is the next thing Tab reaches.",
-      needs: "A keyboard only.",
+      needs: "You need to use a keyboard.",
       ...firstTargets(targets),
       steps: [
         `Press Tab until the focus is on ${named(targets[0], "the control")}, then press Enter. Its section should open.`,
@@ -765,7 +765,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       criteria: criteria("2.1.1", "2.4.3", "2.1.2", ...(skip ? ["2.4.1"] : [])),
       found: walkWords + (skip ? ` It found a skip link, ${q(skip.text, 40)}.` : ""),
       why: "The scan compares the Tab order with the order of the code. It cannot tell whether that order makes sense to a reader.",
-      needs: "A keyboard only. In Safari, first turn on Press Tab to highlight each item on a webpage, in Settings under Advanced.",
+      needs: "You need to use a keyboard. In Safari, first turn on Press Tab to highlight each item on a webpage, in Settings under Advanced.",
       targets: stopTargets.slice(0, 5),
       targetCount: stops.length,
       steps: [
@@ -789,7 +789,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
         ? `The scan measured the colours of the focus indicator at ${stops.length === 1 ? "the 1 stop" : `each of the ${stops.length} stops`} it recorded.`
         : "The scan's Tab walk did not finish on this page, so no focus indicator was measured.",
       why: "An outline that measures enough contrast can still be hard to see on a photo, or be covered by a bar that stays fixed to the window.",
-      needs: "A keyboard only.",
+      needs: "You need to use a keyboard.",
       targets: [],
       targetCount: 0,
       steps: [
@@ -815,7 +815,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
       "The scan measured this page at a width of 320 pixels and with its text at 200%." +
       (tables > 0 ? ` The page has ${plural(tables, "data table", "data tables")}.` : ""),
     why: "The scan measures what overflows and what is cut off. It does not use the page at that size.",
-    needs: "A desktop browser and a window 1280 pixels wide.",
+    needs: "You need a desktop browser and a window 1280 pixels wide.",
     targets: [],
     targetCount: 0,
     steps: [
@@ -848,7 +848,7 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
     found:
       `The scan read this page's code and found ${plural(headings.length, "heading", "headings")} and ${plural(s.dom.landmarks.length, "landmark", "landmarks")}.`,
     why: "The report's screen reader simulation is built from the page's code. A screen reader can read that code differently, and only a listener can say whether what is read makes sense.",
-    needs: "A screen reader: VoiceOver on a Mac (Cmd and F5) or an iPhone, NVDA on Windows, TalkBack on Android.",
+    needs: "You need a screen reader: VoiceOver on a Mac (Cmd and F5) or an iPhone, NVDA on Windows, TalkBack on Android.",
     targets: headings.slice(0, 5).map((h) => ({ selector: h.selector, label: `heading level ${h.level}, ${q(h.text, 60)}` })),
     targetCount: headings.length,
     steps: [

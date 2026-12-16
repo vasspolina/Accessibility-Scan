@@ -177,7 +177,6 @@ export function HandChecks({
                   <p className="a11y-undecided-lede">{c.found}</p>
                   <div className="a11y-undecided-parts">
                     <div className="a11y-undecided-part">
-                      <strong className="a11y-undecided-label">{t("What you need")}</strong>
                       <p className="a11y-undecided-ask">{c.needs}</p>
                     </div>
                     {pages ? (
