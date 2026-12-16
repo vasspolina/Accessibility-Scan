@@ -304,6 +304,8 @@ export const STRINGS_ES: Record<string, string> = {
   "Checked against WCAG 2.1 AA": "Comprobado según las WCAG 2.1 AA",
   "1 page": "1 página",
   "{count} fix first": "Arreglar primero: {count}",
+  "1 critical fix": "1 corrección crítica",
+  "{count} critical fixes": "{count} correcciones críticas",
   "See the findings": "Ver los hallazgos",
   "Issues ({count})": "Problemas ({count})",
   "Critical": "Crítico",
