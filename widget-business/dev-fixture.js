@@ -476,7 +476,9 @@
   // ---- The assistant, faked ----------------------------------------------
   // Streams server-sent events the way /api/chat does, from canned logic:
   // an address starts a scan, a scan result gets a summary built from the
-  // digest, anything else gets an answer read off the digest. Not a model —
+  // digest (or the ticket asked for before the address), a Help me question
+  // with no report gets a general answer, anything else gets an answer read
+  // off the digest. Not a model —
   // a stand-in good enough to drive every state of the conversation.
   // &nochat makes the server answer 503, the "no assistant" fallback.
   var chatCalls = 0;
@@ -500,6 +502,68 @@
     });
 
     var text, content, scan = null, showReq = [], searchQuery = null;
+    // Every word the person has typed in this conversation, for a request
+    // made before the address it needs ("turn a finding into a ticket",
+    // then "tinder.com"): the scan's result answers the earlier request.
+    var allUserText = messages.filter(function (m) { return m.role === "user"; }).map(function (m) {
+      return typeof m.content === "string" ? m.content : (m.content || []).filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text; }).join(" ");
+    }).join(" ");
+    var wantsTicket = function (t) { return /\bticket\b/i.test(t); };
+    // A ticket for one finding, from the digest's own fields: nothing the
+    // report does not say.
+    function ticketFor(f, url) {
+      var facts = ["- Page: " + url, "- Severity: " + f.severity];
+      if (f.criterion) facts.push("- WCAG: " + f.criterion + (f.level ? " (Level " + f.level + ")" : ""));
+      if (f.elements && f.elements.length) facts.push("- Elements: " + f.elements.map(function (e) { return "`" + e + "`"; }).join(", "));
+      facts.push("- Kind of fix: " + f.whoFixes);
+      return "Here is the ticket for " + f.title + ", ready to paste into your tracker:\n\n" +
+        "**" + f.title + "**\n\n" + facts.join("\n") + "\n\n" +
+        "**What goes wrong**\n\n" + [f.found, f.whyItMatters].filter(Boolean).join(" ") + "\n\n" +
+        "**What to change**\n\n" + (f.whatToDo || "") + "\n\n" +
+        "**How to check it is fixed**\n\n1. Scan the page again and check this finding is gone\n2. Reach each element above with the Tab key and check it works with Enter or Space\n3. Listen to it with a screen reader and check it is announced by its purpose";
+    }
+    // The questions under Help me, answered in general when no report is in
+    // the conversation, as chatPrompt.ts tells the model to: the answer
+    // first, then one sentence offering to do it for a real one.
+    var NO_SCAN_YET = "I haven't scanned your site in this conversation.";
+    function helpAnswer(t) {
+      if (wantsTicket(t)) {
+        return "A ticket a developer can act on names the page, the element, what goes wrong for people, what to change and how to check the fix. Copy this and fill in the parts in brackets:\n\n" +
+          "```\nTitle: [What is broken] on [page]\nPage: [address]\nElement: [selector, or where it sits on the page]\nWCAG: [criterion number and name] (Level [A or AA])\nWhat goes wrong: [what a person using a keyboard, a screen reader or zoom cannot do]\nWhat to change: [the fix, in one or two sentences]\nHow to check: [the steps that show it is fixed]\n```\n\n" +
+          "Filled in, it reads like this:\n\n" +
+          "```\nTitle: Email field has no label on the sign-up page\nPage: https://example.com/signup\nElement: input#email\nWCAG: 1.3.1 Info and Relationships, 4.1.2 Name, Role, Value (Level A)\nWhat goes wrong: A screen reader says \"edit text\" and nothing else, so people who cannot see the page do not know what to type.\nWhat to change: Add <label for=\"email\">Email address</label> before the field.\nHow to check: Click the words Email address and the cursor lands in the field. With a screen reader on, Tab to the field and hear \"Email address, edit text\".\n```\n\n" +
+          NO_SCAN_YET + " Send me its address or paste a finding and I'll write the ticket for it.";
+      }
+      if (/\bwarning\b/i.test(t)) {
+        return "An accessibility warning has four parts, and each answers one question:\n\n" +
+          "- The rule or WCAG criterion, such as 1.4.3 Contrast (Minimum), says which requirement the element misses.\n- The element, given as a selector such as `button.cta`, says where on the page to look.\n- What was measured, such as a contrast of 3.1:1 where 4.5:1 is needed, says how far off it is.\n- The severity says how much it stops people, and so what to fix first.\n\n" +
+          "Read them in that order and the warning becomes one sentence: this button's text is too faint to read for people with low vision, and the colour needs to be darker.\n\n" +
+          "Paste a warning here and I'll explain it in plain words.";
+      }
+      if (/\bsnippet\b|\bhtml\b/i.test(t)) {
+        return "Paste the HTML and I'll check it for these:\n\n" +
+          "- Names: every link, button and field has words a screen reader can read out.\n- Structure: headings, lists and landmarks are real elements, in order.\n- Keyboard: everything that can be clicked can be reached with Tab and used with Enter or Space.\n- ARIA: roles and attributes are valid and match the element they sit on.\n- Images: alt text where the image carries meaning, and empty alt text where it is decoration.\n\n" +
+          "I read the code only, so colour contrast and what happens on screen need the page itself. " + NO_SCAN_YET + " Send me the address and I'll scan the page as well.";
+      }
+      if (/reproduce/i.test(t)) {
+        return "To reproduce an accessibility issue, write down what you did, with what, and what happened:\n\n" +
+          "1. The page address and the element, by its words or its selector\n2. The browser and the assistive technology, such as Chrome with NVDA, or Safari with VoiceOver\n3. Each key you pressed or each thing you said, in order\n4. What you expected to happen\n5. What happened instead, in the words the screen reader spoke if it spoke\n\n" +
+          "Most keyboard issues reproduce with Tab, Shift+Tab, Enter, Space and Escape alone, so start there before turning on a screen reader.\n\n" +
+          NO_SCAN_YET + " Send me the address and I'll list the steps for each issue the scan finds.";
+      }
+      if (/verify|fix works/i.test(t)) {
+        return "Check a fix the same way the problem was found, then the way people meet it:\n\n" +
+          "1. Scan the page again and check the finding is gone\n2. Use the element with the keyboard alone: Tab to it, use it with Enter or Space, and leave it with Tab or Escape\n3. Turn on a screen reader and check it says what the element is and what it does\n4. Zoom to 200% and check nothing is cut off or overlaps\n5. Check the same element on the other pages that share its template\n\n" +
+          NO_SCAN_YET + " Send me the address and I'll scan it again after the fix.";
+      }
+      if (/fix first|decide/i.test(t)) {
+        return "Fix in this order:\n\n" +
+          "1. Anything that stops people finishing a task: a form they cannot submit, a menu they cannot open, a checkout they cannot reach with a keyboard\n2. Anything that hides content from a screen reader: images, buttons and fields without names\n3. Text people cannot read: low contrast, text that breaks when zoomed\n4. Everything else, starting with the parts on the most visited pages\n\n" +
+          "A fix in a shared template, such as the header or the footer, mends every page at once, so it goes first within each group.\n\n" +
+          NO_SCAN_YET + " Send me the address and I'll rank what the scan finds.";
+      }
+      return null;
+    }
     function sectionAsked(t) {
       var map = [
         [/law|legal|checklist|comply|compliance/i, "checklist", "legal checklist"],
@@ -521,7 +585,9 @@
       } else {
         var d = JSON.parse(toolResult.content);
         var first = (d.whatPeopleCantUse || []).filter(function (f) { return f.severity === "Fix first"; });
-        text = "The page scores " + d.score + ". " +
+        var top0 = first[0] || (d.whatPeopleCantUse || [])[0];
+        if (wantsTicket(allUserText) && top0) text = ticketFor(top0, d.url);
+        else text = "The page scores " + d.score + ". " +
           (first.length
             ? "Start with " + first.slice(0, 2).map(function (f) { return "\"" + f.title + "\""; }).join(" and ") + "."
             : "Nothing is marked Fix first.") +
@@ -539,10 +605,22 @@
         chatCalls += 1;
         var toolId = "toolu_fixture_" + chatCalls;
         var wantsSite = /whole site|every page|site-wide/i.test(userText);
-        text = "Checking " + addr + " now.";
+        // No sentence before the call: the checker shows "Checking {url}"
+        // itself, and chatPrompt.ts tells the model not to say it twice.
+        text = "";
         var input = { url: addr, scope: wantsSite ? "site" : "page", ai_review: /ai|design/i.test(userText) };
-        content = [{ type: "text", text: text }, { type: "tool_use", id: toolId, name: "start_scan", input: input }];
+        // A ticket asked for before the address: named in the call, so the
+        // widget asks for one more reply once the scan has finished.
+        if (wantsTicket(allUserText)) input.then = "write a developer ticket for a finding";
+        content = [{ type: "tool_use", id: toolId, name: "start_scan", input: input }];
         scan = { toolUseId: toolId, url: input.url, scope: input.scope, aiReview: input.ai_review };
+        if (input.then) scan.then = input.then;
+      } else if (wantsTicket(userText) && digest && (digest.whatPeopleCantUse || []).length) {
+        text = ticketFor(digest.whatPeopleCantUse[0], digest.url);
+        content = [{ type: "text", text: text }];
+      } else if (!digest && helpAnswer(userText)) {
+        text = helpAnswer(userText);
+        content = [{ type: "text", text: text }];
       } else if (/\bcode\b|write the fix/i.test(userText)) {
         // A fix the way the model writes one: steps, a fenced block with
         // blank lines in it, a numbered step after the block, a link.

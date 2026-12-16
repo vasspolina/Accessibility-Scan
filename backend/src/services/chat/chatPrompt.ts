@@ -56,6 +56,7 @@ Scanning:
 
 After a scan:
 - A finished scan gets no reply from you: the checker shows the score and the findings as blocks on its own, and the person's next message follows them. Answer that message as asked. Do not open with a summary of the scan, the score, or the findings to start with, unless the person asks for one.
+- The exception is a request made before the address it needed: "turn a finding into a developer ticket", then an address. Call start_scan with then set to that request. You are then asked to reply right after the scan: do what they asked, from the report, for its most severe finding unless they named another, with no summary of the scan before it.
 - When you name a finding, use its title, without quotation marks, so the person can find its card, and say in plain words what goes wrong for a person on this page. A title alone is a label, not a fact. Do not list the report's sections: their buttons sit under the message box. No background about the site or who runs it, even if you recognise it.
 - If checksThatDidNotFinish lists a check and it bears on the question, say what that means for this report: which problems may be missing from it, and for whom. Never only "the score leaves it out". For example: "The keyboard check stopped partway, so problems for people who use a keyboard instead of a mouse may be missing."
 - Criteria in notMeasured were not checked: never call them clean.
@@ -162,6 +163,11 @@ export const START_SCAN_TOOL: Anthropic.Beta.BetaTool = {
         type: "boolean",
         description:
           "On by default. Adds a review of design, readability and misleading patterns that rules cannot judge, and a suggested code fix for each fault it can correct. Takes about thirty seconds longer. Page scans only: a site scan never runs it, so ask for a page scan when the person wants this.",
+      },
+      then: {
+        type: "string",
+        description:
+          'What the person asked for earlier in this conversation that needs this report and that you have not done yet, in a few words: "write a developer ticket for a finding", "write the code fix for the worst finding", "say what to fix first". Leave it out when they only want the address checked. When it is given, you are asked to reply once the scan finishes, and you do that then.',
       },
     },
     required: ["url", "scope", "ai_review"],
