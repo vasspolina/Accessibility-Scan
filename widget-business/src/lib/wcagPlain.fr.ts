@@ -31,20 +31,20 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Qui est encore en train de lire, ou au milieu du formulaire, est renvoyé au début sans prévenir.",
   },
   "aria-allowed-role": {
-    plain: "Un rôle que l’élément ne peut pas avoir",
+    plain: "Élément annoncé comme ce qu’il n’est pas",
     found: (n) =>
       `${n} ${n === 1 ? "élément est désigné" : "éléments sont désignés"} dans le code avec un rôle que ${n === 1 ? "son type" : "leur type"} d’élément n’autorise pas.`,
     impact:
       "Les lecteurs d’écran annoncent la mauvaise chose, par exemple un bouton qui est en fait un lien.",
   },
   "aria-allowed-attr": {
-    plain: "Un réglage de lecteur d’écran sur le mauvais élément",
+    plain: "Un réglage que l’élément ne peut pas utiliser",
     found: (n) =>
       `${n} ${n === 1 ? "élément porte des réglages que son" : "éléments portent des réglages que leur"} type de balise n’a pas le droit d’avoir.`,
     impact: "Les lecteurs d’écran peuvent annoncer de mauvais mots, ou sauter l’élément.",
   },
   "aria-prohibited-attr": {
-    plain: "Une étiquette que les lecteurs d’écran doivent ignorer",
+    plain: "Une étiquette qui n’est jamais lue",
     found: (n) =>
       `${n} ${n === 1 ? "élément porte" : "éléments portent"} un libellé que le code n’autorise pas sur ce type de balise.`,
     impact:
@@ -117,7 +117,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "image-redundant-alt": {
     plain: "La description d’image répète le texte voisin",
     found: (n) =>
-      `${n} ${n === 1 ? "image reprend, dans son texte alternatif, les mots déjà écrits à côté d’elle" : "images reprennent, dans leur texte alternatif, les mots déjà écrits à côté d’elles"}.`,
+      `${n} ${n === 1 ? "image reprend, dans sa description, les mots déjà écrits à côté d’elle" : "images reprennent, dans leurs descriptions, les mots déjà écrits à côté d’elles"}.`,
     impact: "Les utilisateurs de lecteurs d’écran entendent deux fois les mêmes mots.",
   },
   "color-contrast": {
@@ -134,7 +134,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Les images sans description comptent parmi les défauts les plus fréquents du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Les images n’ont pas de description",
     found: (n) =>
-      `${n} ${n === 1 ? "image n’a" : "images n’ont"} aucun texte alternatif.`,
+      `${n} ${n === 1 ? "image n’a" : "images n’ont"} aucune description dans le code.`,
     impact: "Les utilisateurs de lecteurs d’écran n’entendent rien pour ces images.",
   },
   "svg-img-alt": {
@@ -147,7 +147,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "input-image-alt": {
     plain: "Le bouton-image n’a pas de description",
     found: (n) =>
-      `${n} ${n === 1 ? "image utilisée comme bouton n’a" : "images utilisées comme boutons n’ont"} pas de texte alternatif.`,
+      `${n} ${n === 1 ? "image utilisée comme bouton n’a" : "images utilisées comme boutons n’ont"} pas de description.`,
     impact: "Les utilisateurs de lecteurs d’écran ne savent pas ce que fait le bouton, donc ils ne finissent pas.",
   },
   "link-name": {
@@ -214,7 +214,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "heading-order": {
     plain: "Les titres sautent des niveaux",
     found: (n) =>
-      `À ${n} ${n === 1 ? "endroit" : "endroits"}, un niveau de titre est sauté, par exemple un h2 suivi directement d’un h4.`,
+      `À ${n} ${n === 1 ? "endroit" : "endroits"}, un niveau de titre est sauté, par exemple un titre de niveau 2 suivi directement d’un titre de niveau 4.`,
     impact: "La plupart des utilisateurs de lecteurs d’écran naviguent par les titres. Avec des niveaux sautés, ils ne voient pas comment la page est organisée.",
   },
   "page-has-heading-one": {
@@ -253,9 +253,9 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     impact: "Les utilisateurs de lecteurs d’écran ne savent pas si le cadre contient une carte ou un formulaire avant d’y entrer.",
   },
   "duplicate-id-active": {
-    plain: "Deux contrôles partagent un même id",
+    plain: "Deux contrôles partagent un même nom dans le code",
     found: (n) =>
-      `${n} ${n === 1 ? "id est utilisé" : "id sont utilisés"} plus d’une fois sur des contrôles.`,
+      `${n} ${n === 1 ? "nom dans le code est utilisé" : "noms dans le code sont utilisés"} plus d’une fois sur des contrôles.`,
     impact: "Les lecteurs d’écran peuvent lire le mauvais libellé, et le mauvais élément peut réagir au clic.",
   },
   list: {
@@ -272,13 +272,13 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     impact: "Les utilisateurs de lecteurs d’écran ne sont pas informés que les éléments vont ensemble.",
   },
   "aria-required-attr": {
-    plain: "Un contrôle sans état obligatoire",
+    plain: "Un contrôle ne dit jamais son état",
     found: (n) =>
       `${n} ${n === 1 ? "contrôle a" : "contrôles ont"} un état, coché ou déplié par exemple, mais ne ${n === 1 ? "dit" : "disent"} jamais lequel.`,
     impact: "Les utilisateurs de lecteurs d’écran ne savent pas dans quel état il est, ni comment s’en servir.",
   },
   "aria-hidden-focus": {
-    plain: "Des éléments masqués captent quand même le clavier",
+    plain: "Le clavier s’arrête sur des éléments masqués",
     found: (n) =>
       `${n} ${n === 1 ? "élément est masqué" : "éléments sont masqués"} pour les lecteurs d’écran tout en restant ${n === 1 ? "accessible" : "accessibles"} au clavier.`,
     impact:
@@ -320,7 +320,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   tabindex: {
     plain: "L’ordre de tabulation saute d’un endroit à l’autre",
     found: (n) =>
-      `${n} ${n === 1 ? "élément utilise" : "éléments utilisent"} un tabindex positif, ce qui ${n === 1 ? "le place" : "les place"} en tête de l’ordre de tabulation.`,
+      `${n} ${n === 1 ? "élément porte" : "éléments portent"} un numéro qui ${n === 1 ? "le place" : "les place"} en premier quand on appuie sur Tab.`,
     impact: "Les gens qui ne peuvent pas se servir d’une souris parcourent la page dans le désordre.",
   },
   "scrollable-region-focusable": {
@@ -342,7 +342,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Quand la touche Tab atteint au moins un contrôle, ni contour ni surbrillance n’apparaît pour montrer où l’on est." : "Quand la touche Tab atteint {n} contrôles, ni contour ni surbrillance n’apparaît pour montrer où l’on est.".replace("{n}", String(n))),
     plain: "Rien ne montre où est le clavier",
     impact:
-      "Les personnes au clavier ne savent pas où elles sont sur la page.",
+      "Les personnes qui utilisent un clavier plutôt qu’une souris ne savent pas où elles sont sur la page.",
   },
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "Le texte de cette page demande à peu près un niveau universitaire. La mesure porte sur la longueur des phrases et des mots." : "{n} textes de cette page demandent à peu près un niveau universitaire. La mesure porte sur la longueur des phrases et des mots.".replace("{n}", String(n))),
@@ -363,18 +363,18 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
 
   "forced-colors-focus-lost": {
-    found: (n) => (n === 1 ? "Sur au moins un contrôle, le repère de focus n’est qu’une ombre ou un changement de couleur. Il disparaît donc en mode contraste élevé de Windows." : "Sur {n} contrôles, le repère de focus n’est qu’une ombre ou un changement de couleur. Il disparaît donc en mode contraste élevé de Windows.".replace("{n}", String(n))),
-    plain: "Le repère de focus disparaît en contraste élevé",
+    found: (n) => (n === 1 ? "Sur au moins un contrôle, le repère du clavier n’est qu’une ombre ou un changement de couleur. Il disparaît donc en mode contraste élevé de Windows." : "Sur {n} contrôles, le repère du clavier n’est qu’une ombre ou un changement de couleur. Il disparaît donc en mode contraste élevé de Windows.".replace("{n}", String(n))),
+    plain: "Le repère du clavier disparaît en contraste élevé",
     impact:
-      "Le mode contraste élevé retire les ombres et les couleurs avec lesquelles ce repère de focus est dessiné. Les gens qui utilisent ce mode ne voient pas où se trouve le clavier.",
+      "Le contraste élevé est un réglage de Windows pour les personnes malvoyantes. Il retire les ombres et les couleurs qui dessinent ce repère, et elles ne voient plus où est le clavier.",
   },
   "forced-colors-icon-lost": {
     found: (n) => (n === 1 ? "Un contrôle sans texte n’est qu’une image de fond. En mode contraste élevé de Windows, l’image disparaît et il reste une case vide." : "{n} contrôles sans texte ne sont qu’une image de fond. En mode contraste élevé de Windows, l’image disparaît et il reste des cases vides.".replace("{n}", String(n))),
     plain: "Le bouton-icône disparaît en contraste élevé",
-    impact: "Le mode contraste élevé retire l’icône et laisse une case vide.",
+    impact: "Le contraste élevé est un réglage de Windows pour les personnes malvoyantes. Il retire l’icône et laisse une case vide.",
   },
   "keyboard-faint-focus": {
-    found: (n) => (n === 1 ? "Sur au moins un contrôle, le contour qui marque le focus clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG." : "Sur {n} contrôles, le contour qui marque le focus clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Sur au moins un contrôle, le contour qui marque la position du clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG." : "Sur {n} contrôles, le contour qui marque la position du clavier est trop pâle. Son contraste avec le fond reste sous 3:1, le minimum fixé par les WCAG.".replace("{n}", String(n))),
     plain: "Repère clavier trop pâle pour être vu",
     impact:
       "La personne au clavier ne sait pas ce qu’elle s’apprête à activer.",
@@ -382,13 +382,13 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "keyboard-focus-order": {
     plain: "L’ordre de tabulation revient en arrière",
     impact: "Qui navigue au clavier perd sa place à chaque saut, et peut passer à côté d’une partie de la page sans le savoir.",
-    found: () => "En parcourant la page avec Tab, le focus revient en arrière. Il arrive sur un élément placé plus haut dans la page que le précédent.",
+    found: () => "En parcourant la page avec Tab, le clavier revient en arrière. Il arrive sur un élément placé plus haut dans la page que le précédent.",
   },
   "keyboard-focus-trap": {
-    found: (n) => (n === 1 ? "À un endroit, le focus reste bloqué quand on appuie sur Tab. Il reste sur un élément ou fait l’aller-retour entre deux, sans atteindre le reste de la page." : "À {n} endroits, le focus reste bloqué quand on appuie sur Tab. Il reste sur un élément ou fait l’aller-retour entre deux, sans atteindre le reste de la page.".replace("{n}", String(n))),
-    plain: "Le focus clavier reste bloqué",
+    found: (n) => (n === 1 ? "À un endroit, le clavier reste bloqué quand on appuie sur Tab. Il reste sur un élément ou fait l’aller-retour entre deux, sans atteindre le reste de la page." : "À {n} endroits, le clavier reste bloqué quand on appuie sur Tab. Il reste sur un élément ou fait l’aller-retour entre deux, sans atteindre le reste de la page.".replace("{n}", String(n))),
+    plain: "Le clavier reste bloqué",
     impact:
-      "Une personne au clavier qui arrive ici ne peut pas aller plus loin.",
+      "Les personnes qui utilisent un clavier plutôt qu’une souris arrivent ici et ne peuvent pas aller plus loin.",
   },
 
   // Les vérifications des noms pour lecteurs d'écran. Chacune est une carte
@@ -476,16 +476,16 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "consent-blocks-reader": {
     plain: "La bannière cookies bloque les lecteurs d’écran",
     found: () =>
-      `La couche de consentement marque toute la page derrière elle comme masquée pour les lecteurs d’écran, et le focus clavier n’atteint jamais la couche elle-même.`,
+      `La couche de consentement marque toute la page derrière elle comme masquée pour les lecteurs d’écran. Le clavier n’entre jamais dans la couche elle-même.`,
     impact:
-      "Un utilisateur de lecteur d’écran n’entend rien de la page et ne peut pas trouver la bannière pour l’écarter.",
+      "Les personnes aveugles qui utilisent un lecteur d’écran n’entendent rien de la page et ne peuvent pas trouver la bannière.",
   },
   "mobile-sticky-coverage": {
     plain: "Les barres fixes envahissent l’écran du téléphone",
     found: () =>
       `Les en-têtes et bannières fixes occupent plus d’un tiers de l’écran en largeur de téléphone.`,
     impact:
-      "Les barres couvrent une partie de la page, et peuvent cacher ce que le clavier atteint.",
+      "Les barres couvrent une partie de la page, et peuvent cacher ce que le clavier a atteint.",
   },
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "En largeur de téléphone, un élément dépasse du bord de l’écran et toute la page défile de côté." : "En largeur de téléphone, {n} éléments dépassent du bord de l’écran et toute la page défile de côté.".replace("{n}", String(n))),
@@ -567,7 +567,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Les utilisateurs de lecteurs d’écran n’entendent que « bouton » et ne savent pas comment fermer la fenêtre.",
   },
   "dialog-keyboard-trap": {
-    found: (n) => (n === 1 ? "Une fenêtre surgissante ne laisse pas sortir le clavier. Échap ne la ferme pas, et après quinze appuis sur Tab, le focus est toujours dedans." : "{n} fenêtres surgissantes ne laissent pas sortir le clavier. Échap ne les ferme pas, et après quinze appuis sur Tab, le focus est toujours dedans.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Une fenêtre surgissante ne laisse pas sortir le clavier. Échap ne la ferme pas, et après quinze appuis sur Tab, le clavier est toujours dedans." : "{n} fenêtres surgissantes ne laissent pas sortir le clavier. Échap ne les ferme pas, et après quinze appuis sur Tab, le clavier est toujours dedans.".replace("{n}", String(n))),
     plain: "Une fenêtre qui piège le clavier",
     impact:
       "Échap ne la ferme pas et Tab ne fait que tourner dedans, donc la personne au clavier ne peut pas en sortir. Sur une bannière cookies, cela arrive avant qu’elle ait vu quoi que ce soit.",
@@ -576,16 +576,16 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     found: (n) => (n === 1 ? "Une fenêtre est restée ouverte quand nous avons appuyé sur Échap." : "{n} fenêtres sont restées ouvertes quand nous avons appuyé sur Échap.".replace("{n}", String(n))),
     plain: "La fenêtre ignore la touche Échap",
     impact:
-      "Les personnes au clavier essaient d’abord Échap, et rien ne se passe. Tab permet encore d’en sortir.",
+      "Les personnes qui utilisent un clavier appuient d’abord sur Échap, et rien ne se passe. Tab les fait encore sortir de la fenêtre.",
   },
   "dialog-focus-not-moved": {
-    found: (n) => (n === 1 ? "Une fenêtre est apparue, mais le focus clavier n’y est pas entré. Il est resté dehors, sur la page." : "{n} fenêtres sont apparues, mais le focus clavier n’est entré dans aucune. Il est resté dehors, sur la page.".replace("{n}", String(n))),
-    plain: "La fenêtre s’ouvre sans prendre le focus",
+    found: (n) => (n === 1 ? "Une fenêtre est apparue, mais le clavier n’y est pas entré. Il est resté dehors, sur la page." : "{n} fenêtres sont apparues, mais le clavier n’est entré dans aucune. Il est resté dehors, sur la page.".replace("{n}", String(n))),
+    plain: "Le clavier reste derrière une fenêtre ouverte",
     impact:
-      "Un utilisateur de lecteur d’écran n’apprend jamais qu’elle s’est ouverte. Un utilisateur au clavier doit parcourir toute la page en dessous avant de l’atteindre.",
+      "Les personnes aveugles qui utilisent un lecteur d’écran n’apprennent jamais qu’elle s’est ouverte. Les personnes au clavier doivent d’abord parcourir toute la page derrière elle.",
   },
   "dialog-focus-lost-on-close": {
-    found: (n) => (n === 1 ? "Une fenêtre s’est fermée avec Échap, mais ensuite le focus n’était plus sur aucun élément. Il est retombé sur la page entière." : "{n} fenêtres se sont fermées avec Échap, mais ensuite le focus n’était plus sur aucun élément. Il est retombé sur la page entière.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Une fenêtre s’est fermée avec Échap, mais ensuite le clavier n’était plus sur aucun élément. Il est retombé sur la page entière." : "{n} fenêtres se sont fermées avec Échap, mais ensuite le clavier n’était plus sur aucun élément. Il est retombé sur la page entière.".replace("{n}", String(n))),
     plain: "Le clavier repart du début après la fenêtre",
     impact: "Les personnes qui utilisent le clavier au lieu de la souris sont renvoyées en haut de la page. Les personnes aveugles avec un lecteur d’écran ne savent plus où elles sont.",
   },
@@ -596,7 +596,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "dialog-missing-role": {
     found: (n) => (n === 1 ? "Au moins une surcouche se pose sur la page comme une fenêtre surgissante. Le code ne la signale pas comme boîte de dialogue." : "{n} surcouches se posent sur la page comme des fenêtres surgissantes. Le code ne les signale pas comme boîtes de dialogue.".replace("{n}", String(n))),
-    plain: "Surcouche non signalée comme boîte de dialogue",
+    plain: "Fenêtre surgissante non annoncée comme telle",
     impact:
       "Les lecteurs d’écran n’annoncent pas son ouverture, et les gens tabulent droit dans la page cachée derrière.",
   },
@@ -725,7 +725,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "keyboard-positive-tabindex-advisory": {
     plain: "Ordre de tabulation fixé par numéro",
     impact: "Qui navigue au clavier saute d’un endroit à l’autre, dans un ordre qui n’a pas de sens.",
-    found: (n) => (n === 1 ? "Au moins un contrôle reçoit sa place dans l’ordre de tabulation par un numéro. Sur la partie que nous avons parcourue avec Tab, le focus n’est jamais revenu en arrière." : "{n} contrôles reçoivent leur place dans l’ordre de tabulation par un numéro. Sur la partie que nous avons parcourue avec Tab, le focus n’est jamais revenu en arrière.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Au moins un contrôle reçoit sa place dans l’ordre de tabulation par un numéro. Sur la partie que nous avons parcourue avec Tab, le clavier n’est jamais revenu en arrière." : "{n} contrôles reçoivent leur place dans l’ordre de tabulation par un numéro. Sur la partie que nous avons parcourue avec Tab, le clavier n’est jamais revenu en arrière.".replace("{n}", String(n))),
   },
   "activation-stale-state": {
     plain: "Un contrôle annonce l’état précédent",
@@ -744,7 +744,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "reflow-height-pinned": ["Ne fixez pas les barres du haut et du bas quand la fenêtre est basse.", "Ou laissez l'en-tête disparaître au défilement et revenir quand on remonte."],
   "reflow-height-pinned-advisory": "Ne fixez pas les barres dans une fenêtre basse.",
   "contrast-over-image": ["Placez un fond plein ou semi-transparent derrière le texte.", "Ou assombrissez l'image sous le texte, ou sortez le texte de l'image."],
-  "form-error-silent": ["Dites en mots, à côté de chaque champ, ce qui manque.", "Marquez le champ comme invalide, reliez-lui le message et placez le focus sur la première erreur."],
+  "form-error-silent": ["Dites en mots, à côté de chaque champ, ce qui manque.", "Marquez le champ comme invalide, reliez-lui le message et amenez le clavier sur la première erreur."],
   "keyboard-mouse-only": [
     "Faites-en un vrai bouton ou un vrai lien.",
     "Testez-le en posant la souris et en parcourant la page avec Tab.",
@@ -800,20 +800,20 @@ export const FIXES_FR: Record<string, string | string[]> = {
   ],
   "forced-colors-focus-lost": [
     "Testez la page en mode contraste élevé de Windows.",
-    "Laissez le contour de focus prendre la couleur du système plutôt qu’une couleur figée.",
+    "Laissez le contour du clavier prendre la couleur du système plutôt qu’une couleur figée.",
   ],
   "forced-colors-icon-lost": [
     "Testez la page en mode contraste élevé de Windows.",
     "Donnez aux boutons réduits à une icône une vraie bordure ou du texte, pour qu’ils restent visibles dans ce mode.",
   ],
-  "keyboard-focus-order": "Demandez à votre équipe de développement que l’ordre de tabulation suive celui de la page. En général, le CSS réordonne le contenu à l’écran seulement, ou un script déplace le focus.",
+  "keyboard-focus-order": "Demandez à votre équipe de développement que l’ordre de tabulation suive celui de la page. En général, le CSS réordonne le contenu à l’écran seulement, ou un script déplace la position du clavier.",
   "keyboard-focus-trap": [
     "Assurez-vous que Tab peut toujours avancer, et qu’Échap sort toujours.",
     "Testez-le en posant la souris et en n’utilisant que le clavier.",
   ],
   "sr-filename-alt": [
     "Remplacez chaque nom de fichier par une phrase qui dit ce que montre l’image.",
-    "Marquez les images purement décoratives avec un texte alternatif vide, pour que les lecteurs d’écran les sautent.",
+    "Laissez la description vide pour les images purement décoratives, pour que les lecteurs d’écran les sautent.",
   ],
   "sr-vague-link-name": [
     "Nommez chaque lien d’après sa destination. « Voir les tarifs », pas « cliquez ici ».",
@@ -828,7 +828,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
     "L’aspect en icône seule peut rester : les mots s’ajoutent de façon invisible, pour les lecteurs d’écran seulement.",
   ],
   "form-field-placeholder-label": [
-    "Donnez à chaque champ un libellé visible, relié à lui par for et id.",
+    "Donnez à chaque champ un libellé visible, relié au champ dans le code.",
     "Gardez le texte d’exemple comme modèle de format, jamais comme seul libellé.",
   ],
   "component-form-autocomplete":
@@ -852,7 +852,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "mobile-target-spacing":
     "Mettez un peu d’espace entre les boutons et les liens, pour qu’un pouce ne puisse pas en toucher deux à la fois.",
   "consent-blocks-reader": [
-    "Amenez le focus clavier dans la bannière dès qu’elle s’ouvre.",
+    "Amenez le clavier dans la bannière dès qu’elle s’ouvre.",
     "Gardez-le là jusqu’à ce qu’un choix soit fait. Seulement alors la page derrière peut être masquée.",
     "Ou cessez de masquer la page : une bannière en bas n’en a pas besoin.",
   ],
@@ -908,7 +908,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
     "Laissez Échap la fermer aussi.",
   ],
   "dialog-missing-role": [
-    "Marquez la surcouche comme une boîte de dialogue.",
+    "Marquez la fenêtre surgissante comme une boîte de dialogue dans le code.",
     "Donnez-lui un nom qui dit à quoi elle sert.",
     "Gardez le clavier dedans tant qu’elle est ouverte, et rendez-le à la fermeture.",
   ],
@@ -979,7 +979,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
     "Assurez-vous que le clavier y atterrit quand le lien est utilisé.",
   ],
   "image-redundant-alt":
-    "Donnez à l’image un texte alternatif vide (alt=\"\") quand le texte à côté dit déjà la même chose.",
+    "Laissez vide la description de l’image quand le texte à côté dit déjà la même chose.",
   "color-contrast": [
     "Foncez le texte, ou éclaircissez ce qui se trouve derrière.",
     "Un texte ordinaire demande un rapport de contraste d’au moins 4,5:1.",
@@ -1026,7 +1026,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "html-lang-valid":
     "Corrigez le réglage de langue de la page avec un vrai code de langue, comme fr pour le français ou de pour l’allemand.",
   "heading-order": "Employez les titres dans l’ordre, sans sauter de niveau.",
-  "page-has-heading-one": "Ajoutez un <h1> près du haut qui dit de quoi parle la page.",
+  "page-has-heading-one": "Ajoutez un titre principal près du haut qui dit de quoi parle la page.",
   "empty-heading": "Mettez du texte dans le titre, ou retirez la balise de titre vide.",
   "link-in-text-block":
     "Donnez aux liens dans le texte un second repère visuel en plus de la couleur, en général un soulignement.",
@@ -1034,7 +1034,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
     "Retirez le réglage qui bloque le zoom.",
   "frame-title":
     "Donnez à chaque cadre intégré un nom qui dit ce qu’il contient, comme « Plan d’accès ».",
-  "duplicate-id-active": "Rendez chaque id de la page unique.",
+  "duplicate-id-active": "Donnez à chaque contrôle son propre nom dans le code. Deux contrôles ne peuvent pas partager le même.",
   list: "Codez les vraies listes comme des listes, chaque entrée dans la même liste.",
   listitem: "Mettez chaque entrée de liste dans une liste.",
   "aria-required-attr": [
@@ -1042,19 +1042,19 @@ export const FIXES_FR: Record<string, string | string[]> = {
     "Indiquez dans le code s’il est coché ou non, ouvert ou fermé.",
     "Un composant qui annonce une valeur sur une échelle doit aussi indiquer cette valeur.",
   ],
-  "aria-hidden-focus": "Soit vous le démasquez, soit vous le sortez aussi de l’ordre de tabulation.",
+  "aria-hidden-focus": "Soit vous le montrez aux lecteurs d’écran, soit vous empêchez aussi le clavier de l’atteindre.",
   region:
     "Mettez chaque partie de la page dans une zone nommée : en-tête, navigation, contenu principal, pied de page.",
   "landmark-one-main":
     "Marquez le contenu principal de la page comme sa zone principale, et n’en mettez qu’une par page.",
   tabindex:
-    'Retirez les valeurs de tabindex positives (tabindex="1" ou plus) et laissez l’ordre naturel de la page fixer l’ordre du focus.',
+    "Demandez à votre équipe de développement de retirer les numéros qui fixent l’ordre de tabulation à la main.",
   "scrollable-region-focusable":
-    'Ajoutez tabindex="0" au conteneur défilant.',
+    "Faites que le clavier puisse atteindre la zone défilante, pour que les flèches la fassent défiler.",
   "keyboard-positive-tabindex-advisory": "Demandez à votre équipe de développement de retirer les numéros qui fixent l’ordre de tabulation à la main.",
   "nav-name-inconsistent": "Donnez à chaque lien du menu un seul nom, « Panier » ou « Mes achats », et gardez-le sur toutes les pages.",
   "color-contrast-mobile": [
-    "Cherchez la media query de largeur de téléphone qui change la couleur du texte ou du fond.",
+    "Cherchez le style de largeur de téléphone qui change la couleur du texte ou du fond.",
     "Vérifiez cette paire avec la même règle : un texte ordinaire demande au moins 4,5:1.",
   ],
   "color-contrast-dark": [
@@ -1072,8 +1072,8 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
     ask: "Demandez à votre développeur de marquer chaque champ en erreur comme invalide. Reliez le message avec aria-describedby pour qu'ils soient lus ensemble.",
   },
   "form-error-unannounced": {
-    what: "Un formulaire affiche des erreurs sans déplacer le focus ni les annoncer. Rien n'a été envoyé au site.",
-    ask: "Demandez à votre équipe de développement de placer le focus sur la première erreur ou sur une liste des erreurs au-dessus du formulaire. Placer les messages dans une zone dynamique convient aussi.",
+    what: "Un formulaire affiche des erreurs sans y amener le clavier ni les annoncer. Rien n'a été envoyé au site.",
+    ask: "Demandez à votre équipe de développement d’amener le clavier sur la première erreur ou sur une liste des erreurs au-dessus du formulaire. Faire lire les messages à voix haute dès qu’ils apparaissent convient aussi.",
   },
   "media-embed-no-captions": {
     what: "Une vidéo YouTube ou Vimeo intégrée n'a aucun sous-titre, selon son propre site. Une vidéo muette n'en a pas besoin.",
@@ -1089,7 +1089,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "link-in-text-block": {
     what: "Des liens dans des paragraphes signalés par leur seule couleur, sans soulignement. La vérification n’a pas pu mesurer si leur couleur se distingue assez du texte autour.",
-    ask: "Demandez à votre designer de souligner ces liens. Un écart de couleur de 3:1 avec le texte autour convient aussi, si le lien se souligne au survol et au focus clavier.",
+    ask: "Demandez à votre designer de souligner ces liens. Un écart de couleur de 3:1 avec le texte autour convient aussi, si le lien se souligne sous la souris ou le clavier.",
   },
   "video-caption": {
     what: "Une vidéo sur la page. La vérification ne peut pas la lire, donc elle ne peut pas contrôler les sous-titres.",
@@ -1133,7 +1133,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "consent-layer-unheralded": {
     what: "Un bandeau cookies dont le lecteur d’écran n’est jamais averti. Il n’a ni rôle de dialogue ni nom, et la touche Tab ne l’atteint jamais.",
-    ask: "Demandez à votre équipe de développement de marquer le bandeau comme dialogue, de lui donner un nom comme « Réglages des cookies » et d’y placer le focus clavier à son ouverture.",
+    ask: "Demandez à votre équipe de développement de marquer le bandeau comme dialogue, de lui donner un nom comme « Réglages des cookies » et d’y amener le clavier à son ouverture.",
   },
   "consent-trap-unnamed": {
     what: "La touche Tab reste dans le bandeau cookies, mais le bandeau ne dit jamais ce qu’il est.",
@@ -1157,7 +1157,7 @@ export const UNDECIDED_FR: Record<string, { what: string; ask: string }> = {
   },
   "interaction-title-tooltip": {
     what: "Des infobulles qui n’apparaissent qu’au survol de la souris. Au clavier ou sur écran tactile, on ne les voit jamais, et elles disparaissent quand on s’en approche.",
-    ask: "Survolez chacune et lisez-la. Si elle dit quelque chose d’utile, mettez ce texte sur la page. Ou faites que l’infobulle s’ouvre aussi au focus clavier et se ferme avec Échap.",
+    ask: "Survolez chacune et lisez-la. Si elle dit quelque chose d’utile, mettez ce texte sur la page. Ou faites que l’infobulle s’ouvre aussi quand le clavier l’atteint, et se ferme avec Échap.",
   },
   "interaction-orientation-lock": {
     what: "Les styles de la page la retournent ou la masquent quand on tourne le téléphone. Elle est probablement bloquée dans une orientation.",

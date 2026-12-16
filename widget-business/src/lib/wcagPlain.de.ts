@@ -29,19 +29,19 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer noch liest oder mitten im Formular steckt, landet ohne Warnung wieder am Anfang.",
   },
   "aria-allowed-role": {
-    plain: "Eine Rolle, die das Element nicht haben kann",
+    plain: "Element wird falsch angesagt",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist" : "Elemente sind"} im Code mit einer Rolle versehen, die ${n === 1 ? "seine Elementart" : "ihre Elementart"} nicht erlaubt.`,
     impact: "Screenreader sagen das Falsche an, etwa „Schaltfläche“, wo ein Link steht.",
   },
   "aria-allowed-attr": {
-    plain: "Eine Screenreader-Angabe am falschen Element",
+    plain: "Angabe, die das Element nicht nutzen kann",
     found: (n) =>
       `${n} ${n === 1 ? "Element trägt Angaben, die es als Tag dieser Art nicht haben darf" : "Elemente tragen Angaben, die sie als Tags dieser Art nicht haben dürfen"}.`,
     impact: "Screenreader können die falschen Wörter ansagen oder das Element überspringen.",
   },
   "aria-prohibited-attr": {
-    plain: "Eine Beschriftung, die Screenreader ignorieren müssen",
+    plain: "Beschriftung, die nie vorgelesen wird",
     found: (n) =>
       `${n} ${n === 1 ? "Element trägt" : "Elemente tragen"} eine Beschriftung, die der Code bei dieser Art von Tag nicht zulässt.`,
     impact: "Screenreader ignorieren die Beschriftung und lesen vor, was im Element steht, oft nichts.",
@@ -109,7 +109,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "image-redundant-alt": {
     plain: "Bildbeschreibung wiederholt den Text daneben",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild wiederholt" : "Bilder wiederholen"} im Alt-Text die Wörter, die schon daneben stehen.`,
+      `${n} ${n === 1 ? "Bild wiederholt in seiner Beschreibung" : "Bilder wiederholen in ihren Beschreibungen"} die Wörter, die schon daneben stehen.`,
     impact: "Wer einen Screenreader nutzt, hört dieselben Wörter zweimal.",
   },
   "color-contrast": {
@@ -123,7 +123,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     research: "Bilder ohne Beschreibung gehören zu den häufigsten Fehlern in der jährlichen WebAIM-Untersuchung von einer Million Startseiten.",
     plain: "Bilder ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} keinen Alt-Text.`,
+      `${n} ${n === 1 ? "Bild hat" : "Bilder haben"} keine Beschreibung im Code.`,
     impact: "Wer einen Screenreader nutzt, hört zu diesen Bildern nichts.",
   },
   "svg-img-alt": {
@@ -135,7 +135,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "input-image-alt": {
     plain: "Bild-Schaltfläche ohne Beschreibung",
     found: (n) =>
-      `${n} ${n === 1 ? "Bild, das als Schaltfläche dient, hat" : "Bilder, die als Schaltflächen dienen, haben"} keinen Alt-Text.`,
+      `${n} ${n === 1 ? "Bild, das als Schaltfläche dient, hat" : "Bilder, die als Schaltflächen dienen, haben"} keine Beschreibung.`,
     impact: "Wer einen Screenreader nutzt, erfährt nicht, was die Schaltfläche tut, und kommt nicht ans Ziel.",
   },
   "link-name": {
@@ -196,7 +196,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "heading-order": {
     plain: "Überschriften überspringen Ebenen",
     found: (n) =>
-      `An ${n} ${n === 1 ? "Stelle" : "Stellen"} fehlt eine Überschriftenebene, etwa wenn auf ein h2 direkt ein h4 folgt.`,
+      `An ${n} ${n === 1 ? "Stelle" : "Stellen"} fehlt eine Überschriftenebene, etwa wenn auf eine Überschrift zweiter Ebene direkt eine vierter Ebene folgt.`,
     impact: "Die meisten Menschen mit Screenreader navigieren über Überschriften. Bei übersprungenen Ebenen erkennen sie den Aufbau der Seite nicht.",
   },
   "page-has-heading-one": {
@@ -235,9 +235,9 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer einen Screenreader nutzt, erfährt erst beim Hineingehen, ob der Rahmen eine Karte oder ein Formular enthält.",
   },
   "duplicate-id-active": {
-    plain: "Zwei Bedienelemente teilen sich eine id",
+    plain: "Zwei Bedienelemente teilen sich einen Code-Namen",
     found: (n) =>
-      `${n} ${n === 1 ? "id wird" : "ids werden"} bei Bedienelementen mehrfach verwendet.`,
+      `${n} ${n === 1 ? "Code-Name wird" : "Code-Namen werden"} bei Bedienelementen mehrfach verwendet.`,
     impact: "Screenreader können die falsche Beschriftung vorlesen, und beim Klick kann das falsche Element reagieren.",
   },
   list: {
@@ -253,13 +253,13 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer einen Screenreader nutzt, erfährt nicht, dass die Einträge zusammengehören.",
   },
   "aria-required-attr": {
-    plain: "Ein Bedienelement ohne den nötigen Zustand",
+    plain: "Bedienelement nennt seinen Zustand nie",
     found: (n) =>
       `${n} ${n === 1 ? "Bedienelement hat" : "Bedienelemente haben"} einen Zustand, etwa angehakt oder aufgeklappt, ${n === 1 ? "sagt" : "sagen"} aber nie, welchen.`,
     impact: "Wer einen Screenreader nutzt, erfährt weder den Zustand noch, wie sich das Element bedienen lässt.",
   },
   "aria-hidden-focus": {
-    plain: "Verstecktes fängt trotzdem den Tastaturfokus",
+    plain: "Tastatur hält auf versteckten Elementen",
     found: (n) =>
       `${n} ${n === 1 ? "Element ist" : "Elemente sind"} vor Screenreadern versteckt und trotzdem mit der Tastatur erreichbar.`,
     impact: "Wer sich durchtabbt, landet auf einem Bedienelement, zu dem der Screenreader nichts sagt.",
@@ -297,7 +297,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   tabindex: {
     plain: "Die Tab-Reihenfolge springt",
     found: (n) =>
-      `${n} ${n === 1 ? "Element benutzt" : "Elemente benutzen"} einen positiven tabindex. Das setzt ${n === 1 ? "es" : "sie"} an den Anfang der Tab-Reihenfolge.`,
+      `${n} ${n === 1 ? "Element trägt" : "Elemente tragen"} eine Zahl, die ${n === 1 ? "es" : "sie"} beim Drücken der Tab-Taste an die erste Stelle setzt.`,
     impact: "Wer keine Maus benutzen kann, springt in falscher Reihenfolge über die Seite.",
   },
   "scrollable-region-focusable": {
@@ -316,7 +316,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "keyboard-no-visible-focus": {
     found: (n) => (n === 1 ? "Mindestens ein Bedienelement dieser Seite verändert sich sichtbar nicht, wenn die Tab-Taste darauf landet. Weder Rahmen noch Hervorhebung zeigen, wo man steht." : "{n} Bedienelemente verändern sich sichtbar nicht, wenn die Tab-Taste auf ihnen landet. Weder Rahmen noch Hervorhebung zeigen, wo man steht.".replace("{n}", String(n))),
     plain: "Nichts zeigt, wo die Tastatur steht",
-    impact: "Wer mit der Tastatur arbeitet, weiß nicht, wo er auf der Seite ist.",
+    impact: "Wer statt der Maus die Tastatur nutzt, weiß nicht, wo er auf der Seite ist.",
   },
   "readability-dense-prose": {
     found: (n) => (n === 1 ? "Der Fließtext dieser Seite verlangt etwa Hochschulniveau. Gemessen wird an der Länge der Sätze und Wörter." : "{n} Textabschnitte verlangen etwa Hochschulniveau. Gemessen wird an der Länge der Sätze und Wörter.".replace("{n}", String(n))),
@@ -335,29 +335,29 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   },
 
   "forced-colors-focus-lost": {
-    found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement besteht die Fokusmarkierung nur aus einem Schatten oder einem Farbwechsel. Im Modus für hohen Kontrast unter Windows verschwindet sie deshalb." : "Bei {n} Bedienelementen besteht die Fokusmarkierung nur aus einem Schatten oder einem Farbwechsel. Im Modus für hohen Kontrast unter Windows verschwindet sie deshalb.".replace("{n}", String(n))),
-    plain: "Fokusmarkierung verschwindet im hohen Kontrast",
-    impact: "Der Modus für hohen Kontrast entfernt die Schatten und Farben, mit denen diese Fokusmarkierung gezeichnet ist. Wer diesen Modus nutzt, sieht nicht, wo die Tastatur steht.",
+    found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement besteht die Tastaturmarkierung nur aus einem Schatten oder einem Farbwechsel. Im Modus für hohen Kontrast unter Windows verschwindet sie deshalb." : "Bei {n} Bedienelementen besteht die Tastaturmarkierung nur aus einem Schatten oder einem Farbwechsel. Im Modus für hohen Kontrast unter Windows verschwindet sie deshalb.".replace("{n}", String(n))),
+    plain: "Tastaturmarkierung verschwindet im hohen Kontrast",
+    impact: "Hoher Kontrast ist eine Windows-Einstellung für Menschen mit Sehschwäche. Sie entfernt die Schatten und Farben, aus denen diese Markierung besteht. Dann sehen sie nicht, wo die Tastatur steht.",
   },
   "forced-colors-icon-lost": {
     found: (n) => (n === 1 ? "Ein Bedienelement ohne Text besteht nur aus einem Hintergrundbild. Im Modus für hohen Kontrast unter Windows verschwindet das Bild, und ein leerer Kasten bleibt." : "{n} Bedienelemente ohne Text bestehen nur aus einem Hintergrundbild. Im Modus für hohen Kontrast unter Windows verschwindet das Bild, und leere Kästen bleiben.".replace("{n}", String(n))),
     plain: "Symbol-Schaltfläche verschwindet im hohen Kontrast",
-    impact: "Der Modus für hohen Kontrast entfernt das Symbol und lässt einen leeren Kasten zurück.",
+    impact: "Hoher Kontrast ist eine Windows-Einstellung für Menschen mit Sehschwäche. Sie entfernt das Symbol und lässt einen leeren Kasten zurück.",
   },
   "keyboard-faint-focus": {
-    found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung." : "Bei {n} Bedienelementen ist der Rahmen, der den Tastaturfokus zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Bei mindestens einem Bedienelement ist der Rahmen, der die Stelle der Tastatur zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung." : "Bei {n} Bedienelementen ist der Rahmen, der die Stelle der Tastatur zeigt, zu blass. Sein Kontrast zum Hintergrund liegt unter 3:1, dem Mindestwert für eine sichtbare Markierung.".replace("{n}", String(n))),
     plain: "Tastaturmarkierung zu blass zum Sehen",
     impact: "Wer mit der Tastatur arbeitet, weiß nicht, was er gleich auslöst.",
   },
   "keyboard-focus-order": {
     plain: "Tab-Reihenfolge springt zurück",
     impact: "Wer mit der Tastatur arbeitet, verliert bei jedem Sprung den Überblick. Teile der Seite gehen dabei unbemerkt verloren.",
-    found: () => "Beim Durchgehen mit Tab springt der Fokus zurück. Er landet auf einem Element, das weiter oben auf der Seite steht als das vorige.",
+    found: () => "Beim Durchgehen mit Tab springt die Tastatur zurück. Sie landet auf einem Element, das weiter oben auf der Seite steht als das vorige.",
   },
   "keyboard-focus-trap": {
-    found: (n) => (n === 1 ? "An einer Stelle bleibt der Fokus beim Drücken der Tab-Taste hängen. Er bleibt auf einem Element oder pendelt zwischen zweien und erreicht den Rest der Seite nicht." : "An {n} Stellen bleibt der Fokus beim Drücken der Tab-Taste hängen. Er bleibt auf einem Element oder pendelt zwischen zweien und erreicht den Rest der Seite nicht.".replace("{n}", String(n))),
-    plain: "Der Tastaturfokus bleibt hängen",
-    impact: "Wer mit der Tastatur bis hierher kommt, kommt nicht weiter.",
+    found: (n) => (n === 1 ? "An einer Stelle bleibt die Tastatur beim Drücken der Tab-Taste hängen. Sie bleibt auf einem Element oder pendelt zwischen zweien und erreicht den Rest der Seite nicht." : "An {n} Stellen bleibt die Tastatur beim Drücken der Tab-Taste hängen. Sie bleibt auf einem Element oder pendelt zwischen zweien und erreicht den Rest der Seite nicht.".replace("{n}", String(n))),
+    plain: "Die Tastatur bleibt hängen",
+    impact: "Wer statt der Maus die Tastatur nutzt, kommt bis hierher und nicht weiter.",
   },
 
   // Die Namensprüfungen für Screenreader. Jede ist eine gebündelte Karte,
@@ -432,14 +432,14 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "consent-blocks-reader": {
     plain: "Das Cookie-Banner blockiert Screenreader",
     found: () =>
-      `Die Zustimmungsebene markiert die ganze Seite dahinter als für Screenreader versteckt, und der Tastaturfokus landet nie in der Ebene selbst.`,
-    impact: "Wer einen Screenreader nutzt, hört nichts von der Seite und findet das Banner nicht, um es wegzuräumen.",
+      `Die Zustimmungsebene markiert die ganze Seite dahinter als für Screenreader versteckt, und die Tastatur gelangt nie in die Ebene selbst.`,
+    impact: "Blinde Menschen mit Screenreader hören nichts von der Seite und finden das Banner nicht.",
   },
   "mobile-sticky-coverage": {
     plain: "Fixierte Leisten füllen den Handybildschirm",
     found: () =>
       `Fixierte Kopfzeilen und Banner belegen in Handybreite mehr als ein Drittel des Bildschirms.`,
-    impact: "Die Leisten verdecken einen Teil der Seite und können verbergen, was die Tastatur fokussiert.",
+    impact: "Die Leisten verdecken einen Teil der Seite und können verbergen, was die Tastatur gerade erreicht hat.",
   },
   "mobile-horizontal-scroll": {
     found: (n) => (n === 1 ? "In Handybreite ragt ein Element über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts." : "In Handybreite ragen {n} Elemente über den Bildschirmrand hinaus, und die ganze Seite scrollt seitwärts.".replace("{n}", String(n))),
@@ -510,22 +510,22 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Im Screenreader hört man nur „Schaltfläche“ und erfährt nicht, wie sich das Pop-up schließen lässt.",
   },
   "dialog-keyboard-trap": {
-    found: (n) => (n === 1 ? "Ein Pop-up lässt sich mit der Tastatur nicht verlassen. Escape schließt es nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin." : "{n} Pop-ups lassen sich mit der Tastatur nicht verlassen. Escape schließt sie nicht, und nach fünfzehn Tab-Drücken ist der Fokus noch darin.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Ein Pop-up lässt sich mit der Tastatur nicht verlassen. Escape schließt es nicht, und nach fünfzehn Tab-Drücken ist die Tastatur noch darin." : "{n} Pop-ups lassen sich mit der Tastatur nicht verlassen. Escape schließt sie nicht, und nach fünfzehn Tab-Drücken ist die Tastatur noch darin.".replace("{n}", String(n))),
     plain: "Ein Pop-up hält die Tastatur fest",
     impact: "Escape schließt es nicht und Tab dreht sich nur darin im Kreis, also kommt man mit der Tastatur nicht heraus. Bei einem Cookie-Banner passiert das, bevor man etwas gesehen hat.",
   },
   "dialog-no-escape": {
     found: (n) => (n === 1 ? "Ein Pop-up blieb offen, als wir Escape drückten. Mit Tab kommt man trotzdem heraus." : "{n} Pop-ups blieben offen, als wir Escape drückten. Mit Tab kommt man trotzdem heraus.".replace("{n}", String(n))),
     plain: "Pop-up ignoriert die Escape-Taste",
-    impact: "An der Tastatur probiert man zuerst Escape, und nichts passiert. Mit Tab kommt man weiter.",
+    impact: "Wer die Tastatur nutzt, drückt zuerst Escape, und nichts passiert. Mit Tab kommt man trotzdem aus dem Pop-up heraus.",
   },
   "dialog-focus-not-moved": {
-    found: (n) => (n === 1 ? "Ein Pop-up erschien, aber der Tastaturfokus wanderte nicht hinein. Er blieb draußen auf der Seite." : "{n} Pop-ups erschienen, aber der Tastaturfokus wanderte in keines davon hinein. Er blieb draußen auf der Seite.".replace("{n}", String(n))),
-    plain: "Pop-up öffnet, ohne den Fokus zu übernehmen",
-    impact: "Wer einen Screenreader nutzt, erfährt nie, dass es sich geöffnet hat. An der Tastatur muss man erst durch die ganze Seite darunter tabben, um es zu erreichen.",
+    found: (n) => (n === 1 ? "Ein Pop-up erschien, aber die Tastatur wanderte nicht hinein. Sie blieb draußen auf der Seite." : "{n} Pop-ups erschienen, aber die Tastatur wanderte in keines davon hinein. Sie blieb draußen auf der Seite.".replace("{n}", String(n))),
+    plain: "Tastatur bleibt hinter dem geöffneten Pop-up",
+    impact: "Blinde Menschen mit Screenreader erfahren nie, dass es sich geöffnet hat. Wer die Tastatur nutzt, muss erst durch die ganze Seite dahinter.",
   },
   "dialog-focus-lost-on-close": {
-    found: (n) => (n === 1 ? "Ein Pop-up schloss sich mit Escape, aber danach lag der Fokus auf keinem Element mehr. Er fiel auf die Seite als Ganzes zurück." : "{n} Pop-ups schlossen sich mit Escape, aber danach lag der Fokus jeweils auf keinem Element mehr. Er fiel auf die Seite als Ganzes zurück.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Ein Pop-up schloss sich mit Escape, aber danach stand die Tastatur auf keinem Element mehr. Sie fiel auf die Seite als Ganzes zurück." : "{n} Pop-ups schlossen sich mit Escape, aber danach stand die Tastatur jeweils auf keinem Element mehr. Sie fiel auf die Seite als Ganzes zurück.".replace("{n}", String(n))),
     plain: "Tastatur beginnt nach dem Pop-up von vorn",
     impact: "Wer die Tastatur statt der Maus nutzt, landet wieder am Seitenanfang. Blinde Menschen mit Screenreader erfahren nicht, wo sie sind.",
   },
@@ -536,7 +536,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   },
   "dialog-missing-role": {
     found: (n) => (n === 1 ? "Mindestens eine Einblendung liegt wie ein Pop-up über der Seite, ist im Code aber nicht als Dialog gekennzeichnet." : "{n} Einblendungen liegen wie Pop-ups über der Seite, sind im Code aber nicht als Dialog gekennzeichnet.".replace("{n}", String(n))),
-    plain: "Einblendung nicht als Dialog gekennzeichnet",
+    plain: "Pop-up wird nicht als solches angesagt",
     impact: "Screenreader sagen nicht an, dass sie sich geöffnet hat, und man tabbt direkt in die verdeckte Seite dahinter.",
   },
   "dialog-missing-name": {
@@ -651,7 +651,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
   "keyboard-positive-tabindex-advisory": {
     plain: "Tab-Reihenfolge per Zahl festgelegt",
     impact: "Wer mit der Tastatur arbeitet, springt in einer Reihenfolge ohne Sinn quer über die Seite.",
-    found: (n) => (n === 1 ? "Mindestens ein Bedienelement bekommt seinen Platz in der Tab-Reihenfolge per Zahl zugewiesen. Als wir mit Tab durch die Seite gingen, sprang der Fokus nicht zurück." : "{n} Bedienelemente bekommen ihren Platz in der Tab-Reihenfolge per Zahl zugewiesen. Als wir mit Tab durch die Seite gingen, sprang der Fokus nicht zurück.".replace("{n}", String(n))),
+    found: (n) => (n === 1 ? "Mindestens ein Bedienelement bekommt seinen Platz in der Tab-Reihenfolge per Zahl zugewiesen. Als wir mit Tab durch die Seite gingen, sprang die Tastatur nicht zurück." : "{n} Bedienelemente bekommen ihren Platz in der Tab-Reihenfolge per Zahl zugewiesen. Als wir mit Tab durch die Seite gingen, sprang die Tastatur nicht zurück.".replace("{n}", String(n))),
   },
   "activation-stale-state": {
     plain: "Bedienelement sagt den alten Zustand an",
@@ -670,7 +670,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "reflow-height-pinned": ["Fixieren Sie die Leisten oben und unten nicht, wenn das Fenster niedrig ist.", "Oder lassen Sie die Kopfzeile wegscrollen und beim Hochscrollen zurückkommen."],
   "reflow-height-pinned-advisory": "Fixieren Sie die Leisten in einem niedrigen Fenster nicht.",
   "contrast-over-image": ["Legen Sie eine volle oder halbtransparente Fläche hinter den Text.", "Oder dunkeln Sie das Bild unter dem Text ab, oder nehmen Sie den Text vom Bild."],
-  "form-error-silent": ["Sagen Sie neben jedem Feld in Worten, was fehlt.", "Markieren Sie das Feld als ungültig, verknüpfen Sie die Meldung damit und setzen Sie den Fokus auf den ersten Fehler."],
+  "form-error-silent": ["Sagen Sie neben jedem Feld in Worten, was fehlt.", "Markieren Sie das Feld als ungültig, verknüpfen Sie die Meldung damit und führen Sie die Tastatur zum ersten Fehler."],
   "keyboard-mouse-only": [
     "Machen Sie daraus einen echten Knopf oder Link.",
     "Prüfen Sie es, indem Sie die Maus beiseitelegen und mit Tab durch die Seite gehen.",
@@ -723,20 +723,20 @@ export const FIXES_DE: Record<string, string | string[]> = {
   ],
   "forced-colors-focus-lost": [
     "Prüfen Sie die Seite im Windows-Modus für hohen Kontrast.",
-    "Lassen Sie den Fokusrahmen die Farbe des Systems annehmen statt einer festen.",
+    "Lassen Sie den Tastaturrahmen die Farbe des Systems annehmen statt einer festen.",
   ],
   "forced-colors-icon-lost": [
     "Prüfen Sie die Seite im Windows-Modus für hohen Kontrast.",
     "Geben Sie reinen Symbol-Schaltflächen einen echten Rahmen oder Text, damit sie in diesem Modus sichtbar bleiben.",
   ],
-  "keyboard-focus-order": "Bitten Sie Ihr Entwicklungsteam, die Tab-Reihenfolge an die Reihenfolge der Seite anzupassen. Meist ordnet CSS Inhalte nur optisch um, oder ein Skript verschiebt den Fokus.",
+  "keyboard-focus-order": "Bitten Sie Ihr Entwicklungsteam, die Tab-Reihenfolge an die Reihenfolge der Seite anzupassen. Meist ordnet CSS Inhalte nur optisch um, oder ein Skript verschiebt die Stelle, an der die Tastatur steht.",
   "keyboard-focus-trap": [
     "Sorgen Sie dafür, dass Tab immer weiterkommt und Escape immer herausführt.",
     "Prüfen Sie es, indem Sie die Maus beiseitelegen und nur die Tastatur nutzen.",
   ],
   "sr-filename-alt": [
     "Ersetzen Sie jeden Dateinamen durch einen Satz, der sagt, was das Bild zeigt.",
-    "Geben Sie rein schmückenden Bildern einen leeren Alt-Text, damit Screenreader sie überspringen.",
+    "Lassen Sie bei rein schmückenden Bildern die Beschreibung leer, damit Screenreader sie überspringen.",
   ],
   "sr-vague-link-name": [
     "Benennen Sie jeden Link nach seinem Ziel. „Preise ansehen“, nicht „Hier klicken“.",
@@ -751,7 +751,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Die reine Symbol-Optik darf bleiben: Die Wörter kommen unsichtbar dazu, nur für Screenreader.",
   ],
   "form-field-placeholder-label": [
-    "Geben Sie jedem Feld eine sichtbare Beschriftung, die über for und id mit ihm verbunden ist.",
+    "Geben Sie jedem Feld eine sichtbare Beschriftung, die im Code mit dem Feld verbunden ist.",
     "Nutzen Sie den Platzhalter als Beispiel für das Format, nie als einzige Beschriftung.",
   ],
   "component-form-autocomplete": "Kennzeichnen Sie jedes Feld mit dem, was es erfasst, damit Browser und Passwortmanager es ausfüllen können.",
@@ -768,12 +768,12 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "component-nav-labels": "Benennen Sie jedes Menü nach dem, was darin steht, etwa „Hauptmenü“ oder „Links in der Fußzeile“.",
   "component-skip-link": [
     "Setzen Sie ganz oben einen Link, der direkt zum Hauptinhalt springt.",
-    "Zeigen Sie ihn, sobald er den Tastaturfokus bekommt.",
+    "Zeigen Sie ihn, sobald die Tastatur ihn erreicht.",
   ],
   "mobile-target-spacing": "Lassen Sie etwas Platz zwischen Knöpfen und Links, damit ein Daumen nicht zwei auf einmal trifft.",
   "consent-blocks-reader": [
-    "Setzen Sie den Tastaturfokus in das Banner, sobald es erscheint.",
-    "Halten Sie ihn dort, bis eine Wahl getroffen ist. Erst dann darf die Seite dahinter versteckt werden.",
+    "Führen Sie die Tastatur in das Banner, sobald es erscheint.",
+    "Halten Sie sie dort, bis eine Wahl getroffen ist. Erst dann darf die Seite dahinter versteckt werden.",
     "Oder verstecken Sie die Seite nicht: Ein Banner am unteren Rand braucht das nicht.",
   ],
   "mobile-sticky-coverage": [
@@ -823,9 +823,9 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Lassen Sie Escape es ebenfalls schließen.",
   ],
   "dialog-missing-role": [
-    "Kennzeichnen Sie die Einblendung als Dialog.",
-    "Geben Sie ihr einen Namen, der sagt, wozu sie da ist.",
-    "Halten Sie die Tastatur darin, solange sie offen ist, und geben Sie sie beim Schließen zurück.",
+    "Kennzeichnen Sie das Pop-up im Code als Dialog.",
+    "Geben Sie ihm einen Namen, der sagt, wozu es da ist.",
+    "Halten Sie die Tastatur darin, solange es offen ist, und geben Sie sie beim Schließen zurück.",
   ],
   "dialog-missing-name": "Geben Sie dem Pop-up eine Überschrift oder einen Namen, der sagt, wozu es da ist.",
   "markup-validation": "Schicken Sie die Seite durch den W3C-Validator und beheben Sie, was er meldet.",
@@ -890,7 +890,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Richten Sie den Sprunglink auf den Hauptinhalt und prüfen Sie, ob es dieses Ziel gibt.",
     "Sorgen Sie dafür, dass die Tastatur dort ankommt, wenn der Link benutzt wird.",
   ],
-  "image-redundant-alt": "Geben Sie dem Bild ein leeres alt (alt=\"\"), wenn der Text daneben schon dasselbe sagt.",
+  "image-redundant-alt": "Lassen Sie die Beschreibung des Bildes leer, wenn der Text daneben schon dasselbe sagt.",
   "color-contrast": [
     "Machen Sie den Text dunkler oder das, was dahinter liegt, heller.",
     "Gewöhnlicher Text braucht ein Kontrastverhältnis von mindestens 4,5:1.",
@@ -933,12 +933,12 @@ export const FIXES_DE: Record<string, string | string[]> = {
   "html-has-lang": "Sagen Sie der Seite, in welcher Sprache sie geschrieben ist.",
   "html-lang-valid": "Korrigieren Sie die Sprachangabe der Seite auf einen echten Sprachcode, etwa de für Deutsch oder en für Englisch.",
   "heading-order": "Nutzen Sie Überschriften der Reihe nach, ohne eine Ebene zu überspringen.",
-  "page-has-heading-one": "Setzen Sie oben eine <h1>, die sagt, worum es auf der Seite geht.",
+  "page-has-heading-one": "Setzen Sie oben eine Hauptüberschrift, die sagt, worum es auf der Seite geht.",
   "empty-heading": "Setzen Sie Text in die Überschrift oder entfernen Sie das leere Überschriften-Tag.",
   "link-in-text-block": "Geben Sie Links im Text ein zweites sichtbares Merkmal neben der Farbe, meist eine Unterstreichung.",
   "meta-viewport": "Entfernen Sie die Einstellung, die das Zoomen sperrt.",
   "frame-title": "Geben Sie jedem eingebetteten Rahmen einen Namen, der sagt, was darin steckt, etwa „Anfahrtskarte“.",
-  "duplicate-id-active": "Machen Sie jede id auf der Seite eindeutig.",
+  "duplicate-id-active": "Geben Sie jedem Bedienelement einen eigenen Code-Namen. Keine zwei dürfen sich einen teilen.",
   list: "Zeichnen Sie echte Listen als Listen aus, mit jedem Eintrag in derselben Liste.",
   listitem: "Setzen Sie jeden Listeneintrag in eine Liste.",
   "aria-required-attr": [
@@ -946,15 +946,15 @@ export const FIXES_DE: Record<string, string | string[]> = {
     "Sagen Sie im Code, ob es an- oder abgewählt ist, geöffnet oder geschlossen.",
     "Ein Element, das einen Wert auf einer Skala meldet, muss auch den Wert nennen.",
   ],
-  "aria-hidden-focus": "Machen Sie es entweder sichtbar oder nehmen Sie es zusätzlich aus der Tab-Reihenfolge.",
+  "aria-hidden-focus": "Zeigen Sie es entweder auch Screenreadern, oder sorgen Sie dafür, dass auch die Tastatur es nicht erreicht.",
   region: "Setzen Sie jeden Teil der Seite in einen benannten Bereich: Kopf, Navigation, Hauptinhalt, Fuß.",
   "landmark-one-main": "Kennzeichnen Sie den Hauptinhalt der Seite als Hauptbereich, und nutzen Sie nur einen pro Seite.",
-  tabindex: 'Entfernen Sie positive tabindex-Werte (tabindex="1" oder höher) und lassen Sie die natürliche Reihenfolge der Seite den Fokus bestimmen.',
-  "scrollable-region-focusable": 'Ergänzen Sie tabindex="0" am scrollbaren Container.',
+  tabindex: "Bitten Sie Ihr Entwicklungsteam, die Zahlen zu entfernen, mit denen die Tab-Reihenfolge von Hand festgelegt ist.",
+  "scrollable-region-focusable": "Machen Sie den scrollenden Bereich mit der Tastatur erreichbar, damit die Pfeiltasten ihn scrollen können.",
   "keyboard-positive-tabindex-advisory": "Bitten Sie Ihr Entwicklungsteam, die Zahlen zu entfernen, mit denen die Tab-Reihenfolge von Hand festgelegt ist.",
   "nav-name-inconsistent": "Geben Sie jedem Menülink einen einzigen Namen, „Warenkorb“ oder „Einkaufswagen“, nicht beides, und verwenden Sie ihn auf jeder Seite.",
   "color-contrast-mobile": [
-    "Suchen Sie die Media Query für Handybreite, die die Text- oder Hintergrundfarbe ändert.",
+    "Suchen Sie die Stilregel für Handybreite, die die Text- oder Hintergrundfarbe ändert.",
     "Prüfen Sie dieses Farbpaar nach derselben Regel: Gewöhnlicher Text braucht mindestens 4,5:1.",
   ],
   "color-contrast-dark": [
@@ -972,8 +972,8 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
     ask: "Lassen Sie jedes fehlerhafte Feld als ungültig markieren. Die Meldung gehört per aria-describedby an das Feld, damit ein Screenreader beides vorliest.",
   },
   "form-error-unannounced": {
-    what: "Ein Formular zeigt Fehler, ohne den Fokus zu bewegen oder sie anzusagen. Nichts wurde an die Website gesendet.",
-    ask: "Bitten Sie Ihr Entwicklungsteam, den Fokus auf den ersten Fehler oder auf eine Fehlerliste über dem Formular zu setzen. Die Meldungen in einen Live-Bereich zu setzen, reicht ebenfalls.",
+    what: "Ein Formular zeigt Fehler, ohne die Tastatur zu ihnen zu führen oder sie anzusagen. Nichts wurde an die Website gesendet.",
+    ask: "Bitten Sie Ihr Entwicklungsteam, die Tastatur zum ersten Fehler oder zu einer Fehlerliste über dem Formular zu führen. Es reicht auch, wenn die Meldungen vorgelesen werden, sobald sie erscheinen.",
   },
   "media-embed-no-captions": {
     what: "Ein eingebettetes YouTube- oder Vimeo-Video hat laut seiner Website gar keine Untertitel. Ein stummes Video braucht keine.",
@@ -989,7 +989,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "link-in-text-block": {
     what: "Links in Absätzen, die nur durch ihre Farbe auffallen, ohne Unterstreichung. Die Prüfung konnte nicht messen, ob sich ihre Farbe genug vom Text daneben abhebt.",
-    ask: "Bitten Sie Ihr Designteam, diese Links zu unterstreichen. Ein Farbunterschied von 3:1 zum umgebenden Text reicht auch, wenn der Link bei Mauszeiger und Tastaturfokus eine Unterstreichung bekommt.",
+    ask: "Bitten Sie Ihr Designteam, diese Links zu unterstreichen. Ein Farbunterschied von 3:1 zum umgebenden Text reicht auch, wenn der Link unter Maus oder Tastatur unterstrichen ist.",
   },
   "video-caption": {
     what: "Ein Video auf der Seite. Die Prüfung kann es nicht abspielen und deshalb die Untertitel nicht prüfen.",
@@ -1033,7 +1033,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "consent-layer-unheralded": {
     what: "Ein Cookie-Banner, von dem ein Screenreader nie erfährt. Es hat keine Dialog-Rolle und keinen Namen, und die Tabulatortaste erreicht es nie.",
-    ask: "Bitten Sie Ihre Entwicklung, das Banner als Dialog mit einem Namen wie „Cookie-Einstellungen“ zu kennzeichnen. Beim Öffnen gehört der Tastaturfokus hinein.",
+    ask: "Bitten Sie Ihre Entwicklung, das Banner als Dialog mit einem Namen wie „Cookie-Einstellungen“ zu kennzeichnen. Beim Öffnen gehört die Tastatur hinein.",
   },
   "consent-trap-unnamed": {
     what: "Die Tabulatortaste bleibt im Cookie-Banner, aber das Banner sagt nie, was es ist.",
@@ -1057,7 +1057,7 @@ export const UNDECIDED_DE: Record<string, { what: string; ask: string }> = {
   },
   "interaction-title-tooltip": {
     what: "Tooltips, die nur erscheinen, wenn die Maus über etwas schwebt. Wer Tastatur oder Touchscreen nutzt, sieht sie nie, und sie verschwinden, wenn man sich ihnen nähert.",
-    ask: "Fahren Sie mit der Maus über jeden und lesen Sie ihn. Steht darin etwas Wichtiges, gehört der Text auf die Seite. Oder lassen Sie den Tooltip auch beim Tastaturfokus erscheinen und mit Escape schließen.",
+    ask: "Fahren Sie mit der Maus über jeden und lesen Sie ihn. Steht darin etwas Wichtiges, gehört der Text auf die Seite. Oder lassen Sie den Tooltip auch erscheinen, wenn die Tastatur ihn erreicht, und mit Escape schließen.",
   },
   "interaction-orientation-lock": {
     what: "Die Styles der Seite drehen sie zurück oder blenden sie aus, wenn das Handy gedreht wird. Vermutlich ist sie auf eine Ausrichtung festgelegt.",
