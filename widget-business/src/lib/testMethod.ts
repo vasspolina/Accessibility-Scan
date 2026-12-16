@@ -312,7 +312,7 @@ export const KEYBOARD_STEPS: Record<string, string> = {
   "dialog-focus-not-moved":
     "When the pop-up opens, press Tab once. Focus should land inside the pop-up.",
   "dialog-focus-lost-on-close":
-    "Close the pop-up with Escape, then press Tab once. Focus should stay where the pop-up was opened from.",
+    "Close the pop-up with the Escape key, then press Tab once. You should still be where you were on the page.",
   "reading-order-mismatch":
     "Press Tab through this part of the page. Focus should move in the order the items appear on screen.",
   "forced-colors-focus-lost":

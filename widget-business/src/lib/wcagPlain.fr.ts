@@ -586,8 +586,8 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Une fenêtre s’est fermée avec Échap, mais ensuite le focus n’était plus sur aucun élément. Il est retombé sur la page entière." : "{n} fenêtres se sont fermées avec Échap, mais ensuite le focus n’était plus sur aucun élément. Il est retombé sur la page entière.".replace("{n}", String(n))),
-    plain: "La fenêtre se ferme sans rendre le focus",
-    impact: "Un utilisateur au clavier doit reparcourir la page depuis le haut pour revenir où il était.",
+    plain: "Le clavier repart du début après la fenêtre",
+    impact: "Les personnes qui utilisent le clavier au lieu de la souris sont renvoyées en haut de la page. Les personnes aveugles avec un lecteur d’écran ne savent plus où elles sont.",
   },
   "dialog-no-close": {
     found: (n) => (n === 1 ? "Au moins une fenêtre n’a pas de bouton de fermeture reconnaissable. Aucun bouton à l’intérieur n’a de nom comme « Fermer », ni de signe « × » en texte." : "{n} fenêtres n’ont pas de bouton de fermeture reconnaissable. Aucun bouton à l’intérieur n’a de nom comme « Fermer », ni de signe « × » en texte.".replace("{n}", String(n))),
@@ -901,8 +901,8 @@ export const FIXES_FR: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Laissez la touche Échap fermer la fenêtre.",
   "dialog-focus-not-moved":
-    "À l’ouverture de la fenêtre, placez-y le focus clavier.",
-  "dialog-focus-lost-on-close": "À la fermeture de la fenêtre, remettez le focus clavier sur le bouton ou le lien qui l’a ouverte.",
+    "À l’ouverture de la fenêtre, amenez-y le clavier.",
+  "dialog-focus-lost-on-close": "À la fermeture de la fenêtre, renvoyez le clavier sur le bouton ou le lien qui l’a ouverte.",
   "dialog-no-close": [
     "Donnez à chaque fenêtre un bouton de fermeture visible.",
     "Laissez Échap la fermer aussi.",

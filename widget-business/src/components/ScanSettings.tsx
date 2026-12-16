@@ -6,6 +6,8 @@ import { LanguageSelect } from "./LanguageSelect";
 import { Icon } from "./Icon";
 import type { Lang } from "../lib/i18n";
 
+const CHAT_APP = import.meta.env.MODE === "chat-app";
+
 /**
  * The run's settings, in the rail, changeable without scrolling back to the
  * form.
@@ -107,7 +109,9 @@ export function ScanSettings({
         {t("Settings")}
       </h2>
 
-      {/* Free and instant, so it is a switch. */}
+      {/* Free and instant, so it is a switch. The chat's top menu holds it;
+          only the build with its own menu markup keeps it here. */}
+      {CHAT_APP && (
       <div className="a11y-settings-row">
         <span className="a11y-settings-label" id="a11y-settings-style">
           {t("Report style")}
@@ -133,6 +137,7 @@ export function ScanSettings({
           </button>
         </div>
       </div>
+      )}
 
       {/* Half free, half a scan: the report's copy switches now, the
           checklist on the next run. The helper text says which. */}

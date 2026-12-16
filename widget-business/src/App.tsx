@@ -1088,6 +1088,11 @@ export function App({
             setEntry("form");
           }}
           onReportBarrier={() => setEntry("barrier")}
+          audience={audience}
+          onAudienceChange={(m) => {
+            setAudience(m);
+            setFixFilter("all");
+          }}
           onLeaveBarrier={leaveBarrier}
           // Report a barrier opens inside the chat, in the conversation's
           // place, not as a page of its own.

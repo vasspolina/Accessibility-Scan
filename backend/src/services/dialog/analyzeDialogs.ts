@@ -137,7 +137,7 @@ export function evaluateDialogOpeners(
 ): AccessibilityFinding[] {
   const findings: AccessibilityFinding[] = [];
   for (const r of results) {
-    const opened = `The dialog that opens from "${r.openerText || "a button"}"`;
+    const opened = `The pop-up that opens from "${r.openerText || "a button"}"`;
     if (!r.name && !skipNamed.has(r.dialogSelector)) {
       findings.push(
         makeFinding(
@@ -174,8 +174,8 @@ export function evaluateDialogOpeners(
           "serious",
           "accessibility",
           r.dialogSelector,
-          `${opened} closed ${r.closedByEscape ? "on Escape" : `with its "${r.closedBy}" button`}. Keyboard focus did not return to "${r.openerText || "the button"}". The next Tab press starts from the top of the page.`,
-          `On close, put focus back on the control that opened the dialog ("${r.openerText || "the button"}").`,
+          `${opened} closed ${r.closedByEscape ? "on Escape" : `with its "${r.closedBy}" button`}. The keyboard did not go back to "${r.openerText || "the button"}". The next Tab press starts from the top of the page.`,
+          `On close, put focus back on the control that opened the dialog ("${r.openerText || "the button"}"). Keep a reference to it before the dialog opens. A native <dialog> opened with showModal() does this by itself.`,
           { criterion: "2.4.3", level: "A" }
         )
       );
