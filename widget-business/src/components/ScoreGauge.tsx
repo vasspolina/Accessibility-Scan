@@ -180,6 +180,8 @@ export function ScoreGauge({
   const handChecks = useContext(ScoreHandChecks);
   const [handOpen, setHandOpen] = useState(false);
   const preview = grouped.slice(0, PREVIEW_LIMIT);
+  // Faults, not elements: one group is one fault, as on the rows below.
+  const fixFirst = grouped.filter((g) => g[0].severity === "critical").length;
   /* The same answer the report-actions panel gets, from the same shared
      helper — computing it twice would be two places to disagree. */
   const issuesId = inChat ? "a11y-sum-issues-heading-chat" : "a11y-sum-issues-heading";
@@ -289,6 +291,14 @@ export function ScoreGauge({
                 {t("Your score")}
               </span>
               <span className="a11y-sum-poster-num" style={{ fontSize: "max(22px, 8cqi)" }}>{score}</span>
+              {/* The spark disc sets what the number is out of, and how many
+                  faults carry Fix first, as lines under it. */}
+              {SPARK && (
+                <span className="a11y-sum-poster-note">
+                  <span>{t("out of 100")}</span>
+                  {fixFirst > 0 && <span>{tf("{count} fix first", { count: fixFirst })}</span>}
+                </span>
+              )}
             </span>
           </div>
 
