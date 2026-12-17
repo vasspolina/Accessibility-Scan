@@ -40,6 +40,16 @@ describe("opening prompts", () => {
     }
   });
 
+  it("draws five different questions when asked for five, one from each group first", () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const picks = pickOpeningPrompts(seeded(seed), [], 5);
+      expect(picks).toHaveLength(5);
+      expect(new Set(picks.map((p) => p.prompt)).size).toBe(5);
+      expect(picks.slice(0, 3).map((p) => p.group)).toEqual(OPENING_PROMPTS.map((g) => g.label));
+      for (const p of picks) expect(OPENING_PROMPTS.find((g) => g.label === p.group)!.prompts).toContain(p.prompt);
+    }
+  });
+
   it("is listed with the chrome and translated in every language", () => {
     const all = [...OPENING_PROMPTS.map((g) => g.label), ...OPENING_PROMPTS.flatMap((g) => g.prompts), "Other questions", "Questions to start with"];
     for (const key of all) {

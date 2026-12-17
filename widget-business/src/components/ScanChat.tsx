@@ -147,6 +147,8 @@ export interface ChatApi {
 const CHAT_APP = import.meta.env.MODE === "chat-app";
 // The spark demo names the tool in its top bar; the product does not.
 const SPARK = import.meta.env.MODE === "spark";
+/** The scanner page opens on five questions, the other builds on three. */
+const OPENING_COUNT = SPARK ? 5 : 3;
 /** The spark panel takes this long to open and shut; its stylesheet's
  *  --sp-panel-time is the same figure. */
 const PANEL_MS = 350;
@@ -721,7 +723,7 @@ export function ScanChat({
   const fileRef = useRef<HTMLInputElement>(null);
   // The opening questions: drawn fresh on every load, one from each group, each
   // in a different layout.
-  const [picks, setPicks] = useState(() => pickOpeningPrompts());
+  const [picks, setPicks] = useState(() => pickOpeningPrompts(Math.random, [], OPENING_COUNT));
   const [busy, setBusy] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   // The demo view's Copy under a finished reply: which reply was copied.
@@ -1028,7 +1030,7 @@ export function ScanChat({
     setDraft("");
     setAttached([]);
     setAttachNote("");
-    setPicks((last) => pickOpeningPrompts(Math.random, last));
+    setPicks((last) => pickOpeningPrompts(Math.random, last, OPENING_COUNT));
     shutPanelAfterChoice();
     onLeaveBarrier?.();
     focusInput();
@@ -2353,7 +2355,7 @@ export function ScanChat({
         <section className="a11y-prompts" aria-label={t("Questions to start with")}>
           <div className="a11y-prompt-grid">
           {picks.map((p) => (
-            <div key={p.group} className="a11y-prompt">
+            <div key={p.prompt} className="a11y-prompt">
               <button
                 type="button"
                 className="a11y-prompt-q"
@@ -2361,7 +2363,13 @@ export function ScanChat({
                 onClick={() => void ask(t(p.prompt))}
               >
                 <span className="a11y-sr-only">{t(p.group)}: </span>
-                <span className="a11y-prompt-ask">{smarten(t(p.prompt), getLang())}</span>
+                <span className="a11y-prompt-ask">
+                  {SPARK
+                    ? smarten(t(p.prompt), getLang())
+                        .split(/(?<=[.?!])\s+(?=\S)/)
+                        .map((line, i) => (i ? [<br key={i} />, line] : line))
+                    : smarten(t(p.prompt), getLang())}
+                </span>
               </button>
             </div>
           ))}

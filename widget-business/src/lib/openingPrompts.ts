@@ -67,13 +67,24 @@ export type PromptPick = { group: string; prompt: string; layout: PromptLayout }
 
 /** One prompt from each group, each in a different layout, shuffled. A
  *  `random` stand-in keeps it testable; `avoid` is the last pick, so a
- *  shuffle always changes every panel it can. */
-export function pickOpeningPrompts(random: () => number = Math.random, avoid: PromptPick[] = []): PromptPick[] {
+ *  shuffle always changes every panel it can. A `count` over the number of
+ *  groups takes the rest from the larger groups in turn, never the same
+ *  question twice. */
+export function pickOpeningPrompts(random: () => number = Math.random, avoid: PromptPick[] = [], count = OPENING_PROMPTS.length): PromptPick[] {
   const layouts = shuffle([...PROMPT_LAYOUTS], random);
-  return OPENING_PROMPTS.map((g, i) => {
-    const last = avoid.find((p) => p.group === g.label)?.prompt;
-    const pool = g.prompts.length > 1 && last ? g.prompts.filter((p) => p !== last) : g.prompts;
-    return { group: g.label, prompt: pool[Math.floor(random() * pool.length)], layout: layouts[i % layouts.length] };
+  const order = OPENING_PROMPTS.map((_, i) => i);
+  const larger = [...order].sort((a, b) => OPENING_PROMPTS[b].prompts.length - OPENING_PROMPTS[a].prompts.length);
+  for (let k = 0; order.length < count; k++) order.push(larger[k % larger.length]);
+  const taken = new Set<string>();
+  return order.slice(0, count).map((gi, i) => {
+    const g = OPENING_PROMPTS[gi];
+    const last = new Set(avoid.filter((p) => p.group === g.label).map((p) => p.prompt));
+    const fresh = g.prompts.filter((p) => !taken.has(p));
+    const unseen = fresh.filter((p) => !last.has(p));
+    const pool = unseen.length ? unseen : fresh.length ? fresh : g.prompts;
+    const prompt = pool[Math.floor(random() * pool.length)];
+    taken.add(prompt);
+    return { group: g.label, prompt, layout: layouts[i % layouts.length] };
   });
 }
 
