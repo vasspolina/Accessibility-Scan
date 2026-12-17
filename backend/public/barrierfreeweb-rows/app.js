@@ -34,7 +34,7 @@
 
   Array.prototype.forEach.call(document.querySelectorAll(".cards__list"), function (list, n) {
     var cards = Array.prototype.filter.call(list.children, function (li) {
-      return (list.hasAttribute("data-deck") || li.querySelector(":scope > .card__term")) && li.querySelector(":scope > .card__text") && !li.querySelector("a");
+      return (list.hasAttribute("data-deck") || li.querySelector(":scope > .card__term")) && li.querySelector(".card__text") && (!li.querySelector("a") || li.matches(".card--link"));
     });
     if (cards.length < 2) return;
     list.classList.add("deck");
@@ -101,11 +101,22 @@
       else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
     });
 
-    var drag = null;
+    var drag = null, swiped = false;
+    list.addEventListener("click", function (e) {
+      if (swiped) { e.preventDefault(); swiped = false; }
+    }, true);
+    list.addEventListener("focusin", function (e) {
+      if (!phone.matches || busy) return;
+      var card = e.target.closest(".deck__card");
+      if (!card || card === order[0]) return;
+      while (order[0] !== card) order.push(order.shift());
+      paint();
+    });
     list.addEventListener("pointerdown", function (e) {
       if (!phone.matches || busy || e.button !== 0) return;
       var card = e.target.closest(".deck__card");
       if (card !== order[0]) return;
+      swiped = false;
       drag = { card: card, x: e.clientX, y: e.clientY, dx: 0, moved: false, id: e.pointerId };
     });
     list.addEventListener("pointermove", function (e) {
@@ -127,7 +138,8 @@
       if (!drag || e.pointerId !== drag.id) return;
       var d = drag;
       drag = null;
-      if (!d.moved) { if (e.type === "pointerup") next(1); return; }
+      if (!d.moved) { if (e.type === "pointerup" && !d.card.querySelector("a")) next(1); return; }
+      swiped = true;
       d.card.classList.remove("is-drag");
       if (Math.abs(d.dx) > 80) next(d.dx < 0 ? -1 : 1);
       else d.card.style.transform = "";

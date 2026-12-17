@@ -788,3 +788,8 @@ main { container-type: inline-size; padding: 0 var(--margin); }
   .more { padding-bottom: 100px; text-align: center; }
   .cards > .cards__title:has(+ .more) { padding-bottom: 0.25em; }
 }
+@media (max-width: 671px) {
+  .deck > .deck__card.card--link { padding: 0; }
+  .deck > .deck__card .card__link { flex: 1; width: 100%; justify-content: center; align-items: center; gap: 10px; padding: 24px; text-align: center; color: inherit; -webkit-user-drag: none; }
+  .deck > .deck__card .card__link > * { text-align: center; }
+}

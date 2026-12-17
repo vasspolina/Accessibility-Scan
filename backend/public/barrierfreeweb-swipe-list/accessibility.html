@@ -14,18 +14,15 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="top__brand" href="../barrierfreeweb-swipe/index.html">BarrierFreeWeb</a>
+  <a class="top__brand" href="index.html">BarrierFreeWeb</a>
   <button type="button" class="top__menu" aria-expanded="false" aria-controls="menu" data-menu><span data-menu-word>Menu</span> <span class="tri" aria-hidden="true">&#9660;</span></button>
   <a class="top__req" href="mailto:gf@barrierfreeweb.de">Send request</a>
   <nav class="menu" id="menu" aria-label="Main" hidden>
     <ul role="list">
-      <li><a href="../barrierfreeweb-swipe/index.html">Home</a></li>
-    </ul>
-    <ul role="list">
-      <li><a href="../barrierfreeweb-swipe/services.html">Services</a></li>
+      <li><a href="services.html">Services</a></li>
       <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
-      <li><a href="../barrierfreeweb-swipe/about.html">About</a></li>
-      <li><a href="../barrierfreeweb-swipe/newsletters.html">Newsletters</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="newsletters.html">Newsletters</a></li>
     </ul>
     <ul role="list">
       <li><a href="https://a11y-checker-v2-production.up.railway.app/demo.html">Scanner</a></li>
@@ -38,90 +35,59 @@
 
 <main id="main" tabindex="-1">
 <div class="head">
-  <p class="head__label">Accessibility</p>
   <h1 class="head__title">Accessibility is a human right. No exceptions.</h1>
   <p class="head__lede">Life has moved online. We depend on the internet for work, connection, and daily necessities. It’s our entertainment, but it’s also essential. Everyone needs to be able to use it.</p>
 </div>
-
-<form class="filters" aria-label="Filter the entries" data-filters>
-  <fieldset class="filter" data-filter="section">
-    <legend class="sr-only">Section</legend>
-    <ul role="list">
-      <li><label><input type="radio" name="section" value="" checked><span>All sections</span></label></li>
-      <li><label><input type="radio" name="section" value="benefits"><span>Accessibility benefits everyone.</span> <span class="n">4</span></label></li>
-      <li><label><input type="radio" name="section" value="legal"><span>The legal landscape</span> <span class="n">1</span></label></li>
-      <li><label><input type="radio" name="section" value="who"><span>Who needs accessibility?</span> <span class="n">5</span></label></li>
-      <li class="is-more"><label><input type="radio" name="section" value="what"><span>What makes a website accessible?</span> <span class="n">4</span></label></li>
-      <li class="is-more"><label><input type="radio" name="section" value="apply"><span>Does this apply to my business?</span> <span class="n">5</span></label></li>
-    </ul>
-  </fieldset>
-  <fieldset class="filter" data-filter="kind">
-    <legend class="sr-only">Kind</legend>
-    <ul role="list">
-      <li><label><input type="radio" name="kind" value="" checked><span>All kinds</span></label></li>
-      <li><label><input type="radio" name="kind" value="text"><span>Text</span> <span class="n">4</span></label></li>
-      <li><label><input type="radio" name="kind" value="quote"><span>Quote</span> <span class="n">3</span></label></li>
-      <li><label><input type="radio" name="kind" value="situation"><span>Situation</span> <span class="n">4</span></label></li>
-      <li class="is-more"><label><input type="radio" name="kind" value="principle"><span>Principle</span> <span class="n">4</span></label></li>
-      <li class="is-more"><label><input type="radio" name="kind" value="criterion"><span>Criterion</span> <span class="n">4</span></label></li>
-    </ul>
-  </fieldset>
-  <noscript><p class="filters__note">The filters need JavaScript. Every entry is listed below.</p></noscript>
-</form>
-
-<p class="count" aria-live="polite" data-count>19 entries</p>
-
+<div class="filters" data-filters hidden>
+  <ul class="filter" role="list" aria-label="Sections">
+    <li><button type="button" aria-pressed="false" data-filter-value="benefits">Accessibility benefits everyone. <span class="n">4</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="legal">The legal landscape <span class="n">1</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="who">Who needs accessibility? <span class="n">5</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="what">What makes a website accessible? <span class="n">4</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="apply">Does this apply to my business? <span class="n">5</span></button></li>
+  </ul>
+</div>
 <div class="list" data-list>
-
   <section class="group" id="benefits" data-section="benefits" aria-labelledby="accessibility-benefits-everyone">
     <div class="group__head">
       <h2 class="group__name" id="accessibility-benefits-everyone">Accessibility benefits everyone.</h2>
     </div>
     <ul class="rows" role="list">
-      <li class="row" data-kind="text">
+      <li class="row row--text">
         <div class="row__main">
-          <p class="row__kind">Text</p>
           <div class="row__desc">
             <p>You’ve probably used accessible features without realizing it. Ever turn on captions while watching TV in a noisy room? That’s accessibility. Dictate a text message while driving? Also accessibility. Use voice commands when your hands are full? You get the idea.</p>
             <p>These features weren’t designed exclusively for people with disabilities – they were designed for situations we all face. Curb cuts help wheelchair users, but they also help parents with strollers, travelers with luggage, and delivery workers with hand trucks.</p>
           </div>
         </div>
       </li>
-      <li class="row" data-kind="quote" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Quote</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Access</button></h3>
           <div class="row__desc"><p>“Remember: When you build a house, you don’t make the door optional. The same goes for digital access – <em>everyone needs a way in.</em>”</p></div>
         </div>
-        <p class="row__side" aria-hidden="true">01</p>
       </li>
-      <li class="row" data-kind="quote" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Quote</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Everyone</button></h3>
           <div class="row__desc"><p>“Good accessible design doesn’t just help some users – <em>it creates a better experience for everyone.</em>”</p></div>
         </div>
-        <p class="row__side" aria-hidden="true">02</p>
       </li>
-      <li class="row" data-kind="quote" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Quote</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Design</button></h3>
           <div class="row__desc"><p>“A door that only opens if you’re exactly 5′10″ isn’t a broken door – it’s a badly designed one. <em>Good design works for everyone.</em>”</p></div>
         </div>
-        <p class="row__side" aria-hidden="true">03</p>
       </li>
     </ul>
   </section>
-
   <section class="group" id="legal" data-section="legal" aria-labelledby="the-legal-landscape">
     <div class="group__head">
       <h2 class="group__name" id="the-legal-landscape">The legal landscape</h2>
     </div>
     <ul class="rows" role="list">
-      <li class="row" data-kind="text">
+      <li class="row row--text">
         <div class="row__main">
-          <p class="row__kind">Text</p>
           <div class="row__desc">
             <p>As of June 28, 2025, accessibility isn’t optional anymore – it’s the law across Europe. Germany has the BFSG (Barrier-Free Strengthening Act), the EU has the European Accessibility Act, and the UK enforces accessibility through the Equality Act 2010. All of these require websites to meet WCAG 2.1 Level AA standards.</p>
             <p>What happens if you don’t comply? Fines can reach €100,000. up to €100,000 in Germany, and over €1,000,000 in some EU countries.<br>Plus, consumers and advocacy groups can request inspections and take legal action if accessibility problems aren’t fixed.</p>
@@ -132,87 +98,78 @@
       </li>
     </ul>
   </section>
-
   <section class="group" id="who" data-section="who" aria-labelledby="who-needs-accessibility">
     <div class="group__head">
       <h2 class="group__name" id="who-needs-accessibility">Who needs accessibility?</h2>
       <p class="group__lede">Here’s the thing: accessibility isn’t just for people with permanent disabilities. At some point, we all need these features.</p>
     </div>
     <ul class="rows" role="list">
-      <li class="row" data-kind="situation" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Situation</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Motor limitations</button></h3>
           <div class="row__desc"><p>Broken arms, carrying groceries, holding a baby</p></div>
         </div>
         <p class="row__side" aria-hidden="true">01</p>
       </li>
-      <li class="row" data-kind="situation" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Situation</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Visual limitations</button></h3>
           <div class="row__desc"><p>Forgot your glasses, cracked phone screen, sun glare on your laptop</p></div>
         </div>
         <p class="row__side" aria-hidden="true">02</p>
       </li>
-      <li class="row" data-kind="situation" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Situation</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Auditory limitations</button></h3>
           <div class="row__desc"><p>Loud café, ear infection, dead headphone battery</p></div>
         </div>
         <p class="row__side" aria-hidden="true">03</p>
       </li>
-      <li class="row" data-kind="situation" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Situation</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Cognitive limitations</button></h3>
           <div class="row__desc"><p>Tired after a long day, stressed and distracted, trying to multitask</p></div>
         </div>
         <p class="row__side" aria-hidden="true">04</p>
       </li>
-      <li class="row" data-kind="text">
+      <li class="row row--text">
         <div class="row__main">
-          <p class="row__kind">Text</p>
-          <div class="row__desc"><p>Sound familiar? That’s because accessible design helps all of us.</p></div>
+          <div class="row__desc">
+            <p>Sound familiar? That’s because accessible design helps all of us.</p>
+          </div>
         </div>
       </li>
     </ul>
   </section>
-
   <section class="group" id="what" data-section="what" aria-labelledby="what-makes-a-website-accessible">
     <div class="group__head">
       <h2 class="group__name" id="what-makes-a-website-accessible">What makes a website accessible?</h2>
       <p class="group__lede">Accessible websites follow four core principles from the Web Content Accessibility Guidelines (WCAG):</p>
     </div>
     <ul class="rows" role="list">
-      <li class="row" data-kind="principle" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Principle</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Perceivable</button></h3>
           <div class="row__desc"><p>Everyone can access your information, even if they can’t use all their senses</p></div>
         </div>
         <p class="row__side" aria-hidden="true">01</p>
       </li>
-      <li class="row" data-kind="principle" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Principle</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Operable</button></h3>
           <div class="row__desc"><p>All your website’s functions work for everyone, no exceptions</p></div>
         </div>
         <p class="row__side" aria-hidden="true">02</p>
       </li>
-      <li class="row" data-kind="principle" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Principle</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Understandable</button></h3>
           <div class="row__desc"><p>Your content is clear and your navigation makes sense</p></div>
         </div>
         <p class="row__side" aria-hidden="true">03</p>
       </li>
-      <li class="row" data-kind="principle" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Principle</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Robust</button></h3>
           <div class="row__desc"><p>Your site works on any device with any assistive technology, today, tomorrow, and for the foreseeable future</p></div>
         </div>
@@ -220,7 +177,6 @@
       </li>
     </ul>
   </section>
-
   <section class="group" id="apply" data-section="apply" aria-labelledby="does-this-apply-to-my-business">
     <div class="group__head">
       <h2 class="group__name" id="does-this-apply-to-my-business">Does this apply to my business?</h2>
@@ -228,37 +184,32 @@
       <p class="group__lede">If you operate in the EU and your website does any of the following, you need to comply:</p>
     </div>
     <ul class="rows" role="list">
-      <li class="row" data-kind="criterion" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Criterion</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Sells products or services online</button></h3>
         </div>
         <p class="row__side" aria-hidden="true">01</p>
       </li>
-      <li class="row" data-kind="criterion" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Criterion</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Allows users to book appointments or reservations</button></h3>
         </div>
         <p class="row__side" aria-hidden="true">02</p>
       </li>
-      <li class="row" data-kind="criterion" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Criterion</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Provides banking, transport, or media services</button></h3>
         </div>
         <p class="row__side" aria-hidden="true">03</p>
       </li>
-      <li class="row" data-kind="criterion" data-open>
+      <li class="row" data-open>
         <div class="row__main">
-          <p class="row__kind">Criterion</p>
           <h3 class="row__term"><button type="button" class="row__open" data-open-row>Was updated or published after June 28, 2025</button></h3>
         </div>
         <p class="row__side" aria-hidden="true">04</p>
       </li>
-      <li class="row" data-kind="text">
+      <li class="row row--text">
         <div class="row__main">
-          <p class="row__kind">Text</p>
           <div class="row__desc">
             <p>This includes e-commerce sites, booking platforms, SaaS companies, restaurants with online ordering, and more.</p>
             <p>The only exemption: Companies with fewer than 10 employees and annual revenue under €2 million.</p>
@@ -269,9 +220,8 @@
       </li>
     </ul>
   </section>
-
-  <p class="empty" hidden data-empty>No entries match both filters. <button type="button" class="link" data-reset>Show all entries</button></p>
 </div>
+
 </main>
 
 <footer class="foot">
@@ -287,7 +237,7 @@
     </section>
     <nav class="foot__col" aria-labelledby="foot-pages">
       <h2 class="foot__label" id="foot-pages">Pages</h2>
-      <ul role="list"><li><a href="../barrierfreeweb-swipe/services.html">Services</a></li><li><a href="accessibility.html" aria-current="page">Accessibility</a></li><li><a href="../barrierfreeweb-swipe/about.html">About</a></li><li><a href="../barrierfreeweb-swipe/newsletters.html">Newsletters</a></li></ul>
+      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html" aria-current="page">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul>
     </nav>
     <div class="foot__col">
       <h2 class="foot__label">Contact</h2>
@@ -306,14 +256,12 @@
   <div class="aside__bar">
     <button type="button" class="aside__close" data-aside-close>Close</button>
     <p class="aside__where" data-aside-where></p>
-    <button type="button" class="aside__next" data-aside-next aria-label="Next entry"><span aria-hidden="true">&rarr;</span></button>
+    <button type="button" class="aside__next" data-aside-next aria-label="Next"><span aria-hidden="true">&rarr;</span></button>
   </div>
   <div class="aside__body">
     <h2 class="aside__term" id="aside-title" data-aside-term></h2>
-    <p class="aside__meta" data-aside-meta></p>
     <div class="aside__desc" data-aside-desc></div>
     <div class="aside__lede" data-aside-lede></div>
-    <p class="aside__pos" data-aside-pos></p>
   </div>
 </dialog>
 

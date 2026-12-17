@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BarrierFreeWeb</title>
+<meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/PPTelegraf-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="list.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="top__brand" href="index.html">BarrierFreeWeb</a>
+  <button type="button" class="top__menu" aria-expanded="false" aria-controls="menu" data-menu><span data-menu-word>Menu</span> <span class="tri" aria-hidden="true">&#9660;</span></button>
+  <a class="top__req" href="mailto:gf@barrierfreeweb.de">Send request</a>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+    <ul role="list">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="newsletters.html">Newsletters</a></li>
+    </ul>
+    <ul role="list">
+      <li><a href="https://a11y-checker-v2-production.up.railway.app/demo.html">Scanner</a></li>
+    </ul>
+    <ul role="list">
+      <li><a href="mailto:gf@barrierfreeweb.de">Send request</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="head">
+  <h1 class="head__title">We’re a design studio in Berlin building websites that everyone can use.</h1>
+  <p class="head__after"><a href="mailto:gf@barrierfreeweb.de">send request</a></p>
+</div>
+<div class="list">
+  <section class="group" id="eaa" data-section="eaa" aria-labelledby="eaa-title">
+    <div class="group__head">
+      <h2 class="group__name" id="eaa-title">The European Accessibility Act is here.</h2>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row row--text">
+        <div class="row__main">
+          <div class="row__desc">
+            <p>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in fines.</p>
+            <p>Not sure if your site is compliant? We can help.</p>
+            <p><a href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request accessibility audit</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h3 class="row__term"><button type="button" class="row__open" data-open-row>Access</button></h3>
+          <div class="row__desc"><p>If everyone can’t use the door, <em>is it truly an entrance?</em></p></div>
+        </div>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h3 class="row__term"><button type="button" class="row__open" data-open-row>Law</button></h3>
+          <div class="row__desc"><p>The European Accessibility Act <em>is here.</em></p></div>
+        </div>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h3 class="row__term"><button type="button" class="row__open" data-open-row>Human rights</button></h3>
+          <div class="row__desc"><p>Accessibility is <em>a human right.</em></p></div>
+        </div>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h3 class="row__term"><button type="button" class="row__open" data-open-row>Design</button></h3>
+          <div class="row__desc"><p>Good design <em>works for everyone.</em></p></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section class="group chat" id="chat" aria-labelledby="chat-label" data-chat data-api-base="https://a11y-checker-v2-production.up.railway.app">
+    <div class="group__head">
+      <h2 class="group__name" id="chat-label">Use our <a href="https://a11y-checker-v2-production.up.railway.app/demo.html">accessibility scanner</a> to check if you need to make your website accessible</h2>
+    </div>
+    <div class="chat__wrap">
+      <ol class="chat__thread" role="list" aria-label="Conversation" hidden></ol>
+      <form class="chat__composer" aria-label="Ask a question">
+        <label class="sr-only" for="chat-input">Ask about accessibility, the EAA or your site</label>
+        <textarea class="chat__input" id="chat-input" rows="2" placeholder="Ask about accessibility, the EAA or your site" maxlength="2000" enterkeyhint="send" autocomplete="off"></textarea>
+        <button type="submit" class="chat__send">Send</button>
+      </form>
+      <ul class="chat__prompts" role="list" aria-label="Questions to start with">
+        <li><button type="button" class="chat__prompt">Does the European Accessibility Act apply to my business?</button></li>
+        <li><button type="button" class="chat__prompt">What does WCAG 2.1 Level AA ask for?</button></li>
+        <li><button type="button" class="chat__prompt">Can’t AI check my site for me?</button></li>
+      </ul>
+      <p class="sr-only" role="status" data-chat-status></p>
+    </div>
+  </section>
+</div>
+<section class="block" aria-labelledby="offers-title">
+<h2 class="block__title" id="offers-title">What we offer</h2>
+<div class="filters" data-filters hidden>
+  <ul class="filter" role="list" aria-label="What we offer">
+    <li><button type="button" aria-pressed="false" data-filter-value="svc-design">Design and typography <span class="n">4</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="svc-uxui">UX/UI design <span class="n">4</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="svc-brand">Brand development <span class="n">7</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="svc-content">Content strategy <span class="n">6</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="svc-copy">Copywriting <span class="n">6</span></button></li>
+    <li><button type="button" aria-pressed="false" data-filter-value="svc-testing">Accessibility testing <span class="n">1</span></button></li>
+  </ul>
+</div>
+<div class="list" data-list>
+  <section class="group" id="svc-design" data-section="svc-design" aria-labelledby="svc-design-title">
+    <div class="group__head">
+      <h3 class="group__name" id="svc-design-title">Design and typography</h3>
+      <p class="group__lede">We make sure your content works everywhere, for everyone.</p>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Text reflow</button></h4>
+          <div class="row__desc"><p>Content resizes smoothly across all screen sizes</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">01</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Fluid design</button></h4>
+          <div class="row__desc"><p>Flexible layouts that adapt without breaking losing meaning</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">02</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Semantic markup</button></h4>
+          <div class="row__desc"><p>Content organized so screen readers can understand it</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">03</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Alt text</button></h4>
+          <div class="row__desc"><p>Written descriptions of images and videos for people using screen readers</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">04</p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="svc-uxui" data-section="svc-uxui" aria-labelledby="svc-uxui-title">
+    <div class="group__head">
+      <h3 class="group__name" id="svc-uxui-title">UX/UI design</h3>
+      <p class="group__lede">We build interfaces that actually work.</p>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Accessible components</button></h4>
+          <div class="row__desc"><p>User interface elements with clear names, roles, and states</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">01</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Robust code</button></h4>
+          <div class="row__desc"><p>Compatible with all browsers and assistive technologies</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">02</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Status messages</button></h4>
+          <div class="row__desc"><p>Updates and alerts that don’t interfere with assistive technologies</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">03</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Color customization</button></h4>
+          <div class="row__desc"><p>Works with any color settings users choose</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">04</p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="svc-brand" data-section="svc-brand" aria-labelledby="svc-brand-title">
+    <div class="group__head">
+      <h3 class="group__name" id="svc-brand-title">Brand development</h3>
+      <p class="group__lede">Brand identities that are clear, memorable, and work for everyone.</p>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Logo and visual identity</button></h4>
+          <div class="row__desc"><p>Key elements that are memorable and convey your core values</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">01</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Brand voice</button></h4>
+          <div class="row__desc"><p>Tone and language that’s authentic to your company and resonates with your audience</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">02</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Brand guidelines</button></h4>
+          <div class="row__desc"><p>Comprehensive instructions for maintaining consistency across all touchpoints</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">03</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Optimized typography</button></h4>
+          <div class="row__desc"><p>Readable fonts with strategic spacing and hierarchy</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">04</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Contrast optimization</button></h4>
+          <div class="row__desc"><p>Visual elements that standout and accessibility standards</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">05</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Strategic use of color</button></h4>
+          <div class="row__desc"><p>Colors that ensure clarity</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">06</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Art direction</button></h4>
+          <div class="row__desc"><p>Cohesive visual aesthetics aligned with your values</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">07</p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="svc-content" data-section="svc-content" aria-labelledby="svc-content-title">
+    <div class="group__head">
+      <h3 class="group__name" id="svc-content-title">Content strategy</h3>
+      <p class="group__lede">Structure and strategy that makes your content work better with assistive technologies.</p>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Clear, logical structure</button></h4>
+          <div class="row__desc"><p>Content organized with descriptive headings and intuitive flow</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">01</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Consistent navigation</button></h4>
+          <div class="row__desc"><p>Predictable, easy-to-understand paths through your site</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">02</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Input assistance</button></h4>
+          <div class="row__desc"><p>Clear instructions, error recognition, and helpful correction suggestions</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">03</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Inclusive language</button></h4>
+          <div class="row__desc"><p>Respectful, non-discriminatory content that addresses diverse audiences</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">04</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Screen reader optimization</button></h4>
+          <div class="row__desc"><p>Logical content order that reads naturally with assistive technology</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">05</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Meaningful descriptions</button></h4>
+          <div class="row__desc"><p>Alt text and descriptive links that explain an image’s purpose, not just presence</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">06</p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="svc-copy" data-section="svc-copy" aria-labelledby="svc-copy-title">
+    <div class="group__head">
+      <h3 class="group__name" id="svc-copy-title">Copywriting</h3>
+      <p class="group__lede">We believe in simplicity. Good copy should be:</p>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Clear</button></h4>
+          <div class="row__desc"><p>Concise language without jargon</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">01</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Accessible</button></h4>
+          <div class="row__desc"><p>Easy to grasp for a broad audience</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">02</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Scannable</button></h4>
+          <div class="row__desc"><p>Short paragraphs with logical breaks and clear bullet points</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">03</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Inclusive</button></h4>
+          <div class="row__desc"><p>Respectful and resonant with diverse readers</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">04</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Descriptive</button></h4>
+          <div class="row__desc"><p>Links and alt text that explain purpose, not just “click here”</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">05</p>
+      </li>
+      <li class="row" data-open>
+        <div class="row__main">
+          <h4 class="row__term"><button type="button" class="row__open" data-open-row>Screen reader-friendly</button></h4>
+          <div class="row__desc"><p>Logical flow without visual cues like “see below”</p></div>
+        </div>
+        <p class="row__side" aria-hidden="true">06</p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="svc-testing" data-section="svc-testing" aria-labelledby="svc-testing-title">
+    <div class="group__head">
+      <h3 class="group__name" id="svc-testing-title">Accessibility testing</h3>
+      <p class="group__lede">But can’t I just use AI?</p>
+    </div>
+    <ul class="rows" role="list">
+      <li class="row row--text">
+        <div class="row__main">
+          <div class="row__desc">
+            <p>No. AI’s great for breakup texts or visa forms – not accessibility compliance.</p>
+            <p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p>
+            <p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cols">
+    <section class="foot__col" aria-labelledby="news-title">
+      <h2 class="foot__label" id="news-title">Stay in touch</h2>
+      <p>Our newsletters take accessibility one principle at a time: Perceivable, Operable, Understandable and Robust.</p>
+      <form class="line" action="mailto:gf@barrierfreeweb.de?subject=Newsletter" method="post" enctype="text/plain">
+        <label class="sr-only" for="news-email">Email</label>
+        <input class="line__input" id="news-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+        <button class="line__go" type="submit" aria-label="Sign up for the newsletters">&rarr;</button>
+      </form>
+    </section>
+    <nav class="foot__col" aria-labelledby="foot-pages">
+      <h2 class="foot__label" id="foot-pages">Pages</h2>
+      <ul role="list"><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul>
+    </nav>
+    <div class="foot__col">
+      <h2 class="foot__label">Contact</h2>
+      <p>BarrierFreeWeb<br>Berlin</p>
+      <p><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p>
+    </div>
+    <div class="foot__col">
+      <h2 class="foot__label">BarrierFreeWeb</h2>
+      <p>We’re a design studio in Berlin building websites that everyone can use.</p>
+      <p><button type="button" class="link" data-theme-toggle hidden>Dark mode</button></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="aside" aria-labelledby="aside-title" data-aside>
+  <div class="aside__bar">
+    <button type="button" class="aside__close" data-aside-close>Close</button>
+    <p class="aside__where" data-aside-where></p>
+    <button type="button" class="aside__next" data-aside-next aria-label="Next"><span aria-hidden="true">&rarr;</span></button>
+  </div>
+  <div class="aside__body">
+    <h2 class="aside__term" id="aside-title" data-aside-term></h2>
+    <div class="aside__desc" data-aside-desc></div>
+    <div class="aside__lede" data-aside-lede></div>
+  </div>
+</dialog>
+
+<script src="list.js" defer></script>
+</body>
+</html>
