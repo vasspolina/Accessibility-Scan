@@ -1,171 +1,138 @@
 (function () {
   "use strict";
 
-  /* Menu and search: two disclosures in the bar. One open at a time; Escape closes and returns focus. */
-  var menuButton = document.querySelector("[data-menu-button]");
+  /* The Menu button opens the page list. Escape or a click elsewhere closes it; Escape returns focus to the button. */
+  var button = document.querySelector("[data-menu-button]");
   var menu = document.querySelector("[data-menu]");
-  var menuLabel = document.querySelector("[data-menu-label]");
-  var caret = menuButton && menuButton.querySelector(".bar__caret");
-  var searchButton = document.querySelector("[data-search-button]");
-  var search = document.querySelector("[data-search]");
-  var searchInput = search && search.querySelector("input");
+  if (!button || !menu) return;
+  var label = button.querySelector("[data-menu-label]");
+  var caret = button.querySelector(".bar__caret");
 
-  function setMenu(open) {
-    if (!menu) return;
+  function set(open) {
     menu.hidden = !open;
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuLabel.textContent = open ? "Close" : "Menu";
-    caret.textContent = open ? "▲" : "▼";
-    if (open) setSearch(false);
+    button.setAttribute("aria-expanded", String(open));
+    label.textContent = open ? "Close" : "Menu";
+    caret.textContent = open ? "\u25B2" : "\u25BC";
   }
-  function setSearch(open) {
-    if (!search) return;
-    search.hidden = !open;
-    searchButton.setAttribute("aria-expanded", String(open));
-    if (open) {
-      setMenu(false);
-      searchInput.focus();
-    }
-  }
-  if (menuButton) menuButton.addEventListener("click", function () { setMenu(menu.hidden); });
-  if (searchButton) searchButton.addEventListener("click", function () { setSearch(search.hidden); });
-  if (menu) menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-
+  button.addEventListener("click", function () { set(menu.hidden); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (menu && !menu.hidden) { setMenu(false); menuButton.focus(); }
-    else if (search && !search.hidden) { setSearch(false); searchButton.focus(); }
+    if (e.key === "Escape" && !menu.hidden) { set(false); button.focus(); }
   });
   document.addEventListener("click", function (e) {
-    if (menu && !menu.hidden && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
-    if (search && !search.hidden && !search.contains(e.target) && !searchButton.contains(e.target)) setSearch(false);
+    if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) set(false);
   });
+})();
 
-  /* The index on the home page: three facets, the search word, a count, and rows shown 20 at a time. */
-  var index = document.querySelector("[data-index]");
-  if (!index) return;
+(function () {
+  "use strict";
 
-  var form = index.querySelector("[data-filters]");
-  var list = index.querySelector("[data-rows]");
-  var rows = Array.prototype.slice.call(list.children);
-  var countEl = index.querySelector("[data-count]");
-  var clearButton = index.querySelector("[data-clear]");
-  var moreButton = index.querySelector("[data-more]");
-  var STEP = 20;
-  var shown = STEP;
-  var KEYS = ["page", "kind", "section"];
-  var state = { page: "", kind: "", section: "", q: "" };
+  /* On phones each list of labelled cards, and each list marked data-deck, is a stack: swipe the top card left or right, tap it, or use the arrow keys, and it goes to the back. Every card stays in the page in its own order, so a screen reader reads them all. */
+  var phone = window.matchMedia("(max-width: 671px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var FLY_MS = 260;
 
-  function readUrl() {
-    var params = new URLSearchParams(location.search);
-    KEYS.forEach(function (k) {
-      var v = params.get(k) || "";
-      var input = form.querySelector('input[name="' + k + '"][value="' + CSS.escape(v) + '"]');
-      state[k] = input ? v : "";
-      (input || form.querySelector('input[name="' + k + '"][value=""]')).checked = true;
+  Array.prototype.forEach.call(document.querySelectorAll(".cards__list"), function (list, n) {
+    var cards = Array.prototype.filter.call(list.children, function (li) {
+      return (list.hasAttribute("data-deck") || li.querySelector(":scope > .card__term")) && li.querySelector(":scope > .card__text") && !li.querySelector("a");
     });
-    state.q = (params.get("q") || "").trim();
-    if (searchInput) searchInput.value = state.q;
-  }
+    if (cards.length < 2) return;
+    list.classList.add("deck");
+    cards.forEach(function (c) { c.classList.add("deck__card"); });
 
-  function writeUrl() {
-    var params = new URLSearchParams();
-    KEYS.concat("q").forEach(function (k) { if (state[k]) params.set(k, state[k]); });
-    var qs = params.toString();
-    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + "#index");
-  }
+    var head = list.previousElementSibling;
+    while (head && !head.matches(".cards__title")) head = head.previousElementSibling;
+    if (head) {
+      if (!head.id) head.id = "deck-title-" + n;
+      list.setAttribute("aria-labelledby", head.id);
+    }
 
-  function matches(row) {
-    if (state.page && row.dataset.page !== state.page) return false;
-    if (state.kind && row.dataset.kind !== state.kind) return false;
-    if (state.section && row.dataset.section !== state.section) return false;
-    if (state.q && row.textContent.toLowerCase().indexOf(state.q.toLowerCase()) === -1) return false;
-    return true;
-  }
+    var order = cards.slice();
+    var busy = false;
 
-  function render(focusFrom) {
-    var hits = rows.filter(matches);
-    var previous = "";
-    rows.forEach(function (row) { row.hidden = true; row.classList.remove("row--first"); });
-    hits.slice(0, shown).forEach(function (row) {
-      row.hidden = false;
-      if (row.dataset.page !== previous) row.classList.add("row--first");
-      previous = row.dataset.page;
-    });
-    var n = hits.length;
-    var text = n + (n === 1 ? " entry" : " entries");
-    if (state.q) text += " for “" + state.q + "”";
-    countEl.textContent = text;
-    clearButton.hidden = !(state.page || state.kind || state.section || state.q);
-    var left = n - Math.min(shown, n);
-    moreButton.hidden = left <= 0;
-    moreButton.textContent = "Load more (" + left + ")";
-    if (typeof focusFrom === "number" && hits[focusFrom]) hits[focusFrom].querySelector("a").focus();
-  }
-
-  form.addEventListener("change", function (e) {
-    if (!e.target.name) return;
-    state[e.target.name] = e.target.value;
-    shown = STEP;
-    writeUrl();
-    render();
-  });
-  form.addEventListener("submit", function (e) { e.preventDefault(); });
-
-  clearButton.addEventListener("click", function () {
-    KEYS.forEach(function (k) {
-      state[k] = "";
-      form.querySelector('input[name="' + k + '"][value=""]').checked = true;
-    });
-    state.q = "";
-    if (searchInput) searchInput.value = "";
-    shown = STEP;
-    writeUrl();
-    render();
-    countEl.setAttribute("tabindex", "-1");
-    countEl.focus();
-  });
-
-  moreButton.addEventListener("click", function () {
-    var from = shown;
-    shown += STEP;
-    render(from);
-  });
-
-  /* (more) opens the rest of a facet's options. A checked option stays visible either way. */
-  Array.prototype.forEach.call(form.querySelectorAll(".facet__more"), function (button) {
-    var facet = button.closest(".facet");
-    var extras = facet.querySelectorAll("[data-extra]");
-    function set(open) {
-      button.setAttribute("aria-expanded", String(open));
-      button.textContent = open ? "(less)" : "(more)";
-      Array.prototype.forEach.call(extras, function (li) {
-        li.hidden = !open && !li.querySelector("input").checked;
+    function paint() {
+      order.forEach(function (c, i) {
+        c.style.setProperty("--d", String(Math.min(i, 3)));
+        c.toggleAttribute("data-far", i > 2);
       });
     }
-    button.addEventListener("click", function () { set(button.getAttribute("aria-expanded") !== "true"); });
-    facet.addEventListener("change", function () { set(button.getAttribute("aria-expanded") === "true"); });
-    set(false);
-  });
 
-  /* On this page the bar's search filters the index in place. */
-  if (search) {
-    search.addEventListener("submit", function (e) {
-      e.preventDefault();
-      state.q = searchInput.value.trim();
-      shown = STEP;
-      writeUrl();
-      render();
-      setSearch(false);
-      index.scrollIntoView();
-      countEl.setAttribute("tabindex", "-1");
-      countEl.focus({ preventScroll: true });
+    function settle(card) {
+      card.classList.add("is-snap");
+      card.style.transform = "";
+      paint();
+      void card.offsetWidth;
+      card.classList.remove("is-snap");
+      busy = false;
+    }
+
+    function next(dir) {
+      if (busy) return;
+      busy = true;
+      var top = order.shift();
+      order.push(top);
+      if (still.matches) { settle(top); return; }
+      top.classList.remove("is-drag");
+      top.style.transform = "translateX(" + (dir < 0 ? -130 : 130) + "%) rotate(" + (dir < 0 ? -14 : 14) + "deg)";
+      window.setTimeout(function () { settle(top); }, FLY_MS);
+    }
+
+    function back() {
+      if (busy) return;
+      order.unshift(order.pop());
+      paint();
+    }
+
+    function arm() {
+      if (phone.matches) list.tabIndex = 0;
+      else {
+        list.removeAttribute("tabindex");
+        cards.forEach(function (c) { c.style.transform = ""; });
+      }
+    }
+
+    paint();
+    arm();
+    phone.addEventListener("change", arm);
+
+    list.addEventListener("keydown", function (e) {
+      if (!phone.matches || e.target !== list) return;
+      if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") { e.preventDefault(); next(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
     });
-  }
 
-  readUrl();
-  Array.prototype.forEach.call(form.querySelectorAll(".facet"), function (f) {
-    f.dispatchEvent(new Event("change"));
+    var drag = null;
+    list.addEventListener("pointerdown", function (e) {
+      if (!phone.matches || busy || e.button !== 0) return;
+      var card = e.target.closest(".deck__card");
+      if (card !== order[0]) return;
+      drag = { card: card, x: e.clientX, y: e.clientY, dx: 0, moved: false, id: e.pointerId };
+    });
+    list.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) {
+          if (Math.abs(dy) > 10) drag = null;
+          return;
+        }
+        drag.moved = true;
+        drag.card.setPointerCapture(e.pointerId);
+        drag.card.classList.add("is-drag");
+      }
+      drag.dx = dx;
+      drag.card.style.transform = "translateX(" + dx + "px) rotate(" + dx / 18 + "deg)";
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) { if (e.type === "pointerup") next(1); return; }
+      d.card.classList.remove("is-drag");
+      if (Math.abs(d.dx) > 80) next(d.dx < 0 ? -1 : 1);
+      else d.card.style.transform = "";
+    }
+    list.addEventListener("pointerup", end);
+    list.addEventListener("pointercancel", end);
   });
-  render();
 })();

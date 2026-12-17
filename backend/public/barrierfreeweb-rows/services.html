@@ -5,122 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services – BarrierFreeWeb</title>
 <meta name="description" content="Building websites that work for everyone.">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=sp2x">
+<script src="app.js?v=sp2x" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="mark" aria-hidden="true"><span>B</span><span>F</span></div>
 <header class="bar" data-bar>
   <a class="bar__home" href="index.html">BarrierFreeWeb</a>
   <button type="button" class="bar__menu" aria-expanded="false" aria-controls="menu" data-menu-button><span data-menu-label>Menu</span> <span class="bar__caret" aria-hidden="true">▼</span></button>
-  <div class="bar__end">
-    <button type="button" class="bar__search" aria-expanded="false" aria-controls="search" data-search-button><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 10.2 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span class="visually-hidden">Search</span></button>
-    <a class="bar__contact" href="mailto:gf@barrierfreeweb.de">Contact</a>
-  </div>
+  <a class="bar__contact" href="mailto:gf@barrierfreeweb.de">Contact</a>
   <nav class="menu" id="menu" aria-label="Main" hidden data-menu>
       <ul><li><a href="index.html">Home</a></li></ul>
       <ul><li><a href="services.html" aria-current="page">Services</a></li><li><a href="services.html#design-and-typography">Design and typography</a></li><li><a href="services.html#ux-ui">UX/UI design</a></li><li><a href="services.html#brand-development">Brand development</a></li><li><a href="services.html#content-strategy">Content strategy</a></li><li><a href="services.html#copywriting">Copywriting</a></li><li><a href="services.html#ai">Accessibility testing</a></li></ul>
       <ul><li><a href="accessibility.html">Accessibility</a></li><li><a href="accessibility.html#legal">The legal landscape</a></li><li><a href="accessibility.html#what">What makes a website accessible?</a></li><li><a href="accessibility.html#applies">Does this apply to my business?</a></li></ul>
       <ul><li><a href="about.html">About</a></li><li><a href="about.html#team">Our team</a></li><li><a href="about.html#background">Background</a></li></ul>
-      <ul><li><a href="newsletters.html">Newsletters</a></li><li><a href="newsletters.html#perceivable">Perceivable</a></li><li><a href="newsletters.html#operable">Operable</a></li><li><a href="newsletters.html#understandable">Understandable</a></li><li><a href="newsletters.html#robust">Robust</a></li></ul>
-      <ul><li><a href="index.html#index">Index</a></li><li><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></li></ul>
+      <ul><li><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></li></ul>
   </nav>
-  <form class="search" id="search" role="search" action="index.html#index" method="get" hidden data-search>
-    <label class="visually-hidden" for="search-q">Search this site</label>
-    <input id="search-q" type="search" name="q" placeholder="Search" autocomplete="off">
-    <button type="submit">Search</button>
-  </form>
 </header>
 <main id="main">
   <div class="head">
-    <h1 class="head__title">Services</h1>
-    <p class="head__lede">Building websites that work for everyone.</p>
-    <p class="head__intro">We specialize in accessible web design, brand development, and content strategy. Your website should be future-proof and usable by all.</p>
+    <h1 class="head__lede">Building websites that work for&nbsp;everyone.</h1>
+    <p class="head__intro">We specialize in accessible web design, brand development, and content strategy. Your website should be <span class="nowrap">future-proof</span> and usable by&nbsp;all.</p>
   </div>
-  <ol class="rows">
-    <li class="row row--link row--first"><h2 class="row__group" id="offer">What we offer</h2><a class="row__link" href="#design-and-typography"><span class="row__term">Design and typography</span><span class="row__text">We make sure your content works everywhere, for everyone.</span></a></li>
-    <li class="row row--link"><span class="row__group" aria-hidden="true"></span><a class="row__link" href="#ux-ui"><span class="row__term">UX/UI design</span><span class="row__text">We build interfaces that actually work.</span></a></li>
-    <li class="row row--link"><span class="row__group" aria-hidden="true"></span><a class="row__link" href="#brand-development"><span class="row__term">Brand development</span><span class="row__text">Brand identities that are clear, memorable, and work for everyone.</span></a></li>
-    <li class="row row--link"><span class="row__group" aria-hidden="true"></span><a class="row__link" href="#content-strategy"><span class="row__term">Content strategy</span><span class="row__text">Structure and strategy that makes your content work better with assistive technologies.</span></a></li>
-    <li class="row row--link"><span class="row__group" aria-hidden="true"></span><a class="row__link" href="#copywriting"><span class="row__term">Copywriting</span><span class="row__text">We believe in simplicity.</span></a></li>
-    <li class="row row--link"><span class="row__group" aria-hidden="true"></span><a class="row__link" href="#ai"><span class="row__term">Accessibility testing</span><span class="row__text">In the end, real people with real disabilities test your site.</span></a></li>
+  <div class="cards">
+  <h2 class="cards__title" id="offer">What we&nbsp;offer</h2>
+  <ol class="cards__list cards__list--3">
+    <li class="card card--t150 card--link"><a class="card__link" href="#design-and-typography"><span class="card__term">Design and typography</span><span class="card__text">We make sure your content works everywhere, for everyone.</span></a></li>
+    <li class="card card--t150 card--link"><a class="card__link" href="#ux-ui"><span class="card__term">UX/UI design</span><span class="card__text">We build interfaces that actually work.</span></a></li>
+    <li class="card card--t150 card--link"><a class="card__link" href="#brand-development"><span class="card__term">Brand development</span><span class="card__text">Brand identities that are clear, memorable, and work for everyone.</span></a></li>
+    <li class="card card--t125 card--link"><a class="card__link" href="#content-strategy"><span class="card__term">Content strategy</span><span class="card__text">Structure and strategy that makes your content work better with assistive technologies.</span></a></li>
+    <li class="card card--t150 card--link"><a class="card__link" href="#copywriting"><span class="card__term">Copywriting</span><span class="card__text">We believe in simplicity.</span></a></li>
+    <li class="card card--t150 card--link"><a class="card__link" href="#ai"><span class="card__term">Accessibility testing</span><span class="card__text">In the end, real people with real disabilities test your site.</span></a></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first row--quote"><span class="row__group" aria-hidden="true"></span><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Think of it this way: A door that only opens if you’re exactly 5'10" isn’t a broken door — it’s a badly designed one. Good design works for everyone.</p></div></li>
+  <ol class="cards__list">
+    <li class="card card--t125 card--quote card--row"><div class="card__text"><p>Think of it this way: A door that only opens if you’re exactly 5'10" isn’t a broken door — it’s a badly designed one. Good design works for&nbsp;everyone.</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first" id="focused"><h2 class="row__group" id="approach">Our approach</h2><h3 class="row__term">Focused</h3><div class="row__text"><p>Messages are clear, obvious, and impactful</p></div></li>
-    <li class="row" id="user-centered"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">User-centered</h3><div class="row__text"><p>Navigation is smooth, intuitive, and inclusive</p></div></li>
-    <li class="row" id="future-proof"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Future-proof</h3><div class="row__text"><p>Content is purposeful, adaptable, and cost-effective</p></div></li>
-    <li class="row"><span class="row__group" aria-hidden="true"></span><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Our principles follow the Web Content Accessibility Guidelines (WCAG), the international standard for accessible websites.</p></div></li>
+  <h2 class="cards__title" id="approach">Our&nbsp;approach</h2>
+  <ol class="cards__list cards__list--3">
+    <li class="card card--t150" id="focused"><h3 class="card__term">Focused</h3><div class="card__text"><p>Messages are clear, obvious, and&nbsp;impactful</p></div></li>
+    <li class="card card--t150" id="user-centered"><h3 class="card__term">User-centered</h3><div class="card__text"><p>Navigation is smooth, intuitive, and&nbsp;inclusive</p></div></li>
+    <li class="card card--t150" id="future-proof"><h3 class="card__term"><span class="nowrap">Future-proof</span></h3><div class="card__text"><p>Content is purposeful, adaptable, and&nbsp;cost-effective</p></div></li>
+    <li class="card card--t125 card--row card--text"><div class="card__text"><p>Our principles follow the Web Content Accessibility Guidelines (WCAG), the international standard for accessible&nbsp;websites.</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="mobile-first">Mobile-first design</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Most EU residents visit websites on their phones first. Since mobile drives the majority of e-commerce, we prioritize mobile experience to improve usability and increase conversions.</p></div></li>
+  <h2 class="cards__title" id="mobile-first"><span class="nowrap">Mobile-first</span>&nbsp;design</h2>
+  <ol class="cards__list">
+    <li class="card card--row card--text"><div class="card__text"><p>Most EU residents visit websites on their phones first. Since mobile drives the majority of <span class="nowrap">e-commerce</span>, we prioritize mobile experience to improve usability and increase&nbsp;conversions.</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="why-not-fix">Why not just fix your current site?</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Retrofitting older websites — especially those built on HTML 4 or earlier — is like trying to make a flip phone run Instagram. Technically possible? Maybe. Worth it? No.</p><p>Legacy code and inaccessible design make true WCAG compliance nearly impossible. Most websites need redesigning every 3–5 years anyway to stay competitive. Delaying this risks excluding users and falling out of compliance.</p></div></li>
+  <h2 class="cards__title" id="why-not-fix">Why not just fix your current&nbsp;site?</h2>
+  <ol class="cards__list">
+    <li class="card card--span2 card--t150"><div class="card__text"><p>Retrofitting older websites — especially those built on HTML 4 or earlier — is like trying to make a flip phone run Instagram. Technically possible? Maybe. Worth it?&nbsp;No.</p><p>Legacy code and inaccessible design make true WCAG compliance nearly impossible. Most websites need redesigning every 3–5 years anyway to stay competitive. Delaying this risks excluding users and falling out of&nbsp;compliance.</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="deadline">The EAA deadline has passed.</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>As of 28 June 2025, the European Accessibility Act requires EU websites to meet accessibility standards. Fines for non-compliance can reach €100,000.</p></div></li>
-    <li class="row" id="whos-affected"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Who’s affected</h3><div class="row__text"><ul><li>Software, SaaS, and digital services</li><li>Fintech and financial services</li><li>E-commerce, fashion, and retail</li><li>Education and online learning</li><li>Branding and marketing agencies</li><li>Art galleries and museums</li><li>Architecture and design firms</li><li>Travel, restaurants, and hospitality</li></ul><p>Companies with fewer than 10 employees and annual revenue under €2 million are exempt.</p><p>This exemption does not apply to companies that offer products subject to accessibility requirements, such as:</p><ul><li>websites, apps, and e-commerce platforms</li><li>consumer electronics (e.g., smartphones, ATMs, e-book readers, and similar devices).</li></ul></div></li>
+  <h2 class="cards__title" id="deadline">The EAA deadline has&nbsp;passed.</h2>
+  <div class="cards__lede cards__lede--line"><p>As of 28 June 2025, the European Accessibility Act requires EU websites to meet accessibility standards. Fines for non-compliance can reach&nbsp;€100,000.</p></div>
+  <h3 class="cards__sub" id="whos-affected">Who’s&nbsp;affected</h3>
+  <ul class="cards__list" data-deck>
+    <li class="card card--t150"><div class="card__text"><p>Software, SaaS, and digital&nbsp;services</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Fintech and financial&nbsp;services</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p><span class="nowrap">E-commerce</span>, fashion, and&nbsp;retail</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Education and online&nbsp;learning</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Branding and marketing&nbsp;agencies</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Art galleries and&nbsp;museums</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Architecture and design&nbsp;firms</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Travel, restaurants, and&nbsp;hospitality</p></div></li>
+  </ul>
+  <ul class="cards__list">
+    <li class="card card--row card--row-s"><div class="card__text"><p>Companies with fewer than 10 employees and annual revenue under €2 million are&nbsp;exempt.</p></div></li>
+    <li class="card card--row card--row-s"><div class="card__text"><p>This exemption does not apply to companies that offer products subject to accessibility requirements, such&nbsp;as:</p></div></li>
+    <li class="card card--half card--t150"><div class="card__text"><p>websites, apps, and <span class="nowrap">e-commerce</span>&nbsp;platforms</p></div></li>
+    <li class="card card--half card--t150"><div class="card__text"><p>consumer electronics (e.g., smartphones, ATMs, <span class="nowrap">e-book</span> readers, and similar&nbsp;devices).</p></div></li>
+  </ul>
+  <h2 class="cards__title" id="ai">But can’t I just use&nbsp;AI?</h2>
+  <ol class="cards__list">
+    <li class="card card--span2 card--t150"><div class="card__text"><p>No. AI’s great for breakup texts or visa forms — not accessibility&nbsp;compliance.</p><p>It can flag missing alt text or contrast errors, but it can’t tell “<span class="nowrap">K-pop</span> band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans&nbsp;have.</p><p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine&nbsp;ticks.</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="ai">But can’t I just use AI?</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>No. AI’s great for breakup texts or visa forms — not accessibility compliance.</p><p>It can flag missing alt text or contrast errors, but it can’t tell “K-pop band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans have.</p><p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine ticks.</p></div></li>
+  <h2 class="cards__title" id="benefits">Benefits of accessibility&nbsp;compliance</h2>
+  <ul class="cards__list" data-deck>
+    <li class="card card--span2 card--t150"><div class="card__text"><p>Legal&nbsp;protection</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Improved SEO and&nbsp;discoverability</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Expanded audience&nbsp;reach</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Enhanced brand&nbsp;reputation</p></div></li>
+    <li class="card card--t150"><div class="card__text"><p>Modern, contemporary&nbsp;design</p></div></li>
+  </ul>
+  <h2 class="cards__title" id="what-you-get">What you&nbsp;get</h2>
+  <ol class="cards__list">
+    <li class="card card--row"><div class="card__text"><p>A beautifully designed website, brand identity, and content strategy that meets EAA accessibility standards—verified through thorough&nbsp;testing.</p><p class="cta"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Quote">Request a quote&nbsp;today</a></p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="benefits">Benefits of accessibility compliance</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><ul><li>Legal protection</li><li>Improved SEO and discoverability</li><li>Expanded audience reach</li><li>Enhanced brand reputation</li><li>Modern, contemporary design</li></ul></div></li>
+  <div class="cards__small">
+  <div class="svc">
+<h2 class="cards__title" id="design-and-typography">Design and&nbsp;Typography</h2>
+  <div class="cards__lede"><p>We make sure your content works everywhere, for&nbsp;everyone.</p></div>
+  <ol class="cards__list">
+    <li class="card card--t150" id="text-reflow"><h3 class="card__term">Text&nbsp;reflow</h3><div class="card__text"><p>Content resizes smoothly across all screen&nbsp;sizes</p></div></li>
+    <li class="card card--t150" id="fluid-design"><h3 class="card__term">Fluid&nbsp;design</h3><div class="card__text"><p>Flexible layouts that adapt without breaking losing&nbsp;meaning</p></div></li>
+    <li class="card card--t150" id="semantic-markup"><h3 class="card__term">Semantic&nbsp;markup</h3><div class="card__text"><p>Content organized so screen readers can understand&nbsp;it</p></div></li>
+    <li class="card card--t150" id="alt-text"><h3 class="card__term">Alt&nbsp;text</h3><div class="card__text"><p>Written descriptions of images and videos for people using screen&nbsp;readers</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="what-you-get">What you get</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>A beautifully designed website, brand identity, and content strategy that meets EAA accessibility standards—verified through thorough testing.</p><p class="cta"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Quote">Request a quote today</a></p></div></li>
+</div>
+  <div class="svc">
+<h2 class="cards__title" id="ux-ui">UX/UI and Web&nbsp;Development</h2>
+  <div class="cards__lede"><p>We build interfaces that actually&nbsp;work.</p></div>
+  <ol class="cards__list">
+    <li class="card card--t150" id="accessible-components"><h3 class="card__term">Accessible&nbsp;components</h3><div class="card__text"><p>User interface elements with clear names, roles, and&nbsp;states</p></div></li>
+    <li class="card card--t150" id="robust-code"><h3 class="card__term">Robust&nbsp;code</h3><div class="card__text"><p>Compatible with all browsers and assistive&nbsp;technologies</p></div></li>
+    <li class="card card--t150" id="status-messages"><h3 class="card__term">Status&nbsp;messages</h3><div class="card__text"><p>Updates and alerts that don’t interfere with assistive&nbsp;technologies</p></div></li>
+    <li class="card card--t150" id="color-customization"><h3 class="card__term">Color&nbsp;customization</h3><div class="card__text"><p>Works with any color settings users&nbsp;choose</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="design-and-typography">Design and Typography</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>We make sure your content works everywhere, for everyone.</p></div></li>
-    <li class="row" id="text-reflow"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Text reflow</h3><div class="row__text"><p>Content resizes smoothly across all screen sizes</p></div></li>
-    <li class="row" id="fluid-design"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Fluid design</h3><div class="row__text"><p>Flexible layouts that adapt without breaking losing meaning</p></div></li>
-    <li class="row" id="semantic-markup"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Semantic markup</h3><div class="row__text"><p>Content organized so screen readers can understand it</p></div></li>
-    <li class="row" id="alt-text"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Alt text</h3><div class="row__text"><p>Written descriptions of images and videos for people using screen readers</p></div></li>
+</div>
+  <div class="svc">
+<h2 class="cards__title" id="brand-development">Brand&nbsp;Development</h2>
+  <div class="cards__lede"><p>Brand identities that are clear, memorable, and work for&nbsp;everyone.</p></div>
+  <ol class="cards__list cards__list--3">
+    <li class="card card--span2 card--t150" id="logo-and-visual-identity"><h3 class="card__term">Logo and visual&nbsp;identity</h3><div class="card__text"><p>Key elements that are memorable and convey your core&nbsp;values</p></div></li>
+    <li class="card card--t150" id="brand-voice"><h3 class="card__term">Brand&nbsp;voice</h3><div class="card__text"><p>Tone and language that’s authentic to your company and resonates with your&nbsp;audience</p></div></li>
+    <li class="card card--t150" id="brand-guidelines"><h3 class="card__term">Brand&nbsp;guidelines</h3><div class="card__text"><p>Comprehensive instructions for maintaining consistency across all&nbsp;touchpoints</p></div></li>
+    <li class="card card--t150" id="optimized-typography"><h3 class="card__term">Optimized&nbsp;typography</h3><div class="card__text"><p>Readable fonts with strategic spacing and&nbsp;hierarchy</p></div></li>
+    <li class="card card--t150" id="contrast-optimization"><h3 class="card__term">Contrast&nbsp;optimization</h3><div class="card__text"><p>Visual elements that standout and accessibility&nbsp;standards</p></div></li>
+    <li class="card card--t150" id="strategic-use-of-color"><h3 class="card__term">Strategic use of&nbsp;color</h3><div class="card__text"><p>Colors that ensure&nbsp;clarity</p></div></li>
+    <li class="card card--t150" id="art-direction"><h3 class="card__term">Art&nbsp;direction</h3><div class="card__text"><p>Cohesive visual aesthetics aligned with your&nbsp;values</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="ux-ui">UX/UI and Web Development</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>We build interfaces that actually work.</p></div></li>
-    <li class="row" id="accessible-components"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Accessible components</h3><div class="row__text"><p>User interface elements with clear names, roles, and states</p></div></li>
-    <li class="row" id="robust-code"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Robust code</h3><div class="row__text"><p>Compatible with all browsers and assistive technologies</p></div></li>
-    <li class="row" id="status-messages"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Status messages</h3><div class="row__text"><p>Updates and alerts that don’t interfere with assistive technologies</p></div></li>
-    <li class="row" id="color-customization"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Color customization</h3><div class="row__text"><p>Works with any color settings users choose</p></div></li>
+</div>
+  <div class="svc">
+<h2 class="cards__title" id="content-strategy">Content&nbsp;Strategy</h2>
+  <div class="cards__lede"><p>Structure and strategy that makes your content work better with assistive&nbsp;technologies.</p></div>
+  <ol class="cards__list cards__list--3">
+    <li class="card card--t150" id="clear-logical-structure"><h3 class="card__term">Clear, logical&nbsp;structure</h3><div class="card__text"><p>Content organized with descriptive headings and intuitive&nbsp;flow</p></div></li>
+    <li class="card card--t150" id="consistent-navigation"><h3 class="card__term">Consistent&nbsp;navigation</h3><div class="card__text"><p>Predictable, easy-to-understand paths through your&nbsp;site</p></div></li>
+    <li class="card card--t150" id="input-assistance"><h3 class="card__term">Input&nbsp;assistance</h3><div class="card__text"><p>Clear instructions, error recognition, and helpful correction&nbsp;suggestions</p></div></li>
+    <li class="card card--t150" id="inclusive-language"><h3 class="card__term">Inclusive&nbsp;language</h3><div class="card__text"><p>Respectful, non-discriminatory content that addresses diverse&nbsp;audiences</p></div></li>
+    <li class="card card--t150" id="screen-reader-optimization"><h3 class="card__term">Screen reader&nbsp;optimization</h3><div class="card__text"><p>Logical content order that reads naturally with assistive&nbsp;technology</p></div></li>
+    <li class="card card--t150" id="meaningful-descriptions"><h3 class="card__term">Meaningful&nbsp;descriptions</h3><div class="card__text"><p>Alt text and descriptive links that explain an image’s purpose, not just&nbsp;presence</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="brand-development">Brand Development</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Brand identities that are clear, memorable, and work for everyone.</p></div></li>
-    <li class="row" id="logo-and-visual-identity"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Logo and visual identity</h3><div class="row__text"><p>Key elements that are memorable and convey your core values</p></div></li>
-    <li class="row" id="brand-voice"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Brand voice</h3><div class="row__text"><p>Tone and language that’s authentic to your company and resonates with your audience</p></div></li>
-    <li class="row" id="brand-guidelines"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Brand guidelines</h3><div class="row__text"><p>Comprehensive instructions for maintaining consistency across all touchpoints</p></div></li>
-    <li class="row" id="optimized-typography"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Optimized typography</h3><div class="row__text"><p>Readable fonts with strategic spacing and hierarchy</p></div></li>
-    <li class="row" id="contrast-optimization"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Contrast optimization</h3><div class="row__text"><p>Visual elements that standout and accessibility standards</p></div></li>
-    <li class="row" id="strategic-use-of-color"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Strategic use of color</h3><div class="row__text"><p>Colors that ensure clarity</p></div></li>
-    <li class="row" id="art-direction"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Art direction</h3><div class="row__text"><p>Cohesive visual aesthetics aligned with your values</p></div></li>
+</div>
+  <div class="svc">
+<h2 class="cards__title" id="copywriting">Copywriting</h2>
+  <div class="cards__lede"><p>We believe in&nbsp;simplicity.</p><p>Good copy should&nbsp;be:</p></div>
+  <ol class="cards__list cards__list--3">
+    <li class="card card--t150" id="clear"><h3 class="card__term">Clear</h3><div class="card__text"><p>Concise language without&nbsp;jargon</p></div></li>
+    <li class="card card--t150" id="accessible"><h3 class="card__term">Accessible</h3><div class="card__text"><p>Easy to grasp for a broad&nbsp;audience</p></div></li>
+    <li class="card card--t150" id="scannable"><h3 class="card__term">Scannable</h3><div class="card__text"><p>Short paragraphs with logical breaks and clear bullet&nbsp;points</p></div></li>
+    <li class="card card--t150" id="inclusive"><h3 class="card__term">Inclusive</h3><div class="card__text"><p>Respectful and resonant with diverse&nbsp;readers</p></div></li>
+    <li class="card card--t150" id="descriptive"><h3 class="card__term">Descriptive</h3><div class="card__text"><p>Links and alt text that explain purpose, not just &quot;click&nbsp;here&quot;</p></div></li>
+    <li class="card card--t150" id="screen-reader-friendly"><h3 class="card__term">Screen reader-friendly</h3><div class="card__text"><p>Logical flow without visual cues like &quot;see&nbsp;below&quot;</p></div></li>
   </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="content-strategy">Content Strategy</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>Structure and strategy that makes your content work better with assistive technologies.</p></div></li>
-    <li class="row" id="clear-logical-structure"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Clear, logical structure</h3><div class="row__text"><p>Content organized with descriptive headings and intuitive flow</p></div></li>
-    <li class="row" id="consistent-navigation"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Consistent navigation</h3><div class="row__text"><p>Predictable, easy-to-understand paths through your site</p></div></li>
-    <li class="row" id="input-assistance"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Input assistance</h3><div class="row__text"><p>Clear instructions, error recognition, and helpful correction suggestions</p></div></li>
-    <li class="row" id="inclusive-language"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Inclusive language</h3><div class="row__text"><p>Respectful, non-discriminatory content that addresses diverse audiences</p></div></li>
-    <li class="row" id="screen-reader-optimization"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Screen reader optimization</h3><div class="row__text"><p>Logical content order that reads naturally with assistive technology</p></div></li>
-    <li class="row" id="meaningful-descriptions"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Meaningful descriptions</h3><div class="row__text"><p>Alt text and descriptive links that explain an image’s purpose, not just presence</p></div></li>
-  </ol>
-  <ol class="rows">
-    <li class="row row--first"><h2 class="row__group" id="copywriting">Copywriting</h2><span class="row__term" aria-hidden="true"></span><div class="row__text"><p>We believe in simplicity.</p><p>Good copy should be:</p></div></li>
-    <li class="row" id="clear"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Clear</h3><div class="row__text"><p>Concise language without jargon</p></div></li>
-    <li class="row" id="accessible"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Accessible</h3><div class="row__text"><p>Easy to grasp for a broad audience</p></div></li>
-    <li class="row" id="scannable"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Scannable</h3><div class="row__text"><p>Short paragraphs with logical breaks and clear bullet points</p></div></li>
-    <li class="row" id="inclusive"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Inclusive</h3><div class="row__text"><p>Respectful and resonant with diverse readers</p></div></li>
-    <li class="row" id="descriptive"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Descriptive</h3><div class="row__text"><p>Links and alt text that explain purpose, not just &quot;click here&quot;</p></div></li>
-    <li class="row" id="screen-reader-friendly"><span class="row__group" aria-hidden="true"></span><h3 class="row__term">Screen reader-friendly</h3><div class="row__text"><p>Logical flow without visual cues like &quot;see below&quot;</p></div></li>
-  </ol>
+</div>
+</div>
+  </div>
 </main>
 <footer class="foot">
-  <ol class="rows">
-    <li class="row row--first"><p class="row__group">BarrierFreeWeb</p><p class="row__term">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p><div class="row__text"><nav aria-label="Pages"><ul class="foot__links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li><li><a href="newsletters.html">Newsletters</a></li></ul></nav></div></li>
-  </ol>
+  <p class="foot__cell">BarrierFreeWeb</p>
+  <p class="foot__cell">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p>
+  <nav class="foot__cell foot__cell--wide" aria-label="Pages"><ul class="foot__links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li></ul></nav>
 </footer>
 </body>
 </html>
