@@ -793,3 +793,4 @@ main { container-type: inline-size; padding: 0 var(--margin); }
   .deck > .deck__card .card__link { flex: 1; width: 100%; justify-content: center; align-items: center; gap: 10px; padding: 24px; text-align: center; color: inherit; -webkit-user-drag: none; }
   .deck > .deck__card .card__link > * { text-align: center; }
 }
+.head:not(.head--bare) { background: var(--tile); }
