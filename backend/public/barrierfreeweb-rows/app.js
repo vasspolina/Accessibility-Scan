@@ -193,7 +193,7 @@
   }
   function update() {
     var line = nav.getBoundingClientRect().bottom + 24;
-    var i = 0;
+    var i = -1;
     heads.forEach(function (h, n) { if (h.getBoundingClientRect().top <= line) i = n; });
     mark(i);
   }

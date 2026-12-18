@@ -901,3 +901,6 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 .tabs a { background: transparent; border: 1px solid var(--quiet); color: var(--ink); }
 .tabs a[aria-current="true"] { background: #e3f86c; border-color: #e3f86c; color: #000; }
 @media (hover: hover) { .tabs a:not([aria-current="true"]):hover { background: transparent; border-color: var(--ink); color: var(--ink); } }
+.head:not(.head--bare) { background: #e3f86c; color: #000; }
+.head:not(.head--bare) .head__lede { color: #070452; }
+.head:not(.head--bare) a { color: #070452; }
