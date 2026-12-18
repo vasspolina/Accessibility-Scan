@@ -898,3 +898,6 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   main .cards__list > .card--span2:only-child { padding-block: 175px; }
   main .cards__list > .card--span2:only-child > .card__text { font-size: calc(var(--fs-card) * var(--k, 1) * 1.15); }
 }
+.tabs a { background: transparent; border: 1px solid var(--quiet); color: var(--ink); }
+.tabs a[aria-current="true"] { background: #e3f86c; border-color: #e3f86c; color: #000; }
+@media (hover: hover) { .tabs a:not([aria-current="true"]):hover { background: transparent; border-color: var(--ink); color: var(--ink); } }
