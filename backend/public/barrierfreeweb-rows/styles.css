@@ -894,3 +894,7 @@ main { container-type: inline-size; padding: 0 var(--margin); }
 @media print { .tabs { display: none; } }
 html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px); }
 @media (max-width: 671px) { .tabs { font-size: 15px; } }
+@media (min-width: 1312px) {
+  main .cards__list > .card--span2:only-child { padding-block: 175px; }
+  main .cards__list > .card--span2:only-child > .card__text { font-size: calc(var(--fs-card) * var(--k, 1) * 1.15); }
+}
