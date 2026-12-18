@@ -913,3 +913,9 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   main .head:not(.head--bare) .head__lede { font-family: "Serrif", Georgia, serif; font-weight: 300; font-feature-settings: "ss01", "ss02", "ss03", "ss04", "ss05", "swsh", "dlig"; letter-spacing: -0.01em; }
   main .head:not(.head--bare) .head__intro { font-family: "Serrif", Georgia, serif; font-weight: 300; font-feature-settings: "ss01", "ss02", "ss03", "ss04", "ss05", "swsh", "dlig"; letter-spacing: 0; }
 }
+@media (max-width: 671px) {
+  main .head:not(.head--bare) { margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); border: 0; }
+  .bar, .tabs { border-bottom: 0; }
+  .head + .cards > :first-child, .head + .cards > :first-child > .card:first-child { border-top: 0; }
+  .more { display: none; }
+}
