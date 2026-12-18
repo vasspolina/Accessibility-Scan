@@ -148,3 +148,61 @@
     list.addEventListener("pointercancel", end);
   });
 })();
+
+(function () {
+  "use strict";
+
+  /* Under the bar, one tab per section title on the page; the tab of the section in view is marked, and the strip scrolls sideways to keep it in sight. The menu panel opens from the bar's lower edge. */
+  var bar = document.querySelector("[data-bar]");
+  var root = document.documentElement;
+  function measure() {
+    if (!bar) return;
+    root.style.setProperty("--menu-top", bar.offsetHeight + "px");
+    root.style.setProperty("--tabs-top", bar.offsetHeight + "px");
+  }
+  measure();
+  window.addEventListener("resize", measure);
+
+  var heads = Array.prototype.filter.call(document.querySelectorAll("main h2.cards__title[id]"), function (h) { return h.textContent.trim(); });
+  if (heads.length < 2 || !bar) return;
+
+  var nav = document.createElement("nav");
+  nav.className = "tabs";
+  nav.setAttribute("aria-label", "On this page");
+  var links = heads.map(function (h) {
+    var a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = h.textContent.replace(/\u00a0/g, " ").trim();
+    nav.appendChild(a);
+    return a;
+  });
+  bar.insertAdjacentElement("afterend", nav);
+
+  var current = -1;
+  function mark(i) {
+    if (i === current) return;
+    current = i;
+    links.forEach(function (a, n) {
+      if (n === i) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    var a = links[i];
+    if (!a) return;
+    var left = a.offsetLeft - nav.offsetLeft, right = left + a.offsetWidth;
+    if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = left - 16;
+  }
+  function update() {
+    var line = nav.getBoundingClientRect().bottom + 24;
+    var i = 0;
+    heads.forEach(function (h, n) { if (h.getBoundingClientRect().top <= line) i = n; });
+    mark(i);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
