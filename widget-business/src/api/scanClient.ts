@@ -134,8 +134,8 @@ export interface ConformanceSummary {
   criteria: CriterionResult[];
 }
 
-// What changes when EN 301 549 adopts WCAG 2.2, expected to be cited in the
-// Official Journal around October 2026. Separate from ConformanceSummary
+// What changes when EN 301 549 v4.1.1, which adopts WCAG 2.2, is cited in
+// the Official Journal (not yet, as of 18 December 2026). Separate from ConformanceSummary
 // because these are not requirements yet, and reporting them as failures
 // would claim a duty that does not exist.
 export interface Wcag22Criterion {

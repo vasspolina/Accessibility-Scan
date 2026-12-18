@@ -200,7 +200,16 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   }
 
   // 1. Personal-detail fields missing an autocomplete attribute (WCAG 1.3.5).
-  const missingAutocomplete = allFields.filter((f) => fieldPurpose(f) && !f.autocomplete);
+  // Only controls a person types their own details into. A checkbox
+  // labelled "Email me product news", a radio "Phone" and a hidden
+  // email_template were each read as a personal-detail field with no
+  // autocomplete: a false 1.3.5 failure on a control the criterion is not
+  // about.
+  const NOT_TEXT_ENTRY = new Set(["checkbox", "radio", "hidden", "submit", "button", "image", "reset", "file", "range", "color"]);
+  const textEntryFields = allFields.filter(
+    (f) => f.visible !== false && !NOT_TEXT_ENTRY.has((f.type ?? "").toLowerCase())
+  );
+  const missingAutocomplete = textEntryFields.filter((f) => fieldPurpose(f) && !f.autocomplete);
   if (missingAutocomplete.length > 0) {
     const worst = missingAutocomplete[0];
     const purpose = fieldPurpose(worst)!;
@@ -226,7 +235,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   // 2. Email/phone fields using type="text" instead of the semantic input
   //    type — the phone/email keyboard never appears on mobile, and built-in
   //    validation is lost.
-  const wrongInputType = allFields.filter(
+  const wrongInputType = textEntryFields.filter(
     (f) =>
       (looksLike(f, /\b(e[-\s]?mail)\b/i) && f.type !== "email") ||
       (looksLike(f, /phone|\btel\b|mobile/i) && f.type !== "tel")
@@ -274,9 +283,12 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   if (dom.forms.length > 0) {
     const submitRe =
       /\b(submit|sign\s*up|sign\s*in|log\s*in|register|subscribe|send|continue|create account|get started|join|senden|absenden|abschicken|anmelden|registrieren|envoyer|valider|s'inscrire|connexion|versturen|verzenden|aanmelden|enviar|registrarse|invia|iscriviti|wyślij|zarejestruj|skicka|registrera|tilmeld)\b/i;
-    const hasSubmit = dom.interactiveElements.some(
-      (el) => el.type === "button" && submitRe.test(el.accessibleName)
-    );
+    // <input type="submit"> and <input type="image"> are submit controls
+    // and are never in interactiveElements (links and <button> only), so a
+    // form that had one was told it had no submit button.
+    const hasSubmit =
+      dom.interactiveElements.some((el) => el.type === "button" && submitRe.test(el.accessibleName)) ||
+      allFields.some((f) => f.type === "submit" || f.type === "image");
     if (!hasSubmit && allFields.length >= 2) {
       const firstForm = dom.forms[0];
       findings.push(

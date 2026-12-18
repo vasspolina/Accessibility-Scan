@@ -376,7 +376,7 @@ export const STRINGS_FR: Record<string, string> = {
   "Expected {date}": "Prévu pour {date}",
   "{count} would fail today": "{count} échoueraient aujourd’hui",
   "late 2026": "fin 2026",
-  "Not required until EN 301 549 adopts WCAG 2.2.": "Pas obligatoire tant que l’EN 301 549 n’a pas repris les WCAG 2.2.",
+  "Not required until EN 301 549 v4.1.1 is cited in the Official Journal of the EU.": "Pas obligatoire tant que l’EN 301 549 v4.1.1 n’est pas citée au Journal officiel de l’UE.",
   "The {total} new Level A and AA criteria in WCAG 2.2, checked where software can": "Les {total} nouveaux critères de niveau A et AA des WCAG 2.2, vérifiés là où un logiciel le peut",
   "1 finding in this report": "1 constat dans ce rapport",
   "{count} findings in this report": "{count} constats dans ce rapport",

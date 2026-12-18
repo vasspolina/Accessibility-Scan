@@ -259,7 +259,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "link-name": {
     research:
-      "Empty links are among the most common failures in WebAIM's annual survey of a million homepages.",
+      "Empty links are among the most common failures in WebAIM's yearly check of a million homepages.",
     plain: "Links have no readable text",
     found: (n) =>
       `${n} ${n === 1 ? "link has" : "links have"} no words inside and no label.`,
@@ -282,7 +282,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Unlabelled buttons sit near the top of WebAIM's annual survey of a million homepages.",
+      "Unlabelled buttons are among the most common failures in WebAIM's yearly check of a million homepages.",
     plain: "Buttons have no label",
     found: (n) =>
       `${n} ${n === 1 ? "button has" : "buttons have"} no words inside and no name in the code.`,
@@ -290,7 +290,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   label: {
     research:
-      "Missing form labels sit near the top of WebAIM's annual survey of a million homepages. In the UK's Click-Away Pound research, most shoppers who met such a barrier left without complaining and bought elsewhere.",
+      "Missing form labels sit near the top of WebAIM's yearly check of a million homepages. In the UK's Click-Away Pound research, most shoppers who met such a barrier left without complaining and bought elsewhere.",
     plain: "Form fields have no label",
     found: (n) =>
       `${n} form ${n === 1 ? "field is" : "fields are"} not joined to a label in the code.`,
@@ -310,7 +310,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "A missing document language is one of the few failures WebAIM finds on a majority of the web.",
+      "A missing document language is one of the six failures WebAIM finds most often on a million homepages.",
     plain: "The page declares no language",
     found: () => `The page does not declare what language it is written in.`,
     impact: "Screen readers read the page in the wrong accent.",
@@ -442,7 +442,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
   // Keyboard Trap, 2.1.1 Keyboard) — from real Tab presses during the scan.
   "keyboard-mouse-only": {
     research:
-      "Nielsen Norman Group research finds keyboard access serves power users as much as people who can't hold a mouse.",
+      "The Web Accessibility Initiative (WAI) lists blind people and people with hand tremors among those who rely on keyboard access. Speech input depends on it too.",
     // "Something on the page" was hedging about a thing we had measured. The
     // scan watched this element take a click handler and then watched Tab
     // never reach it, so it is a control — that is what a control is — and

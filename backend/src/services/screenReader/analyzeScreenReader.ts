@@ -200,8 +200,11 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
   // failed Level A rows on conformant pages.
   //
   //   symbol-only  — provable: pure punctuation names nothing. Scored.
-  //   raw URL      — provable for links, and link-text-vague does not cover
-  //                  it. Scored for links.
+  //   raw URL      — provable for links. link-text-vague owns the
+  //                  "https://…" form (its looksVague tests for it), and
+  //                  scoring it here too gave one link two 2.4.4 cards.
+  //                  Scored here only for the "www." form, which that
+  //                  rule does not match.
   //   phrase list  — real, but for links it is link-text-vague's territory
   //                  (a curated ten-language list, one card per link), and
   //                  carding it here too was the re-audit's double-card bug.
@@ -210,7 +213,7 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
   //                  names. Preview commentary only.
   function scoreableName(name: string, what: "link" | "button"): boolean {
     if (isSymbolOnly(name)) return true;
-    if (what === "link") return /^(https?:\/\/|www\.)/i.test(name);
+    if (what === "link") return /^www\./i.test(name);
     return /^(click here|read more|more|here|learn more|link|continue|details|view|go)$/i.test(name);
   }
 
@@ -522,8 +525,11 @@ export function evaluateScreenReaderScript(
     "Write alt text that says what the image shows or does, in a short sentence. If an image is decoration, mark it so with an empty alt attribute and screen readers will skip it.",
     "https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html"
   );
+  // A link announced with an https:// address is link-text-vague's card;
+  // scripts collected before that split still mark it, so it is left out
+  // here as well as in the collector.
   card(
-    unhelpful("link"),
+    unhelpful("link").filter((l) => !/“https?:\/\//i.test(l.text)),
     "sr-vague-link-name",
     "moderate",
     "2.4.4",

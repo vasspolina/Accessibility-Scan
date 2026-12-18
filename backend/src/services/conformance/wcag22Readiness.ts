@@ -11,10 +11,13 @@ import { wcag22Text, type ReportLang } from "./criteriaText.js";
 //
 // Published is not yet binding. A harmonised standard carries the
 // presumption of conformity only once the Commission cites it in the
-// Official Journal, and as of 19 November 2026 it has not: v3.2.1 is still
-// the cited version. The date has slipped more than once. This file first
-// said "around October 2026"; the trackers then said 30 November and
-// 16 December 2026; Deque's write-up of the final standard now gives
+// Official Journal, and as of 18 December 2026 it has not: v3.2.1 is still
+// the cited version (the Publications Office's database, read that day,
+// holds no implementing decision on accessibility standards since
+// Decision (EU) 2021/1339, which is in force unamended). The date has
+// slipped more than once. This file first said "around October 2026"; the
+// trackers then said 30 November and 16 December 2026, and both passed
+// with no citation; Deque's write-up of the final standard gives
 // 22 January 2027. None of these is a Commission announcement, which is
 // why the report says "expected" and names a season, not a day. When the
 // citation happens, three things change together: EXPECTED_FROM below, the

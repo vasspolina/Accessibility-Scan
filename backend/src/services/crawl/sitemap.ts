@@ -81,7 +81,12 @@ export function parseRobotsTxt(text: string, agent: string = ROBOTS_AGENT): Robo
       // An empty Disallow means "nothing is disallowed", and an empty Allow
       // says nothing at all. Neither is a rule.
       if (!value) continue;
-      for (const name of current) groups.get(name)?.push({ allow: field === "allow", pattern: value });
+      // Compared in the form robotsPath gives a URL's path: octets outside
+      // ASCII percent-encoded (RFC 9309, 2.2.2), escapes in upper case. A
+      // rule written "/über-uns", the usual UTF-8 form, never matched the
+      // path "/%C3%BCber-uns" and the disallowed page was scanned.
+      const pattern = normalizeEscapes(value.replace(/[^\x00-\x7F]+/g, (run) => encodeURIComponent(run)));
+      for (const name of current) groups.get(name)?.push({ allow: field === "allow", pattern });
       continue;
     }
     // Any other field (crawl-delay, host) ends a run of user-agent lines
@@ -165,14 +170,25 @@ export function parseSitemap(text: string): ParsedSitemap {
   return /<sitemapindex[\s>]/i.test(body) ? { urls: [], sitemaps: locs } : { urls: locs, sitemaps: [] };
 }
 
+/** Percent-escapes in upper case, so "%c3" and "%C3" compare equal. */
+function normalizeEscapes(path: string): string {
+  return path.replace(/%[0-9a-f]{2}/gi, (escape) => escape.toUpperCase());
+}
+
+/** A character reference past U+10FFFF (broken CMS escaping) must not throw
+ *  out of a reader documented never to throw; it becomes U+FFFD. */
+function fromCodePoint(n: number): string {
+  return Number.isInteger(n) && n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "\uFFFD";
+}
+
 function decodeXmlEntities(value: string): string {
   return value
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n: string) => fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => fromCodePoint(parseInt(n, 16)))
     .replace(/&amp;/g, "&");
 }
 
@@ -286,7 +302,7 @@ async function walkSitemaps(
 export function robotsPath(url: string): string | null {
   try {
     const parsed = new URL(url);
-    return `${parsed.pathname}${parsed.search}`;
+    return normalizeEscapes(`${parsed.pathname}${parsed.search}`);
   } catch {
     return null;
   }

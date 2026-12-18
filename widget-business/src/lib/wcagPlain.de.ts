@@ -183,7 +183,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Tabs, Lesezeichen und Suchergebnisse zeigen nichts Brauchbares.",
   },
   "html-has-lang": {
-    research: "Eine fehlende Sprachangabe ist einer der wenigen Fehler, die WebAIM auf der Mehrheit des Web findet.",
+    research: "Eine fehlende Sprachangabe ist einer der sechs Fehler, die WebAIM auf einer Million Startseiten am häufigsten findet.",
     plain: "Die Seite nennt keine Sprache",
     found: () => `Die Seite gibt nicht an, in welcher Sprache sie geschrieben ist.`,
     impact: "Screenreader lesen die Seite mit dem falschen Akzent vor.",
@@ -309,7 +309,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
 
   "keyboard-mouse-only": {
     found: (n) => (n === 1 ? "Ein Bedienelement reagiert auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht es nicht, oder Enter und Leertaste bewirken dort nichts." : "{n} Bedienelemente reagieren auf einen Klick, aber nicht auf die Tastatur. Die Tab-Taste erreicht sie nicht, oder Enter und Leertaste bewirken dort nichts.".replace("{n}", String(n))),
-    research: "Forschung der Nielsen Norman Group zeigt: Tastaturbedienung nützt Geübten genauso wie Menschen, die keine Maus halten können.",
+    research: "Die Web Accessibility Initiative (WAI) nennt blinde Menschen und Menschen mit Tremor unter denen, die auf Tastaturbedienung angewiesen sind. Auch Spracheingabe baut darauf auf.",
     plain: "Ein Bedienelement, das die Tastatur nicht erreicht",
     impact: "Wer keine Maus benutzen kann, kann dieses Element nicht bedienen. Ist es der Kaufen-Knopf oder ein Formularschritt, kommt man nicht weiter.",
   },

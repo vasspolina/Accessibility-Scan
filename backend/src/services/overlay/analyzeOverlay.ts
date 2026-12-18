@@ -60,7 +60,10 @@ interface OverlayVendor {
   marker: string;
 }
 
-/* The vendors, each checked on 22 November 2026.
+/* The vendors, each checked on 22 November 2026 and read again on
+ * 18 December 2026. No address or marker had changed. Two things could not
+ * be read the second time: UserWay's marker (its CDN answered 403, so the
+ * widget did not start) and EqualWeb's aacdn host (502).
  *
  * Two kinds of evidence stand behind every row, and the rows say which.
  * "Docs" is the embed snippet read on the vendor's own documentation or help
@@ -132,7 +135,11 @@ const VENDORS: OverlayVendor[] = [
   {
     // Own site only: the help articles show no code. equally.ai loads
     // https://widget.equally.ai/equally-widget.min.js and the page holds an
-    // <equally-widget-ui> element with a shadow root.
+    // <equally-widget-ui> element with a shadow root. By 18 December 2026
+    // equally.ai sent visitors on to audioeye.com/equallyai/, which says
+    // the accounts are now AudioEye's. The script was still served at the
+    // address below and still defined the element, so the row stays, under
+    // the name on the script, until a customer page shows otherwise.
     vendor: "Equally AI",
     script: /^widget\.equally\.ai\//i,
     marker: "equally-widget-ui",
@@ -153,7 +160,9 @@ const VENDORS: OverlayVendor[] = [
     // under /configs/, and the same two paths on www.eye-able-cdn.com. Both
     // hosts served an identical file. That file creates a div with id
     // "eyeAble_container_ID" and attaches a shadow root to it
-    // (eyeAble_createShadowDOM).
+    // (eyeAble_createShadowDOM). On 18 December 2026 the installation
+    // page sent visitors on to eye-able.com, and the element was read in the
+    // document on help.eye-able.com, which runs the product.
     vendor: "Eye-Able",
     script: /^(?:cdn\.eye-able\.com|www\.eye-able-cdn\.com)\/(?:public\/js\/|configs\/)/i,
     marker: "#eyeAble_container_ID",

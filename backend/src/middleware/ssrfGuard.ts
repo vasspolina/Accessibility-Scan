@@ -10,34 +10,36 @@ export class UnsafeUrlError extends Error {
 
 const BLOCKED_HOSTNAMES = new Set(["localhost", "0.0.0.0", "::1"]);
 
-export function isPrivateOrReservedIp(ip: string): boolean {
+// The ranges a scan must never reach, held in a BlockList so the test is on
+// the address's bits and not on how it happens to be written. The string
+// prefixes this replaced let through "::" (the IPv6 form of 0.0.0.0), all of
+// fe80::/10 past fe80:, the hex spelling of a mapped address
+// (::ffff:7f00:1 is 127.0.0.1), NAT64 and 100.64.0.0/10. BlockList checks
+// an IPv4-mapped IPv6 address against the IPv4 rules itself.
+const RESERVED = new net.BlockList();
+RESERVED.addSubnet("0.0.0.0", 8, "ipv4"); // "this network"
+RESERVED.addSubnet("10.0.0.0", 8, "ipv4"); // RFC1918
+RESERVED.addSubnet("100.64.0.0", 10, "ipv4"); // carrier-grade NAT
+RESERVED.addSubnet("127.0.0.0", 8, "ipv4"); // loopback
+RESERVED.addSubnet("169.254.0.0", 16, "ipv4"); // link-local
+RESERVED.addSubnet("172.16.0.0", 12, "ipv4"); // RFC1918
+RESERVED.addSubnet("192.168.0.0", 16, "ipv4"); // RFC1918
+RESERVED.addAddress("::", "ipv6"); // unspecified
+RESERVED.addAddress("::1", "ipv6"); // loopback
+RESERVED.addSubnet("fe80::", 10, "ipv6"); // link-local
+RESERVED.addSubnet("fc00::", 7, "ipv6"); // unique local
+RESERVED.addSubnet("64:ff9b::", 96, "ipv6"); // NAT64, which wraps an IPv4 address
+
+/** A URL's hostname keeps the brackets round an IPv6 literal; net does not take them. */
+function unbracket(host: string): string {
+  return host.replace(/^\[|\]$/g, "");
+}
+
+export function isPrivateOrReservedIp(rawIp: string): boolean {
+  const ip = unbracket(rawIp);
   const type = net.isIP(ip);
-
-  if (type === 4) {
-    const octets = ip.split(".").map(Number);
-    const [a, b] = octets;
-    if (a === 127) return true; // loopback
-    if (a === 10) return true; // RFC1918
-    if (a === 172 && b >= 16 && b <= 31) return true; // RFC1918
-    if (a === 192 && b === 168) return true; // RFC1918
-    if (a === 169 && b === 254) return true; // link-local
-    if (a === 0) return true; // "this network"
-    return false;
-  }
-
-  if (type === 6) {
-    const normalized = ip.toLowerCase();
-    if (normalized === "::1") return true; // loopback
-    if (normalized.startsWith("fe80:")) return true; // link-local
-    if (normalized.startsWith("fc") || normalized.startsWith("fd")) return true; // unique local
-    if (normalized.startsWith("::ffff:")) {
-      // IPv4-mapped IPv6 — re-check the embedded IPv4 address
-      const mapped = normalized.replace("::ffff:", "");
-      if (net.isIP(mapped) === 4) return isPrivateOrReservedIp(mapped);
-    }
-    return false;
-  }
-
+  if (type === 4) return RESERVED.check(ip, "ipv4");
+  if (type === 6) return RESERVED.check(ip, "ipv6");
   return true; // not a parseable IP — treat as unsafe
 }
 
@@ -60,7 +62,11 @@ export async function assertSafeUrl(rawUrl: string): Promise<URL> {
     throw new UnsafeUrlError("Only web addresses that start with http or https can be scanned.");
   }
 
-  const hostname = parsed.hostname.toLowerCase();
+  // Without the brackets, or no IPv6 literal is ever recognised: "[::1]"
+  // matched neither the blocked names nor net.isIP, went to DNS and was
+  // refused there with the wrong reason, and a public IPv6 address could not
+  // be scanned at all.
+  const hostname = unbracket(parsed.hostname.toLowerCase());
   if (BLOCKED_HOSTNAMES.has(hostname)) {
     throw new UnsafeUrlError("This address can't be scanned.");
   }

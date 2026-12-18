@@ -5,8 +5,10 @@ import type { Wcag22Readiness as Readiness } from "../api/scanClient";
 
 // The law is going to move, and an owner should see it coming rather than
 // discover it. EN 301 549 v3.2.1 adopts WCAG 2.1, which is what the rest of
-// this report measures. v4.1.1 adopts WCAG 2.2 and is expected to be cited in
-// the Official Journal around October 2026.
+// this report measures. v4.1.1 adopts WCAG 2.2 and was published on
+// 2 September 2026; it binds once the Official Journal cites it, which had
+// not happened by 18 December 2026 (the backend's wcag22Readiness.ts keeps
+// the dates).
 //
 // Deliberately its own section, below the conformance checklist and visually
 // quieter than it. Nothing here is a requirement today, and folding it into
@@ -70,7 +72,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
         /* No "1 would fail today" in the head: the failing row below
            carries that call itself. */
         description={tf(
-          "Not required until EN 301 549 adopts WCAG 2.2.",
+          "Not required until EN 301 549 v4.1.1 is cited in the Official Journal of the EU.",
           { total }
         )}
         descriptionId="a11y-w22-desc"

@@ -497,6 +497,10 @@ export function evaluateMobile(m: MobileSignals): AccessibilityFinding[] {
   // width, which is a conformance statement nobody asked the criterion about.
   const failed320 = !!m.reflow320 && m.reflow320.documentScrollWidth > m.reflow320.viewportWidth + 5;
   const failed390 = m.documentScrollWidth > m.viewportWidth + 5;
+  // An absent 320 measurement is not a pass at 320. The pass can throw or
+  // run out of time, and "it fits at 320px" was then stated about a width
+  // nobody measured, on a page that already scrolls at 390.
+  const measured320 = !!m.reflow320;
   if (failed320 || failed390) {
     const at320 = failed320 ? m.reflow320! : undefined;
     /* Each measurement names only its own culprits. The 320 collector applies
@@ -536,7 +540,7 @@ export function evaluateMobile(m: MobileSignals): AccessibilityFinding[] {
           c.snippet,
           failed320
             ? `At the 320px width WCAG defines for reflow, this element extends about ${c.overflowPx}px past the edge. The whole page scrolls sideways${both ? `, and it still scrolls at a typical ${m.viewportWidth}px phone width (${m.documentScrollWidth}px wide)` : ""}.`
-            : `On a ${width}px-wide phone screen this element extends about ${c.overflowPx}px past the edge. The whole page scrolls sideways (it renders ${m.documentScrollWidth}px wide). It fits at the 320px width WCAG measures reflow at, so this is not a WCAG failure.`,
+            : `On a ${width}px-wide phone screen this element extends about ${c.overflowPx}px past the edge. The whole page scrolls sideways (it renders ${m.documentScrollWidth}px wide). ${measured320 ? "It fits at the 320px width WCAG measures reflow at, so this is not a WCAG failure." : "The 320px width WCAG measures reflow at could not be measured on this scan, so whether this fails WCAG is not known."}`,
           FIX_HSCROLL,
           "https://www.w3.org/WAI/WCAG21/Understanding/reflow.html",
           failed320 ? "accessibility" : "design-clarity"

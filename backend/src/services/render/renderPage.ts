@@ -2706,6 +2706,8 @@ async function captureKeyboardNavigation(
  *     mouse-only access
  *   - larger than half the viewport: a backdrop or page shell, where the click
  *     handler is a dismiss shortcut rather than the only way to do something
+ *   - an inline onclick that only goes to an address a reachable link on the
+ *     page also goes to: a mouse shortcut on a card, not a locked-out control
  *
  * Verified against qa-layers.html, which holds both faults and the five
  * correct patterns beside them: both faults reported, all five rejected, and
@@ -2769,6 +2771,43 @@ async function collectMouseOnlyControls(page: Page): Promise<MouseOnlyControl[] 
       ]));
       if (tracked.length === 0) return [];
 
+      // A click that only repeats a link. A card whose picture and title
+      // carry onclick="location.href='/x'" beside a real <a href="/x"> is
+      // a mouse shortcut to a place the keyboard already reaches, not a
+      // control the keyboard is locked out of. Measured on a11yproject.com
+      // (18 December 2026): five such shortcuts were carded as critical
+      // and took the page to 22 with nothing unreachable on it. The
+      // exemption is narrow on purpose: the whole inline handler must be
+      // one navigation to a literal address, a link the Tab key stops on
+      // must go to that same address, and the element must have no
+      // addEventListener click of its own, whose effect cannot be read.
+      const listenerTargets = new Set(Array.isArray(window.__a11yClickTargets) ? window.__a11yClickTargets : []);
+      const NAV_ASSIGN = /^\s*(?:return\s+)?(?:(?:window|document|self|top)\.)?location(?:\.href)?\s*=\s*(['"])([^'"]+)\1\s*;?\s*$/;
+      const NAV_CALL = /^\s*(?:(?:window|document|self|top)\.)?location\.(?:assign|replace)\(\s*(['"])([^'"]+)\1\s*\)\s*;?\s*$/;
+      const absolute = (address) => {
+        try { return new URL(address, document.baseURI).href; } catch (e) { return null; }
+      };
+      let reachableLinks = null;
+      const repeatsALink = (el) => {
+        if (listenerTargets.has(el)) return false;
+        const code = el.getAttribute("onclick");
+        if (!code) return false;
+        const m = NAV_ASSIGN.exec(code) || NAV_CALL.exec(code);
+        if (!m) return false;
+        const target = absolute(m[2]);
+        if (!target) return false;
+        if (!reachableLinks) {
+          reachableLinks = new Set();
+          for (const link of document.querySelectorAll("a[href]")) {
+            if (link.tabIndex < 0 || link.closest("[inert]")) continue;
+            if (link.getClientRects().length === 0) continue;
+            if (getComputedStyle(link).visibility === "hidden") continue;
+            reachableLinks.add(link.href);
+          }
+        }
+        return reachableLinks.has(target);
+      };
+
       const cssPath = (el) => {
         if (el.id) return "#" + CSS.escape(el.id);
         const parts = [];
@@ -2817,6 +2856,7 @@ async function collectMouseOnlyControls(page: Page): Promise<MouseOnlyControl[] 
           const tag = el.tagName.toLowerCase();
           if (tag === "body" || tag === "html") continue;
           if (keyboardUsable(el)) continue;
+          if (repeatsALink(el)) continue;
           // parentElement first because the element itself is covered above. // walking from the parent keeps the two filters independent and
           // separately testable.
           let ancestorUsable = false;
@@ -4759,7 +4799,28 @@ export async function renderAndScan(
           await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
           await page.waitForTimeout(400); // let CSS media queries / reflow settle
         });
-        mobileSignals = await timed("mobile", () =>
+        // The document can have been replaced by this point, by a control the
+        // earlier probes pressed or by the page itself, and the new one has
+        // no axe in it. Seen once on en.wikipedia.org (18 December 2026):
+        // the phone signals came back in 3ms, the phone-width contrast run
+        // failed with no window.axe, and twelve findings a second scan of
+        // the same page made were missing. Which step replaced the document
+        // was not reproduced (the phone switch alone does not), so this
+        // checks for the symptom whatever the cause: let the page load, put
+        // axe back, then measure.
+        const axeStillThere = await page
+          .evaluate(() => typeof (window as unknown as { axe?: { run?: unknown } }).axe?.run === "function")
+          .catch(() => false);
+        if (!axeStillThere) {
+          await timed("mobileReload", async () => {
+            await page.waitForLoadState("load", { timeout: 8_000 }).catch(() => {});
+            await page.addScriptTag({ path: require.resolve("axe-core") }).catch((err) => {
+              logger.warn({ err }, "Could not re-inject axe before the phone-width pass");
+            });
+            await page.waitForTimeout(400);
+          });
+        }
+        mobileSignals =await timed("mobile", () =>
           page.evaluate<MobileSignals>(toBrowserScript(collectMobileSignalsInPage))
         );
 

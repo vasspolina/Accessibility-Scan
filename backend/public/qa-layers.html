@@ -169,6 +169,18 @@
   <div class="click-wrapper"><a href="#main">Wrapper listening for its own link</a></div>
   <a href="#main" class="card-link"><span class="card-inner">Handler on a span inside a link</span></a>
   <div class="backdrop">Full-page overlay whose click handler only dismisses it</div>
+
+  <!-- Correct: the card's title goes, on a click, to the address its own
+       link goes to. The keyboard reaches that address through the link, so
+       the click is a shortcut and must stay silent. -->
+  <div class="shortcut-card">
+    <h3 class="shortcut-title" onclick="location.href='qa-layers.html?card=1'">Card title that repeats its link</h3>
+    <p><a href="qa-layers.html?card=1">Open the first card's page</a></p>
+  </div>
+
+  <!-- EXPECTED keyboard-mouse-only: the same inline navigation, to an address
+       no link on the page goes to. Only a mouse gets there. -->
+  <div class="lonely-nav" onclick="location.href='qa-layers.html?card=2'">Card with no link of its own</div>
 </section>
 
 <!-- EXPECTED control-faint-boundary: three inputs whose border is #e2e2e2 on

@@ -200,7 +200,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "El idioma del documento sin declarar es uno de los pocos fallos que WebAIM encuentra en la mayor parte de la web.",
+      "El idioma del documento sin declarar es uno de los seis fallos que WebAIM encuentra con más frecuencia en su revisión anual de un millón de páginas de inicio.",
     plain: "La página no declara su idioma",
     found: () => `La página no declara en qué idioma está escrita.`,
     impact: "Los lectores de pantalla leen la página con el acento equivocado.",
@@ -331,7 +331,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
   "keyboard-mouse-only": {
     found: (n) => (n === 1 ? "Un control responde a un clic, pero no al teclado. El tabulador no llega hasta él, o Intro y la barra espaciadora no hacen nada." : "{n} controles responden a un clic, pero no al teclado. El tabulador no llega hasta ellos, o Intro y la barra espaciadora no hacen nada.".replace("{n}", String(n))),
     research:
-      "Según Nielsen Norman Group, el acceso por teclado sirve a usuarios expertos y a quien no puede sostener un ratón.",
+      "La Web Accessibility Initiative (WAI) nombra a las personas ciegas y a las personas con temblor en las manos entre quienes dependen del acceso por teclado. La entrada por voz también se apoya en él.",
     plain: "Un control que el teclado no alcanza",
     impact:
       "Quien no puede usar el ratón no puede usar este control. Si es un botón de compra o un paso del formulario, no puede terminar.",

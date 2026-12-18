@@ -322,7 +322,13 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
   let runLength = 1;
   let trappedSelector: string | null = null;
   for (let i = 1; i < nav.stops.length; i++) {
-    if (nav.stops[i].selector === nav.stops[i - 1].selector) {
+    // Not a frame: while focus moves between the controls inside one, the
+    // page's own active element is the frame on every press, so any embed
+    // with three controls (a video player, a map, a payment form) read as
+    // stuck focus.
+    const tag = (nav.stops[i].tag ?? "").toLowerCase();
+    const isFrame = tag === "iframe" || tag === "frame";
+    if (!isFrame && nav.stops[i].selector === nav.stops[i - 1].selector) {
       runLength += 1;
       if (runLength >= 3) {
         trappedSelector = nav.stops[i].selector;

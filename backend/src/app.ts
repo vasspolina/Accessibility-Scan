@@ -42,7 +42,17 @@ export async function buildApp() {
   // appended to X-Forwarded-For, which a client cannot forge (anything the
   // client sends sits to its left). Without a proxy it is the socket, as
   // before.
-  const app = Fastify({ loggerInstance: logger, bodyLimit: 1_048_576, trustProxy: 1 });
+  //
+  // Written as a function since fastify 5.12, whose types no longer take a
+  // hop count (GHSA-3m5p-2c4r-xxw2: a count alone is unsafe where the
+  // server can be reached without the proxy). proxy-addr reads the number
+  // 1 as "trust hop 0", which is what this says; the service is reached
+  // only through Railway's edge, so the reading is the same as before.
+  const app = Fastify({
+    loggerInstance: logger,
+    bodyLimit: 1_048_576,
+    trustProxy: (_address: string, hop: number) => hop < 1,
+  });
 
   const allowedOrigins = env.ALLOWED_ORIGINS === "*" ? true : env.ALLOWED_ORIGINS.split(",").map((o) => o.trim());
 

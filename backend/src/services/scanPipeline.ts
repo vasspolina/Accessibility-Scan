@@ -371,8 +371,14 @@ function looksLikePdf(url: URL): boolean {
  * about pages and marking them "nothing found" against a PDF would imply a
  * breadth of checking that did not happen. The findings and the score are real.
  */
-async function documentReport(url: URL): Promise<AccessibilityReport> {
-  const result = await checkPdfDocument(url.toString());
+async function documentReport(url: URL, trustPrivateHosts: boolean): Promise<AccessibilityReport> {
+  // Guarded hop by hop, as a linked PDF is. Without the guard the download
+  // followed redirects on its own, so a public x.pdf answering 302 to an
+  // internal address had the server request that address.
+  const result = await checkPdfDocument(
+    url.toString(),
+    trustPrivateHosts ? {} : { guard: (hop) => assertSafeUrl(hop) }
+  );
   const summary = summarizeSeverity(result.findings);
   return {
     url: url.toString(),
@@ -434,7 +440,7 @@ export async function scanUrlToReport(
   // A PDF is not a page. Rendering one in Chromium and running axe over the
   // viewer produced "Couldn't load or scan the page", which told the reader
   // nothing about a document the accessibility rules very much cover.
-  if (looksLikePdf(safeUrl)) return documentReport(safeUrl);
+  if (looksLikePdf(safeUrl)) return documentReport(safeUrl, trustPrivateHosts);
 
   // The budget goes in rather than around: applied here it would have been
   // running while the request waited for a free scanner, so a page that
@@ -533,7 +539,16 @@ export async function scanUrlToReport(
   // each saying which control opens it; and what the empty-submit test of
   // the forms proved (services/interaction/openAndMeasure.ts).
   const opened = panelViolations(renderResult.openedPanels);
-  deterministic.push(...notePanelFindings(axeToFindings(opened.axe as AxeRunResult), opened.foundIn));
+  // Less what the load-time run already reported on the same element: axe
+  // runs some rules on hidden content, so a fault inside a closed menu was
+  // carded at load and again once the menu was opened, with one fingerprint
+  // and twice the penalty.
+  const seenAtLoad = new Set(automatedFindings.map((f) => `${f.ruleId}|${f.selector}`));
+  deterministic.push(
+    ...notePanelFindings(axeToFindings(opened.axe as AxeRunResult), opened.foundIn).filter(
+      (f) => !seenAtLoad.has(`${f.ruleId}|${f.selector}`)
+    )
+  );
   const formErrors = evaluateFormErrors(renderResult.formErrors);
   deterministic.push(...formErrors.findings);
   // Asked of YouTube and Vimeo now and awaited when the report is built, so

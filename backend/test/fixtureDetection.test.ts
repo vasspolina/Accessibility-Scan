@@ -273,7 +273,7 @@ describe("qa-layers.html: the layers written for this project", () => {
   // element on a modern page has a click handler somewhere above it, and the
   // rule is only useful if it can tell the two genuine faults in the fixture
   // apart from the five correct patterns sitting beside them.
-  it("finds all four mouse-only controls and none of the correct ones", () => {
+  it("finds all five mouse-only controls and none of the correct ones", () => {
     const flagged = findings
       .filter((f) => f.ruleId === "keyboard-mouse-only")
       .map((f) => f.selector);
@@ -282,7 +282,14 @@ describe("qa-layers.html: the layers written for this project", () => {
     // focusable div whose Enter does nothing, and a tabindex="-1" div the
     // keyboard cannot reach. Both were silently excused when any [tabindex]
     // counted as keyboard-usable.
-    expect(flagged).toHaveLength(4);
+    // The fifth is an inline onclick that goes to an address no link has.
+    expect(flagged).toHaveLength(5);
+    expect(flagged.join(" ")).toContain("div:nth-of-type");
+    // Its twin goes where a link beside it already goes: a shortcut for the
+    // mouse, and nothing the keyboard is kept from.
+    expect(
+      findings.filter((f) => f.ruleId === "keyboard-mouse-only").map((f) => f.elementSnippet ?? "").join(" ")
+    ).not.toContain("shortcut-title");
     expect(flagged.join(" ")).toContain("div");
     expect(flagged.join(" ")).toContain("span");
 
@@ -942,27 +949,24 @@ describe("qa-sr-names.html: names that exist and help nobody", () => {
   });
 
 
-  it("cards the filename alts, the raw-URL link and the punctuation button", () => {
+  it("cards the filename alts and the punctuation button", () => {
     const by = new Map(findings.filter((f) => f.ruleId?.startsWith("sr-")).map((f) => [f.ruleId, f]));
     expect(by.get("sr-filename-alt")?.wcagCriterion).toBe("1.1.1");
     expect(by.get("sr-filename-alt")?.description).toContain("2 images");
-    expect(by.get("sr-vague-link-name")?.wcagCriterion).toBe("2.4.4");
     // "×" is a symbol, not a name: 4.1.2, Level A.
     expect(by.get("sr-symbol-button-name")?.wcagCriterion).toBe("4.1.2");
   });
 
   it("one vague link, one card — the phrase cases belong to link-text-vague", () => {
-    // The re-audit's double-carding finding, pinned. "Click here" and
-    // "read more" card per-link under the component pass's curated list;
-    // the screen-reader pass scores only what nothing else owns (raw URLs,
-    // punctuation names), so no link appears in both.
+    // The re-audit's double-carding finding, pinned. "Click here", "read
+    // more" and the link that reads as a raw https:// address all card
+    // per link under the component pass; the screen-reader pass scores only
+    // what nothing else owns (punctuation names, "www." addresses). The
+    // address link used to be carded by both, as two 2.4.4 cards.
     const phraseCards = findings.filter((f) => f.ruleId === "link-text-vague");
-    expect(phraseCards.length).toBeGreaterThanOrEqual(2);
-    const srCard = findings.find((f) => f.ruleId === "sr-vague-link-name")!;
-    expect(srCard.description).toContain("example.com");
-    for (const c of phraseCards) {
-      expect(srCard.description.includes(c.elementSnippet ?? "∅")).toBe(false);
-    }
+    expect(phraseCards.length).toBeGreaterThanOrEqual(3);
+    expect(phraseCards.some((c) => (c.elementSnippet ?? "").includes("https://example.com/policy"))).toBe(true);
+    expect(findings.find((f) => f.ruleId === "sr-vague-link-name")).toBeUndefined();
   });
 
   it("stays silent about the correct image, link and button", () => {

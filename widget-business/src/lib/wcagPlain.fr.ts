@@ -173,7 +173,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "button-name": {
     research:
-      "Les boutons sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil.",
+      "Les boutons sans libellé comptent parmi les défauts les plus fréquents du relevé annuel de WebAIM sur un million de pages d’accueil.",
     plain: "Les boutons n’ont pas de libellé",
     found: (n) =>
       `${n} ${n === 1 ? "bouton n’a" : "boutons n’ont"} ni mots à l’intérieur ni nom dans le code.`,
@@ -181,7 +181,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   label: {
     research:
-      "Les champs de formulaire sans libellé sont tout en haut du relevé annuel de WebAIM sur un million de pages d’accueil. Dans l’étude britannique Click-Away Pound, la plupart des personnes bloquées ainsi en plein achat sont parties sans se plaindre. Elles ont acheté ailleurs.",
+      "Les champs de formulaire sans libellé sont près du haut du relevé annuel de WebAIM sur un million de pages d’accueil. Dans l’étude britannique Click-Away Pound, la plupart des personnes bloquées ainsi en plein achat sont parties sans se plaindre. Elles ont acheté ailleurs.",
     plain: "Les champs de formulaire n’ont pas de libellé",
     found: (n) =>
       `${n} ${n === 1 ? "champ de formulaire n’est pas relié" : "champs de formulaire ne sont pas reliés"} à un libellé dans le code.`,
@@ -201,7 +201,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   },
   "html-has-lang": {
     research:
-      "La langue du document absente est l’un des rares défauts que WebAIM trouve sur la majorité du web.",
+      "La langue du document absente est l’un des six défauts que WebAIM trouve le plus souvent dans son relevé annuel d’un million de pages d’accueil.",
     plain: "La page ne déclare aucune langue",
     found: () => `La page ne déclare pas dans quelle langue elle est écrite.`,
     impact: "Les lecteurs d’écran lisent la page avec le mauvais accent.",
@@ -333,7 +333,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
   "keyboard-mouse-only": {
     found: (n) => (n === 1 ? "Un contrôle réagit au clic, mais pas au clavier. La touche Tab ne l’atteint pas, ou Entrée et Espace n’y font rien." : "{n} contrôles réagissent au clic, mais pas au clavier. La touche Tab ne les atteint pas, ou Entrée et Espace n’y font rien.".replace("{n}", String(n))),
     research:
-      "La recherche sur l’usage, en grande partie celle du Nielsen Norman Group, constate que l’accès au clavier sert autant les personnes aguerries que celles qui ne peuvent pas tenir une souris.",
+      "La Web Accessibility Initiative (WAI) cite les personnes aveugles et celles qui ont des tremblements des mains parmi celles qui dépendent de l’accès au clavier. La saisie vocale s’appuie aussi sur lui.",
     plain: "Un contrôle que le clavier n’atteint pas",
     impact:
       "Qui ne peut pas se servir d’une souris ne peut pas utiliser ce contrôle. Si c’est un bouton d’achat ou une étape de formulaire, la personne ne peut pas terminer.",

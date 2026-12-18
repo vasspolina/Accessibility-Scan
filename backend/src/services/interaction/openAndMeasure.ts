@@ -50,6 +50,8 @@ export interface FormErrorProbe {
   requiredEmpty: number;
   /** Visible text that appeared after the submit (first few). */
   newText: string[];
+  /** The message of an alert() the submit raised, when it raised one. */
+  dialog?: string;
   markedInvalid: number;
   /** Required fields whose error is linked by aria-describedby or aria-errormessage to visible text. */
   linked: number;
@@ -178,6 +180,15 @@ async function probeForms(page: Page, deadline: number): Promise<FormErrorProbe[
   const results: FormErrorProbe[] = [];
   const urlBefore = page.url();
   let attempted = false;
+  // A form that says what is wrong in an alert() has said it: the dialog
+  // takes focus and a screen reader reads it. With no listener Playwright
+  // dismisses it unseen, and the probe reported such a form as silent.
+  let dialogText = "";
+  const onDialog = (d: { message(): string; dismiss(): Promise<void> }) => {
+    dialogText = d.message().replace(/\s+/g, " ").trim().slice(0, 100);
+    void d.dismiss().catch(() => {});
+  };
+  page.on("dialog", onDialog);
   // The page's own submit handlers run first (on the form); this one, on the
   // window, runs after them and stops the browser's own navigation, which
   // aborted would put Chromium's error page in place of the document.
@@ -193,6 +204,7 @@ async function probeForms(page: Page, deadline: number): Promise<FormErrorProbe[
     for (const f of forms) {
       if (Date.now() > deadline) break;
       attempted = false;
+      dialogText = "";
       try {
         const before = (await page.evaluate(`(() => {
           const form = document.querySelector(${JSON.stringify(f.form)});
@@ -234,12 +246,13 @@ async function probeForms(page: Page, deadline: number): Promise<FormErrorProbe[
           return { native, newText, markedInvalid, linked, focusMoved, announced };
         })()`)) as Omit<FormErrorProbe, "form" | "formName" | "requestAttempted" | "requiredEmpty"> | null;
         if (!after) continue;
-        results.push({ form: f.form, formName: f.formName, requiredEmpty: before.requiredEmpty, requestAttempted: attempted, ...after });
+        results.push({ form: f.form, formName: f.formName, requiredEmpty: before.requiredEmpty, requestAttempted: attempted, ...after, ...(dialogText ? { dialog: dialogText } : {}) });
       } catch {
         // A submit that would not press, or a form that went away.
       }
     }
   } finally {
+    page.off("dialog", onDialog);
     await page.unroute("**/*", block).catch(() => {});
     await page.evaluate(`window.removeEventListener("submit", window.__a11yHoldSubmit)`).catch(() => {});
     // A script that called form.submit() itself still navigated; go back so
@@ -292,7 +305,7 @@ export function evaluateFormErrors(probes: FormErrorProbe[] | undefined): { find
   let unannounced = 0;
   for (const p of probes ?? []) {
     if (p.native) continue; // The browser stopped it and says why in its own words.
-    const said = p.newText.length > 0 || p.markedInvalid > 0 || p.linked > 0;
+    const said = p.newText.length > 0 || p.markedInvalid > 0 || p.linked > 0 || Boolean(p.dialog);
     if (!said && !p.requestAttempted) {
       findings.push({
         id: randomUUID(),
