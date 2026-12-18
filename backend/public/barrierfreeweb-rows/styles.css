@@ -908,3 +908,8 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   .cards__list > .card:not(.deck__card, .card--link, .card--quote, .card--text, :has(.card__text > p + p)) { padding: 16px; }
   .cards__list > .card--link:not(.deck__card) > .card__link { padding: 16px; }
 }
+@media (max-width: 671px) {
+  main .head:not(.head--bare) { padding-inline: 16px; }
+  main .head:not(.head--bare) .head__lede { font-family: "Serrif", Georgia, serif; font-weight: 300; font-feature-settings: "ss01", "ss02", "ss03", "ss04", "ss05", "swsh", "dlig"; letter-spacing: -0.01em; }
+  main .head:not(.head--bare) .head__intro { font-family: "Serrif", Georgia, serif; font-weight: 300; font-feature-settings: "ss01", "ss02", "ss03", "ss04", "ss05", "swsh", "dlig"; letter-spacing: 0; }
+}
