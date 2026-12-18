@@ -904,3 +904,7 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 .head:not(.head--bare) { background: #e3f86c; color: #000; }
 .head:not(.head--bare) .head__lede { color: #070452; }
 .head:not(.head--bare) a { color: #070452; }
+@media (max-width: 671px) {
+  .cards__list > .card:not(.deck__card, .card--link, .card--quote), .cards__list > .card--span2:only-child:not(.card--text) { padding: 16px; }
+  .cards__list > .card--link:not(.deck__card) > .card__link { padding: 16px; }
+}
