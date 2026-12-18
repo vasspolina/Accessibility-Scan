@@ -186,12 +186,12 @@ Two structural disclosure gaps worth fixing with them: `buildWcag22Readiness` is
 
 ## 0. The root constraint: it is a stateless renderer, not a service
 
-Everything below traces back to one fact. `/Users/polinavasilyeva/a11y-checker/backend/src/server.ts` registers four routes (`health`, `scan`, `audit`, `report/email`) and nothing else. There is **no database, no queue, no accounts, no API keys, no tenancy**. `backend/package.json` has no persistence dependency of any kind. The only state that survives a request is `MAX_CONCURRENT_RENDERS: 2` in the browser pool.
+Everything below traces back to one fact. `backend/src/server.ts` registers four routes (`health`, `scan`, `audit`, `report/email`) and nothing else. There is **no database, no queue, no accounts, no API keys, no tenancy**. `backend/package.json` has no persistence dependency of any kind. The only state that survives a request is `MAX_CONCURRENT_RENDERS: 2` in the browser pool.
 
 Consequences visible in the code itself:
 
-- `/Users/polinavasilyeva/a11y-checker/widget-business/src/api/scanClient.ts` posts **the entire report back to the server** to email it, with the comment "nothing is stored server-side yet — there is no id to send instead."
-- History lives in `localStorage` (`/Users/polinavasilyeva/a11y-checker/widget-business/src/lib/scanHistory.ts`), capped at 20 entries × 30 URLs, on one browser.
+- `widget-business/src/api/scanClient.ts` posts **the entire report back to the server** to email it, with the comment "nothing is stored server-side yet — there is no id to send instead."
+- History lives in `localStorage` (`widget-business/src/lib/scanHistory.ts`), capped at 20 entries × 30 URLs, on one browser.
 - `/api/scan` and `/api/audit` are unauthenticated public POSTs, protected only by an IP rate limit (default 5/min) and `ALLOWED_ORIGINS: "*"`.
 - A scan blocks an HTTP request for 40–95s; a site audit blocks one for up to `AUDIT_BUDGET_MS = 240_000`.
 
@@ -215,7 +215,7 @@ No cron, no scheduler, no worker, no job table (grepped: zero hits for schedule/
 - **Authenticated scans are never recorded at all** (`recordScan` returns early on `wasAuthenticated`) — so the checkout and account pages, the ones the login feature exists to reach, have no history by construction.
 - **Site audits are never recorded.** `recordScan` takes an `AccessibilityReport`; a `SiteAudit` has no path into history. So the multi-page product has zero trend line.
 - The diff is **by rule id only**. "Still one unlabelled button" and "a different button is now unlabelled" are indistinguishable.
-- `/Users/polinavasilyeva/a11y-checker/widget-business/src/components/SinceLastTime/SinceLastTime.tsx` — the component designed for exactly this — carries the comment "Not yet wired."
+- `widget-business/src/components/SinceLastTime/SinceLastTime.tsx` — the component designed for exactly this — carries the comment "Not yet wired."
 
 **Difficulty:** the diff logic is done and pure. Server-side history is the persistence problem again. Fixing the diff granularity is separate and cheap — see 2.3.
 
@@ -243,7 +243,7 @@ Worth flagging as a correctness problem, not just a feature gap: `App.tsx:627` r
 **Difficulty:** medium. Store report + short id + a read-only route is small; white-labelling and an agency account model is not.
 
 ### 1.6 Prioritisation by traffic — absent
-Template prioritisation is partly there and is good work: `dominantComponent` in `/Users/polinavasilyeva/a11y-checker/widget-business/src/lib/componentCluster.ts` collapses thirteen contrast rows into "one topic link in a template," and `aggregateAudit.siteWide` marks rules present on every scanned page. Traffic is entirely absent — no GA4, Adobe, Plausible or Search Console connector, and no page-weighting beyond the keyword regex in `pageImportance`.
+Template prioritisation is partly there and is good work: `dominantComponent` in `widget-business/src/lib/componentCluster.ts` collapses thirteen contrast rows into "one topic link in a template," and `aggregateAudit.siteWide` marks rules present on every scanned page. Traffic is entirely absent — no GA4, Adobe, Plausible or Search Console connector, and no page-weighting beyond the keyword regex in `pageImportance`.
 
 **Commercially:** the difference between a list and a plan. "Fix this one first, it is on the template behind 60% of your sessions" is the sentence a buyer pays for. Siteimprove's whole information architecture is built on it.
 
@@ -270,7 +270,7 @@ No way to disable a rule, change a severity, set a score threshold, or add a hou
 These are the highest return per unit of work in the whole list, because the pipeline is already a pure function and the report is already good.
 
 ### 2.1 There is no findings export at all
-The only CSV in the product exports the **undecided** list (`/Users/polinavasilyeva/a11y-checker/widget-business/src/components/UndecidedChecks.tsx`, columns: No / What the checker saw / What to ask for / Call / Places). The findings themselves — the actual product — can be printed or emailed, and that is it. No CSV, no JSON download, no XLSX.
+The only CSV in the product exports the **undecided** list (`widget-business/src/components/UndecidedChecks.tsx`, columns: No / What the checker saw / What to ask for / Call / Places). The findings themselves — the actual product — can be printed or emailed, and that is it. No CSV, no JSON download, no XLSX.
 
 **Commercially:** every buyer evaluating against WAVE/axe/Pa11y will try to export and fail. It reads as unfinished.
 
@@ -289,19 +289,19 @@ This blocks 1.2 precision, 1.4 ignore-lists, and 2.2 dedup simultaneously — th
 **Difficulty:** small, and the primitive already exists. `componentSignature()` in `componentCluster.ts` already normalises away `:nth-child`, attribute values and ids. A fingerprint of `ruleId + componentSignature(selector) + normalised page path` would be stable across template re-renders and is testable without a browser.
 
 ### 2.4 The screen-reader probe computes real findings and throws them away
-`/Users/polinavasilyeva/a11y-checker/backend/src/services/screenReader/analyzeScreenReader.ts` already detects filename alt text, symbol-only names, names of two characters or fewer, raw URLs as link text, and "click here"/"read more" — attaching an `issue` string to each line. `screenReaderScript` goes into the report and **is read by nothing except the preview player**. None of it reaches findings, the score, or the undecided list.
+`backend/src/services/screenReader/analyzeScreenReader.ts` already detects filename alt text, symbol-only names, names of two characters or fewer, raw URLs as link text, and "click here"/"read more" — attaching an `issue` string to each line. `screenReaderScript` goes into the report and **is read by nothing except the preview player**. None of it reaches findings, the score, or the undecided list.
 
 This is the tool's answer to the single most-cited weakness of automated checkers ("alt text is present but useless"), already built, already measured, and invisible.
 
 **Difficulty:** very small — roll the annotated lines up per issue kind into `undecidedChecks`, which is exactly the channel the house rules designed for "we saw something, a person must judge it."
 
 ### 2.5 The site audit cannot go behind a login
-`auditBodySchema` in `/Users/polinavasilyeva/a11y-checker/backend/src/routes/audit.ts` has **no `auth` field**, and the route passes `undefined` as the auth argument to every page scan. So the login feature — which `LoginFields.tsx` justifies on the grounds that "checkout, account settings and booking flows are where an accessibility failure actually costs a business money" — works on exactly one page at a time. The crawl also cannot discover pages that only exist once signed in, since discovery reads links from an unauthenticated entry render.
+`auditBodySchema` in `backend/src/routes/audit.ts` has **no `auth` field**, and the route passes `undefined` as the auth argument to every page scan. So the login feature — which `LoginFields.tsx` justifies on the grounds that "checkout, account settings and booking flows are where an accessibility failure actually costs a business money" — works on exactly one page at a time. The crawl also cannot discover pages that only exist once signed in, since discovery reads links from an unauthenticated entry render.
 
 **Difficulty:** small-to-medium. Thread the auth config into the audit body and into each `scanUrlToReport` call; the harder half is authenticating once and reusing the context across the worker pool rather than logging in five times.
 
 ### 2.6 No PDF inventory during a crawl
-`SKIP_EXTENSIONS` in `/Users/polinavasilyeva/a11y-checker/backend/src/services/crawl/discoverPages.ts` excludes `.pdf`, `.docx`, `.xlsx`, `.pptx`. A page scan never counts the documents it links to either. The PDF checker is reachable only by pasting a URL ending `.pdf`.
+`SKIP_EXTENSIONS` in `backend/src/services/crawl/discoverPages.ts` excludes `.pdf`, `.docx`, `.xlsx`, `.pptx`. A page scan never counts the documents it links to either. The PDF checker is reachable only by pasting a URL ending `.pdf`.
 
 For public-sector buyers — whose PDFs are the bulk of their accessibility exposure, and whose council application form is the example in `checkPdf.ts`'s own header — a site audit that reports zero documents is misleading by omission.
 
@@ -356,7 +356,7 @@ This is the gap I would rank highest after persistence, because it is the one th
 
 The tool is unusually good at naming what it cannot decide: `needs-review` rows, `undecidedChecks`, `undecidedExplanation` giving a "what we saw" and a "what to ask for," and a CSV to hand to a designer. What it offers is a **list of open questions with no way to close any of them**. `HUMAN_QUESTIONS` in `ConformanceView.tsx` is three hardcoded strings. Nothing records an answer, attaches evidence, assigns an owner, or produces a completed audit.
 
-The compounding consequence: `/Users/polinavasilyeva/a11y-checker/widget-business/src/lib/buildAcrDraft.ts` deliberately leaves the Conformance Level blank for every non-failing row, because a scan can never justify "Supports." Correct — but it means **the VPAT draft can never be completed inside the product**, no matter how much human work is done. A recorded human verdict is the missing piece that would let it.
+The compounding consequence: `widget-business/src/lib/buildAcrDraft.ts` deliberately leaves the Conformance Level blank for every non-failing row, because a scan can never justify "Supports." Correct — but it means **the VPAT draft can never be completed inside the product**, no matter how much human work is done. A recorded human verdict is the missing piece that would let it.
 
 **Commercially:** axe DevTools' Intelligent Guided Tests and Level Access's manual workflows are sold on exactly this, and they are how those vendors bridge from "we found 30% of issues" to "here is a defensible audit." This product has already built the harder half — a rigorous, honest map of what needs a person.
 

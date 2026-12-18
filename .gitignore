@@ -26,3 +26,6 @@ backend/public/widget-business-spark.js
 
 # Research datasets kept beside the code but never shipped (research/cookie-block is ~470MB)
 research/
+
+# Local dev-server config: absolute paths on one machine
+.claude/launch.json
