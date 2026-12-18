@@ -9,7 +9,16 @@
     "directory": "backend"
   },
   "homepage": "https://github.com/vasspolina/Accessibility-Scan/blob/main/docs/CLI.md",
-  "keywords": ["accessibility", "a11y", "wcag", "en-301-549", "axe-core", "playwright", "ci", "sarif"],
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "en-301-549",
+    "axe-core",
+    "playwright",
+    "ci",
+    "sarif"
+  ],
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -27,7 +36,7 @@
     "build:widget-sheet": "mkdir -p public && cd ../widget-business && npx tsc -b && npx vite build --mode sheet && cp dist/widget-business-sheet.js ../backend/public/widget-business-sheet.js",
     "build:widget-studio": "mkdir -p public && cd ../widget-business && npx tsc -b && npx vite build --mode studio && cp dist/widget-business-studio.js ../backend/public/widget-business-studio.js",
     "build:widget-spark": "mkdir -p public && cd ../widget-business && npx tsc -b && npx vite build --mode spark && cp dist/widget-business-spark.js ../backend/public/widget-business-spark.js",
-    "build:widgets":"npm run build:widget && npm run build:widget-business",
+    "build:widgets": "npm run build:widget && npm run build:widget-business",
     "start": "node dist/server.js",
     "test": "vitest run",
     "playwright:install": "playwright install --with-deps chromium",
@@ -40,16 +49,16 @@
     "@fastify/helmet": "^12.0.1",
     "@fastify/rate-limit": "^10.1.1",
     "@fastify/sensible": "^6.0.2",
-    "@fastify/static": "^8.0.3",
+    "@fastify/static": "^11.0.0",
     "axe-core": "^4.14.1",
     "dotenv": "^17.4.2",
-    "fastify": "^5.1.0",
+    "fastify": "^5.12.10",
     "html-validate": "^11.5.6",
     "pdfjs-dist": "^4.10.38",
     "pino": "^9.5.0",
     "pino-pretty": "^13.0.0",
     "playwright": "1.61.1",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "zod": "^3.23.8"
   },
   "devDependencies": {

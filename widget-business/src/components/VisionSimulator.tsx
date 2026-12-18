@@ -41,6 +41,14 @@ function noteFor(c: Condition, behindConsent: boolean): string {
   return t(c.note);
 }
 
+// The prevalence tags, checked on 18 December 2026. Colour: Colour Blind
+// Awareness (colourblindawareness.org, "Types of colour blindness"), which
+// gives about 1% of men each for deuteranopia and protanopia; the 6% once
+// written for deuteranopia was the whole green-weak family, mostly the
+// milder deuteranomaly, which these matrices do not show. Cataract: the
+// WHO fact sheet on vision impairment lists it first among the causes of
+// distance vision impairment and blindness. Low vision has no tag: the
+// "1 in 30" it carried could not be traced to any source.
 const CONDITIONS: Condition[] = [
   {
     id: "none",
@@ -51,7 +59,7 @@ const CONDITIONS: Condition[] = [
   {
     id: "deuteranopia",
     label: "Deuteranopia",
-    prevalence: "~6% of men",
+    prevalence: "~1% of men",
     note: "Red and green become hard to tell apart.",
     alt: "Top of {url} simulated as seen with deuteranopia",
     matrix: "0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0",
@@ -83,7 +91,6 @@ const CONDITIONS: Condition[] = [
   {
     id: "lowvision",
     label: "Low vision",
-    prevalence: "~1 in 30 people",
     note: "Small text and thin type blur.",
     alt: "Top of {url} simulated as seen with low vision",
     cssFilter: "blur(2.2px)",
@@ -91,7 +98,7 @@ const CONDITIONS: Condition[] = [
   {
     id: "cataracts",
     label: "Cataracts",
-    prevalence: "common over 60",
+    prevalence: "leading cause of sight loss",
     note: "Contrast fades and the page looks hazy. Pale grey text becomes hard to read.",
     alt: "Top of {url} simulated as seen with cataracts",
     cssFilter: "blur(1.6px) contrast(0.68) brightness(1.12)",

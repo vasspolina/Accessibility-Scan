@@ -1,5 +1,14 @@
 import { z } from "zod";
 
+// Upper bounds on every list a report carries. A report is also a request
+// body (saved history, tickets, the e-mailed report), and zod 3 has no
+// patch for GHSA-mrhx-c7xc-m3w5, memory exhaustion on an array with no
+// length cap. Each bound is far above what a scan produces: the
+// screen-reader script stops at 120 lines, WCAG 2.2 has 87 criteria, and
+// the busiest page in the test fixtures and the live checks of 18 December
+// 2026 gave under 100 findings.
+const LIMIT = { findings: 5000, lines: 1000, criteria: 200, list: 500 } as const;
+
 export const severitySchema = z.enum(["critical", "serious", "moderate", "minor"]);
 export type Severity = z.infer<typeof severitySchema>;
 
@@ -160,7 +169,7 @@ export const aiFindingSchema = z.object({
 export type AiFinding = z.infer<typeof aiFindingSchema>;
 
 export const aiReviewResponseSchema = z.object({
-  findings: z.array(aiFindingSchema),
+  findings: z.array(aiFindingSchema).max(LIMIT.findings),
 });
 export type AiReviewResponse = z.infer<typeof aiReviewResponseSchema>;
 
@@ -239,7 +248,7 @@ export const screenReaderLineSchema = z.object({
 export type ScreenReaderLine = z.infer<typeof screenReaderLineSchema>;
 
 export const screenReaderScriptSchema = z.object({
-  lines: z.array(screenReaderLineSchema),
+  lines: z.array(screenReaderLineSchema).max(LIMIT.lines),
   truncated: z.boolean(),
 });
 export type ScreenReaderScript = z.infer<typeof screenReaderScriptSchema>;
@@ -258,7 +267,7 @@ export const criterionResultSchema = z.object({
   findingCount: z.number(),
   // Present only on "not-measured": the checks that were meant to decide this
   // row and did not, in the render's own words.
-  notMeasured: z.array(z.string()).optional(),
+  notMeasured: z.array(z.string()).max(LIMIT.list).optional(),
   // 4.1.1 Parsing only: listed for completeness, never assessed, and not a
   // question for a human either. See wcagCriteria.
   alwaysSatisfied: z.boolean().optional(),
@@ -284,7 +293,7 @@ export const wcag22CriterionSchema = z.object({
 export const wcag22ReadinessSchema = z.object({
   standard: z.string(),
   expectedFrom: z.string(),
-  criteria: z.array(wcag22CriterionSchema),
+  criteria: z.array(wcag22CriterionSchema).max(LIMIT.criteria),
   alreadyFailing: z.number(),
   needsReview: z.number(),
   total: z.number(),
@@ -301,7 +310,7 @@ export const conformanceSummarySchema = z.object({
   notMeasured: z.number().optional(),
   total: z.number(),
   failedByLevel: z.object({ A: z.number(), AA: z.number() }),
-  criteria: z.array(criterionResultSchema),
+  criteria: z.array(criterionResultSchema).max(LIMIT.criteria),
 });
 export type ConformanceSummaryReport = z.infer<typeof conformanceSummarySchema>;
 
@@ -375,7 +384,7 @@ export const linkedDocumentSchema = z.object({
       // The document's own faults, in the same shape as a page's findings so
       // a reader of the JSON needs no second vocabulary. Never merged into
       // the page's findings.
-      findings: z.array(accessibilityFindingSchema),
+      findings: z.array(accessibilityFindingSchema).max(LIMIT.findings),
     })
     .optional(),
 });
@@ -398,7 +407,7 @@ export const documentInventorySchema = z.object({
   // the page had more: how many were not read, which makes the counts above
   // a floor.
   linksNotRead: z.number().optional(),
-  items: z.array(linkedDocumentSchema),
+  items: z.array(linkedDocumentSchema).max(LIMIT.list),
 });
 export type DocumentInventory = z.infer<typeof documentInventorySchema>;
 
@@ -461,7 +470,7 @@ export const manualCheckSchema = z.object({
       // of a check's criteria is not yet part of it.
       newIn22: z.boolean().optional(),
     })
-  ),
+  ).max(LIMIT.list),
   // What the scan saw on this page that the check is about, with counts.
   found: z.string(),
   // Why a person has to make it: what the scan measured and where it stops.
@@ -469,10 +478,10 @@ export const manualCheckSchema = z.object({
   // What the tester needs to hand: a keyboard, a screen reader, sound.
   needs: z.string(),
   // The page's own elements the check applies to, the first few of them.
-  targets: z.array(manualCheckTargetSchema),
+  targets: z.array(manualCheckTargetSchema).max(LIMIT.list),
   // How many there are in all. Zero for a check of the page as a whole.
   targetCount: z.number(),
-  steps: z.array(z.string()),
+  steps: z.array(z.string()).max(LIMIT.list),
   pass: z.string(),
   fail: z.string(),
 });
@@ -481,13 +490,13 @@ export type ManualCheck = z.infer<typeof manualCheckSchema>;
 export const accessibilityReportSchema = z.object({
   // Checks for a person, written from what this scan saw. Optional so
   // reports stored before the field existed still parse; absent for a PDF.
-  manualChecks: z.array(manualCheckSchema).optional(),
+  manualChecks: z.array(manualCheckSchema).max(LIMIT.list).optional(),
   // The documents this page links to. Optional so reports stored before the
   // field existed still parse; absent also when the page links to none.
   documents: documentInventorySchema.optional(),
   // See reportVerdictSchema. Absent for anonymous scans and for a site
   // nobody has answered a question about yet.
-  verdicts: z.array(reportVerdictSchema).optional(),
+  verdicts: z.array(reportVerdictSchema).max(LIMIT.findings).optional(),
   // Present only when the scan was saved: the caller sent an API key and
   // storage is configured. Absent for anonymous scans, which is the default.
   savedAs: z.string().optional(),
@@ -498,7 +507,7 @@ export const accessibilityReportSchema = z.object({
   // findings only — see services/merge/scoring.ts.
   summary: severitySummarySchema,
   categorySummary: categorySummarySchema,
-  findings: z.array(accessibilityFindingSchema),
+  findings: z.array(accessibilityFindingSchema).max(LIMIT.findings),
   // Optional so an older client (or a render where the walk failed) still
   // validates — the widget hides the preview when it's absent.
   screenReaderScript: screenReaderScriptSchema.optional(),
@@ -560,14 +569,14 @@ export const accessibilityReportSchema = z.object({
     aiReviewStatus: aiReviewStatusSchema,
     // Checks that did not finish on this run. Present so the reader can tell a
     // clean result from an incomplete one — the score only counts what ran.
-    incompleteChecks: z.array(z.string()).optional(),
+    incompleteChecks: z.array(z.string()).max(LIMIT.list).optional(),
     // Present only when the Tab walk was cut short (by its cap or the time
     // budget): the stops it did walk, so the report can say "first 400
     // stops" rather than "did not finish" about a walk that ran.
     tabWalkStops: z.number().optional(),
     // Criteria carrying axe results axe could not decide, for the crawl's
     // site-level union. Optional: absent means none, or an older report.
-    axeIncomplete: z.array(z.string()).optional(),
+    axeIncomplete: z.array(z.string()).max(LIMIT.list).optional(),
     // Set when the thing checked was a document rather than a web page.
     documentKind: z.literal("pdf").optional(),
     documentPages: z.number().optional(),
@@ -578,7 +587,7 @@ export const accessibilityReportSchema = z.object({
     // known ones was seen, or an older report. A fact about the conditions
     // the page was measured under, like incompleteChecks above: never
     // counted, scored or triaged.
-    overlays: z.array(detectedOverlaySchema).optional(),
+    overlays: z.array(detectedOverlaySchema).max(LIMIT.list).optional(),
   }),
 });
 export type AccessibilityReport = z.infer<typeof accessibilityReportSchema>;
