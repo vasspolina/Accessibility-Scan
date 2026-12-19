@@ -250,6 +250,17 @@ describe("readSitemap", () => {
     });
     expect(await readSitemap("http://localhost:3000/custom-map.xml", site)).toEqual(["http://localhost:3000/a"]);
   });
+
+  // One relative <loc> used to reach the command's address check and end
+  // the whole run with exit 2 ("Not a URL"). The protocol asks for absolute
+  // addresses, so the entry is skipped and the rest are kept.
+  it("skips an entry that is not an absolute web address and keeps the rest", async () => {
+    const site = fakeSite({
+      "http://localhost:3000/map.xml":
+        "<urlset><url><loc>/about</loc></url><url><loc>mailto:a@b.test</loc></url><url><loc>http://localhost:3000/a</loc></url></urlset>",
+    });
+    expect(await readSitemap("http://localhost:3000/map.xml", site)).toEqual(["http://localhost:3000/a"]);
+  });
 });
 
 describe("the crawl's page selection with a sitemap and robots rules", () => {

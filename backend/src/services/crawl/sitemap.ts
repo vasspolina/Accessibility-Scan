@@ -255,6 +255,15 @@ export async function readSitemap(address: string, options: DiscoveryOptions): P
   return walked.urls;
 }
 
+function isWebAddress(value: string): boolean {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 async function walkSitemaps(
   start: string[],
   base: string,
@@ -284,9 +293,13 @@ async function walkSitemaps(
     if (!text) continue;
     const parsed = parseSitemap(text);
     if (parsed.urls.length && !source) source = absolute;
+    // Only absolute http and https addresses, as the sitemap protocol
+    // requires. One relative <loc> ("/about") used to reach the command's
+    // address check and end the whole run with exit 2; an entry a search
+    // engine would ignore is skipped here instead.
     for (const url of parsed.urls) {
       if (urls.length >= maxUrls) break;
-      urls.push(url);
+      if (isWebAddress(url)) urls.push(url);
     }
     // An index's children are read next, before the next sitemap named
     // beside it. Read in the order they were found, a site whose robots.txt

@@ -22,7 +22,7 @@ repository at the ref you name.
 ```bash
 # npm (once published)
 npm install -g a11y-scan
-npx playwright@1.61.1 install chromium --with-deps
+npx playwright@1.66.1 install chromium --with-deps
 
 # Docker (once published): output files land in the mounted directory
 docker run --rm -v "$PWD:/work" ghcr.io/vasspolina/a11y-scan https://example.com --json report.json
@@ -39,7 +39,7 @@ docker run --rm -v "$PWD:/work" ghcr.io/vasspolina/a11y-scan https://example.com
 The Action's `url` takes one or more addresses, `args` any other options,
 and `summary: "true"` (the default) writes the Markdown summary to the job
 summary. Its `exit-code` output and its own exit code are the command's.
-The browser is pinned: Playwright 1.61.1 and the Chromium it ships. A
+The browser is pinned: Playwright 1.66.1 and the Chromium it ships. A
 Chromium from another Playwright version does not launch, and the command
 says which line to run if it is missing.
 

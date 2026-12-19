@@ -7,7 +7,7 @@ WCAG 2.2 and EN 301 549 findings with a score, thresholds and a baseline.
 
 ```bash
 npm install -g a11y-scan
-npx playwright@1.61.1 install chromium --with-deps
+npx playwright@1.66.1 install chromium --with-deps
 a11y-scan https://example.com
 ```
 
