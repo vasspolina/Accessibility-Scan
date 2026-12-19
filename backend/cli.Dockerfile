@@ -8,7 +8,7 @@
 # and starts the server. This one holds the compiled command and its
 # browser, nothing else.
 
-FROM mcr.microsoft.com/playwright:v1.61.1-jammy AS build
+FROM mcr.microsoft.com/playwright:v1.66.1-jammy AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 # --ignore-scripts: prepare runs tsc, and src is not copied yet. See ./Dockerfile.
@@ -19,7 +19,7 @@ RUN npm run build && npm prune --omit=dev
 
 # The same base as the build: the Playwright npm package is pinned to this
 # image's tag, and the browser in the image must match it to launch.
-FROM mcr.microsoft.com/playwright:v1.61.1-jammy
+FROM mcr.microsoft.com/playwright:v1.66.1-jammy
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/package.json ./
