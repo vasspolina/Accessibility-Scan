@@ -22,7 +22,8 @@ describe("evaluateScreenReaderScript: unhelpful names become findings", () => {
     });
     const by = Object.fromEntries(out.map((f) => [f.ruleId, f]));
     expect(by["sr-filename-alt"].wcagCriterion).toBe("1.1.1");
-    expect(by["sr-vague-link-name"].wcagCriterion).toBe("2.4.4");
+    expect(by["sr-vague-link-name"].wcagCriterion).toBe("2.4.9");
+    expect(by["sr-vague-link-name"].wcagLevel).toBe("AAA");
     expect(by["sr-symbol-button-name"].wcagCriterion).toBe("4.1.2");
     expect(by["sr-symbol-button-name"].wcagLevel).toBe("A");
     expect(by["sr-vague-button-name"].wcagCriterion).toBe("2.4.6");

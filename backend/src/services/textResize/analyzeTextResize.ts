@@ -132,7 +132,8 @@ function makeFinding(
   title: string,
   description: string,
   suggestedFix: string,
-  helpUrl: string
+  helpUrl: string,
+  wcagLevel: "AA" | "AAA" = "AA"
 ): AccessibilityFinding {
   return {
     id: randomUUID(),
@@ -140,7 +141,7 @@ function makeFinding(
     severity,
     category: "accessibility",
     wcagCriterion,
-    wcagLevel: "AA",
+    wcagLevel,
     selector,
     elementSnippet: snippet,
     // Evidence of the page in its broken state, not its healthy one.
@@ -210,7 +211,13 @@ export function evaluateTextResize(signals: TextResizeSignals): AccessibilityFin
     );
   }
 
-  // Sideways scrolling introduced purely by enlarging text.
+  // Sideways scrolling introduced purely by enlarging text. Filed under 1.4.8
+  // Visual Presentation, Level AAA, whose fifth bullet is exactly this: text
+  // resized to 200% without having to scroll sideways to read a line. It was
+  // 1.4.4 AA until 18 Dec 2026, but 1.4.4 asks only that no content or
+  // function is lost, and sideways scrolling loses neither; reflow without
+  // sideways scrolling is 1.4.10's subject, measured at 320px by the phone
+  // pass, not at desktop width with the text doubled. Shown, not scored.
   const zoomOverflow = signals.zoom.documentScrollWidth - signals.zoom.viewportWidth;
   const baseOverflow = signals.baseline.documentScrollWidth - signals.baseline.viewportWidth;
   if (zoomOverflow > 5 && zoomOverflow > baseOverflow + 5) {
@@ -218,14 +225,15 @@ export function evaluateTextResize(signals: TextResizeSignals): AccessibilityFin
       makeFinding(
         "text-zoom-horizontal-scroll",
         "moderate",
-        "1.4.4",
+        "1.4.8",
         "body",
         undefined,
         signals.zoom.viewportShot,
         "Enlarging text makes the page scroll sideways",
         `At double the font size the page becomes about ${zoomOverflow}px wider than the window. Reading then means scrolling left and right on every line. The layout is holding a fixed width instead of reflowing around the larger text.`,
         "Let the layout reflow: use max-width with percentage or rem-based widths rather than fixed pixel widths. Allow long words to wrap.",
-        HELP_RESIZE
+        "https://www.w3.org/WAI/WCAG21/Understanding/visual-presentation.html",
+        "AAA"
       )
     );
   }

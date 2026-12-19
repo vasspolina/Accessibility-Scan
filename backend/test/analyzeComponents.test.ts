@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { evaluateComponents } from "../src/services/components/analyzeComponents.js";
+import { scoreFindings } from "../src/services/merge/scoring.js";
 import type { DomSignals } from "../src/services/render/renderPage.js";
 
 function field(overrides: Partial<DomSignals["forms"][number]["fields"][number]> = {}) {
@@ -200,6 +201,28 @@ describe("evaluateComponents", () => {
     expect(f.category).toBe("design-clarity");
     expect(f.wcagCriterion).toBeUndefined();
   });
+
+  it("headings demote the missing skip link from failure to advice (H69)", () => {
+    const d = dom({
+      landmarks: [{ role: "nav", label: "Main", selector: "nav" }],
+      headingTree: [{ level: 1, text: "Opening hours", selector: "h1" }],
+      interactiveElements: [{ type: "link", selector: "a", accessibleName: "Home", href: "/", hasVisibleText: true }],
+    });
+    const f = evaluateComponents(d).find((x) => x.ruleId === "component-skip-link")!;
+    expect(f.category).toBe("design-clarity");
+    expect(f.wcagCriterion).toBeUndefined();
+    expect(f.description).toMatch(/headings/);
+  });
+
+  it("with no skip link, no main landmark and no heading, it fails 2.4.1", () => {
+    const d = dom({
+      landmarks: [{ role: "nav", label: "Main", selector: "nav" }],
+      interactiveElements: [{ type: "link", selector: "a", accessibleName: "Home", href: "/", hasVisibleText: true }],
+    });
+    const f = evaluateComponents(d).find((x) => x.ruleId === "component-skip-link")!;
+    expect(f.wcagCriterion).toBe("2.4.1");
+    expect(f.wcagLevel).toBe("A");
+  });
 });
 
 // WCAG 2.4.4. axe only catches links with no accessible name at all, so a page
@@ -252,10 +275,15 @@ describe("links whose text says nothing", () => {
     expect(vague(link("Read more", "/fees-2026"))[0].elementSnippet).toContain("/fees-2026");
   });
 
-  it("counts as an accessibility failure against 2.4.4, not a design note", () => {
+  // Judged on its own words, with nothing round it read: 2.4.9 Link
+  // Purpose (Link Only), Level AAA, shown and not scored. 2.4.4 is met by a
+  // link's words together with its sentence or heading (H80).
+  it("counts against 2.4.9 at Level AAA, not 2.4.4, and does not move the score", () => {
     const f = vague(link("Read more"))[0];
     expect(f.category).toBe("accessibility");
-    expect(f.wcagCriterion).toBe("2.4.4");
+    expect(f.wcagCriterion).toBe("2.4.9");
+    expect(f.wcagLevel).toBe("AAA");
+    expect(scoreFindings(vague(...Array.from({ length: 12 }, (_, i) => link("Read more", `/p${i}`, `a.n${i}`))))).toBe(100);
   });
 
   it("caps the list so a link-heavy page can't flood the report", () => {

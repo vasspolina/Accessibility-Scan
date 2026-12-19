@@ -45,7 +45,12 @@ const LINEAR_LIMIT = 100 - LINEAR_FLOOR;
  * are gone.
  *
  * The curve is continuous at the join (both give 10 there) and strictly
- * decreasing after it, so a fix always raises the number by at least a little.
+ * decreasing after it, but the score is a whole number, so past the join a
+ * fix does not always show: penalties 164 to 200 all round to 5, and on a
+ * page with 10 critical, 10 serious, 15 moderate and 10 minor findings
+ * (penalty 200), fixing four serious ones leaves it at 5 (measured 18 Dec
+ * 2026). Nine whole numbers cannot mark a
+ * hundred penalty points one by one; the counts beside the score still move.
  * Nothing below that point changes: every score in the 10-100 range is exactly
  * what it was before, so this does not re-baseline anyone's history.
  */

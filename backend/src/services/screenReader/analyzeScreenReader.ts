@@ -199,12 +199,14 @@ export function collectScreenReaderScriptInPage(): ScreenReaderScript {
   // pagination links "1" "2" "3", an "OK" button and a Danish "Ja" into
   // failed Level A rows on conformant pages.
   //
-  //   symbol-only  — provable: pure punctuation names nothing. Scored.
-  //   raw URL      — provable for links. link-text-vague owns the
-  //                  "https://…" form (its looksVague tests for it), and
-  //                  scoring it here too gave one link two 2.4.4 cards.
-  //                  Scored here only for the "www." form, which that
-  //                  rule does not match.
+  //   symbol-only  — provable: pure punctuation names nothing. Scored for
+  //                  buttons (4.1.2); for links a card at 2.4.9 AAA, shown
+  //                  and not scored, since the words round a link are not
+  //                  read here.
+  //   raw URL      — for links. link-text-vague owns the "https://…" form
+  //                  (its looksVague tests for it), and carding it here too
+  //                  gave one link two cards. Carded here only for the
+  //                  "www." form, which that rule does not match.
   //   phrase list  — real, but for links it is link-text-vague's territory
   //                  (a curated ten-language list, one card per link), and
   //                  carding it here too was the re-audit's double-card bug.
@@ -493,7 +495,7 @@ export function evaluateScreenReaderScript(
     ruleId: string,
     severity: AccessibilityFinding["severity"],
     criterion: string,
-    level: "A" | "AA",
+    level: "A" | "AA" | "AAA",
     description: (n: number, example: ScreenReaderLine) => string,
     suggestedFix: string,
     helpUrl: string
@@ -528,16 +530,19 @@ export function evaluateScreenReaderScript(
   // A link announced with an https:// address is link-text-vague's card;
   // scripts collected before that split still mark it, so it is left out
   // here as well as in the collector.
+  // 2.4.9 Level AAA, not 2.4.4, for the reason given at link-text-vague: the
+  // name is judged on its own, without the sentence or heading round it,
+  // and that test is 2.4.9's. Shown, not scored.
   card(
     unhelpful("link").filter((l) => !/“https?:\/\//i.test(l.text)),
     "sr-vague-link-name",
     "moderate",
-    "2.4.4",
-    "A",
+    "2.4.9",
+    "AAA",
     (n, ex) =>
       `${n === 1 ? "A link is announced" : `${n} links are announced`} with ${n === 1 ? "a name" : "names"} that ${n === 1 ? "says" : "say"} nothing about where ${n === 1 ? "it goes" : "they go"}. For example, ${ex.text}. Screen-reader users often pull up all links as a list and choose from the names alone.`,
     "Name each link for its destination. \"View pricing\" rather than \"click here\", the document's title rather than a raw address. The name can come from visible text or an aria-label.",
-    "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html"
+    "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-link-only.html"
   );
   // Two faults, two criteria. A button whose whole name is a symbol — "×",
   // ">", an emoji — has no usable name at all: 4.1.2, Level A. A button

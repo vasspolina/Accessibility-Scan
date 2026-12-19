@@ -93,7 +93,7 @@ describe("links: one card for a link whose text is a web address", () => {
       { text: "link, “https://example.com/terms”", kind: "link", selector: "p > a", issueKind: "unhelpful" },
     ] } as unknown as Parameters<typeof evaluateScreenReaderScript>[0]);
     const comp = evaluateComponents(dom({ linkTexts: [{ selector: "p > a", text: "https://example.com/terms", href: "/terms" }] } as Partial<DomSignals>));
-    expect([...sr, ...comp].filter((f) => f.wcagCriterion === "2.4.4")).toHaveLength(1);
+    expect([...sr, ...comp].filter((f) => f.ruleId === "link-text-vague" || f.ruleId === "sr-vague-link-name")).toHaveLength(1);
   });
 });
 

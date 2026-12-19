@@ -962,7 +962,7 @@ describe("qa-sr-names.html: names that exist and help nobody", () => {
     // more" and the link that reads as a raw https:// address all card
     // per link under the component pass; the screen-reader pass scores only
     // what nothing else owns (punctuation names, "www." addresses). The
-    // address link used to be carded by both, as two 2.4.4 cards.
+    // address link used to be carded by both, as two cards.
     const phraseCards = findings.filter((f) => f.ruleId === "link-text-vague");
     expect(phraseCards.length).toBeGreaterThanOrEqual(3);
     expect(phraseCards.some((c) => (c.elementSnippet ?? "").includes("https://example.com/policy"))).toBe(true);

@@ -76,6 +76,10 @@ describe("evaluateTextResize", () => {
     );
     expect(rulesOf(findings)).toContain("text-zoom-horizontal-scroll");
     expect(findings[0].description).toMatch(/320px wider/);
+    // 1.4.8 Visual Presentation (AAA) names this case; 1.4.4 asks only that
+    // nothing is lost, and sideways scrolling loses nothing.
+    expect(findings[0].wcagCriterion).toBe("1.4.8");
+    expect(findings[0].wcagLevel).toBe("AAA");
   });
 
   it("does not blame zoom for horizontal scrolling the page already had", () => {
@@ -92,14 +96,14 @@ describe("evaluateTextResize", () => {
     expect(rulesOf(findings)).toEqual(["text-spacing-clipped", "text-zoom-clipped"]);
   });
 
-  it("marks every finding as an AA accessibility issue with help and a title", () => {
+  it("marks every finding as an accessibility issue with help and a title, AA but for the sideways scroll", () => {
     const findings = evaluateTextResize(
       signals({ spacing: measure(["#a"]), zoom: measure(["#b"], 1600, 1280) })
     );
     expect(findings).toHaveLength(3);
     for (const f of findings) {
       expect(f.category).toBe("accessibility");
-      expect(f.wcagLevel).toBe("AA");
+      expect(f.wcagLevel).toBe(f.ruleId === "text-zoom-horizontal-scroll" ? "AAA" : "AA");
       expect(f.source).toBe("automated");
       expect(f.helpUrl).toBeTruthy();
       expect(f.title).toBeTruthy();

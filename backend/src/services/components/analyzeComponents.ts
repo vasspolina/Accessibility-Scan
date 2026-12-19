@@ -374,21 +374,28 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   // that is a false failure on a Level A row. The advice is still worth
   // giving, so the finding survives as design-clarity: true for keyboard
   // users without assistive technology, who cannot jump to a landmark.
+  // Headings are a third (H69), and axe's bypass rule accepts any heading
+  // as well. Until 18 Dec 2026 the headingTree was in hand and not read, so
+  // a page with no main landmark and a heading over every section was told
+  // it fails 2.4.1.
   const hasMainLandmark = dom.landmarks.some((l) => l.role === "main");
+  const hasHeadings = (dom.headingTree ?? []).length > 0;
   if (navs.length > 0 && earlyLinks.length > 0 && !hasSkipLink) {
     findings.push(
-      hasMainLandmark
+      hasMainLandmark || hasHeadings
         ? makeFinding(
             "component-skip-link",
             navs[0].selector,
-            "There's no \"skip to main content\" link. The page marks where its main content starts, and screen readers can jump there, so this passes WCAG 2.4.1 (Bypass Blocks). A sighted keyboard user has no shortcut and tabs through the menu on every page.",
+            hasMainLandmark
+              ? "There's no \"skip to main content\" link. The page marks where its main content starts, and screen readers can jump there, so this passes WCAG 2.4.1 (Bypass Blocks). A sighted keyboard user has no shortcut and tabs through the menu on every page."
+              : "There's no \"skip to main content\" link. The page has headings, and screen readers can jump from one to the next past the menu, so this passes WCAG 2.4.1 (Bypass Blocks). A sighted keyboard user has no shortcut and tabs through the menu on every page.",
             'Add a skip link as the first thing the Tab key reaches. Point it at #main-content and keep it visually hidden until the Tab key lands on it.',
             "https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html"
           )
         : makeFinding(
             "component-skip-link",
             navs[0].selector,
-            "There's no \"skip to main content\" link, and nothing in the code marks where the main content starts. Keyboard and screen-reader users have to tab through the whole navigation menu on every page before they reach the content.",
+            "There's no \"skip to main content\" link, nothing in the code marks where the main content starts, and the page has no headings to jump between. Keyboard and screen-reader users have to tab through the whole navigation menu on every page before they reach the content.",
             'Add a skip link as the first thing the Tab key reaches. Point it at #main-content and keep it visually hidden until the Tab key lands on it.',
             "https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html",
             "accessibility",
@@ -398,10 +405,18 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
     );
   }
 
-  // 7. Links whose text says nothing about where they go (WCAG 2.4.4 Link
-  //    Purpose, Level A). axe only catches links with no name at all, so a
-  //    page full of "Read more" passes every automated check while being
-  //    exactly the problem 2.4.4 describes.
+  // 7. Links whose text says nothing about where they go. axe only catches
+  //    links with no name at all, so a page full of "Read more" passes every
+  //    automated check.
+  //    Filed under 2.4.9 Link Purpose (Link Only), Level AAA, not 2.4.4.
+  //    linkTexts carries the link's own words and nothing round them, and
+  //    2.4.4 is met when the purpose is clear from those words together with
+  //    the sentence, list item, table cell or preceding heading they sit in
+  //    (H80: "Read more" under a card's heading passes). Judged on its words
+  //    alone, a link can fail only 2.4.9, so until the enclosing context is
+  //    collected this is shown, and not scored, like every AAA finding. It
+  //    was 2.4.4 Level A to 18 Dec 2026, which carded twelve "Read more"s
+  //    under their headings as Level A failures worth 24 points.
   //    Reads linkTexts rather than interactiveElements: that list stops at 60
   //    because it goes to Claude, and on a nav-heavy page the body's "Read
   //    more" links fall outside it entirely.
@@ -418,14 +433,12 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
       category: "accessibility",
       selector: link.selector,
       ruleId: "link-text-vague",
-      wcagCriterion: "2.4.4",
-      // The baseline audit found this level missing, which hid the finding
-      // from the score's AAA filter. 2.4.4 Link Purpose (In Context) is A.
-      wcagLevel: "A",
-      description: `This link reads only “${text}”, so it gives no clue where it goes.`,
+      wcagCriterion: "2.4.9",
+      wcagLevel: "AAA",
+      description: `This link reads only “${text}”, so on its own it gives no clue where it goes. In a list of links, which is how many screen-reader users choose one, that is all they hear.`,
       suggestedFix:
         "Write link text that makes sense read on its own: “Read the 2026 fee changes” rather than “Read more”. Where the design needs the short version, keep the visible text and add the full wording with aria-label.",
-      helpUrl: "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html",
+      helpUrl: "https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-link-only.html",
       // Carries the destination, which is the only thing telling these links
       // apart — nine identical “Read more”s is precisely the problem.
       elementSnippet: `<a href="${link.href}">${text}</a>`,
