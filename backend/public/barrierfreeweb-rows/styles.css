@@ -1091,3 +1091,4 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   .scan__title { margin-bottom: 20px; font-size: 28px; line-height: 30px; text-align: left; }
   .scan__frame { height: clamp(520px, calc(100dvh - 120px), 760px); border-radius: 20px; }
 }
+@media (min-width: 1312px) { .cards__list:has(> #auditory-limitations) { border-bottom: var(--rule-w) solid var(--rule); } }
