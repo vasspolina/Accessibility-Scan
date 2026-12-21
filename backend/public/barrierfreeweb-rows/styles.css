@@ -1042,7 +1042,6 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 @media (max-width: 671px) {
   main .deck .deck__card :is(p, li, .card__term) { text-wrap: balance; }
 }
-.scan__widget { grid-column: 1 / -1; padding: 0 var(--pad); min-height: 320px; }
 @media (max-width: 671px) {
   .cards__list > .card:not(.card--quote, .card--text, :has(.card__text > p + p)), .cards__list.deck > .deck__card.card { --tint: #a2e3ff; }
   .cards__list > .card:nth-child(3n+2) { --tint: #e3f86c; }
@@ -1086,9 +1085,9 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 }
 .scan { grid-column: 1 / -1; margin: 100px 0 0; }
 .scan__title { margin: 0 0 50px; padding: 0 var(--pad); color: var(--blue); font-size: 40px; line-height: 1.1; font-weight: 400; text-align: center; text-wrap: balance; }
-.scan .scan__widget { min-height: 320px; }
+.scan__frame { display: block; width: 100%; height: clamp(560px, calc(100dvh - 160px), 900px); border: 0; border-radius: 25px; background: var(--page); color-scheme: light dark; }
 @media (max-width: 671px) {
   .scan { margin-top: 36px; }
   .scan__title { margin-bottom: 20px; font-size: 28px; line-height: 30px; text-align: left; }
-  .scan .scan__widget { padding: 0; }
+  .scan__frame { height: clamp(520px, calc(100dvh - 120px), 760px); border-radius: 20px; }
 }
