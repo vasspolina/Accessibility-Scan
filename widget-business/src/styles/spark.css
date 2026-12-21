@@ -2670,6 +2670,17 @@
     border-radius: 6px;
     color: var(--sp-ink);
   }
+  @media (hover: hover) {
+    .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row:hover {
+      background: var(--sp-hover);
+    }
+    .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row .a11y-chats-item:hover:not(:disabled) {
+      background: transparent;
+    }
+    .a11y-widget-biz .a11y-chats[data-open] .a11y-chats-row .a11y-chats-delete:hover:not(:disabled) {
+      background: var(--sp-surface);
+    }
+  }
 }
 
 .a11y-widget-biz .a11y-chat-layout > .a11y-chat::before {
@@ -6269,7 +6280,7 @@
   align-items: baseline;
   justify-content: center;
   box-sizing: border-box;
-  width: min(100%, 540px);
+  width: min(100%, 380px);
   min-width: 0;
   max-width: none !important;
   aspect-ratio: 1;
@@ -6278,17 +6289,17 @@
   border: 1px solid transparent;
   border-radius: 50%;
   background: #2236ff;
-  color: #40f050;
+  color: var(--sp-yellow);
   text-align: center;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num, .a11y-sum-poster-note) {
   flex-basis: 100%;
   max-width: 80%;
   margin: 0;
-  color: #40f050;
+  color: var(--sp-yellow);
   font-family: "Jokker", "DejaVu Sans", sans-serif;
-  font-size: max(24px, 10.5cqi) !important;
-  font-weight: 700;
+  font-size: max(20px, 7.4cqi) !important;
+  font-weight: 100;
   line-height: 1.05;
   letter-spacing: 0.01em;
   text-align: center;
@@ -6300,7 +6311,7 @@
   content: none;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-title {
-  color: #000;
+  color: #fff;
 }
 .a11y-widget-biz .a11y-chat .a11y-sum-poster .a11y-sum-poster-note {
   display: flex;
