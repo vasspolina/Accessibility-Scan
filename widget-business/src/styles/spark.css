@@ -6677,3 +6677,9 @@
     font-size: calc(16px / var(--ui-fit));
   }
 }
+.a11y-widget-biz .a11y-chat-layout .a11y-chat :is(:is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row) > :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle), .a11y-dn-caret > .a11y-dn-caret-head > .a11y-dn-bar):not(.a11y-dt-expand-row *),
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-hand-drawer-q,
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row),
+.a11y-widget-biz .a11y-chat-layout .a11y-chat .a11y-pro-table .a11y-datatable > tbody > tr:not(.a11y-dt-expand-row) {
+  align-content: center;
+}
