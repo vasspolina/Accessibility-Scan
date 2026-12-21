@@ -24,6 +24,10 @@ RUN cd widget-business && npx vite build --mode studio
 # The bundle demo.html loads (the scanner laid out as a chat app), built the
 # same way.
 RUN cd widget-business && npx vite build --mode spark
+# The rows demo's bundle (demo-rows.html), built the same way.
+RUN cd widget-business && npx vite build --mode rows
+# The grid demo's bundle (demo-grid.html), built the same way.
+RUN cd widget-business && npx vite build --mode grid
 
 # --- The scanner. ---
 FROM mcr.microsoft.com/playwright:v1.66.1-jammy
@@ -53,6 +57,8 @@ COPY --from=widget /repo/widget-business/dist/widget-business-chat-app.js ./publ
 COPY --from=widget /repo/widget-business/dist/widget-business-sheet.js ./public/widget-business-sheet.js
 COPY --from=widget /repo/widget-business/dist/widget-business-studio.js ./public/widget-business-studio.js
 COPY --from=widget /repo/widget-business/dist/widget-business-spark.js ./public/widget-business-spark.js
+COPY --from=widget /repo/widget-business/dist/widget-business-rows.js ./public/widget-business-rows.js
+COPY --from=widget /repo/widget-business/dist/widget-business-grid.js ./public/widget-business-grid.js
 
 RUN npm run build
 

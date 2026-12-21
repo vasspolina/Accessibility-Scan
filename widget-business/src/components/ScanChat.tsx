@@ -146,7 +146,7 @@ export interface ChatApi {
 // buttons. A build-time constant, so the product bundle is unchanged.
 const CHAT_APP = import.meta.env.MODE === "chat-app";
 // The spark demo names the tool in its top bar; the product does not.
-const SPARK = import.meta.env.MODE === "spark";
+const SPARK = ["spark", "rows", "grid"].includes(import.meta.env.MODE);
 /** The scanner page opens on five questions, the other builds on three. */
 const OPENING_COUNT = SPARK ? 5 : 3;
 /** The spark panel takes this long to open and shut; its stylesheet's

@@ -11,7 +11,7 @@ import { openFinding } from "../lib/openFinding";
 import { useReportView } from "./ReportViewContext";
 
 // The spark demo sets the issues as rows under column heads.
-const SPARK = import.meta.env.MODE === "spark";
+const SPARK = ["spark", "rows", "grid"].includes(import.meta.env.MODE);
 
 /* The way to the checks by hand, given by the chat, which owns the
    section. When set, How the score works gets a second column explaining

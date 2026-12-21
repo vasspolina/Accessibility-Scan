@@ -19,6 +19,8 @@ backend/public/widget-business-sheet.js
 # The studio demo's bundle: npm run build:widget-studio
 backend/public/widget-business-studio.js
 backend/public/widget-business-spark.js
+backend/public/widget-business-rows.js
+backend/public/widget-business-grid.js
 
 .tmp-upload/
 # Playwright CLI output (may contain credentials)

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The spaced en dash after a no-break space, as every language in the
+         widget sets it (an em dash is a fault here). -->
+    <title>Accessibility scan&nbsp;– demo</title>
+    <!-- The scanner page (demo.html) in the rows studio site's look. The
+         look is in widget-business-rows.js, built from widget-business with
+         `vite build --mode rows`: the spark build's markup with
+         styles/rows.css, which takes spark.css whole and sets it in the rows
+         site's type, colours and rules. The rules below are all the page
+         sets: no body margin, the rows site's page colours for both themes,
+         and the page's one h1 kept for screen readers only. -->
+    <style>
+      html, body { background: #fff; }
+      body { margin: 0; color: #000; }
+      @media (prefers-color-scheme: dark) { html, body { background: #0d0d0d; } body { color: #f2f2f2; } }
+      .page > h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Accessibility scan</h1>
+      <!-- The address is written out: this service sends script-src 'self',
+           so an inline script to fill it in would be blocked. -->
+      <div
+        id="a11y-widget-business-root"
+        data-api-base="https://a11y-checker-v2-production.up.railway.app"
+      ></div>
+    </main>
+
+    <script src="./widget-business-rows.js" defer></script>
+  </body>
+</html>

@@ -28,7 +28,7 @@ import {
 import { Icon } from "./Icon";
 import { getLang } from "../lib/i18n";
 
-const SPARK = import.meta.env.MODE === "spark";
+const SPARK = ["spark", "rows", "grid"].includes(import.meta.env.MODE);
 
 export const severityLabel: Record<AccessibilityFinding["severity"], string> = {
   critical: "Fix first",

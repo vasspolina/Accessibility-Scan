@@ -28,11 +28,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // backend/public/demo.html, the scanner laid out as a chat app.
 // styles/spark.css takes global.css whole, for the type and the report's
 // blocks, and lays the shell out again over it. It keeps the product's markup.
+//
+// `--mode rows` is the spark build (the same markup) with styles/rows.css,
+// which takes spark.css whole and sets it in the rows studio site's look, for
+// backend/public/demo-rows.html.
+//
+// `--mode grid` is the spark build too, with styles/grid.css: a light grey
+// page, a tight grotesk, pill menus and rounded panels, for
+// backend/public/demo-grid.html.
 const THEMES: Record<string, { styles: string; file: string }> = {
   "chat-app": { styles: "src/styles/chat-app.css", file: "widget-business-chat-app.js" },
   sheet: { styles: "src/styles/sheet.css", file: "widget-business-sheet.js" },
   studio: { styles: "src/styles/studio.css", file: "widget-business-studio.js" },
   spark: { styles: "src/styles/spark.css", file: "widget-business-spark.js" },
+  rows: { styles: "src/styles/rows.css", file: "widget-business-rows.js" },
+  grid: { styles: "src/styles/grid.css", file: "widget-business-grid.js" },
 };
 function swapStyles(file: string): Plugin {
   const styles = path.resolve(__dirname, file);

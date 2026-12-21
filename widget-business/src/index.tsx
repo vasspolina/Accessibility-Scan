@@ -70,6 +70,31 @@ function injectFonts(apiBase: string) {
   font-display: swap;
 }`;
   }
+  // The grid demo (`vite build --mode grid`) is set in one grotesk. The
+  // stylesheet it builds on names Jokker and Serrif in every rule, so here
+  // those two names are given the PP Telegraf files: Regular up to 499,
+  // Medium from 500. The other builds keep the faces above.
+  if (import.meta.env.MODE === "grid") {
+    style.textContent = ["Jokker", "Serrif"]
+      .map(
+        (family) => `
+@font-face {
+  font-family: "${family}";
+  src: url("${base}/fonts/PPTelegraf-Regular.otf") format("opentype");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "${family}";
+  src: url("${base}/fonts/PPTelegraf-Medium.otf") format("opentype");
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}`,
+      )
+      .join("");
+  }
   document.head.appendChild(style);
 }
 

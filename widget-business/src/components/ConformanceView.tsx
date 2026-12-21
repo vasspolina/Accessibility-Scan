@@ -4,7 +4,7 @@ import type { ConformanceSummary, CriterionResult, RecordedVerdict } from "../ap
 import { statusWord } from "./ManualChecks";
 import { DataTable } from "./DataTable";
 
-const SPARK = import.meta.env.MODE === "spark";
+const SPARK = ["spark", "rows", "grid"].includes(import.meta.env.MODE);
 
 // Answers the question the 0-100 score can't: "are we compliant?"
 //
