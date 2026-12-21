@@ -111,7 +111,7 @@ h1, h2, h3 { margin: 0; font: inherit; }
 .bar__caret { font-size: 0.75em; }
 @media (hover: hover) {
   .bar__menu:hover, .bar__contact:hover { background: var(--fill); color: var(--on-fill); }
-  .menu a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  .menu a:hover { color: #636a5d; }
 }
 
 .menu {
@@ -141,7 +141,6 @@ h1, h2, h3 { margin: 0; font: inherit; }
 .menu ul:nth-child(6n+3), .menu ul:nth-child(6n+5) { --tone: var(--green); }
 .menu li:first-child:not(:only-child) { margin-bottom: 0.5em; font-size: 0.7em; text-transform: lowercase; }
 .menu a { display: inline-block; padding: 3px 0; text-decoration: none; overflow-wrap: anywhere; outline: 2px solid transparent; }
-.menu a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .menu :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 [hidden] { display: none !important; }
@@ -853,7 +852,6 @@ main { container-type: inline-size; padding: 0 var(--margin); }
 .menu li:first-child:not(:only-child) { margin-bottom: 0.35em; font-size: 0.42em; letter-spacing: 0; text-transform: lowercase; }
 .menu li:first-child:not(:only-child) a { padding: 6px 0; }
 .menu a { padding: 2px 0; color: #070452; }
-.menu a[aria-current="page"] { text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
 .menu :focus-visible { outline: 2px solid #070452; outline-offset: 3px; }
 @media (forced-colors: active) { .menu { border-left: 2px solid CanvasText; } }
 
@@ -976,4 +974,63 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   main .cards__list--tinder.deck > .deck__card.card:not([style*="--d: 0"]) { background: color-mix(in srgb, var(--tint) 70%, #f2f2f0); }
   main .cards__list--tinder.deck > .deck__card .card__text { color: #000; }
   main .cards__list--tinder.deck > .deck__card .card__text a.btn { color: var(--blue); }
+}
+@media (max-width: 671px) {
+  .menu { padding: 20px 16px 40px; font-size: 20px; line-height: 22px; letter-spacing: 0; }
+  .menu ul + ul { margin-top: 22px; }
+  .menu a { padding: 2px 0; }
+  .menu li:first-child:not(:only-child) { margin-bottom: 4px; font-size: 15px; line-height: 18px; }
+  .menu li:first-child:not(:only-child) a { padding: 3px 0; }
+}
+@media (max-width: 671px) {
+  main :is(h1, h2, h3, .cards__title, .card__term, .cards__sub),
+  main .cards__lede, main .cards__lede > *, main .head__intro { text-wrap: balance; }
+  main :is(p, li):not(.cards__lede *, .deck *) { text-wrap: pretty; }
+}
+@media (max-width: 671px) {
+  .cards__list.deck.deck--row {
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(-1 * var(--margin));
+    padding: 4px var(--margin) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-width: none;
+  }
+  .cards__list.deck.deck--row::-webkit-scrollbar { display: none; }
+  .deck--row > .deck__card {
+    grid-area: auto;
+    flex: 0 0 84%;
+    margin-bottom: 0;
+    transform: none;
+    z-index: auto;
+    opacity: 1;
+    cursor: auto;
+    touch-action: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 671px) {
+  .cards__list.deck.deck--row { flex-direction: row; flex-wrap: nowrap; align-items: stretch; }
+  .cards__list.deck--row > .deck__card.card { width: auto; max-width: none; }
+}
+@media (max-width: 671px) {
+  .bar, .tabs { box-shadow: calc(-1 * var(--margin)) 0 0 var(--page), var(--margin) 0 0 var(--page); }
+}
+@media (max-width: 671px) {
+  main :is(p, li):not(.deck *) { text-wrap: balance; }
+}
+@media (max-width: 671px) {
+  .deck--row > .deck__card { padding: 20px; }
+}
+@media (max-width: 671px) {
+  main .deck--row > .deck__card .card__text { font-size: min(30px, calc((84vw - 40px) / 10.4)); }
+}
+@media (max-width: 671px) {
+  .deck--row > .deck__card { flex-basis: 88%; padding: 16px; }
+  main .deck--row > .deck__card .card__text { font-size: min(30px, calc((88vw - 61px) / 10.6)); }
 }

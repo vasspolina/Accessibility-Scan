@@ -47,6 +47,18 @@
       list.setAttribute("aria-labelledby", head.id);
     }
 
+    /* In the service sections the cards sit in one row that scrolls sideways on phones; the row takes focus so the arrow keys scroll it. */
+    if (list.closest(".cards__small")) {
+      list.classList.add("deck--row");
+      var armRow = function () {
+        if (phone.matches) list.tabIndex = 0;
+        else list.removeAttribute("tabindex");
+      };
+      armRow();
+      phone.addEventListener("change", armRow);
+      return;
+    }
+
     var order = cards.slice();
     var busy = false;
 
