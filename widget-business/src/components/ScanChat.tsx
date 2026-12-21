@@ -775,6 +775,9 @@ export function ScanChat({
    *  has turned out sideways (true), up and down (false) or neither yet. */
   const panelDrag = useRef<{ x: number; y: number; at: number; scale: number; width: number; sideways: boolean | null } | null>(null);
   const panelIsDrawer = useMatches(DRAWER_QUERY) && SPARK;
+  /** From this width New chat, Report a barrier and the two readings fit
+   *  in the top bar beside the language; under it they sit in the panel. */
+  const actionsOnTop = useMatches("(min-width: 840px)") && SPARK;
   // The drawer covers the page, so the page behind it takes no focus.
   const behindDrawer = panelIsDrawer && panelOpen ? { inert: "" } : {};
   // The phone's Sections drawer at the top of the screen.
@@ -2171,6 +2174,51 @@ export function ScanChat({
     );
   }
 
+  const panelActions = (
+    <>
+      <button type="button" className="a11y-chats-new" onClick={newChat} disabled={switchLocked}>
+        {t("New chat")}
+      </button>
+      {/* Report a barrier sits under New chat, the panel's other way to start
+          something. */}
+      {onReportBarrier && (
+        <button
+          type="button"
+          className="a11y-chats-new a11y-chats-barrier"
+          onClick={() => {
+            shutPanelAfterChoice();
+            onReportBarrier();
+          }}
+          disabled={switchLocked}
+        >
+          {t("Report a barrier")}
+        </button>
+      )}
+      {/* The report's two readings, in the menu: free and instant, so two
+          pressed buttons, not a setting to go and find. */}
+      {onAudienceChange && (
+        <div className="a11y-chats-reading" role="group" aria-label={t("Report style")}>
+          <button
+            type="button"
+            className="a11y-chats-pill"
+            aria-pressed={audience !== "professional"}
+            onClick={() => onAudienceChange("business")}
+          >
+            {t("For everyone")}
+          </button>
+          <button
+            type="button"
+            className="a11y-chats-pill"
+            aria-pressed={audience === "professional"}
+            onClick={() => onAudienceChange("professional")}
+          >
+            {t("Professional")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+
   return (
     <div className="a11y-chat-layout">
       {/* The conversations panel, on the left. A second navigation beside the
@@ -2249,47 +2297,12 @@ export function ScanChat({
         {/* The dimmed page behind the phone's drawer; a press on it shuts
             the drawer. The toggle and Escape do the same for a keyboard. */}
         {SPARK && <div className="a11y-chats-scrim" aria-hidden="true" onClick={() => setPanelOpen(false)} />}
+        {/* In the spark build, where they fit, New chat, Report a barrier and
+            the two readings stay in the top bar, open panel or shut: the
+            panel holds only the conversations. */}
+        {actionsOnTop && <div className="a11y-chats-top">{panelActions}</div>}
         <div className="a11y-chats-body" id="a11y-chats-body">
-        <button type="button" className="a11y-chats-new" onClick={newChat} disabled={switchLocked}>
-          {t("New chat")}
-        </button>
-        {/* Report a barrier sits under New chat, the panel's other way to start
-            something. */}
-        {onReportBarrier && (
-          <button
-            type="button"
-            className="a11y-chats-new a11y-chats-barrier"
-            onClick={() => {
-              shutPanelAfterChoice();
-              onReportBarrier();
-            }}
-            disabled={switchLocked}
-          >
-            {t("Report a barrier")}
-          </button>
-        )}
-        {/* The report's two readings, in the menu: free and instant, so two
-            pressed buttons, not a setting to go and find. */}
-        {onAudienceChange && (
-          <div className="a11y-chats-reading" role="group" aria-label={t("Report style")}>
-            <button
-              type="button"
-              className="a11y-chats-pill"
-              aria-pressed={audience !== "professional"}
-              onClick={() => onAudienceChange("business")}
-            >
-              {t("For everyone")}
-            </button>
-            <button
-              type="button"
-              className="a11y-chats-pill"
-              aria-pressed={audience === "professional"}
-              onClick={() => onAudienceChange("professional")}
-            >
-              {t("Professional")}
-            </button>
-          </div>
-        )}
+        {!actionsOnTop && panelActions}
         {chats.length > 0 && (
           <>
             {/* The label is for screen readers only: it still names the
