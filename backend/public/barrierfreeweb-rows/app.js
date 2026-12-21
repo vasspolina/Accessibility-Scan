@@ -218,3 +218,24 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+/* The scanner opens over the page in a dialog with Close; Escape shuts it too,
+   and focus goes back to the link that opened it. A modified click and a page
+   without script follow the link to the scanner's own page. */
+(function () {
+  var dialog = document.querySelector("[data-scan]");
+  var links = document.querySelectorAll("[data-scan-open]");
+  if (!dialog || !links.length || typeof dialog.showModal !== "function") return;
+  var from = null;
+  links.forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      from = link;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector("[data-scan-close]").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", function () { if (from) from.focus({ preventScroll: true }); });
+})();

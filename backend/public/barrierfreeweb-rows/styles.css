@@ -1081,3 +1081,25 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 @media (max-width: 671px) {
   main .head .head__intro { font-size: 20px; line-height: 22px; }
 }
+.scan__cta { margin: 1.2em 0 0; text-align: center; }
+html:has(.scanpanel[open]) { overflow: hidden; }
+.scanpanel { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 50px; border: 0; background: transparent; color: var(--ink); }
+.scanpanel[open] { display: flex; }
+.scanpanel::backdrop { background: rgba(0, 0, 0, 0.4); }
+.scanpanel__sheet { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: 25px; background: var(--page); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2); }
+.scanpanel__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 15px 15px 30px; }
+.scanpanel__title { margin: 0; color: var(--blue); font-size: 30px; line-height: 1.1; font-weight: 400; }
+.scanpanel__close { flex: none; font: inherit; }
+.scanpanel__body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: 20px; }
+.scanpanel .scan__widget { min-height: 0; padding: 0 var(--pad); }
+@media (max-width: 671px) {
+  .scan__cta { margin-top: 22px; text-align: left; }
+  .scanpanel { padding: 8px; }
+  .scanpanel__sheet { border-radius: 20px; }
+  .scanpanel__bar { padding: 8px 8px 8px 16px; }
+  .scanpanel__title { font-size: 20px; line-height: 22px; }
+  .scanpanel .scan__widget { padding: 0 8px; }
+}
+@media (forced-colors: active) {
+  .scanpanel__sheet { border: 1px solid CanvasText; }
+}

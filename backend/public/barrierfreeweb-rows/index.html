@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BarrierFreeWeb – a design studio in Berlin</title>
 <meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
-<link rel="stylesheet" href="styles.css?v=se3">
-<script src="app.js?v=se3" defer></script>
+<link rel="stylesheet" href="styles.css?v=se4">
+<script src="app.js?v=se4" defer></script>
 <script src="../widget-business.js" defer></script>
 </head>
 <body>
@@ -34,12 +34,20 @@
     <li class="card card--span2 card--t250 card--quote card--berry"><div class="card__text"><p>If everyone can’t use the door, is it truly an&nbsp;entrance?</p></div></li>
     <li class="card card--span2 card--t150 card--lime"><div class="card__text"><p>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in&nbsp;fines.</p><p>Not sure if your site is compliant? We can&nbsp;help.</p><p class="cta"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request an accessibility&nbsp;audit</a></p></div></li>
   </ol>
-  </div>
-  <div class="cards scan">
-  <h2 class="cards__title" id="scan">Check your&nbsp;website</h2>
-  <div id="a11y-widget-business-root" class="scan__widget" data-api-base="https://a11y-checker-v2-production.up.railway.app"></div>
+  <p class="scan__cta"><a class="btn" href="/demo.html" data-scan-open>Check your&nbsp;website</a></p>
   </div>
 </main>
+<dialog class="scanpanel" aria-labelledby="scanpanel-title" data-scan>
+  <div class="scanpanel__sheet">
+    <div class="scanpanel__bar">
+      <h2 class="scanpanel__title" id="scanpanel-title">Check your&nbsp;website</h2>
+      <button type="button" class="bar__menu scanpanel__close" data-scan-close>Close</button>
+    </div>
+    <div class="scanpanel__body">
+      <div id="a11y-widget-business-root" class="scan__widget" data-api-base="https://a11y-checker-v2-production.up.railway.app"></div>
+    </div>
+  </div>
+</dialog>
 <footer class="foot">
   <p class="foot__cell">BarrierFreeWeb</p>
   <p class="foot__cell">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p>
