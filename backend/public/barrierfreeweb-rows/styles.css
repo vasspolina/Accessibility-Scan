@@ -919,3 +919,20 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   .head + .cards > :first-child, .head + .cards > :first-child > .card:first-child { border-top: 0; }
   .more { display: none; }
 }
+@media (max-width: 671px) {
+  main { font-weight: 400; }
+  main :is(.card__text, .card__term, .cards__lede, .cards__sub, .cards__note, .cards__title) { font-weight: 400; letter-spacing: 0; }
+  main .cards__title { line-height: 30px; }
+  main :is(.card__text, .card__term, .cards__sub, .cards__note, .cards__small .cards__lede) { font-size: 15px; line-height: 18px; }
+  main .card__text > * + *, main .card__text > .cta { margin-top: 18px; }
+  main .cards__lede:not(.cards__small .cards__lede),
+  main .cards__list > .card:is(.card--text, .card--quote, :has(.card__text > p + p)):not(.deck__card) .card__text,
+  main .cards__note { font-size: 20px; line-height: 22px; }
+  main .cards__list > .card:is(.card--text, .card--quote, :has(.card__text > p + p)):not(.deck__card) .card__text > * + * { margin-top: 22px; }
+}
+@media (max-width: 671px) {
+  main .cards__small .cards__lede { font-size: 20px; line-height: 22px; }
+}
+@media (max-width: 671px) {
+  main .cards__list > .card:is(.card--text, .card--quote, :has(.card__text > p + p)):not(.deck__card) .card__col > * + * { margin-top: 22px; }
+}
