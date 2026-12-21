@@ -2174,7 +2174,7 @@ export function ScanChat({
     );
   }
 
-  const panelActions = (
+  const panelStarts = (
     <>
       <button type="button" className="a11y-chats-new" onClick={newChat} disabled={switchLocked}>
         {t("New chat")}
@@ -2194,6 +2194,10 @@ export function ScanChat({
           {t("Report a barrier")}
         </button>
       )}
+    </>
+  );
+  const panelReadings = (
+    <>
       {/* The report's two readings, in the menu: free and instant, so two
           pressed buttons, not a setting to go and find. */}
       {onAudienceChange && (
@@ -2218,6 +2222,13 @@ export function ScanChat({
       )}
     </>
   );
+  const panelActions = (
+    <>
+      {panelStarts}
+      {panelReadings}
+    </>
+  );
+  const brand = SPARK && <p className="a11y-chats-brand">{t("Accessibility scan")}</p>;
 
   return (
     <div className="a11y-chat-layout">
@@ -2247,7 +2258,7 @@ export function ScanChat({
           <Icon name="menu" size={20} />
           {t("Conversations")}
         </button>
-        {SPARK && <p className="a11y-chats-brand">{t("Accessibility scan")}</p>}
+        {!actionsOnTop && brand}
         {/* The language, the panel's first row, over New chat. Outside the
             folding body so it stays beside the Conversations toggle on a
             phone. */}
@@ -2300,7 +2311,13 @@ export function ScanChat({
         {/* In the spark build, where they fit, New chat, Report a barrier and
             the two readings stay in the top bar, open panel or shut: the
             panel holds only the conversations. */}
-        {actionsOnTop && <div className="a11y-chats-top">{panelActions}</div>}
+        {actionsOnTop && (
+          <div className="a11y-chats-top">
+            {panelStarts}
+            {brand}
+            {panelReadings}
+          </div>
+        )}
         <div className="a11y-chats-body" id="a11y-chats-body">
         {!actionsOnTop && panelActions}
         {chats.length > 0 && (

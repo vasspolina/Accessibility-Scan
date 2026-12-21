@@ -6481,3 +6481,43 @@
     }
   }
 }
+@media (min-width: 840px) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-top {
+    justify-content: center;
+  }
+  .a11y-widget-biz .a11y-chats > .a11y-chats-top .a11y-chats-reading {
+    margin: 0;
+  }
+  .a11y-widget-biz .a11y-chats > .a11y-chats-top > .a11y-chats-brand {
+    position: static;
+    flex: none;
+    margin: 0 16px;
+    transform: none;
+  }
+}
+@media (min-width: 1100px) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-top {
+    left: calc(24px + var(--sp-bar-lang));
+  }
+}
+@media (min-width: 840px) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-top > .a11y-chats-brand {
+    display: none;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sp-brand);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 44px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-transform: uppercase;
+    text-shadow: none;
+  }
+}
+@media (min-width: 1100px) {
+  .a11y-widget-biz .a11y-chats > .a11y-chats-top > .a11y-chats-brand {
+    display: block;
+  }
+}
