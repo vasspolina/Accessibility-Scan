@@ -1093,3 +1093,8 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 }
 @media (min-width: 1312px) { .cards__list:has(> #auditory-limitations) { border-bottom: var(--rule-w) solid var(--rule); } }
 @media (min-width: 672px) { .cards__note > p + p { margin-top: 1.2em; } }
+@media (min-width: 1312px) {
+  main { --fs-block: max(24.4375px, calc(100cqw * 0.01833)); }
+  main :is(.cards > .cards__lede:not(.cards__small .cards__lede, .cards__lede--line), .cards__list > .card--row > .card__text, .cards__list > .card--span2:only-child > .card__text) { font-size: var(--fs-block); line-height: 1.12; }
+  main :is(.cards > .cards__lede:not(.cards__small .cards__lede, .cards__lede--line), .cards__list > .card--row > .card__text) { box-sizing: content-box; max-width: 23.5em; margin-inline: auto; }
+}
