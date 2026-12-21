@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarrierFreeWeb – a design studio in Berlin</title>
+<meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
+<link rel="stylesheet" href="styles.css?v=g1">
+<script src="app.js?v=g1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-bar>
+  <a class="bar__home" href="index.html" aria-current="page">BarrierFreeWeb</a>
+  <button type="button" class="bar__menu" aria-expanded="false" aria-controls="menu" data-menu-button>Menu</button>
+  <nav class="menu" id="menu" aria-label="Main" data-menu>
+    <ul class="menu__pills">
+      <li class="menu__item"><a class="menu__pill" href="services.html">Services</a><ul class="menu__drop" id="drop-0"><li><a href="services.html#design-and-typography">Design and typography</a></li><li><a href="services.html#ux-ui">UX/UI design</a></li><li><a href="services.html#brand-development">Brand development</a></li><li><a href="services.html#content-strategy">Content strategy</a></li><li><a href="services.html#copywriting">Copywriting</a></li><li><a href="services.html#ai">Accessibility testing</a></li></ul></li>
+      <li class="menu__item"><a class="menu__pill" href="accessibility.html">Accessibility</a><ul class="menu__drop" id="drop-1"><li><a href="accessibility.html#legal">The legal landscape</a></li><li><a href="accessibility.html#what">What makes a website accessible?</a></li><li><a href="accessibility.html#applies">Does this apply to my business?</a></li></ul></li>
+      <li class="menu__item"><a class="menu__pill" href="about.html">About</a><ul class="menu__drop" id="drop-2"><li><a href="about.html#team">Our team</a></li><li><a href="about.html#background">Background</a></li></ul></li>
+    </ul>
+  </nav>
+  <a class="bar__contact" href="mailto:gf@barrierfreeweb.de">Contact</a>
+</header>
+<main id="main">
+  <div class="head">
+    <h1 class="head__lede">We’re a design studio in Berlin building websites that everyone can&nbsp;use.</h1>
+  </div>
+  <div class="cards">
+  <h2 class="cards__title" id="eaa">The European Accessibility Act is&nbsp;here.</h2>
+  <p class="more"><a href="#eaa-list">Scroll down to learn&nbsp;more</a></p>
+  <ol class="cards__list cards__list--tinder" id="eaa-list" data-deck>
+    <li class="card card--span2 card--t250 card--quote card--berry"><div class="card__text"><p>If everyone can’t use the door, is it truly an&nbsp;entrance?</p></div></li>
+    <li class="card card--span2 card--t150 card--lime"><div class="card__text"><p>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in&nbsp;fines.</p><p>Not sure if your site is compliant? We can&nbsp;help.</p><p class="cta"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request an accessibility&nbsp;audit</a></p></div></li>
+  </ol>
+  </div>
+  <section class="scan" aria-labelledby="scan-title">
+    <h2 class="scan__title" id="scan-title">Check your&nbsp;website</h2>
+    <iframe class="scan__frame" src="../demo.html" title="Accessibility scanner"></iframe>
+  </section>
+</main>
+<footer class="foot">
+  <p class="foot__cell">BarrierFreeWeb</p>
+  <p class="foot__cell">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p>
+  <nav class="foot__cell foot__cell--wide" aria-label="Pages"><ul class="foot__links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li></ul></nav>
+</footer>
+</body>
+</html>
