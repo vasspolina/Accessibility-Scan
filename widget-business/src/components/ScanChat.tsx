@@ -2308,18 +2308,17 @@ export function ScanChat({
         {/* The dimmed page behind the phone's drawer; a press on it shuts
             the drawer. The toggle and Escape do the same for a keyboard. */}
         {SPARK && <div className="a11y-chats-scrim" aria-hidden="true" onClick={() => setPanelOpen(false)} />}
-        {/* In the spark build, where they fit, New chat, Report a barrier and
-            the two readings stay in the top bar, open panel or shut: the
-            panel holds only the conversations. */}
+        {/* In the spark build, where they fit, the two readings stay in the
+            top bar, open panel or shut. New chat and Report a barrier are in
+            the panel the menu button opens. */}
         {actionsOnTop && (
           <div className="a11y-chats-top">
-            {panelStarts}
             {brand}
             {panelReadings}
           </div>
         )}
         <div className="a11y-chats-body" id="a11y-chats-body">
-        {!actionsOnTop && panelActions}
+        {actionsOnTop ? panelStarts : panelActions}
         {chats.length > 0 && (
           <>
             {/* The label is for screen readers only: it still names the
