@@ -968,3 +968,12 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   main .cards__list--tinder.deck > .deck__card .card__text:has(> p + p) { text-wrap: balance; }
   main .cards__list--tinder.deck > .deck__card .card__text > * { text-wrap: balance; }
 }
+@media (max-width: 671px) and (prefers-color-scheme: light) {
+  main .cards__list--tinder.deck > .deck__card.card {
+    background: linear-gradient(162deg, color-mix(in srgb, var(--tint) 45%, #f2f2f0) 8%, #f2f2f0 89%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+  main .cards__list--tinder.deck > .deck__card.card:not([style*="--d: 0"]) { background: color-mix(in srgb, var(--tint) 70%, #f2f2f0); }
+  main .cards__list--tinder.deck > .deck__card .card__text { color: #000; }
+  main .cards__list--tinder.deck > .deck__card .card__text a.btn { color: var(--blue); }
+}
