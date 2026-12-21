@@ -20581,8 +20581,8 @@
 }
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt-ask) {
-    text-align: center;
-    text-wrap: balance;
+    text-align: left;
+    text-wrap: pretty;
   }
 }
 @media (hover: hover) {
@@ -20609,13 +20609,13 @@
 @media (max-width: 671px) {
   :where(.a11y-widget-biz .a11y-chat > .a11y-prompts .a11y-prompt > .a11y-prompt-q) {
     display: flex;
-    justify-content: center;
     align-items: center;
     width: 100%;
     min-height: calc(56px / var(--ui-fit));
     padding: calc(14px / var(--ui-fit)) calc(20px / var(--ui-fit));
     border-radius: calc(24px / var(--ui-fit));
-    text-align: center;
+    justify-content: flex-start;
+    text-align: left;
   }
 }
 :where(.a11y-widget-biz .a11y-chat:has(> .a11y-prompts) .a11y-chat-box textarea) {
