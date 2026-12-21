@@ -1022,7 +1022,7 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   .bar, .tabs { box-shadow: calc(-1 * var(--margin)) 0 0 var(--page), var(--margin) 0 0 var(--page); }
 }
 @media (max-width: 671px) {
-  main :is(p, li):not(.deck *) { text-wrap: balance; }
+  main :is(p, li):not(.deck *) { text-wrap: pretty; }
 }
 @media (max-width: 671px) {
   .deck--row > .deck__card { padding: 20px; }
@@ -1033,4 +1033,9 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 @media (max-width: 671px) {
   .deck--row > .deck__card { flex-basis: 88%; padding: 16px; }
   main .deck--row > .deck__card .card__text { font-size: min(30px, calc((88vw - 61px) / 10.6)); }
+}
+.nb { white-space: nowrap; }
+@media (max-width: 671px) { .nb { white-space: normal; } }
+@media (max-width: 671px) {
+  main .deck .deck__card :is(p, li, .card__term) { text-wrap: balance; }
 }
