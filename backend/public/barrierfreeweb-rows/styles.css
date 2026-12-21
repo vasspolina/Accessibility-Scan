@@ -111,7 +111,7 @@ h1, h2, h3 { margin: 0; font: inherit; }
 .bar__caret { font-size: 0.75em; }
 @media (hover: hover) {
   .bar__menu:hover, .bar__contact:hover { background: var(--fill); color: var(--on-fill); }
-  .menu a:hover { color: #636a5d; }
+  .menu a:hover { color: #000; }
 }
 
 .menu {
@@ -838,7 +838,7 @@ main { container-type: inline-size; padding: 0 var(--margin); }
   padding: 24px 32px 48px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #e3f86c;
+  background: var(--fill);
   color: #070452;
   border: 0;
   clip-path: none;
@@ -1039,3 +1039,4 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
 @media (max-width: 671px) {
   main .deck .deck__card :is(p, li, .card__term) { text-wrap: balance; }
 }
+.scan__widget { grid-column: 1 / -1; padding: 0 var(--pad); min-height: 320px; }

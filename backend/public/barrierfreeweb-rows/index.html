@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BarrierFreeWeb – a design studio in Berlin</title>
 <meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
-<link rel="stylesheet" href="styles.css?v=sd3">
+<link rel="stylesheet" href="styles.css?v=sd4">
 <script src="app.js?v=sd3" defer></script>
+<script src="../widget-business.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +34,10 @@
     <li class="card card--span2 card--t250 card--quote card--berry"><div class="card__text"><p>If everyone can’t use the door, is it truly an&nbsp;entrance?</p></div></li>
     <li class="card card--span2 card--t150 card--lime"><div class="card__text"><p>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in&nbsp;fines.</p><p>Not sure if your site is compliant? We can&nbsp;help.</p><p class="cta"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request an accessibility&nbsp;audit</a></p></div></li>
   </ol>
+  </div>
+  <div class="cards scan">
+  <h2 class="cards__title" id="scan">Check your&nbsp;website</h2>
+  <div id="a11y-widget-business-root" class="scan__widget" data-api-base="https://a11y-checker-v2-production.up.railway.app"></div>
   </div>
 </main>
 <footer class="foot">
