@@ -34,7 +34,7 @@
 
   Array.prototype.forEach.call(document.querySelectorAll(".cards__list"), function (list, n) {
     var cards = Array.prototype.filter.call(list.children, function (li) {
-      return (list.hasAttribute("data-deck") || li.querySelector(":scope > .card__term")) && li.querySelector(".card__text") && (!li.querySelector("a") || li.matches(".card--link"));
+      return (list.hasAttribute("data-deck") || li.querySelector(":scope > .card__term")) && li.querySelector(".card__text") && (!li.querySelector("a") || li.matches(".card--link") || list.matches(".cards__list--tinder"));
     });
     if (cards.length < 2) return;
     list.classList.add("deck");
