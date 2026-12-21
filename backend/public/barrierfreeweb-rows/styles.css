@@ -1040,3 +1040,44 @@ html:has(.tabs) { scroll-padding-top: calc(var(--tabs-top, var(--bar-h)) + 72px)
   main .deck .deck__card :is(p, li, .card__term) { text-wrap: balance; }
 }
 .scan__widget { grid-column: 1 / -1; padding: 0 var(--pad); min-height: 320px; }
+@media (max-width: 671px) {
+  .cards__list > .card:not(.card--quote, .card--text, :has(.card__text > p + p)), .cards__list.deck > .deck__card.card { --tint: #a2e3ff; }
+  .cards__list > .card:nth-child(3n+2) { --tint: #e3f86c; }
+  .cards__list > .card:nth-child(3n) { --tint: #f7b8cf; }
+  main .cards__list > .card:not(.card--quote, .card--text, :has(.card__text > p + p)), main .cards__list.deck > .deck__card.card {
+    border: 0;
+    border-radius: 20px;
+    background: linear-gradient(162deg, color-mix(in srgb, var(--tint) 45%, #f2f2f0) 8%, #f2f2f0 89%);
+    box-shadow: inset 0 0 0 1px #fff, 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+  main .cards__list.deck:not(.deck--row) > .deck__card.card:not([style*="--d: 0"]) { background: color-mix(in srgb, var(--tint) 70%, #f2f2f0); }
+  .cards__list.deck:not(.deck--row) > .deck__card:not([style*="--d: 0"]) > * { visibility: hidden; }
+  main .cards__list > .card:not(.card--quote, .card--text, :has(.card__text > p + p)), main .cards__list > .card:not(.card--quote, .card--text) :is(.card__text, .card__term, a), main .cards__list.deck > .deck__card :is(.card__text, .card__term, a) { color: #000; }
+  main .cards__list > .card .card__text a.btn { color: var(--blue); text-decoration: none; }
+  .deck:focus-visible { outline: none; }
+  .deck:focus-visible > .deck__card[style*="--d: 0"], .deck--row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .deck--row:focus-visible { outline-offset: -2px; }
+}
+@media (max-width: 671px) and (prefers-color-scheme: dark) {
+  main .cards__list > .card:not(.card--quote, .card--text, :has(.card__text > p + p)), main .cards__list.deck > .deck__card.card {
+    background: linear-gradient(162deg, color-mix(in srgb, var(--tint) 25%, #1c1c1e) 8%, #1c1c1e 89%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+  main .cards__list.deck:not(.deck--row) > .deck__card.card:not([style*="--d: 0"]) { background: color-mix(in srgb, var(--tint) 45%, #1c1c1e); }
+  main .cards__list > .card:not(.card--quote, .card--text, :has(.card__text > p + p)), main .cards__list > .card:not(.card--quote, .card--text) :is(.card__text, .card__term, a), main .cards__list.deck > .deck__card :is(.card__text, .card__term, a) { color: #fff; }
+  main .cards__list > .card .card__text a.btn { color: #fff; }
+}
+@media (max-width: 671px) {
+  main .cards__list > .card.card:nth-child(3n+1) { --tint: #a2e3ff; }
+  main .cards__list > .card.card:nth-child(3n+2) { --tint: #e3f86c; }
+  main .cards__list > .card.card:nth-child(3n) { --tint: #f7b8cf; }
+  .cards__list.deck:not(.deck--row) { padding: 8px 6px 32px; }
+  main .cards__list.deck:not(.deck--row) > .deck__card.card {
+    margin: 0;
+    transform: translate(calc(var(--d, 0) * 14px), calc(var(--d, 0) * 8px)) rotate(calc(var(--d, 0) * 6deg)) scale(calc(1 - var(--d, 0) * 0.03));
+    transform-origin: 50% 50%;
+  }
+}
+@media (max-width: 671px) {
+  main .head .head__intro { font-size: 20px; line-height: 22px; }
+}
