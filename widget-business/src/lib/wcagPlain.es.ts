@@ -9,11 +9,11 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     impact: "Quien amplía la página para leer no llega a estos botones, ni siquiera desplazándose.",
   },
   "reflow-height-pinned": {
-    plain: "Barras fijas sin sitio para leer",
+    plain: "Las barras fijas llenan la pantalla ampliada",
     impact: "Quien amplía la página solo ve las barras. No queda sitio para la página.",
   },
   "reflow-height-pinned-advisory": {
-    plain: "Barras fijas estrechan la página",
+    plain: "Pocas líneas entre las barras fijas",
     impact: "Quien amplía la página ve pocas líneas a la vez y pierde el sitio cada vez que se desplaza.",
   },
   "contrast-over-image": {
@@ -479,7 +479,7 @@ export const PLAIN_ES: Record<string, PlainRule> = {
       "Las personas ciegas que usan un lector de pantalla no oyen nada de la página y no encuentran el aviso.",
   },
   "mobile-sticky-coverage": {
-    plain: "Las barras fijas ocupan demasiada pantalla del móvil",
+    plain: "Las barras fijas tapan la pantalla del móvil",
     found: () =>
       `Las cabeceras y los avisos fijos ocupan más de un tercio de la pantalla en ancho de móvil.`,
     impact:

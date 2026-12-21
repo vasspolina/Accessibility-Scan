@@ -8,11 +8,11 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Wer zum Lesen heranzoomt, erreicht diese Knöpfe nicht, auch nicht durch Scrollen.",
   },
   "reflow-height-pinned": {
-    plain: "Fixierte Leisten lassen keinen Leseplatz",
+    plain: "Fixierte Leisten füllen den gezoomten Bildschirm",
     impact: "Wer heranzoomt, sieht nur die Leisten. Für die Seite bleibt kein Platz.",
   },
   "reflow-height-pinned-advisory": {
-    plain: "Fixierte Leisten engen die Seite ein",
+    plain: "Zwischen fixierten Leisten bleiben wenige Zeilen",
     impact: "Wer heranzoomt, sieht nur wenige Zeilen und verliert bei jedem Scrollen die Stelle.",
   },
   "contrast-over-image": {
@@ -436,7 +436,7 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     impact: "Blinde Menschen mit Screenreader hören nichts von der Seite und finden das Banner nicht.",
   },
   "mobile-sticky-coverage": {
-    plain: "Fixierte Leisten füllen den Handybildschirm",
+    plain: "Fixierte Leisten verdecken den Handybildschirm",
     found: () =>
       `Fixierte Kopfzeilen und Banner belegen in Handybreite mehr als ein Drittel des Bildschirms.`,
     impact: "Die Leisten verdecken einen Teil der Seite und können verbergen, was die Tastatur gerade erreicht hat.",

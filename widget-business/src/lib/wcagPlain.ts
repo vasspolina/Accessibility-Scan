@@ -118,11 +118,11 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact: "People who zoom in to read cannot reach these buttons, even by scrolling.",
   },
   "reflow-height-pinned": {
-    plain: "Pinned bars leave no reading room",
+    plain: "Pinned bars fill the zoomed screen",
     impact: "People who zoom in see only the bars, with no room for the page.",
   },
   "reflow-height-pinned-advisory": {
-    plain: "Pinned bars squeeze the zoomed page",
+    plain: "Few lines show between pinned bars",
     impact: "People who zoom in see a few lines at a time. They lose their place with each scroll.",
   },
   "contrast-over-image": {
@@ -593,7 +593,7 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
       "Blind people using a screen reader hear nothing of the page and can't find the banner.",
   },
   "mobile-sticky-coverage": {
-    plain: "Pinned bars crowd the phone screen",
+    plain: "Pinned bars cover the phone screen",
     found: () =>
       `Pinned headers and banners hold more than a third of the screen at phone width.`,
     impact:

@@ -190,7 +190,7 @@
         wcagCriterion: "N/A",
         wcagLevel: undefined,
         selector: ".cookie-bar",
-        title: "Pinned bars crowd the phone screen",
+        title: "Pinned bars cover the phone screen",
         description:
           "A cookie bar and a header are both fixed to the viewport, leaving little of the page visible on a phone.",
         suggestedFix: "Let one of the two scroll away with the page.",

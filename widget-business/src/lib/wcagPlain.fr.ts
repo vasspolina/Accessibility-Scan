@@ -9,11 +9,11 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     impact: "Qui zoome pour lire ne peut pas atteindre ces boutons, même en faisant défiler.",
   },
   "reflow-height-pinned": {
-    plain: "Barres fixes sans place pour lire",
+    plain: "Les barres fixes remplissent l’écran zoomé",
     impact: "Qui zoome ne voit que les barres. Il ne reste pas de place pour la page.",
   },
   "reflow-height-pinned-advisory": {
-    plain: "Barres fixes qui serrent la page",
+    plain: "Peu de lignes entre les barres fixes",
     impact: "Qui zoome voit quelques lignes à la fois et perd sa place à chaque défilement.",
   },
   "contrast-over-image": {
@@ -481,7 +481,7 @@ export const PLAIN_FR: Record<string, PlainRule> = {
       "Les personnes aveugles qui utilisent un lecteur d’écran n’entendent rien de la page et ne peuvent pas trouver la bannière.",
   },
   "mobile-sticky-coverage": {
-    plain: "Les barres fixes envahissent l’écran du téléphone",
+    plain: "Les barres fixes couvrent l’écran du téléphone",
     found: () =>
       `Les en-têtes et bannières fixes occupent plus d’un tiers de l’écran en largeur de téléphone.`,
     impact:
