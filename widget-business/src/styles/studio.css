@@ -900,3 +900,4 @@
 .a11y-widget-biz .a11y-prompt-q { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
 .a11y-widget-biz .a11y-prompt-ask { flex: 1; }
 .a11y-widget-biz .a11y-legal-cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.a11y-widget-biz .a11y-barrier-picks > button { max-width: 100%; height: auto; padding: 8px 16px; line-height: 1.25; white-space: normal; text-align: start; }
