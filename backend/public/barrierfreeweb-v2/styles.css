@@ -14,6 +14,8 @@
   --ink: #000;
   --quiet: #63645e;
   --rule: #d6d6d2;
+  --dash: #a9aaa4;
+  --fs-card: clamp(20px, 1.6vw, 26px);
   --glass: rgba(155, 156, 150, 0.2);
   --glass-hi: rgba(155, 156, 150, 0.34);
   --chip: #fff;
@@ -37,6 +39,7 @@
     --ink: #f2f2f0;
     --quiet: #a3a49e;
     --rule: #34342f;
+    --dash: #6a6b65;
     --glass: rgba(155, 156, 150, 0.22);
     --glass-hi: rgba(155, 156, 150, 0.36);
     --chip: #3a3a37;
@@ -115,7 +118,7 @@ a { color: inherit; text-decoration: none; }
   .menu__pill[aria-current="page"]:hover { background: var(--chip); }
   .menu__drop a:hover { color: var(--quiet); }
   .btn:hover { background: var(--glass-hi); }
-  .card--link .card__link:hover .card__term { color: var(--quiet); }
+  .card__link:hover { background: var(--glass); }
   .foot a:hover, .tabs a:hover { color: var(--quiet); }
   .more a:hover, a.req:hover, .card__text a:not(.btn):hover { color: var(--quiet); }
 }
@@ -186,31 +189,53 @@ main { padding: 0 var(--m); }
 .cards__list:not(.cards__list--grid) .card__term { font-size: var(--fs-item); letter-spacing: -0.01em; margin-bottom: 12px; color: var(--quiet); }
 .card__text a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
 
-/* A quote is a statement across the page. */
+/* Callouts are outlined cards. */
+.cards__list:not(.cards__list--grid) .card {
+  border: 1px solid var(--ink); border-radius: 16px; padding: 40px;
+}
 .cards__list:has(> .card--quote:only-child), .cards__list--tinder { grid-column: 1 / -1; }
-.cards .cards__list .card.card--quote { font-size: var(--fs-title); line-height: 0.92; letter-spacing: -0.03em; max-width: 20em; text-wrap: balance; }
-.cards__list--tinder { grid-template-columns: 1fr 1fr; column-gap: var(--gap); row-gap: 64px; margin-top: 120px; }
-.cards__list--tinder .card--quote { grid-column: 1 / -1; }
-.cards__list--tinder .card--lime { grid-column: 2; }
+.cards .cards__list .card.card--quote {
+  font-size: var(--fs-title); line-height: 0.92; letter-spacing: -0.03em; text-wrap: balance;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 360px; padding: 64px 48px;
+}
+.card--quote .card__text { max-width: 20em; }
 
-/* Lists of items run across the page, four or three to a row. */
-.cards__list--grid {
+/* Lists of items are square cards side by side in a dashed frame. */
+.cards__list--grid, .cards__list--tinder {
   grid-column: 1 / -1;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap);
+  padding: 40px; border: 1px dashed var(--dash); border-radius: 48px;
 }
 .cards__list--grid.cards__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cards__list--grid .card {
-  border-top: 1px solid var(--rule); padding-top: 12px;
+  aspect-ratio: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 28px; border: 1px solid var(--ink); border-radius: 16px;
+  text-align: center; text-wrap: balance;
   font-size: var(--fs-item); line-height: 1.12; letter-spacing: -0.01em;
 }
-.cards__list--grid .card__term { font-size: var(--fs-item); }
-.cards__list--grid .card:has(.card__term) .card__text { color: var(--quiet); margin-top: 2px; }
+.cards__list--grid .card__term { font-size: var(--fs-card); line-height: 1.04; letter-spacing: -0.025em; font-weight: 500; }
+.cards__list--grid .card:not(:has(.card__term)) { font-size: var(--fs-card); line-height: 1.04; letter-spacing: -0.025em; }
+.cards__list--grid .card:has(.card__term) .card__text { color: var(--quiet); max-width: 16em; }
+.cards__list--grid .card--row, .cards__list--grid .card--half { aspect-ratio: auto; min-height: 200px; padding: 40px; }
 .cards__list--grid .card--row { grid-column: 1 / -1; }
-.cards__list--grid .card--row .card__text { color: var(--ink); max-width: 30em; }
+.cards__list--grid .card--row .card__text { color: var(--ink); max-width: 26em; }
 .cards__list--grid .card--half { grid-column: span 2; }
-.card__link { display: block; outline: 1px solid transparent; }
+.cards__list--grid .card--link { padding: 0; display: grid; align-items: stretch; justify-items: stretch; }
+.card__link {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 100%; padding: 28px; border-radius: 15px; outline: 1px solid transparent;
+}
 .card__link .card__term { display: block; }
-.card__link .card__text { display: block; color: var(--quiet); margin-top: 2px; }
+.card__link .card__text { display: block; color: var(--quiet); max-width: 16em; }
+.card__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.cards__list--tinder { grid-template-columns: 1fr 1fr; margin-top: 120px; }
+.cards__list--tinder .card { aspect-ratio: 4 / 3; }
+.cards .cards__list--tinder .card.card--quote { min-height: 0; padding: 48px; }
+.cards__list--tinder .card--lime { display: flex; flex-direction: column; justify-content: center; }
+
 
 .cards__sub {
   grid-column: 1 / -1; margin-top: 64px;
@@ -249,9 +274,10 @@ a.req { text-decoration: underline; text-decoration-thickness: 1px; text-underli
 .foot a { display: inline-flex; align-items: center; min-height: 24px; }
 
 @media (max-width: 1055px) {
-  .cards__list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards__list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 24px; border-radius: 36px; }
   .cards__list--grid.cards__list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards__list--grid .card--half { grid-column: span 1; }
+  .cards__list--tinder { padding: 24px; border-radius: 36px; }
   .cards__title { margin-top: 160px; }
   :is(.cards, .svc) > .cards__title + :not(.cards__list--grid, .cards__sub) { margin-top: 160px; }
 }
@@ -293,9 +319,13 @@ a.req { text-decoration: underline; text-decoration-thickness: 1px; text-underli
   :is(.cards, .svc) > .cards__title + :not(.cards__list--grid, .cards__sub) { margin-top: 24px; }
   :is(.cards, .svc) > .cards__title + :is(.cards__list--grid, .cards__sub) { margin-top: 32px; }
   .cards__list:not(.cards__list--grid) { gap: 32px; }
-  .cards__list--tinder { display: grid; }
-  .cards__list--grid, .cards__list--grid.cards__list--3 { grid-template-columns: 1fr; row-gap: 24px; }
-  .cards__list--grid .card--half { grid-column: auto; }
+  .cards__list--tinder, .cards__list--grid, .cards__list--grid.cards__list--3 { grid-template-columns: 1fr; padding: 10px; border-radius: 26px; }
+  .cards__list--grid .card, .cards__list--tinder .card { aspect-ratio: auto; min-height: 168px; padding: 28px 20px; }
+  .cards__list--grid .card--half, .cards__list--grid .card--row { grid-column: auto; padding: 28px 20px; min-height: 168px; }
+  .cards__list--grid .card--link { padding: 0; }
+  .card__link { padding: 28px 20px; min-height: 168px; }
+  .cards__list:not(.cards__list--grid) .card { padding: 28px 20px; }
+  .cards .cards__list .card.card--quote { min-height: 240px; padding: 40px 20px; }
   .cards__lede + .cards__lede, .cards__note { margin-top: 40px; }
   .scan { margin-top: 112px; }
   .scan__title { margin-bottom: 24px; }
