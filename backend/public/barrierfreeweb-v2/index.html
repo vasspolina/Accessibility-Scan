@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BarrierFreeWeb – a design studio in Berlin</title>
 <meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
-<link rel="stylesheet" href="styles.css?v=g8">
-<script src="app.js?v=g8" defer></script>
+<link rel="stylesheet" href="styles.css?v=g10">
+<script src="app.js?v=g10" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,16 +23,33 @@
   <a class="bar__contact" href="mailto:gf@barrierfreeweb.de">Contact</a>
 </header>
 <main id="main">
-  <div class="head">
+  <div class="head head--home">
     <h1 class="head__lede">We’re a design studio in Berlin building websites that everyone can&nbsp;use.</h1>
+    <div class="ask" data-ask>
+      <button type="button" class="btn ask__toggle" aria-expanded="false" aria-controls="ask-panel" data-ask-toggle>Contact&nbsp;us</button>
+      <div class="ask__panel" id="ask-panel" hidden data-ask-panel>
+        <form class="ask__form" data-ask-form>
+          <p class="ask__field"><label for="ask-name">Name</label><input id="ask-name" name="name" type="text" autocomplete="name" required maxlength="120"></p>
+          <p class="ask__field"><label for="ask-email">Email</label><input id="ask-email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
+          <p class="ask__field"><label for="ask-message">Message</label><textarea id="ask-message" name="message" rows="5" required maxlength="1800"></textarea></p>
+          <p class="ask__trap" aria-hidden="true"><label for="ask-company">Company website</label><input id="ask-company" name="company_url" type="text" tabindex="-1" autocomplete="off"></p>
+          <p class="ask__consent"><input id="ask-consent" name="consent" type="checkbox" required><label for="ask-consent">You may reply to me about this&nbsp;message.</label></p>
+          <p class="ask__send"><button type="submit" class="ask__submit">Send</button></p>
+          <p class="ask__status" role="status" data-ask-status></p>
+        </form>
+        <div class="ask__done" hidden tabindex="-1" data-ask-done><p data-ask-done-text></p></div>
+      </div>
+    </div>
   </div>
-  <div class="cards">
-  <h2 class="cards__title" id="eaa">The European Accessibility Act is&nbsp;here.</h2>
-  <ol class="cards__list cards__list--tinder" id="eaa-list" data-deck>
-    <li class="card card--span2 card--t250 card--quote card--berry"><div class="card__text"><p>If everyone can’t use the door, is it truly an&nbsp;entrance?</p></div></li>
-    <li class="card card--span2 card--t150 card--lime"><div class="card__text"><p>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in&nbsp;fines.</p><p>Not sure if your site is compliant? We can&nbsp;help.</p><p class="cta"><a class="btn" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request an accessibility&nbsp;audit</a></p></div></li>
-  </ol>
-  </div>
+  <section class="eaa" aria-labelledby="eaa">
+    <h2 class="eaa__title" id="eaa">The European Accessibility Act is&nbsp;here.</h2>
+    <div class="eaa__text">
+      <p>As of 28 June 2025, websites operating in the EU must meet EAA accessibility requirements. Non-compliance can result in&nbsp;fines.</p>
+      <p>Not sure if your site is compliant? We can&nbsp;help.</p>
+      <p class="cta"><a class="btn btn--on-dark" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request an accessibility&nbsp;audit</a></p>
+    </div>
+  </section>
+  <p class="statement">If everyone can’t use the door, is it truly an&nbsp;entrance?</p>
   <section class="scan" aria-labelledby="scan-title">
     <h2 class="scan__title" id="scan-title">Check your&nbsp;website</h2>
     <iframe class="scan__frame" src="../demo.html" title="Accessibility scanner"></iframe>

@@ -108,3 +108,76 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+(function () {
+  "use strict";
+
+  /* Contact us on the home page opens a form under it. Send posts it to the studio's request endpoint; once it has gone, the form gives way to a short line. Where the service has no mail set up (503 not_configured), the visitor's own mail app opens with the message written out, and the line says so. Any other failure keeps the form and names the address to write to. */
+  var root = document.querySelector("[data-ask]");
+  if (!root) return;
+  var toggle = root.querySelector("[data-ask-toggle]");
+  var panel = root.querySelector("[data-ask-panel]");
+  var form = root.querySelector("[data-ask-form]");
+  var status = root.querySelector("[data-ask-status]");
+  var done = root.querySelector("[data-ask-done]");
+  var doneText = root.querySelector("[data-ask-done-text]");
+  var submit = form.querySelector("button[type=submit]");
+  var TO = "gf@barrierfreeweb.de";
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open && !form.hidden) form.querySelector("input").focus();
+  }
+  toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); }
+  });
+
+  function finish(text) {
+    status.textContent = "";
+    form.hidden = true;
+    doneText.textContent = text;
+    done.hidden = false;
+    done.focus();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var data = new FormData(form);
+    var name = String(data.get("name") || "").trim();
+    var email = String(data.get("email") || "").trim();
+    var message = String(data.get("message") || "").trim();
+    var body = {
+      email: email,
+      request: "From: " + name + "\n\n" + message,
+      answers: [],
+      consent: true,
+      company_url: String(data.get("company_url") || "")
+    };
+    submit.disabled = true;
+    status.textContent = "Sending…";
+    fetch("/api/inquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (json) { return { status: res.status, json: json }; });
+      })
+      .then(function (r) {
+        if (r.status === 200 && r.json && r.json.ok) {
+          finish("Thank you, " + name + ". Your message has been sent to us.");
+          return;
+        }
+        if (r.status === 503 && r.json && r.json.error === "not_configured") {
+          var href = "mailto:" + TO + "?subject=" + encodeURIComponent("Message from " + name) + "&body=" + encodeURIComponent(message + "\n\n" + name + "\n" + email);
+          finish("This form can’t send mail yet, so your mail app has opened with your message to " + TO + ". Send it from there.");
+          window.location.href = href;
+          return;
+        }
+        throw new Error("send failed");
+      })
+      .catch(function () {
+        submit.disabled = false;
+        status.textContent = "Your message didn’t send. Please write to " + TO + ".";
+      });
+  });
+})();
