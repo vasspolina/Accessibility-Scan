@@ -1,5 +1,10 @@
 @font-face {
   font-family: "Telegraf";
+  src: url("../fonts/PPTelegraf-Light.otf") format("opentype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Telegraf";
   src: url("../fonts/PPTelegraf-Regular.otf") format("opentype");
   font-weight: 400; font-style: normal; font-display: swap;
 }
@@ -52,13 +57,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 var(--fs-item)/1.2 "Telegraf", Helvetica, Arial, sans-serif;
+  font: 300 var(--fs-item)/1.2 "Telegraf", Helvetica, Arial, sans-serif;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1, h2, h3 { font-weight: 400; }
+h1, h2, h3 { font-weight: 300; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .nowrap { white-space: nowrap; }
@@ -117,7 +122,7 @@ a { color: inherit; text-decoration: none; }
   .btn:hover { background: var(--glass-hi); }
   .card--link .card__link:hover .card__term { color: var(--quiet); }
   .foot a:hover, .tabs a:hover { color: var(--quiet); }
-  .more a:hover, a.req:hover, .card__text a:not(.btn):hover { color: var(--quiet); }
+  a.req:hover, .card__text a:not(.btn):hover { color: var(--quiet); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .menu__item[data-open] > .menu__drop { animation: drop 160ms ease-out; }
@@ -166,14 +171,12 @@ main { padding: 0 var(--m); }
   max-width: 11em;
 }
 .cards__title + .cards__list--grid, .cards__title + .cards__sub { margin-top: 64px; }
-.cards__lede, .more {
+.cards__lede {
   font-size: var(--fs-lede); line-height: 0.96; letter-spacing: -0.03em; text-wrap: pretty;
 }
 .cards__lede p + p { margin-top: 0.6em; }
 .cards__title + .cards__lede { color: var(--quiet); }
 .cards__lede + .cards__lede, .cards__note { margin-top: 64px; }
-.more { font-size: var(--fs-prose); }
-.more a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
 
 .cards__list { margin-top: 64px; }
 :is(.cards, .svc) > .cards__title + :not(.cards__list--grid, .cards__sub) { margin-top: 200px; }
@@ -274,7 +277,7 @@ a.req { text-decoration: underline; text-decoration-thickness: 1px; text-underli
     -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
   }
   .menu__pills { display: grid; gap: 24px; padding: 0; background: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .menu__pill { height: auto; min-height: 44px; padding: 0; justify-content: flex-start; font-size: 32px; font-weight: 400; letter-spacing: -0.03em; }
+  .menu__pill { height: auto; min-height: 44px; padding: 0; justify-content: flex-start; font-size: 32px; font-weight: 300; letter-spacing: -0.03em; }
   .bar .menu .menu__pill { background: none; }
   .menu__pill[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
   .menu__drop, .menu__item[data-open] > .menu__drop {
