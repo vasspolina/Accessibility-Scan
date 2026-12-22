@@ -94,6 +94,15 @@ function injectFonts(apiBase: string) {
 }`,
       )
       .join("");
+    // The score panel is set in EB Garamond (OFL), served beside the others.
+    style.textContent += `
+@font-face {
+  font-family: "EB Garamond";
+  src: url("${base}/fonts/EBGaramond-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}`;
   }
   document.head.appendChild(style);
 }

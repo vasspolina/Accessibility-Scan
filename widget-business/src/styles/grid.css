@@ -185,3 +185,333 @@
     min-height: calc(44px / var(--ui-fit));
   }
 }
+
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-word, .a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > :is(.a11y-finding-sev-label, .a11y-sev, .a11y-sum-spec-pill, .a11y-finding-sev-method, .a11y-finding-sev-fix),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-fact-tag, .a11y-undecided-kind, .a11y-method-badge),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-specs .a11y-sum-spec-pill {
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--gd-pill);
+  color: var(--gd-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transform: none;
+  box-shadow: none;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-critical > .a11y-finding-sev-label, .a11y-sev-critical),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word.a11y-finding-sev-critical:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > .a11y-finding-sev-label,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > .a11y-sev-critical {
+  background: var(--gd-ink);
+  color: var(--gd-page);
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gd-pill);
+  color: var(--gd-ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip:hover {
+    background: var(--gd-pill-hover);
+    color: var(--gd-ink);
+    box-shadow: none;
+  }
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-box .a11y-chat-label,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-spec-heads,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-spec-heads > *,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chats .a11y-chats-head,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-when {
+  color: var(--gd-quiet);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (max-width: 671px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-word, .a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > :is(.a11y-finding-sev-label, .a11y-sev, .a11y-sum-spec-pill, .a11y-finding-sev-method, .a11y-finding-sev-fix),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-fact-tag, .a11y-undecided-kind, .a11y-method-badge),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-specs .a11y-sum-spec-pill,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-box .a11y-chat-label,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-spec-heads,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-spec-heads > *,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chats .a11y-chats-head,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-when {
+    font-size: calc(16px / var(--ui-fit));
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout :is(.a11y-chat-suggest, .a11y-chats-sections-body) .a11y-chat-chip {
+    min-height: calc(36px / var(--ui-fit));
+  }
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-specs .a11y-sum-spec-pill {
+  justify-self: start;
+  align-self: center;
+  width: fit-content;
+  max-width: fit-content;
+}
+@media (min-width: 840px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chats > .a11y-chats-top > .a11y-chats-brand {
+    color: var(--gd-ink);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-transform: none;
+  }
+}
+
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-hand-drawer-title,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) .a11y-finding-title,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-specs .a11y-sum-spec-title,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title) {
+  color: var(--gd-ink);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 671px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-hand-drawer-title,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) .a11y-finding-title,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-specs .a11y-sum-spec-title,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding, .a11y-legal-caret, .a11y-undecided-cell, .a11y-w22-row, .a11y-dn-caret):not(.a11y-dt-expand-row *) :is(.a11y-finding-header, .a11y-legal-row, .a11y-undecided-q, .a11y-w22-toggle, .a11y-dn-bar) > :is(.a11y-finding-desc, .a11y-legal-col-result, .a11y-undecided-what, .a11y-w22-q, .a11y-dn-bar-title) {
+    font-size: calc(20px / var(--ui-fit));
+  }
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-word, .a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > :is(.a11y-finding-sev-label, .a11y-sev, .a11y-sum-spec-pill, .a11y-finding-sev-method, .a11y-finding-sev-fix),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-fact-tag, .a11y-undecided-kind, .a11y-method-badge),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-specs .a11y-sum-spec-pill,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-critical > .a11y-finding-sev-label, .a11y-sev-critical),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word.a11y-finding-sev-critical:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > .a11y-finding-sev-label,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > .a11y-sev-critical {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--gd-page);
+  color: var(--gd-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 671px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-word, .a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > :is(.a11y-finding-sev-label, .a11y-sev, .a11y-sum-spec-pill, .a11y-finding-sev-method, .a11y-finding-sev-fix),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > :is(.a11y-finding-sev-label, .a11y-finding-sev-fix, .a11y-finding-sev-method),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-fact-tag, .a11y-undecided-kind, .a11y-method-badge),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-specs .a11y-sum-spec-pill,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-finding-sev-critical > .a11y-finding-sev-label, .a11y-sev-critical),
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr:not(.a11y-dt-expand-row) > td[data-col="severity"] > .a11y-finding-sev-word.a11y-finding-sev-critical:is(*, :has(> :is(.a11y-finding-sev-fix, .a11y-finding-sev-method))) > .a11y-finding-sev-label,
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat :is(.a11y-sum-spec-pill, .a11y-sum-spec-cap, .a11y-sum-spec) > .a11y-sev-critical {
+    font-size: calc(16px / var(--ui-fit));
+  }
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-specs .a11y-sum-spec-pill:has(> .a11y-sev),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-sum-spec-cap > .a11y-sum-spec-pill:has(> .a11y-sev) {
+  padding: 0;
+  background: transparent;
+}
+
+.a11y-widget-biz,
+.a11y-widget-biz:not([data-theme="light"]),
+.a11y-widget-biz[data-theme="dark"] {
+  --sp-glow-a: transparent;
+  --sp-glow-b: transparent;
+  --sp-glow-c: transparent;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:hover,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:nth-child(3n+2),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:nth-child(3n) {
+  border-radius: 14px;
+  background: var(--gd-pill);
+  color: var(--gd-ink);
+  box-shadow: none;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt > .a11y-prompt-q {
+  border-radius: 14px;
+  color: var(--gd-ink);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-prompts .a11y-prompt-grid > .a11y-prompt:nth-child(n):hover {
+    background: var(--gd-pill-hover);
+  }
+}
+
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-poster {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  background: #fdfcfa;
+  color: #000;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-poster :is(.a11y-sum-poster-title, .a11y-sum-poster-num, .a11y-sum-poster-note),
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-sum-poster .a11y-sum-poster-note > span {
+  max-width: 90%;
+  margin: 0;
+  color: #000;
+  font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+  font-size: max(26px, 8cqi) !important;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+
+.a11y-widget-biz {
+  --gd-margin: 20px;
+  --gd-gutter: 10px;
+}
+@media (min-width: 768px) {
+  .a11y-widget-biz {
+    --gd-margin: 25px;
+  }
+}
+@media (min-width: 1180px) {
+  .a11y-widget-biz {
+    --gd-margin: 60px;
+  }
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout > .a11y-chat {
+  padding-inline: var(--gd-margin);
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat > :is(.a11y-newscan-head, .a11y-prompts, .a11y-chat-thread, .a11y-chat-dock, .a11y-barrier) {
+  max-width: none;
+  margin-inline: 0;
+}
+@media (min-width: 761px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout {
+    --sp-rail: var(--gd-margin);
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout > .a11y-chat {
+    padding-inline: 0 var(--gd-margin);
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout > .a11y-chats:not([data-open]) {
+    overflow: visible;
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout > .a11y-chats:not([data-open]) > .a11y-chats-toggle {
+    position: fixed;
+    top: 20px;
+    left: var(--gd-margin);
+    margin: 0;
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chats:not([data-open]) > .a11y-chats-foot {
+    top: 24px;
+    right: var(--gd-margin);
+    left: auto;
+  }
+}
+@media (min-width: 1180px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat > :is(.a11y-newscan-head, .a11y-prompts, .a11y-chat-thread, .a11y-chat-dock, .a11y-barrier) {
+    width: calc((100% - 2 * var(--gd-gutter)) * 2 / 3 + var(--gd-gutter));
+  }
+}
+@media (min-width: 840px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chats > .a11y-chats-top {
+    top: 24px;
+    height: max(calc(44px / var(--ui-fit)), 48px);
+  }
+}
+@media (min-width: 761px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chats:not([data-open]) > .a11y-chats-foot {
+    display: flex;
+    align-items: center;
+    height: max(calc(44px / var(--ui-fit)), 48px);
+  }
+}
+
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row {
+  padding: 10px 0 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gd-ink);
+  box-shadow: none;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > *,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-dt-expand-row .a11y-fd .a11y-pro-block {
+  border: 0;
+  border-radius: 16px;
+  background: var(--gd-pill);
+  color: var(--gd-ink);
+  box-shadow: none;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-dt-expand-row .a11y-fd > .a11y-fd-col > * :is(strong, .a11y-fd-title) {
+  color: var(--gd-quiet);
+}
+@media (min-width: 672px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-title-cell > span:first-child > .a11y-sev {
+    right: 64px;
+    left: auto;
+    transform: translateY(-50%) rotate(1.5deg);
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-title-cell > span:first-child > .a11y-rule-chip {
+    right: auto;
+    left: 20px;
+    transform: translateY(-50%) rotate(-2deg);
+  }
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat > .a11y-chat-dock {
+  z-index: 20;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr.a11y-dt-expand-row::before,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-pro-table .a11y-datatable > tbody > tr.a11y-dt-expand-row::before {
+  content: none;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable > tbody > tr.a11y-dt-expand-row {
+  padding: 10px 0 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-pro-table .a11y-datatable > tbody > tr[data-open]::before,
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-layout .a11y-chat .a11y-datatable-schedule > tbody > tr[data-open]::before {
+  border-color: transparent;
+}
+@media (min-width: 672px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-title-cell > span:first-child > .a11y-rule-chip {
+    left: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--gd-quiet);
+    box-shadow: none;
+    transform: translateY(calc(-100% - 8px));
+  }
+}
+@media (min-width: 672px) {
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-title-cell > span:first-child > .a11y-rule-chip {
+    color: var(--gd-ink);
+    font-family: "Jokker", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-title-cell > span:first-child > .a11y-sev {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--gd-page);
+    color: var(--gd-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    box-shadow: none;
+  }
+}
