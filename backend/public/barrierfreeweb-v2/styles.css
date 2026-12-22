@@ -170,6 +170,7 @@ main { padding: 0 var(--m); }
   font-size: var(--fs-lede); line-height: 0.96; letter-spacing: -0.03em; text-wrap: pretty;
 }
 .cards__lede p + p { margin-top: 0.6em; }
+.cards__title + .cards__lede { color: var(--quiet); }
 .cards__lede + .cards__lede, .cards__note { margin-top: 64px; }
 .more { font-size: var(--fs-prose); }
 .more a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
