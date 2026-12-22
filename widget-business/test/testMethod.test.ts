@@ -203,9 +203,9 @@ describe("fixHint", () => {
   // Names the person. The change itself is under What to do in the same
   // finding, so the line does not say it again.
   it("names the person for a rule narrower than its desk", () => {
-    expect(fixHint(finding({ ruleId: "link-text-vague" }))).toBe("Your content editor.");
+    expect(fixHint(finding({ ruleId: "link-text-vague" }))).toBe("Your content editor fixes this.");
     expect(fixHint(finding({ ruleId: "media-video-captions" }))).toMatch(/YouTube or Vimeo/);
-    expect(fixHint(finding({ ruleId: "dark-consent-no-reject" }))).toBe("Your cookie banner’s owner.");
+    expect(fixHint(finding({ ruleId: "dark-consent-no-reject" }))).toBe("Your cookie banner’s owner fixes this.");
     expect(fixHint(finding({ ruleId: "typo-leading-tight" }))).toMatch(/line spacing/);
   });
 

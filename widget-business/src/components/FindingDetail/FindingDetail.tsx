@@ -135,7 +135,7 @@ export function FindingDetail({
 
       {whatToDo && <p className="a11y-fd-todo">{whatToDo}</p>}
 
-      {who && row(t("Who fixes this"), who)}
+      {who && <p className="a11y-fd-todo">{who}</p>}
       {!hasHead && whatFound && row(t("What we found"), whatFound)}
 
       {affected && (

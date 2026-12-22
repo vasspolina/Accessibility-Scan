@@ -41,7 +41,7 @@ export const FIX_KINDS: Record<FixOwner, FixKind> = {
     // a report written for the person who owns the site rather than the one
     // who builds it. They do not need the names of the files.
     get hint() {
-      return t("Your developer.");
+      return t("Your developer fixes this.");
     },
   },
   content: {
@@ -50,7 +50,7 @@ export const FIX_KINDS: Record<FixOwner, FixKind> = {
       return t("Content fix");
     },
     get hint() {
-      return t("Your content editor.");
+      return t("Your content editor fixes this.");
     },
   },
   design: {
@@ -73,7 +73,7 @@ export const FIX_KINDS: Record<FixOwner, FixKind> = {
       return t("Document fix");
     },
     get hint() {
-      return t("The PDF's author.");
+      return t("The PDF's author fixes this.");
     },
   },
 };
@@ -162,13 +162,13 @@ export function fixKindForRule(ruleId: string | undefined): FixKind {
  * translated through t() at render time like the desk sentences.
  */
 const LINK_WORDS =
-  "Your content editor.";
+  "Your content editor fixes this.";
 const VIDEO_CAPTIONS =
-  "The video account's owner, such as on YouTube or Vimeo. Captions go there, not in your site.";
+  "The video account's owner fixes this, on YouTube or Vimeo for example. Captions go there, not in your site.";
 const CONSENT_BANNER_SETTINGS =
-  "Your cookie banner's owner.";
+  "Your cookie banner's owner fixes this.";
 const PRESSURE_WARNING =
-  "Your marketing team.";
+  "Your marketing team fixes this.";
 const FOCUS_OUTLINE =
   "Your designer draws the keyboard outline. Your developer adds it.";
 const TARGET_SIZE =
@@ -176,33 +176,33 @@ const TARGET_SIZE =
 const TYPE_SETTINGS =
   "Your designer sets the type size, weight, line spacing and letter spacing. Your developer applies it.";
 const MARKETING_DECISION =
-  "Your marketing or sales team.";
+  "Your marketing or sales team fixes this.";
 
 export const RULE_HINTS: Record<string, string> = {
   "link-text-vague": LINK_WORDS,
   "sr-vague-link-name": LINK_WORDS,
   "sr-vague-button-name":
-    "Your content editor.",
+    "Your content editor fixes this.",
   "sr-filename-alt":
-    "Your content editor.",
+    "Your content editor fixes this.",
   "video-caption": VIDEO_CAPTIONS,
   "media-video-captions": VIDEO_CAPTIONS,
   "media-embedded-player": VIDEO_CAPTIONS,
   "media-audio-transcript":
-    "The recording's author.",
+    "The recording's author fixes this.",
   "media-video-descriptions":
-    "The video's author.",
+    "The video's author fixes this.",
   "component-submit-clarity":
-    "Your content editor.",
+    "Your content editor fixes this.",
   "readability-dense-prose":
-    "Your content editor.",
+    "Your content editor fixes this.",
   "dark-consent-no-reject":
-    "Your cookie banner's owner.",
+    "Your cookie banner's owner fixes this.",
   "dark-consent-asymmetry": CONSENT_BANNER_SETTINGS,
   "dark-preselected-optin":
-    "The form's owner.",
+    "The form's owner fixes this.",
   "dark-confirmshaming":
-    "Your marketing team.",
+    "Your marketing team fixes this.",
   "dark-fake-scarcity": PRESSURE_WARNING,
   "dark-fake-urgency": PRESSURE_WARNING,
   "color-contrast":

@@ -707,7 +707,7 @@ export function FindingDetails({
           line shows only where a rule has a sentence of its own. */}
       {!(SPARK && fixHint(rep) === fix.hint) && (
         <div className="a11y-method-hint" data-size={tileSize(fixHint(rep))}>
-          <strong>{t("Who fixes this")}</strong> <TileBody text={fixHint(rep)} />
+          <TileBody text={fixHint(rep)} />
         </div>
       )}
       {keyboardCheck && (
