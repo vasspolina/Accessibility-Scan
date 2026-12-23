@@ -35,10 +35,10 @@ export interface TypographyBlock {
 // self-contained (no closures over outer-scope variables).
 export function collectTypographyBlocksInPage(): TypographyBlock[] {
   function cssPath(el: Element): string {
-    if (el.id) return `#${el.id}`;
+    if (el.id && document.querySelectorAll(`#${CSS.escape(el.id)}`).length < 2) return `#${CSS.escape(el.id)}`;
     const parts: string[] = [];
     let node: Element | null = el;
-    while (node && node.nodeType === 1 && parts.length < 6) {
+    while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
       let selector = node.tagName.toLowerCase();
       const currentTag = node.tagName;
       const parent: Element | null = node.parentElement;

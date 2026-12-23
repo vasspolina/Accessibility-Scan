@@ -71,8 +71,8 @@ function selectorScript() {
   return (el: Element): string => {
     const parts: string[] = [];
     let node: Element | null = el;
-    while (node && node.nodeType === 1 && parts.length < 6) {
-      if (node.id) {
+    while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
+      if (node.id && document.querySelectorAll("#" + CSS.escape(node.id)).length < 2) {
         parts.unshift("#" + CSS.escape(node.id));
         break;
       }

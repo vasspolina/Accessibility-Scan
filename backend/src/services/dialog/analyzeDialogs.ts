@@ -224,12 +224,13 @@ export function evaluateDialogs(
 
   // When none of them were on screen there is no picture to take and no
   // visible thing to point at, and the report was leaving the reader with an
-  // unplaceable card labelled "Dialog". Saying so outright is the fix: it
-  // explains the missing screenshot instead of looking like one failed.
+  // unplaceable card labelled "Dialog". Saying it was closed is the fix. The
+  // sentence says nothing about a picture: the second visit usually finds the
+  // part of the page the pop-up is folded into, and the card then carries one.
   const unseen = (list: Dialog[]) =>
     list.some((d) => d.visible)
       ? ""
-      : ` Nothing here was open during the scan, which is why there is no picture. ${list.length === 1 ? "It appears" : "They appear"} when something on the page triggers ${list.length === 1 ? "it" : "them"}.`;
+      : ` Nothing here was open during the scan. ${list.length === 1 ? "It appears" : "They appear"} when something on the page triggers ${list.length === 1 ? "it" : "them"}.`;
 
   // 1. Close control with no meaningful accessible name (a bare "×"/icon).
   //    The clearest, highest-impact failure — WCAG 4.1.2 Name, Role, Value.

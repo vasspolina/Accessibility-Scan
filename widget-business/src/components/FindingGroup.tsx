@@ -28,6 +28,7 @@ import {
 import { Icon } from "./Icon";
 import { getLang } from "../lib/i18n";
 
+const GRID = import.meta.env.MODE === "grid";
 const SPARK = ["spark", "rows", "grid"].includes(import.meta.env.MODE);
 
 export const severityLabel: Record<AccessibilityFinding["severity"], string> = {
@@ -511,7 +512,10 @@ function occurrenceGrouping(finding: AccessibilityFinding): { key: string; label
     return { key: `role:${roleDesc.toLowerCase()}`, label: capitalize(roleDesc.toLowerCase()) };
   }
   const label = elementLabel(finding);
-  return { key: `label:${label}`, label };
+  // The grid look opens on the pictures, so two elements merge there only when
+  // their pictures match too: 23 icons all named "Icon" sit in 23 places.
+  const picture = GRID ? (finding.elementScreenshot ?? "") : "";
+  return { key: `label:${label}:${picture}`, label };
 }
 
 function dedupeOccurrences(findings: AccessibilityFinding[]): OccurrenceEntry[] {
@@ -631,7 +635,7 @@ export function FindingDetails({
   const whatToDo = findingFix(rep);
   const worded = modelPlain(rep);
   const entries = dedupeOccurrences(findings);
-  const measured = whatWeFound(rep, plain, entries.length, title);
+  const measured = whatWeFound(rep, plain, count, title);
   const locatesSomething = entries.some(
     // An AI fix is shown in the element's row, so a row that carries one is
     // kept even when its label and picture identify nothing on their own.
@@ -653,6 +657,31 @@ export function FindingDetails({
     ? [rep.wcagLevel ? levelFraming(rep.wcagLevel) : "", fixBesideSeverity(rep) ? "" : fix.label].filter(Boolean)
     : [];
 
+  const affected = locatesSomething && (
+      <div className="a11y-affected" data-size={visibleEntries.length === 1 && !summarize ? tileSize(visibleEntries[0].label) : "l"}>
+        <p className="a11y-affected-label">
+          <strong>{count > 1 ? t("Affected elements") : t("Affected element")}</strong>
+        </p>
+        <ul className="a11y-occurrence-list">
+          {visibleEntries.map((e) => (
+            <Occurrence key={e.rep.id} finding={e.rep} label={e.label} repeatCount={e.count} />
+          ))}
+        </ul>
+        {/* A toggle, not a self-removing button: a control that vanishes
+            under the keyboard focus that just pressed it strands the
+            user. */}
+        {summarize && (
+          <button
+            type="button"
+            className="a11y-show-all"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((v) => !v)}
+          >
+            {showAll ? t("Show fewer") : tf(GRID ? "Show all {count}" : "Show all {count} kinds of element", { count: entries.length })}
+          </button>
+        )}
+      </div>
+      );
   return (
     /* A real element, not a fragment. The two-column layout has to live on
        a box inside the expanded cell: setting display:grid on the <td>
@@ -694,6 +723,9 @@ export function FindingDetails({
           list opposite a short research note carried 403px. Measured
           grid-template-rows: 261px 129px 129px 557px. Columns that flow
           independently cannot do that. */}
+      {/* The grid look opens on the pictures: the element on the page first,
+          then what is wrong with it. */}
+      {GRID && affected && <div className="a11y-fd-col">{affected}</div>}
       <div className="a11y-fd-col">
       {/* What was actually measured on this page, here and not in the technical
           drawer: the numbers (how pale, on how many controls) are the most
@@ -834,31 +866,7 @@ export function FindingDetails({
         </p>
       )}
 
-      {locatesSomething && (
-      <div className="a11y-affected" data-size={visibleEntries.length === 1 && !summarize ? tileSize(visibleEntries[0].label) : "l"}>
-        <p className="a11y-affected-label">
-          <strong>{count > 1 ? t("Affected elements") : t("Affected element")}</strong>
-        </p>
-        <ul className="a11y-occurrence-list">
-          {visibleEntries.map((e) => (
-            <Occurrence key={e.rep.id} finding={e.rep} label={e.label} repeatCount={e.count} />
-          ))}
-        </ul>
-        {/* A toggle, not a self-removing button: a control that vanishes
-            under the keyboard focus that just pressed it strands the
-            user. */}
-        {summarize && (
-          <button
-            type="button"
-            className="a11y-show-all"
-            aria-expanded={showAll}
-            onClick={() => setShowAll((v) => !v)}
-          >
-            {showAll ? t("Show fewer") : tf("Show all {count} kinds of element", { count: entries.length })}
-          </button>
-        )}
-      </div>
-      )}
+      {!GRID && affected}
       </div>
 
       {cluster && (

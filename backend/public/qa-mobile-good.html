@@ -21,6 +21,14 @@
         min-width: 120px; height: 44px;
         font: inherit; background: #fff; border: 1px solid #16335b; color: #16335b;
       }
+      /* Closed menus, each hidden its own way. Their buttons touch, and no
+         thumb can reach them until the menu opens. */
+      .menu { display: flex; }
+      .menu button { width: 40px; height: 40px; margin: 0; padding: 0; border: 0; }
+      .menu-clear { opacity: 0; pointer-events: none; }
+      .menu-invisible { visibility: hidden; }
+      .menu-folded { height: 0; overflow: hidden; }
+      .menu-parked { position: absolute; left: -9999px; }
     </style>
   </head>
   <body>
@@ -47,6 +55,18 @@
       <div class="actions">
         <button type="button">Save draft</button>
         <button type="button">Delete</button>
+      </div>
+      <div class="menu menu-clear">
+        <button type="button">A1</button><button type="button">B1</button>
+      </div>
+      <div class="menu menu-invisible">
+        <button type="button">A2</button><button type="button">B2</button>
+      </div>
+      <div class="menu menu-folded">
+        <button type="button">A3</button><button type="button">B3</button>
+      </div>
+      <div class="menu menu-parked">
+        <button type="button">A4</button><button type="button">B4</button>
       </div>
     </main>
   </body>

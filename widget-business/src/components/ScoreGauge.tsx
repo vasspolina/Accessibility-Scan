@@ -3,6 +3,7 @@ import { getLang } from "../lib/i18n";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { SeverityTag } from "./SeverityTag";
 import type { AccessibilityFinding, ManualCheck } from "../api/scanClient";
+import { ElementShot } from "./ElementShot/ElementShot";
 import { HandChecks } from "./HandChecks";
 import { Icon } from "./Icon";
 import { groupFindings } from "./FindingsList";
@@ -11,6 +12,7 @@ import { openFinding } from "../lib/openFinding";
 import { useReportView } from "./ReportViewContext";
 
 // The spark demo sets the issues as rows under column heads.
+const GRID = import.meta.env.MODE === "grid";
 const SPARK = ["spark", "rows", "grid"].includes(import.meta.env.MODE);
 
 /* The way to the checks by hand, given by the chat, which owns the
@@ -337,12 +339,15 @@ export function ScoreGauge({
                 // group the scanner could picture. Decorative here (alt=""):
                 // the title beside it names the fault, and the opened
                 // finding shows the picture with its outline.
-                const shot = group.find((f) => f.elementScreenshot)?.elementScreenshot;
+                const pictured = group.find((f) => f.elementScreenshot);
                 return (
-                  <li key={rep.id} className="a11y-sum-spec" data-shot={shot ? "" : undefined}>
-                    {shot && (
-                      <img className="a11y-sum-spec-shot" src={`data:image/jpeg;base64,${shot}`} alt="" />
-                    )}
+                  <li key={rep.id} className="a11y-sum-spec" data-shot={pictured ? "" : undefined}>
+                    {pictured &&
+                      (GRID ? (
+                        <ElementShot finding={pictured} />
+                      ) : (
+                        <img className="a11y-sum-spec-shot" src={`data:image/jpeg;base64,${pictured.elementScreenshot}`} alt="" />
+                      ))}
                     <div className="a11y-sum-spec-body">
                       <a
                         className="a11y-sum-spec-title"
