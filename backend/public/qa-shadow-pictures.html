@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>QA: mouse-only pictures inside a component, and a decoy in the page</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; color: #111; }
+      .decoy { width: 200px; height: 80px; background: linear-gradient(90deg, #000, #fff); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pictures inside a component</h1>
+      <p>
+        The page's own picture sits at the path div &gt; div &gt; div &gt; div &gt; div &gt; i. So do both
+        pictures inside the component, counted from its shadow root. Those two answer a click
+        and no key.
+      </p>
+
+      <!-- Correct: a picture nobody can click. A path that stops at its first match names it. -->
+      <div><div><div><div><div><i class="decoy" style="display: block"></i></div></div></div></div></div>
+
+      <!-- Defects: two clickable pictures in a shadow root. Each finding has to name its own. -->
+      <my-wall></my-wall>
+
+      <!-- Correct, and built only once it is scrolled to, the way an embed loads on sight. -->
+      <div style="height: 2400px"></div>
+      <div id="late" style="min-height: 1px"></div>
+    </main>
+
+    <script>
+      class MyWall extends HTMLElement {
+        connectedCallback() {
+          const root = this.attachShadow({ mode: "open" });
+          const tile = (name, colours) =>
+            `<section><div><div><div><div><div><i data-tile="${name}" style="display:block;width:200px;height:80px;background:linear-gradient(90deg,${colours})"></i></div></div></div></div></div></section>`;
+          root.innerHTML = tile("first", "#a00,#fc0") + tile("second", "#00a,#0cf");
+          root.querySelectorAll("i").forEach((i) => i.addEventListener("click", () => (i.style.opacity = "0.5")));
+        }
+      }
+      customElements.define("my-wall", MyWall);
+
+      new IntersectionObserver((seen, watcher) => {
+        if (!seen.some((entry) => entry.isIntersecting)) return;
+        watcher.disconnect();
+        document.getElementById("late").innerHTML =
+          '<i id="late-picture" style="display:block;width:200px;height:80px;background:linear-gradient(90deg,#060,#0f0)"></i>';
+      }).observe(document.getElementById("late"));
+    </script>
+  </body>
+</html>

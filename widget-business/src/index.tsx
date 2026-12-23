@@ -94,8 +94,16 @@ function injectFonts(apiBase: string) {
 }`,
       )
       .join("");
-    // The score panel is set in EB Garamond (OFL), served beside the others.
+    // The opening questions are set large, in Light. The score panel is set
+    // in EB Garamond (OFL). Both are served beside the others.
     style.textContent += `
+@font-face {
+  font-family: "Telegraf Light";
+  src: url("${base}/fonts/PPTelegraf-Light.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "EB Garamond";
   src: url("${base}/fonts/EBGaramond-latin-400-normal.woff2") format("woff2");

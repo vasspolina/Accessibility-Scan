@@ -42,10 +42,10 @@ export interface MobileSignals {
 // self-contained (no closures over outer-scope variables).
 export function collectMobileSignalsInPage(): MobileSignals {
   function cssPath(el: Element): string {
-    if (el.id) return `#${el.id}`;
+    if (el.id && document.querySelectorAll(`#${CSS.escape(el.id)}`).length < 2) return `#${CSS.escape(el.id)}`;
     const parts: string[] = [];
     let node: Element | null = el;
-    while (node && node.nodeType === 1 && parts.length < 6) {
+    while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
       let selector = node.tagName.toLowerCase();
       const parent: Element | null = node.parentElement;
       if (parent) {
@@ -113,9 +113,29 @@ export function collectMobileSignalsInPage(): MobileSignals {
   }
 
   const smallTapTargets: MobileSignals["smallTapTargets"] = [];
+  // A target nobody can touch is not a target. A closed menu keeps its size
+  // while it is transparent, invisible, folded to no height by its container
+  // or parked off the page, and its buttons were reported as crowded: four
+  // findings on bundesregierung.de (23 December 2026), all inside closed
+  // share menus.
+  const reachable = (el: Element): boolean => {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return false;
+    if (r.right <= 0 || r.bottom + window.scrollY <= 0) return false;
+    // A see-through input is the usual way to style a checkbox or file field:
+    // the thumb still lands on it.
+    if (!el.checkVisibility({ checkOpacity: el.tagName !== "INPUT", checkVisibilityCSS: true })) return false;
+    for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+      const cs = getComputedStyle(up);
+      if (cs.overflowX !== "hidden" && cs.overflowX !== "clip" && cs.overflowY !== "hidden" && cs.overflowY !== "clip") continue;
+      const u = up.getBoundingClientRect();
+      if (r.right <= u.left || r.left >= u.right || r.bottom <= u.top || r.top >= u.bottom) return false;
+    }
+    return true;
+  };
   const interactive = Array.from(
     document.querySelectorAll('a[href], button, [role="button"], input:not([type="hidden"]), select')
-  );
+  ).filter(reachable);
   // Every visible target's centre, measured once, so the spacing exception
   // below can be evaluated without re-reading layout per comparison.
   const centres: Array<{ x: number; y: number }> = [];
@@ -316,7 +336,7 @@ export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]
         if (scrollAncestor) continue;
         const parts: string[] = [];
         let node: Element | null = el;
-        while (node && node.nodeType === 1 && parts.length < 6) {
+        while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
           let selector = node.tagName.toLowerCase();
           const par: Element | null = node.parentElement;
           if (par) {
@@ -420,7 +440,7 @@ export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]
       seen.add(el);
       const parts: string[] = [];
       let n: Element | null = el;
-      while (n && n.nodeType === 1 && parts.length < 6) {
+      while (n && n.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
         let selector = n.tagName.toLowerCase();
         const par: Element | null = n.parentElement;
         if (par) {

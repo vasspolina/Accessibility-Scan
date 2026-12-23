@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BarrierFreeWeb – a design studio in Berlin</title>
 <meta name="description" content="We’re a design studio in Berlin building websites that everyone can use.">
-<link rel="stylesheet" href="styles.css?v=g10">
-<script src="app.js?v=g10" defer></script>
+<link rel="stylesheet" href="styles.css?v=g11">
+<script src="app.js?v=g11" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,10 +49,13 @@
       <p class="cta"><a class="btn btn--on-dark" href="mailto:gf@barrierfreeweb.de?subject=Accessibility%20audit">Request an accessibility&nbsp;audit</a></p>
     </div>
   </section>
-  <p class="statement">If everyone can’t use the door, is it truly an&nbsp;entrance?</p>
-  <section class="scan" aria-labelledby="scan-title">
-    <h2 class="scan__title" id="scan-title">Check your&nbsp;website</h2>
-    <iframe class="scan__frame" src="../demo.html" title="Accessibility scanner"></iframe>
+  <section class="scan" aria-label="Accessibility scan" data-scan>
+    <p class="statement">If everyone can’t use the door, is it truly an&nbsp;entrance? <button type="button" class="mark" aria-haspopup="dialog" data-scan-open>Check your&nbsp;website</button></p>
+    <form class="scan__box" data-scan-form>
+      <label class="scan__label" for="scan-input">Enter a website address, or ask a question</label>
+      <input class="scan__input" id="scan-input" name="message" type="text" required maxlength="4000" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send">
+      <button type="submit" class="scan__send" aria-haspopup="dialog">Send</button>
+    </form>
   </section>
   <section class="reach" aria-labelledby="reach-title">
     <h2 class="reach__title" id="reach-title">Contact&nbsp;us</h2>
@@ -64,5 +67,9 @@
   <p class="foot__cell">Berlin<br><a href="mailto:gf@barrierfreeweb.de">gf@barrierfreeweb.de</a></p>
   <nav class="foot__cell foot__cell--wide" aria-label="Pages"><ul class="foot__links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="about.html">About</a></li></ul></nav>
 </footer>
+<dialog class="window" aria-label="Accessibility scan" data-scan-window>
+  <div class="window__bar"><button type="button" class="window__close" data-scan-close>Close</button></div>
+  <iframe class="window__frame" title="Accessibility scanner" data-scan-frame data-src="../demo-grid.html"></iframe>
+</dialog>
 </body>
 </html>

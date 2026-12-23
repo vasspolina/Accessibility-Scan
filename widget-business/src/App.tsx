@@ -1,3 +1,4 @@
+import { connectHostWindow } from "./lib/hostWindow";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { countTitle, incompleteNotice, t, tf } from "./lib/strings";
 import type { RefObject } from "react";
@@ -252,6 +253,7 @@ export function App({
   const printFilterRestore = useRef<FixFilter>("all");
   // The conversation, for re-runs and jumps asked for outside its thread.
   const chatApi = useRef<ChatApi | null>(null);
+  useEffect(() => connectHostWindow((text) => chatApi.current?.send(text), () => chatApi.current?.focus()), []);
   // Which region the professional tabs show; the tabs live in the summary
   // grid, the region renders full-width below.
   const [proView, setProView] = useState<ProView>("issues");
