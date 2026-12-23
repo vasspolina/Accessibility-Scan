@@ -563,7 +563,7 @@
 @media (prefers-color-scheme: dark) {
   .a11y-widget-biz:not([data-theme="light"]) {
     --gd-mark: #2c3b96;
-  --gd-chosen: #4a4a48;
+    --gd-chosen: #4a4a48;
     --gd-mark-ink: #fff;
     --gd-edge: #8c8d87;
     --gd-field: #1c1c1c;
@@ -681,8 +681,8 @@
 :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-box .a11y-btn-primary:disabled {
   border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--gd-ink);
-  color: var(--gd-page);
+  background: var(--gd-mark);
+  color: var(--gd-mark-ink);
   font-weight: 500;
 }
 :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat-box .a11y-btn-primary:disabled {
