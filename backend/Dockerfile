@@ -21,7 +21,7 @@ RUN cd widget-business && npx vite build --mode chat-app
 RUN cd widget-business && npx vite build --mode sheet
 # The studio demo's bundle (demo-studio.html), built the same way.
 RUN cd widget-business && npx vite build --mode studio
-# The bundle demo.html loads (the scanner laid out as a chat app), built the
+# The bundle demo-classic.html loads (the scanner laid out as a chat app), built the
 # same way.
 RUN cd widget-business && npx vite build --mode spark
 # The rows demo's bundle (demo-rows.html), built the same way.

@@ -168,7 +168,7 @@ There is no invitation code (removed 17 Nov 2026): anyone with the link can
 report, and the routes' rate limits bound how much. The pilot is open
 whenever reports have somewhere to go (storage or mail).
 
-1. Send people the link: `https://<backend>/demo.html#report-a-barrier`.
+1. Send people the link: `https://<backend>/demo-classic.html#report-a-barrier`.
    Links already sent to `/pilot.html` still work: that page sends them on.
 2. Read the reports and totals:
 

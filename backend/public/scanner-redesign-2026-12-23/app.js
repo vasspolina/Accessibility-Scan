@@ -1,3 +1,7 @@
+// Report a barrier lives in the widget scanner. Links to it that people
+// already hold point at demo.html, so they are sent on.
+if (location.hash === "#report-a-barrier") location.replace("/demo-classic.html#report-a-barrier");
+
 {
 const API = "";
 const $ = id => document.getElementById(id);
