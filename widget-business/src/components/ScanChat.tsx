@@ -136,6 +136,12 @@ export interface ChatApi {
   /** A question from a report block in the thread (Learn more), with the
    *  help page it came from shown as the reply's source. */
   ask: (text: string, source: ChatSource) => void;
+  /** A message typed on the page that opened the scanner, sent as if typed
+   *  in the box here: an address on its own is scanned, anything else is a
+   *  question. */
+  send: (text: string) => void;
+  /** Puts the cursor in the message box. */
+  focus: () => void;
 }
 
 /** Past this, the next message starts a fresh API conversation seeded with
@@ -1403,6 +1409,15 @@ export function ScanChat({
         }
         void ask(text, source);
       },
+      send: (text) => {
+        if (busy || loading) {
+          submit(text, []);
+          return;
+        }
+        const url = /\s/.test(text) || text.startsWith("/") ? null : addressIn(text);
+        void (url ? scanAddress(url) : dispatch(text, []));
+      },
+      focus: focusInput,
     };
   }
 
@@ -1484,13 +1499,18 @@ export function ScanChat({
     setAttachNote("");
     const box = rootRef.current?.querySelector<HTMLTextAreaElement>("#a11y-chat-input");
     if (box) box.style.height = "";
+    submit(text, images);
+  }
+
+  /** Sent now, or held until the reply has stopped or the scan is done. */
+  function submit(text: string, images: ChatImage[]) {
     if (busy || loading) {
       queued.current = { text, images };
       if (stopRef.current) stopRef.current.abort();
       else setAnnouncement(t("Your message will be sent when the scan finishes."));
       return;
     }
-    await dispatch(text, images);
+    void dispatch(text, images);
   }
 
   // The queued message goes once the reply has stopped or the scan is done.

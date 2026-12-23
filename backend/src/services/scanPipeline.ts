@@ -6,6 +6,7 @@ import { assertSafeUrl } from "../middleware/ssrfGuard.js";
 import { renderAndScan, captureSelectorsFresh } from "./render/renderPage.js";
 import type { AxeRunResult, FreshCaptureResult } from "./render/renderPage.js";
 import { extractContext } from "./contextExtraction/extractContext.js";
+import { dropUnverifiedAiFindings, pageWords } from "./aiReview/verifyAiFindings.js";
 import { reviewPage } from "./aiReview/reviewPage.js";
 import { attachAltTextSuggestions } from "./aiReview/suggestAltText.js";
 import { attachCodeFixes, pickCodeFixCandidates, suggestCodeFixes } from "./aiReview/suggestCodeFix.js";
@@ -77,7 +78,8 @@ async function attachEvidence(
     findings,
     renderResult.boundingBoxes,
     renderResult.fullPageScreenshot,
-    renderResult.elementScreenshots
+    renderResult.elementScreenshots,
+    renderResult.elementBoxes
   );
 
   // Anything still without a picture gets one more attempt on a fresh page.
@@ -608,11 +610,27 @@ export async function scanUrlToReport(
   //
   // Last, an AI card that retells a measured finding on the same element
   // folds into that card as its supporting note: one repair, one card.
+  //
+  // Before any of that, each claim is held to the page: its element, the kind
+  // of element, and the words it quotes (aiReview/verifyAiFindings.ts).
+  const verified = dropUnverifiedAiFindings(
+    aiToFindings(aiReview.findings),
+    context,
+    pageWords(
+      context,
+      renderResult.ariaSnapshot,
+      renderResult.domSignals,
+      renderResult.typographyBlocks,
+      renderResult.screenReaderScript,
+      renderResult.darkPatternSignals
+    )
+  );
+  if (verified.dropped.length > 0) logger.info({ dropped: verified.dropped }, "AI findings the page did not bear out");
   const aiFindings = foldAiIntoMeasured(
     dropSpeculativeFindings(
       dropDuplicateConsentClaims(
         dropContradictedConsentClaims(
-          aiToFindings(aiReview.findings),
+          verified.kept,
           renderResult.darkPatternSignals.consentBanner
         ),
         deterministic

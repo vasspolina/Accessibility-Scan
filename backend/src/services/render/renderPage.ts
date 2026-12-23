@@ -376,6 +376,9 @@ export interface RenderResult {
   // regardless of scroll architecture. Findings prefer these over
   // full-page crops (see cropThumbnail.ts / routes/scan.ts).
   elementScreenshots: Record<string, string>;
+  // Where the element sits in its picture, for the captures that hold more
+  // than the element (a small icon with its surroundings).
+  elementBoxes: Record<string, PictureBox>;
   // Computed-style metrics for the page's text blocks, evaluated server-side
   // into micro-typography findings (services/typography/analyzeTypography.ts).
   typographyBlocks: TypographyBlock[];
@@ -453,10 +456,18 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     // elements, so a consent dialog with a hashed id was reported with no
     // screenshot and no measurable box, and the failure was silent because
     // each caller catches and carries on.
-    if (el.id) return `#${CSS.escape(el.id)}`;
+    //
+    // Six steps is where a path stops only if it already names one element.
+    // A six-step path has no anchor ("div > div > picture > img"), so on a
+    // page of repeated cards it matched several, and every lookup after this
+    // one takes the first: the report then pictured a different card from the
+    // one it was describing. Longer until it is unique, and a duplicated id
+    // does not count as naming anything. The other copies of this function do
+    // the same.
+    if (el.id && document.querySelectorAll(`#${CSS.escape(el.id)}`).length < 2) return `#${CSS.escape(el.id)}`;
     const parts: string[] = [];
     let node: Element | null = el;
-    while (node && node.nodeType === 1 && parts.length < 6) {
+    while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
       let selector = node.tagName.toLowerCase();
       const currentTag = node.tagName;
       const parent: Element | null = node.parentElement;
@@ -1406,6 +1417,22 @@ const TINY_ELEMENT_PX = 48;
 
 const IMAGE_ALT_RULES = new Set(["image-alt", "input-image-alt", "role-img-alt", "svg-img-alt", "area-alt"]);
 
+/** An element's rectangle inside its picture, as fractions (0..1) of the frame. */
+export type PictureBox = { x: number; y: number; width: number; height: number };
+type Shot = { image: string; box?: PictureBox };
+type Rect = { x: number; y: number; width: number; height: number };
+
+function boxWithin(el: Rect, frame: Rect): PictureBox | undefined {
+  if (frame.width <= 0 || frame.height <= 0) return undefined;
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  const x0 = clamp((el.x - frame.x) / frame.width);
+  const y0 = clamp((el.y - frame.y) / frame.height);
+  const x1 = clamp((el.x + el.width - frame.x) / frame.width);
+  const y1 = clamp((el.y + el.height - frame.y) / frame.height);
+  if (x1 <= x0 || y1 <= y0) return undefined;
+  return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+}
+
 async function captureElementScreenshots(
   page: Page,
   // Absolute time this phase must not run past, shared with the rest of the
@@ -1420,7 +1447,7 @@ async function captureElementScreenshots(
   // element out of the full-page image. Page-level selectors ("body"/"html")
   // are filtered by the caller since there's no single element to picture.
   extraSelectors: string[] = []
-): Promise<Record<string, string>> {
+): Promise<Record<string, Shot>> {
   const orderedSelectors: string[] = [];
   const seen = new Set<string>();
   const imageSelectors = new Set<string>();
@@ -1461,14 +1488,14 @@ async function captureElementScreenshots(
     for (const node of violation.nodes) pushUnique(axeTargetToSelector(node.target));
   }
 
-  const result: Record<string, string> = {};
+  const result: Record<string, Shot> = {};
   const deadline = Math.min(Date.now() + ELEMENT_SHOT_BUDGET_MS, hardDeadline);
   // Cap generously — the deterministic selectors plus axe findings — so
   // neither group is starved by a violation-heavy page.
   for (const selector of orderedSelectors.slice(0, MAX_ELEMENT_SHOTS + 15)) {
     if (Date.now() > deadline) break;
     try {
-      const locator = page.locator(selector).first();
+      const locator = await locate(page, selector);
       if ((await locator.count()) === 0) continue;
 
       // Lazy-loaded images (loading="lazy", IntersectionObserver loaders)
@@ -1552,7 +1579,7 @@ async function captureElementScreenshots(
       const maxStdev = stats ? Math.max(...stats.channels.map((c) => c.stdev)) : 1;
       if (maxStdev < BLANK_STDEV) continue;
 
-      result[selector] = resized.toString("base64");
+      result[selector] = { image: resized.toString("base64") };
     } catch {
       // Detached node, timed-out scroll-into-view, invalid selector, etc.
       // — skip this one element, keep capturing the rest.
@@ -1848,6 +1875,18 @@ async function captureInPlace(
 }
 
 /**
+ * The element a selector names, the main document first. Playwright's own CSS
+ * engine also looks inside shadow roots, so a path measured in the page could
+ * land on a web component's element that comes earlier. Only a path with no
+ * match in the document itself is looked for inside components.
+ */
+async function locate(scope: Page | Frame, selector: string): Promise<Locator> {
+  const light = scope.locator(`css:light=${selector}`);
+  const inDocument = await light.count().catch(() => 0);
+  return (inDocument > 0 ? light : scope.locator(selector)).first();
+}
+
+/**
  * Photographs one selector the way a reader needs to see it: scrolled into
  * view, verified as actually on screen, and framed with enough around it to
  * be legible.
@@ -1863,8 +1902,8 @@ async function captureInPlace(
 async function captureWithContext(
   scope: Page | Frame,
   selector: string
-): Promise<string | null> {
-  const locator = scope.locator(selector).first();
+): Promise<Shot | null> {
+  const locator = await locate(scope, selector);
   if ((await locator.count()) === 0) return null;
   await locator.scrollIntoViewIfNeeded({ timeout: 1_000 }).catch(() => {});
 
@@ -1874,7 +1913,15 @@ async function captureWithContext(
 
   const target =
     box.height <= REGION_CAPTURE_MAX_HEIGHT_PX ? await contextAncestor(locator) : null;
-  return captureLocator(target ?? locator);
+  const image = await captureLocator(target ?? locator);
+  if (!image) return null;
+  if (!target) return { image };
+  // The frame holds the element's surroundings, so the picture has to say
+  // which part of it is meant. Both read again, after the capture's own
+  // scroll into view.
+  const [el, frame] = await Promise.all([locator.boundingBox(), target.boundingBox()]);
+  const inFrame = el && frame ? boxWithin(el, frame) : undefined;
+  return inFrame ? { image, box: inFrame } : { image };
 }
 
 /**
@@ -1942,6 +1989,25 @@ export interface FreshCaptureResult {
   >;
 }
 
+/** Scrolls to the foot of the page a screen at a time, so that what loads on
+ *  sight loads, then back to the top. At most 25 screens, about 4 seconds. */
+async function walkDownPage(page: Page): Promise<void> {
+  try {
+    for (let i = 0; i < 25; i++) {
+      const more = await page.evaluate(() => {
+        window.scrollBy({ top: window.innerHeight * 0.9, behavior: "instant" });
+        return window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2;
+      });
+      await page.waitForTimeout(120);
+      if (!more) break;
+    }
+    await page.waitForTimeout(1_000);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  } catch {
+    // The page moved on. The captures that follow say what they could not find.
+  }
+}
+
 export async function captureSelectorsFresh(
   url: string,
   selectors: string[],
@@ -1984,6 +2050,7 @@ export async function captureSelectorsFresh(
     }
 
     const deadline = Date.now() + SECOND_PASS_BUDGET_MS;
+    let walked = false;
     for (const selector of selectors.slice(0, MAX_SECOND_PASS_SHOTS)) {
       if (Date.now() > deadline) break;
       try {
@@ -2005,12 +2072,19 @@ export async function captureSelectorsFresh(
           result.unpicturable[selector] = "missing";
           continue;
         }
+        // Not here yet: an embed may load only once it is scrolled to. The scan
+        // met it because its keyboard walk moves down the page, and this visit
+        // starts at the top. One walk down the page, for the whole visit.
+        if (!walked && (await (await locate(scope, selector)).count().catch(() => 0)) === 0) {
+          walked = true;
+          await walkDownPage(page);
+        }
         // A selector that doesn't name one discrete element has to prove it's
         // component-sized before we spend a shot on it — the model is told to
         // fall back to the containing section for layout findings, and a
         // picture of a whole section tells the reader nothing.
         if (!alwaysCapture(selector)) {
-          const box = await scope.locator(selector).first().boundingBox().catch(() => null);
+          const box = await (await locate(scope, selector)).boundingBox().catch(() => null);
           if (box && box.height > MAX_COMPONENT_HEIGHT_PX) {
             // A whole region rather than a component. A photograph of an entire
             // section does not say which part of it is at fault, but a card
@@ -2018,7 +2092,7 @@ export async function captureSelectorsFresh(
             // either, and every element pointed at gets a picture. Its top,
             // then, cut to a frame, and the reader is told it is the top of a
             // region.
-            const top = await captureTopOf(scope.locator(selector).first());
+            const top = await captureTopOf((await locate(scope, selector)));
             if (top) {
               result.shots[selector] = top;
               result.shows![selector] = "top";
@@ -2030,7 +2104,8 @@ export async function captureSelectorsFresh(
         }
         const shot = await captureWithContext(scope, selector);
         if (shot) {
-          result.shots[selector] = shot;
+          result.shots[selector] = shot.image;
+          if (shot.box) result.boxes![selector] = shot.box;
           continue;
         }
         // No picture. Find out why, because a finding with nothing to look at
@@ -2069,7 +2144,7 @@ export async function captureSelectorsFresh(
         // A second way to picture it, chosen by what kept the first from
         // working. Only what is gone (missing) or cannot be found
         // (unreachable) is left without one.
-        const locator = scope.locator(selector).first();
+        const locator = await locate(scope, selector);
         if (why === "offscreen") {
           // A skip link, nearly always: off the edge until the keyboard
           // reaches it. Put the keyboard on it and it shows itself.
@@ -2077,7 +2152,8 @@ export async function captureSelectorsFresh(
           await page.waitForTimeout(200);
           const focused = await captureWithContext(scope, selector);
           if (focused) {
-            result.shots[selector] = focused;
+            result.shots[selector] = focused.image;
+            if (focused.box) result.boxes![selector] = focused.box;
             result.shows![selector] = "focused";
             continue;
           }
@@ -2200,9 +2276,9 @@ async function captureRegionAround(
   // say which control is meant.
   minWidth = 0,
   minHeight = 0
-): Promise<string | null> {
+): Promise<Shot | null> {
   try {
-    const locator = page.locator(selector).first();
+    const locator = await locate(page, selector);
     if ((await locator.count()) === 0) return null;
     await locator.scrollIntoViewIfNeeded({ timeout: 1_000 }).catch(() => {});
 
@@ -2240,7 +2316,8 @@ async function captureRegionAround(
     const maxStdev = stats ? Math.max(...stats.channels.map((c) => c.stdev)) : 1;
     if (maxStdev < BLANK_STDEV) return null;
 
-    return resized.toString("base64");
+    const inFrame = boxWithin(box, { x: left, y: top, width, height });
+    return { image: resized.toString("base64"), ...(inFrame ? { box: inFrame } : {}) };
   } catch {
     return null;
   }
@@ -2294,7 +2371,7 @@ async function collectTextResizeSignals(page: Page): Promise<TextResizeSignals> 
         // and showed nothing at all. The region around it is what makes the
         // truncation legible.
         const shot = await captureRegionAround(page, firstBroken);
-        if (shot) result.shots = { [firstBroken]: shot };
+        if (shot) result.shots = { [firstBroken]: shot.image };
       }
 
       // Sideways scrolling belongs to the page, not to any element, so the
@@ -2346,8 +2423,8 @@ async function captureMobileElementScreenshots(
   page: Page,
   hardDeadline: number,
   selectors: string[]
-): Promise<Record<string, string>> {
-  const result: Record<string, string> = {};
+): Promise<Record<string, Shot>> {
+  const result: Record<string, Shot> = {};
   const seen = new Set<string>();
   const deadline = Math.min(Date.now() + MOBILE_SHOT_BUDGET_MS, hardDeadline);
   for (const selector of selectors) {
@@ -2409,11 +2486,17 @@ async function captureKeyboardNavigation(
       let el: Element | null = document.activeElement;
       while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
       if (!el || el === document.body || el === document.documentElement) return null;
+      // A path into a shadow root can match one unrelated element of the main
+      // document, so "one match" is not enough: the match has to be this one.
+      const namesOnly = (path: string, want: Element) => {
+        const found = document.querySelectorAll(path);
+        return found.length === 1 && found[0] === want;
+      };
       const parts: string[] = [];
       let node: Element | null = el;
-      while (node && node.nodeType === 1 && parts.length < 6) {
+      while (node && node.nodeType === 1 && (parts.length < 6 || !namesOnly(parts.join(" > "), el))) {
         let sel = node.tagName.toLowerCase();
-        if (node.id) {
+        if (node.id && namesOnly(`#${CSS.escape(node.id)}`, node)) {
           // Escaped for the same reason as cssPath: readUnfocused looks the
           // element up again by this selector, and an invalid one throws, so
           // the stop was recorded with unfocused: null and quietly dropped
@@ -2808,19 +2891,30 @@ async function collectMouseOnlyControls(page: Page): Promise<MouseOnlyControl[] 
         return reachableLinks.has(target);
       };
 
+      // An element in a web component's shadow root is named through the
+      // component: its path goes on from the shadow root to the host, and
+      // Playwright's child combinator follows it back in. Measured on
+      // bundesregierung.de (23 December 2026): five pictures in an embedded
+      // social wall were all named "div > div > div > div > div > img", which
+      // matched one unrelated photograph in the page itself, and all five
+      // findings showed that photograph.
+      const namesOnly = (path, want) => {
+        const found = document.querySelectorAll(path);
+        return found.length === 1 && found[0] === want;
+      };
       const cssPath = (el) => {
-        if (el.id) return "#" + CSS.escape(el.id);
+        if (el.id && namesOnly("#" + CSS.escape(el.id), el)) return "#" + CSS.escape(el.id);
         const parts = [];
         let node = el;
-        while (node && node.nodeType === 1 && parts.length < 6) {
+        while (node && node.nodeType === 1 && (parts.length < 6 || !namesOnly(parts.join(" > "), el))) {
           let selector = node.tagName.toLowerCase();
-          const parent = node.parentElement;
-          if (parent) {
+          const parent = node.parentNode;
+          if (parent && parent.children) {
             const siblings = Array.from(parent.children).filter((c) => c.tagName === node.tagName);
             if (siblings.length > 1) selector += ":nth-of-type(" + (siblings.indexOf(node) + 1) + ")";
           }
           parts.unshift(selector);
-          node = parent;
+          node = node.parentElement || (parent && parent.host) || null;
         }
         return parts.join(" > ");
       };
@@ -3044,8 +3138,8 @@ async function collectReadingOrder(page: Page): Promise<ReadingOrderSignals> {
             if (!hit) continue;
             const parts = [];
             let node = el;
-            while (node && node.nodeType === 1 && parts.length < 6) {
-              if (node.id) { parts.unshift("#" + CSS.escape(node.id)); break; }
+            while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
+              if (node.id && document.querySelectorAll("#" + CSS.escape(node.id)).length < 2) { parts.unshift("#" + CSS.escape(node.id)); break; }
               let sel = node.tagName.toLowerCase();
               const parent = node.parentElement;
               if (parent) {
@@ -3152,8 +3246,8 @@ async function probeUserPreferences(
         if (glyph(getComputedStyle(el, "::after").content)) continue;
         const parts = [];
         let node = el;
-        while (node && node.nodeType === 1 && parts.length < 6) {
-          if (node.id) { parts.unshift("#" + CSS.escape(node.id)); break; }
+        while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
+          if (node.id && document.querySelectorAll("#" + CSS.escape(node.id)).length < 2) { parts.unshift("#" + CSS.escape(node.id)); break; }
           let sel = node.tagName.toLowerCase();
           const parent = node.parentElement;
           if (parent) {
@@ -3391,8 +3485,8 @@ async function probeDisclosureActivation(
       seen.add(el);
       const parts: string[] = [];
       let node: Element | null = el;
-      while (node && node.nodeType === 1 && parts.length < 6) {
-        if (node.id) {
+      while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
+        if (node.id && document.querySelectorAll("#" + CSS.escape(node.id)).length < 2) {
           parts.unshift("#" + CSS.escape(node.id));
           break;
         }
@@ -3776,10 +3870,10 @@ const OPENER_WORDS =
 // since a page script cannot close over anything.
 function findDialogOpenersInPage(words: string): Array<{ selector: string; text: string }> {
   function cssPath(el: Element): string {
-    if (el.id) return `#${CSS.escape(el.id)}`;
+    if (el.id && document.querySelectorAll(`#${CSS.escape(el.id)}`).length < 2) return `#${CSS.escape(el.id)}`;
     const parts: string[] = [];
     let node: Element | null = el;
-    while (node && node.nodeType === 1 && parts.length < 6) {
+    while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
       let sel = node.tagName.toLowerCase();
       const parent: Element | null = node.parentElement;
       if (parent) {
@@ -3833,10 +3927,10 @@ function readOpenDialogsInPage(opener: string): {
   onOpener: boolean;
 } {
   function cssPath(el: Element): string {
-    if (el.id) return `#${CSS.escape(el.id)}`;
+    if (el.id && document.querySelectorAll(`#${CSS.escape(el.id)}`).length < 2) return `#${CSS.escape(el.id)}`;
     const parts: string[] = [];
     let node: Element | null = el;
-    while (node && node.nodeType === 1 && parts.length < 6) {
+    while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
       let sel = node.tagName.toLowerCase();
       const parent: Element | null = node.parentElement;
       if (parent) {
@@ -4596,7 +4690,7 @@ export async function renderAndScan(
       // failing.
       const elementScreenshots = await timed("elementShots", () =>
         captureElementScreenshots(page, renderDeadline, axe, deterministicSelectors).catch(
-          () => ({})
+          (): Record<string, Shot> => ({})
         )
       );
 
@@ -4772,7 +4866,7 @@ export async function renderAndScan(
       let mobileFailed = false;
       let mobileContrast: AxeRunResult["violations"] | undefined;
       let mobileContrastFailed = false;
-      let mobileElementScreenshots: Record<string, string> = {};
+      let mobileElementScreenshots: Record<string, Shot> = {};
       let mobileSelectors: string[] = [];
       try {
         await timed("mobileSwitch", async () => {
@@ -4885,12 +4979,17 @@ export async function renderAndScan(
         // Capped well below the overflow list because a phone layout can flag
         // dozens of them and they're the less important half.
         mobileSelectors = [
-          ...mobileSignals.overflowingElements.map((o) => o.selector),
+          // The first few of every kind, then the rest: each kind is its own
+          // finding, and one long list used to spend the budget before the
+          // crowded pairs, whose findings then had no picture.
+          ...mobileSignals.overflowingElements.slice(0, 4).map((o) => o.selector),
+          ...mobileSignals.crowdedPairs.slice(0, 4).map((c) => c.selector),
+          ...mobileSignals.smallTapTargets.slice(0, 4).map((t) => t.selector),
+          ...mobileSignals.stickyCoverage.elements.slice(0, 1).map((e) => e.selector),
+          ...mobileSignals.overflowingElements.slice(4).map((o) => o.selector),
           ...(mobileSignals.reflow320?.overflowingElements.map((o) => o.selector) ?? []),
           ...(mobileSignals.reflow320?.clippedText?.map((c) => c.selector) ?? []),
-          ...mobileSignals.smallTapTargets.slice(0, 8).map((t) => t.selector),
-          ...mobileSignals.crowdedPairs.slice(0, 4).map((c) => c.selector),
-          ...mobileSignals.stickyCoverage.elements.slice(0, 2).map((e) => e.selector),
+          ...mobileSignals.smallTapTargets.slice(4, 8).map((t) => t.selector),
         ].filter((s) => s && s !== "body" && s !== "html");
         if (mobileSelectors.length > 0) {
           mobileElementScreenshots = await timed("mobileShots", () =>
@@ -5008,7 +5107,12 @@ export async function renderAndScan(
           : undefined,
         fullPageScreenshot,
         boundingBoxes,
-        elementScreenshots: mergedElementScreenshots,
+        elementScreenshots: Object.fromEntries(
+          Object.entries(mergedElementScreenshots).map(([sel, shot]) => [sel, shot.image])
+        ),
+        elementBoxes: Object.fromEntries(
+          Object.entries(mergedElementScreenshots).flatMap(([sel, shot]) => (shot.box ? [[sel, shot.box]] : []))
+        ),
         typographyBlocks,
         keyboardNav,
         mobileSignals,

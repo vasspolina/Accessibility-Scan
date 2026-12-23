@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import path from "node:path";
+import sharp from "sharp";
 import { renderAndScan, captureSelectorsFresh } from "../src/services/render/renderPage.js";
 import { axeToFindings } from "../src/services/merge/mergeFindings.js";
 import { evaluateTypography } from "../src/services/typography/analyzeTypography.js";
@@ -571,6 +572,33 @@ describe("qa-shadow-keyboard.html: controls inside a shadow root", () => {
     expect(ids).not.toContain("keyboard-focus-trap");
     expect(ids).not.toContain("keyboard-no-visible-focus");
   }, 120_000);
+});
+
+describe("qa-shadow-pictures.html: look-alike pictures inside a component", () => {
+  // The path from the shadow root also matched one picture in the page itself,
+  // so both findings named that picture and showed it.
+  it("names and photographs each picture, and never the page's own", async () => {
+    const url = "file://" + path.resolve("public/qa-shadow-pictures.html");
+    const r = await renderAndScan(url, undefined, 90_000);
+    const named = (r.keyboardNav.mouseOnly ?? []).map((c) => c.selector);
+    expect(named).toHaveLength(2);
+    expect(new Set(named).size).toBe(2);
+    for (const selector of named) expect(selector).toMatch(/my-wall/);
+
+    const { shots } = await captureSelectorsFresh(url, named, () => true);
+    const average = await Promise.all(
+      named.map(async (s) => (await sharp(Buffer.from(shots[s], "base64")).stats()).channels.map((c) => c.mean))
+    );
+    // The first tile is red to yellow, the second blue to cyan, the page's grey.
+    expect(average[0][0]).toBeGreaterThan(average[0][2] + 30);
+    expect(average[1][2]).toBeGreaterThan(average[1][0] + 30);
+  }, 120_000);
+
+  it("photographs what loads only once it is scrolled to", async () => {
+    const url = "file://" + path.resolve("public/qa-shadow-pictures.html");
+    const { shots, unpicturable } = await captureSelectorsFresh(url, ["#late-picture"], () => true);
+    expect(shots["#late-picture"], unpicturable["#late-picture"]).toBeTruthy();
+  }, 60_000);
 });
 
 describe("qa-shadow-violations.html: an axe violation inside a shadow root", () => {

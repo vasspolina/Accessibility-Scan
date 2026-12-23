@@ -69,8 +69,8 @@ export function collectControlBoundariesInPage(): ControlBoundarySample[] {
     }
     const parts: string[] = [];
     let pathNode: Element | null = el;
-    while (pathNode && pathNode.nodeType === 1 && parts.length < 6) {
-      if (pathNode.id) {
+    while (pathNode && pathNode.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
+      if (pathNode.id && document.querySelectorAll(`#${CSS.escape(pathNode.id)}`).length < 2) {
         parts.unshift(`#${CSS.escape(pathNode.id)}`);
         break;
       }

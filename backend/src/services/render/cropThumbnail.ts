@@ -194,7 +194,8 @@ export async function attachElementScreenshots(
   findings: AccessibilityFinding[],
   boundingBoxes: Record<string, BoundingBox | null>,
   fullPageScreenshot: Buffer | null,
-  precaptured: Record<string, string> = {}
+  precaptured: Record<string, string> = {},
+  precapturedBoxes: Record<string, ElementBox> = {}
 ): Promise<void> {
   const needsCrop: AccessibilityFinding[] = [];
   for (const finding of findings) {
@@ -258,6 +259,8 @@ export async function attachElementScreenshots(
     const shot = precaptured[finding.selector];
     if (shot) {
       finding.elementScreenshot = shot;
+      const box = precapturedBoxes[finding.selector];
+      if (box) finding.elementBox = box;
     } else if (!finding.ruleId?.startsWith("mobile-")) {
       // Mobile findings describe the phone layout; they only ever use the
       // mobile capture taken at phone width (in precaptured). Never crop them

@@ -181,3 +181,49 @@
       });
   });
 })();
+
+(function () {
+  "use strict";
+
+  /* The scanner opens in a window over the page, from the marked button in the text or from the message box. What was sent in the box is handed to the scanner, which scans an address and answers a question. The scanner loads the first time the window opens and keeps its conversation after that. It says when it is ready and when Escape was pressed inside it, since keys pressed in a frame never reach this page. */
+  var root = document.querySelector("[data-scan]");
+  var win = document.querySelector("[data-scan-window]");
+  if (!root || !win || typeof win.showModal !== "function") return;
+  var frame = win.querySelector("[data-scan-frame]");
+  var form = root.querySelector("[data-scan-form]");
+  var input = form.querySelector("input");
+  var ready = false;
+  var waiting = null;
+  var opener = null;
+
+  function tell(message) {
+    if (!ready) { waiting = message; return; }
+    frame.contentWindow.postMessage(message, window.location.origin);
+  }
+  function open(message, from) {
+    opener = from;
+    if (!frame.getAttribute("src")) frame.src = frame.getAttribute("data-src");
+    if (!win.open) win.showModal();
+    tell(message);
+  }
+
+  root.querySelector("[data-scan-open]").addEventListener("click", function (e) { open({ type: "a11y-scan:focus" }, e.currentTarget); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    input.value = "";
+    open({ type: "a11y-scan:ask", text: text }, input);
+  });
+  win.querySelector("[data-scan-close]").addEventListener("click", function () { win.close(); });
+  win.addEventListener("close", function () { if (opener) opener.focus(); });
+  win.addEventListener("click", function (e) { if (e.target === win) win.close(); });
+  window.addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || e.origin !== window.location.origin || !e.data) return;
+    if (e.data.type === "a11y-scan:close") win.close();
+    if (e.data.type === "a11y-scan:ready") {
+      ready = true;
+      if (waiting) { var next = waiting; waiting = null; tell(next); }
+    }
+  });
+})();
