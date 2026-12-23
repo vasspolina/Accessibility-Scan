@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility scan&nbsp;– redesign, 23 December 2026</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="#top" aria-label="Scan, home">A11.S</a>
+  <nav aria-label="Sections">
+    <a href="#top">Scan</a>
+    <a href="#findings">Findings</a>
+    <a href="#checks">By hand</a>
+    <a href="#conformance">WCAG</a>
+  </nav>
+  <div class="right"><a class="pill solid" href="#top" id="again">New scan</a></div>
+</header>
+
+<main id="top">
+  <h1>Find what stops people from using your website.</h1>
+
+  <div class="chat" id="chat" role="log" aria-label="Conversation" hidden></div>
+
+  <form id="f" novalidate>
+    <label class="sr" for="q">Website address or question</label>
+    <input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="Enter a website address, or ask a question">
+    <button class="go" id="go" type="submit">Send</button>
+  </form>
+  <div class="opts">
+    <label><input type="checkbox" id="ai"> Add AI review</label>
+    <span class="try">Try <button type="button" data-u="https://example.com">example.com</button><button type="button" data-u="https://www.gov.uk">gov.uk</button><button type="button" data-u="https://www.w3.org/WAI/">w3.org/WAI</button></span>
+    <button type="button" class="clear" id="clear" hidden>Clear chat</button>
+  </div>
+  <div class="asks" id="asks">
+    <button type="button">What might an automated scan miss on this page? Give me a short manual test plan.</button>
+    <button type="button">Can people tell which field has an error and how to fix it?</button>
+    <button type="button">Can people close a cookie banner with a keyboard?</button>
+    <button type="button">Help me decide which accessibility issues to fix first</button>
+  </div>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="stage" id="stage" aria-live="polite">
+    <div class="big" id="idle">A11.S<small>Automated rules, keyboard walk, screen reader, 200% text and phone width.</small></div>
+    <ol class="steps" id="steps" hidden></ol>
+  </div>
+
+  <div id="results" hidden>
+    <section id="overview" aria-labelledby="h-ov">
+      <div class="head"><h2 id="h-ov">Overview</h2><p class="meta" id="when"></p></div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section id="findings" aria-labelledby="h-fi">
+      <div class="head"><h2 id="h-fi">Findings</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter findings by severity"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="checks" aria-labelledby="h-ch">
+      <div class="head"><h2 id="h-ch">Check these by hand</h2><p class="meta">What a scan can’t judge on its own.</p></div>
+      <div class="checks" id="checklist"></div>
+    </section>
+
+    <section id="reader" aria-labelledby="h-sr">
+      <div class="head"><h2 id="h-sr">What a screen reader says</h2></div>
+      <div class="sr-script" id="script"></div>
+    </section>
+
+    <section id="conformance" aria-labelledby="h-co">
+      <div class="head"><h2 id="h-co">WCAG</h2><p class="meta" id="std"></p></div>
+      <div class="bar" id="bar"></div>
+      <div class="legend" id="legend"></div>
+      <div class="crit" id="crit"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span class="mark" aria-hidden="true">A11.S</span>
+  <p>An automated scan finds some problems, not all.<br>Test with real people too.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
