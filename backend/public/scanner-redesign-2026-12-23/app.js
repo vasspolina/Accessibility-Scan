@@ -87,14 +87,14 @@ function render(scroll = true){
 
   $("when").textContent = `${new URL(d.url).host} · scanned ${new Date(d.scannedAt).toLocaleString([], {dateStyle:"medium", timeStyle:"short"})}`;
   $("kpis").innerHTML = `<div class="kpi score"><span class="l">Score out of 100</span><div><div class="meter"><i style="width:${Math.max(0,Math.min(100,+d.score||0))}%"></i></div><span class="n">${esc(d.score)}</span></div></div>` +
-    Object.entries(SEV).map(([k,[l,c]]) => `<div class="kpi sevc" style="background:${c}"><span class="l">${l}</span><span class="n">${esc(s[k] ?? 0)}</span></div>`).join("");
+    Object.entries(SEV).map(([k,[l,c]]) => `<div class="kpi${s[k] ? ` sevc" style="background:${c}` : ""}"><span class="l">${l}</span><span class="n">${esc(s[k] ?? 0)}</span></div>`).join("");
 
   renderFindings();
 
   const mc = d.manualChecks || [];
   $("checks").hidden = !mc.length;
-  $("checklist").innerHTML = mc.map((m,i) => `<details>
-    <summary><span class="i">${String(i+1).padStart(2,"0")}</span><span>${esc(m.title)}</span><span class="tags">${(m.criteria||[]).map(c=>`<span class="tag">${esc(c.id)} ${esc(c.level)}</span>`).join("")}</span></summary>
+  $("checklist").innerHTML = mc.map(m => `<details>
+    <summary><span>${esc(m.title)}</span><span class="tags">${(m.criteria||[]).map(c=>`<span class="tag">${esc(c.id)} ${esc(c.level)}</span>`).join("")}</span></summary>
     <div class="body">
       <div>${m.found?`<p>${esc(m.found)}</p>`:""}${m.why?`<p class="meta">${esc(m.why)}</p>`:""}${m.needs?`<p class="meta">${esc(m.needs)}</p>`:""}</div>
       <div><ol>${(m.steps||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
@@ -138,7 +138,7 @@ function renderFindings(){
   const counts = f.reduce((a,x) => (a[x.severity]=(a[x.severity]||0)+1, a), {});
   $("findings").hidden = !f.length;
   $("filters").innerHTML = [["all","All findings",f.length], ...Object.entries(SEV).map(([k,[l]]) => [k,l,counts[k]||0])]
-    .filter(r => r[2] > 0).map(([k,l,n]) => `<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l}<sup>${n}</sup></button>`).join("");
+    .filter(r => r[2] > 0).map(([k,l,n]) => `<button type="button" data-f="${k}" aria-pressed="${filter===k}"${filter===k && SEV[k] ? ` class="sevc" style="background:${SEV[k][1]}"` : ""}>${l}<sup>${n}</sup></button>`).join("");
   const shown = f.filter(x => filter === "all" || x.severity === filter);
   $("grid").innerHTML = shown.length ? shown.map(x => {
     const [sl, sc] = SEV[x.severity] || [x.severity, "var(--min)"];
@@ -158,7 +158,7 @@ function renderFindings(){
   }).join("") : "";
 }
 
-$("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; renderFindings(); });
+$("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; renderFindings(); $("filters").querySelector("[aria-pressed=true]")?.focus({preventScroll:true}); });
 /* ---------- chat ---------- */
 // The conversation in the API's own shape; ctx is a report the assistant hasn't seen yet.
 let convo = [], ctx = null, chatBusy = false, ctrl = null;
