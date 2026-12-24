@@ -20,7 +20,7 @@ function normalise(v){
 
 function showSteps(ids){
   const st = $("steps");
-  st.hidden = false; $("idle").hidden = true; $("stage").classList.add("running");
+  st.hidden = false; $("stage").className = "stage running";
   const img = $("stage").querySelector("img, .cap"); if (img) $("stage").querySelectorAll("img,.cap").forEach(e=>e.remove());
   st.innerHTML = STEPS.filter(s => ids.includes(s[0])).map((s,i) => `<li data-id="${s[0]}"><b>${String(i+1).padStart(2,"0")}</b>${s[1]}</li>`).join("");
   mark(ids[0]);
@@ -64,7 +64,7 @@ async function scan(url, ai = $("ai").checked, scroll = true){
     return j;
   } catch (e) {
     lastErr = e instanceof TypeError ? "Couldn’t reach the scanner. Check your connection, then try again." : e.message;
-    $("steps").hidden = true; $("idle").hidden = false; $("stage").classList.remove("running");
+    $("steps").hidden = true; $("stage").className = "stage";
     return null;
   } finally {
     stop(); busy = false; setBtn();
@@ -73,21 +73,21 @@ async function scan(url, ai = $("ai").checked, scroll = true){
 
 function render(scroll = true){
   const d = data, s = d.summary || {};
-  // stage: page screenshot
-  $("steps").hidden = true; $("idle").hidden = true;
-  const stage = $("stage"); stage.classList.remove("running");
+  // stage: page screenshot, or nothing where the scan has none
+  $("steps").hidden = true;
+  const stage = $("stage"); stage.className = d.pagePreview ? "stage shot" : "stage";
   if (d.pagePreview) {
     const img = new Image(); img.alt = `Screenshot of ${d.url}`;
     img.src = d.pagePreview.startsWith("data:") ? d.pagePreview : "data:image/jpeg;base64," + d.pagePreview;
     stage.append(img);
-  } else { $("idle").hidden = false; }
-  const cap = document.createElement("div"); cap.className = "cap";
-  cap.innerHTML = [new URL(d.url).host, `Score ${d.score}`, `${s.total ?? 0} findings`].map(t => `<span>${esc(t)}</span>`).join("");
-  stage.append(cap);
+    const cap = document.createElement("div"); cap.className = "cap";
+    cap.innerHTML = [new URL(d.url).host, `Score ${d.score}`, `${s.total ?? 0} findings`].map(t => `<span>${esc(t)}</span>`).join("");
+    stage.append(cap);
+  }
 
   $("when").textContent = `${new URL(d.url).host} · scanned ${new Date(d.scannedAt).toLocaleString([], {dateStyle:"medium", timeStyle:"short"})}`;
   $("kpis").innerHTML = `<div class="kpi score"><span class="l">Score out of 100</span><div><div class="meter"><i style="width:${Math.max(0,Math.min(100,+d.score||0))}%"></i></div><span class="n">${esc(d.score)}</span></div></div>` +
-    Object.entries(SEV).map(([k,[l,c]]) => `<div class="kpi"><span class="l"><i class="dot" style="background:${c}"></i>${l}</span><span class="n">${esc(s[k] ?? 0)}</span></div>`).join("");
+    Object.entries(SEV).map(([k,[l,c]]) => `<div class="kpi sevc" style="background:${c}"><span class="l">${l}</span><span class="n">${esc(s[k] ?? 0)}</span></div>`).join("");
 
   renderFindings();
 
@@ -111,7 +111,7 @@ function render(scroll = true){
     $("std").textContent = cf.standard;
     const parts = [["failed",cf.failed],["needs-review",cf.needsReview],["not-measured",cf.notMeasured]].filter(p=>p[1]>0);
     $("bar").innerHTML = parts.map(([k,n]) => `<div style="flex:${n};background:${STATUS[k][1]}">${n}</div>`).join("");
-    $("legend").innerHTML = parts.map(([k,n]) => `<span><i class="dot" style="background:${STATUS[k][1]}"></i>${STATUS[k][0]} · ${n}</span>`).join("");
+    $("legend").innerHTML = parts.map(([k,n]) => `<span class="sevc" style="background:${STATUS[k][1]}">${STATUS[k][0]} · ${n}</span>`).join("");
     $("crit").innerHTML = (cf.criteria||[]).filter(c => c.status !== "no-issues-found").map(c => `<div class="st-${esc(c.status)}">
       <div class="top"><span>${esc(c.id)} · ${esc(c.level)}</span><span class="s">${esc(STATUS[c.status]?.[0] || c.status)}${c.findingCount?` · ${esc(c.findingCount)}`:""}</span></div>
       <p>${esc(c.status==="failed" ? c.failing : c.plain)}</p><span class="nm">${esc(c.name)}</span></div>`).join("");
@@ -144,8 +144,8 @@ function renderFindings(){
     const [sl, sc] = SEV[x.severity] || [x.severity, "var(--min)"];
     return `<article class="card">
       ${x.elementScreenshot
-        ? `<div class="code shot"><span class="sev"><i class="dot" style="background:${sc}"></i>${esc(sl)}</span><img loading="lazy" alt="Screenshot of the element: ${esc(x.elementSnippet || x.selector)}" src="${shotSrc(x.elementScreenshot)}"><span class="sel">${esc(x.selector)}</span></div>`
-        : `<div class="code"><span class="sev"><i class="dot" style="background:${sc}"></i>${esc(sl)}</span><pre>${esc(x.elementSnippet || x.selector)}</pre><span class="sel">${esc(x.selector)}</span></div>`}
+        ? `<div class="code shot"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span><img loading="lazy" alt="Screenshot of the element: ${esc(x.elementSnippet || x.selector)}" src="${shotSrc(x.elementScreenshot)}"><span class="sel">${esc(x.selector)}</span></div>`
+        : `<div class="code"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span><pre>${esc(x.elementSnippet || x.selector)}</pre><span class="sel">${esc(x.selector)}</span></div>`}
       <h3>${esc(titleFor(x))}</h3>
       ${RULES[x.ruleId]?.plain && x.description ? `<p class="found">${esc(x.description)}</p>` : ""}
       <div class="tags">${x.ruleId?`<span class="tag">${esc(x.ruleId)}</span>`:""}${x.category?`<span class="tag">${esc(x.category.replace(/([A-Z])/g," $1").toLowerCase())}</span>`:""}${x.wcagCriterion && !/see rule/i.test(x.wcagCriterion)?`<span class="tag">${esc(x.wcagCriterion)}</span>`:""}${x.helpUrl && /^https?:/.test(x.helpUrl)?`<a class="tag" href="${esc(x.helpUrl)}" target="_blank" rel="noopener">Rule help ↗</a>`:""}</div>
