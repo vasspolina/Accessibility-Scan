@@ -80,6 +80,16 @@
   });
   bar.insertAdjacentElement("afterend", nav);
 
+  /* The strip fades at an edge past which there are more tabs. */
+  function edges() {
+    var rest = strip.scrollWidth - strip.clientWidth - strip.scrollLeft;
+    strip.setAttribute("data-more", [strip.scrollLeft > 4 ? "before" : "", rest > 4 ? "after" : ""].join(" ").trim());
+  }
+  strip.addEventListener("scroll", edges, { passive: true });
+  window.addEventListener("resize", edges);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(edges);
+  edges();
+
   var current = -1;
   function mark(i) {
     if (i === current) return;
