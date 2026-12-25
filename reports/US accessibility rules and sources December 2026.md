@@ -1,6 +1,6 @@
 # US deadlines moved back a year; the standard did not change
 
-Checked on 24 December 2026. This is general information, not legal advice.
+Checked on 24 December 2026; the Texas judgment was added on 25 December. This is general information, not legal advice.
 
 The main change in official US web accessibility rules in 2026 is a delay. The Department of Justice and the Department of Health and Human Services each moved their website deadlines back one year. The standard in both rules is still WCAG 2.1 Level AA. No federal rule sets a web standard or a deadline for a private business. The scanner's research lines still match their sources. The report's assistant now carries these facts; before this pass it was told nothing about US law.
 
@@ -18,6 +18,8 @@ The main change in official US web accessibility rules in 2026 is a delay. The D
 **Law.** The Justice Department's interim rule of 20 April 2026 changed only the two dates ([Federal Register 2026-07663](https://www.govinfo.gov/content/pkg/FR-2026-04-20/html/2026-07663.htm); [ADA.gov guide](https://www.ada.gov/resources/small-entity-compliance-guide/)). The earlier dates, 24 April 2026 and 26 April 2027, are out of date. The exceptions are unchanged: archived content, older documents, third-party content, individual password-protected documents and older social media posts. The department says governments must give disabled people equal access to their services before the dates too. HHS made the matching change on 11 May 2026 ([Federal Register 2026-09266](https://www.govinfo.gov/content/pkg/FR-2026-05-11/html/2026-09266.htm)).
 
 **Expected, not law.** The Justice Department says it may propose changes to the rule itself during the delay. No proposal was found. The National Federation of the Blind sued on 21 May 2026 to restore the earlier dates (D. Md., 1:26-cv-02007). It asked for summary judgment on 28 September; no ruling was found as of 18 November, and the source for that is a practitioner's summary, not the court docket.
+
+**A Texas judgment that left the web rules alone.** On 23 September 2026 a federal court in Texas removed the "most integrated setting" parts of the health department's 2024 Section 504 rule (*Texas v. Kennedy*, N.D. Tex., 5:24-CV-225-H, [order and final judgment](https://www.aapd.com/wp-content/uploads/2026/09/125._Order_and_Final_Judgment.pdf)). The order lists what it removes: the definition in 45 CFR 84.10, the last sentence of 84.22(b), 84.43(d), 84.68(d), all of 84.76 and the last sentence of 84.93(b). The web, mobile app and kiosk sections (84.82 to 84.89) are not on the list, so the 11 May 2027 and 10 May 2028 dates stand. The states and the government asked for this judgment together and the court granted their joint motion; it was not a contested ruling. The other claims were dismissed without prejudice and the case is closed. The order was read in full for this report.
 
 **Private businesses.** The Justice Department's guidance of 18 March 2022 is still published ([ADA.gov](https://www.ada.gov/resources/web-guidance/)). It says the ADA covers what a business open to the public offers on the web. It calls WCAG and the Section 508 standards helpful guidance and leaves the business to choose how it complies. It does not bind. Neither California nor New York has enacted a web standard for private businesses; New York's notice bills (S3237, A6898) are in committee. Businesses are sued all the same. Seyfarth Shaw, a law firm, counted 3,117 federal website suits in 2025, up from 2,452. UsableNet, a vendor, counted 5,114 including New York and California state courts, most against companies under $25 million in revenue. Neither is a court statistic.
 
@@ -84,12 +86,14 @@ These figures were read from the sources' pages in this pass but were not put th
 
 ## What was changed
 
-`backend/src/services/chat/chatPrompt.ts`: the assistant's "Laws and standards" section now states the US rules above, by who runs the site, with the dates and the 24 December check. It is told never to give the old dates, never to tell a US business it has a federal deadline or is exempt, to name whose count a lawsuit figure is, and to search the web before saying the dates still stand. It also carries the FTC order and the status of WCAG 3.
+`backend/src/services/chat/chatPrompt.ts`: the assistant's "Laws and standards" section now states the US rules above, by who runs the site, with the dates and the 24 December check. It is told never to give the old dates, never to tell a US business it has a federal deadline or is exempt, to name whose count a lawsuit figure is, and to search the web before saying the dates still stand. It also carries the FTC order and the status of WCAG 3. Since 25 December it also states the Texas judgment, so the assistant does not tell a clinic that the Section 504 rule was struck down.
 
 Nothing else was changed. The research lines needed no edit.
 
 ## What to re-check
 
 - A ruling in the National Federation of the Blind case, or a proposed rule from the Justice Department, would change the dates or the rule. The assistant is told to search first.
+- Whether anyone appealed the Texas judgment was not checked on the docket. One law firm's analysis calls an appeal unlikely.
+- Federal Register document 2026-22380 revises the health department's Section 504 regulation. Its text could not be read, so whether it touches the web sections is not known.
 - federalregister.gov and ecfr.gov refused automated reads. The rule texts were read on govinfo.gov and ADA.gov; the codified text on eCFR was not read.
 - California bill statuses came from search results, because the legislature's site refused automated reads.
