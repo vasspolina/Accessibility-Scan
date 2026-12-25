@@ -685,6 +685,11 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact:
       "Blind people using a screen reader are never told it opened. People using a keyboard must go through the whole page behind it first.",
   },
+  "hover-content-stays-open": {
+    plain: "Hover panel ignores the Escape key",
+    impact:
+      "People who zoom in or use a screen magnifier cannot read what is under it. To uncover the text they must move the pointer or the keyboard away.",
+  },
   "dialog-focus-lost-on-close": {
     plain: "Keyboard starts over after a pop-up",
     impact:
@@ -1079,6 +1084,7 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Let the Escape key close the pop-up.",
   "dialog-focus-not-moved": "When the pop-up opens, move the keyboard into it.",
+  "hover-content-stays-open": "Let the Escape key close the panel while the pointer or the keyboard stays where it is.",
   "dialog-focus-lost-on-close": "When the pop-up closes, send the keyboard back to the button or link that opened it.",
   "dialog-no-close": [
     "Give every pop-up a visible close button.",

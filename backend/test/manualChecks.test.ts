@@ -162,6 +162,10 @@ function everything(): ManualCheck[] {
         embedCaptions: new Map([["iframe.yt", "auto-only"]]),
         dialogsProbed: 0,
         disclosuresPressed: 1,
+        hoverContent: [
+          { selector: "button.help", text: "Help", trigger: "hover", content: "Open every day until six", covered: "Contact us", outcome: "undecided" },
+          { selector: "a.shop", text: "Shop", trigger: "hover", content: "Kettles Teapots", covered: "Contact us", outcome: "closed" },
+        ],
       }
     )
   );
@@ -399,6 +403,16 @@ describe("dialogs and other components", () => {
     expect(check.steps[0]).toContain('"Opening hours"');
     // And only that component's check.
     expect(ids(checks).filter((x) => x.startsWith("widget-") || x === "dialog-keyboard")).toEqual([id]);
+  });
+
+  it("asks about hover content only where something opened and the report states no fault", () => {
+    const help = { selector: "button.help", text: "Help", trigger: "hover", content: "Open until six", covered: "Contact us" } as const;
+    const check = byId(buildManualChecks(signals({}, { hoverContent: [{ ...help, outcome: "undecided" }] })), "hover-content");
+    expect(check.found).toContain("1 control that opens");
+    expect(check.found).toContain("Escape did not close it on that control");
+    expect(check.steps[0]).toContain('"Help"');
+    expect(ids(buildManualChecks(signals({}, { hoverContent: [{ ...help, outcome: "stays-open" }] })))).not.toContain("hover-content");
+    expect(ids(buildManualChecks(signals({}, { hoverContent: [] })))).not.toContain("hover-content");
   });
 
   it("tests focus going in, staying in and coming back for a dialog", () => {
