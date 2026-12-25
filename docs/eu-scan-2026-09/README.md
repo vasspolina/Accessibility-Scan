@@ -9,6 +9,7 @@ project's automated layer (no AI review) in headless Chromium.
 - `scan.json` — per-country aggregate (n, pass %, mean score, median faults, sites, unreachable, top failing rules) plus an EU-wide total
 - `eu-a11y-map.html` + `eu.json` — the interactive map, switchable between this scan, the Digital Trust Index 2026 (18 countries, % passing 61 automated tests) and the WebAIM Million 2026 (7 EU ccTLDs, errors per page) (published at https://claude.ai/artifact/K1osSL6WSxecZCupzPo6yn)
 - `batch.mjs`, `aggregate.py` — the runner and the aggregation
+- `wad-monitoring-2022-2024.json` – added 24 Dec 2026, not part of the scan: what each of the 27 states reported to the Commission on its public-sector websites and apps for 2022–2024 (sample sizes, the headline result in the report's own measure, in-depth compliance, accessibility statements, most-failed criteria), with the source address and page for each figure. The measures differ by state and cannot be ranked. Six states were verified by three readers, four spot-checked, seventeen read once; the file says which.
 
 Result: 827 of 1,057 scanned (230 blocked, bad cert, dead, or never loaded in 60 s).
 Mean score 26.8/100, median 19 provable A/AA faults per homepage. Only 5 homepages
