@@ -106,6 +106,7 @@ The kinds, by `id`:
 | `keyboard-order`, `focus-visible` | anything to operate |
 | `dialog-keyboard` | a dialog, or a control that opens one |
 | `widget-menu`, `widget-tabs`, `widget-carousel`, `widget-combobox`, `widget-slider`, `widget-disclosure` | that component |
+| `hover-content` | something that opens over the page on hover or focus |
 | `form-labels`, `form-errors`, `form-keyboard` | a form with a visible field |
 | `media-captions`, `media-audio-description` | video with sound |
 | `media-transcript` | audio |

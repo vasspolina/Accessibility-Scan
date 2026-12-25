@@ -34,6 +34,7 @@ import type { ScreenReaderScript } from "../../types/report.js";
 import type { ReadabilitySignals } from "../readability/analyzeReadability.js";
 import { collectReflowHeightInPage, REFLOW_HEIGHT, type ReflowHeightSignals } from "../reflowHeight/analyzeReflowHeight.js";
 import { measureUndecidedContrast, type PixelContrastResult } from "../contrast/pixelContrast.js";
+import { probeHoverContent, type HoverContentResult } from "../interaction/hoverContent.js";
 import { openAndMeasure, type FormErrorProbe, type OpenedPanel } from "../interaction/openAndMeasure.js";
 import type {
   FocusStyles,
@@ -409,6 +410,9 @@ export interface RenderResult {
   dialogKeyboard: DialogKeyboardResult[];
   /** Dialogs opened by the scan from a control on the page. Absent when the pass did not run. */
   dialogOpeners?: DialogOpenerResult[];
+  /** What opened over the page on hover or focus, and whether Escape closed
+   *  it (services/interaction/hoverContent.ts). Absent when it did not run. */
+  hoverContent?: HoverContentResult[];
   // How the page answers reduced-motion and forced-colours, measured by
   // asking for them rather than reading the stylesheet
   // (services/motion/analyzeMotion.ts).
@@ -5070,6 +5074,17 @@ export async function renderAndScan(
         ).catch(() => undefined);
       }
 
+      // What opens on hover or focus, and whether Escape closes it (1.4.13).
+      // Late because it moves the pointer over the page, before the form test
+      // because that one leaves errors behind. A failed pass costs nothing in
+      // the table: 1.4.13 reads "needs a person" unless a failure was seen.
+      let hoverContent: HoverContentResult[] | undefined;
+      if (dialogProbeRan && !arrivalStillOpen && remaining() > 8000) {
+        hoverContent = await timed("hoverContent", () =>
+          probeHoverContent(page, Math.min(9000, remaining() - 4000))
+        ).catch(() => undefined);
+      }
+
       // The form test, last of all: it submits each form empty with every
       // network request aborted, so nothing reaches the site, and it leaves
       // error messages on the page that no probe above should have seen.
@@ -5087,6 +5102,7 @@ export async function renderAndScan(
       return {
         dialogKeyboard,
         dialogOpeners,
+        hoverContent,
         userPreferences,
         readingOrder,
         readability,
