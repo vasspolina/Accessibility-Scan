@@ -4,8 +4,11 @@ import sharp from "sharp";
 // vision simulators need the same image client-side, so it's re-encoded small
 // enough to ship in a JSON response — one image the widget then re-filters in
 // the browser, rather than the server rendering a variant per condition.
-const PREVIEW_WIDTH = 900;
-const PREVIEW_QUALITY = 62;
+//
+// 1,600 of the 2,560 pixels captured: the scanner page draws this picture
+// across the window, and at 900 its words were soft.
+const PREVIEW_WIDTH = 1600;
+const PREVIEW_QUALITY = 70;
 
 export async function downscalePreview(base64Jpeg: string): Promise<string | undefined> {
   if (!base64Jpeg) return undefined;

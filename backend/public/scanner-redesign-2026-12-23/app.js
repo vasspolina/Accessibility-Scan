@@ -13,7 +13,7 @@ let data = null, filter = "all", busy = false, lastErr = "";
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 // The first `keep` of a list stay on screen; the rest wait behind one button.
-const fold = (items, keep, label) => items.length <= keep + 1 ? items.join("") :
+const fold = (items, keep, label) => items.length <= keep ? items.join("") :
   items.slice(0, keep).join("") + items.slice(keep).map(h => h.replace(/^<(\w+)/, "<$1 hidden data-more")).join("") +
   `<button type="button" class="showmore">${label(items.length)}</button>`;
 
@@ -162,21 +162,34 @@ const TOPICS = [
 const topicOf = f => TOPICS.find(t => typeof t[2] === "function" ? t[2](f) : t[2].test(f.ruleId || ""))[0];
 const RANK = {critical: 0, serious: 1, moderate: 2, minor: 3};
 
+// What a picture shows when it is not simply the element.
+const SHOWS = {container:"The element is hidden here until it opens.", focused:"This shows up when the keyboard reaches it.", top:"The top of a longer area.", covered:"Something lies over the element."};
+const PHONE = /^(mobile-|reflow-|meta-viewport|color-contrast-mobile)/;
+// Every problem gets a picture: the element, or the page it is on.
+function pictureOf(x){
+  if (x.elementScreenshot) return {src: shotSrc(x.elementScreenshot), box: x.elementBox, note: SHOWS[x.pictureShows], alt: `Screenshot of the element: ${x.elementSnippet || x.selector}`};
+  const phone = PHONE.test(x.ruleId || "") && data.phonePreview, b = phone || data.pagePreview;
+  if (!b) return null;
+  const whole = x.selector === "html" || x.selector === "body", at = phone ? "The top of the page on a phone." : "The top of the page.";
+  return {src: shotSrc(b), note: whole ? at : `${at} The element has no picture of its own.`, alt: phone ? "Screenshot of the page on a phone" : "Screenshot of the page"};
+}
+
 function card(x){
   const [sl, sc] = SEV[x.severity] || [x.severity, "var(--min)"];
   const r = RULES[x.ruleId], code = x.elementSnippet || x.selector || "", st = fixFor(x);
-  const src = x.elementScreenshot ? shotSrc(x.elementScreenshot) : "";
+  const pic = pictureOf(x), box = pic?.box, pc = n => `${(n * 100).toFixed(2)}%`;
   return `<article class="card">
-    <div class="code${src ? " shot" : ""}"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span>
+    <div class="shot"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span>
+      ${pic?.src ? `<span class="pic"><img loading="lazy" alt="${esc(pic.alt)}" src="${pic.src}">${box ? `<i style="left:${pc(box.x)};top:${pc(box.y)};width:${pc(box.width)};height:${pc(box.height)}"></i>` : ""}</span>` : ""}
+      ${pic?.note ? `<span class="cap">${esc(pic.note)}</span>` : ""}</div>
+    <div class="code"><span class="sel">${esc(x.selector)}</span>
       ${code ? `<button type="button" class="copy" data-id="${esc(x.id)}" aria-label="Copy code for: ${esc(titleFor(x))}">Copy code</button>` : ""}
-      ${src ? `<img loading="lazy" alt="Screenshot of the element: ${esc(code)}" src="${src}">` : `<pre>${esc(code)}</pre>`}
-      <span class="sel">${esc(x.selector)}</span></div>
+      <pre>${esc(code)}</pre></div>
     <h4>${esc(titleFor(x))}</h4>
     ${r?.impact ? `<p class="found">${esc(r.impact)}</p>` : ""}
     <details><summary>How to fix</summary><div class="fix">
       ${r?.plain && x.description ? `<p>${esc(x.description)}</p>` : ""}
       ${st.length ? `<ol>${st.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
-      ${src && x.elementSnippet ? `<pre>${esc(x.elementSnippet)}</pre>` : ""}
       <div class="tags">${x.ruleId?`<span class="tag">${esc(x.ruleId)}</span>`:""}${x.wcagCriterion && !/see rule/i.test(x.wcagCriterion)?`<span class="tag">WCAG ${esc(x.wcagCriterion)}</span>`:""}${x.helpUrl && /^https?:/.test(x.helpUrl)?`<a class="tag" href="${esc(x.helpUrl)}" target="_blank" rel="noopener">Rule help ↗</a>`:""}</div>
       <button type="button" class="askit" data-id="${esc(x.id)}">Ask how to fix this</button>
     </div></details>
@@ -197,8 +210,13 @@ function renderFindings(){
   $("topics").innerHTML = groups.map(([k,l,list]) => `<a href="#t-${k}">${l}<sup>${list.length}</sup></a>`).join("");
   $("grid").innerHTML = groups.map(([k,l,list]) => `<section class="topic" id="t-${k}" aria-labelledby="h-${k}">
     <h3 id="h-${k}">${l}<sup>${list.length}</sup></h3>
-    <div class="grid">${fold(list.map(card), 4, n => `Show all ${n} in ${l}`)}</div></section>`).join("");
+    <div class="grid">${fold(list.map(card), innerWidth < 760 ? 4 : 8, n => `Show all ${n} in ${l}`)}</div></section>`).join("");
 }
+
+// A picture is never drawn larger than it stays sharp at on this screen.
+$("grid").addEventListener("load", e => {
+  const i = e.target; if (i.tagName === "IMG") i.style.width = `${Math.round(Math.min(i.naturalWidth / Math.min(devicePixelRatio || 1, 1.5), 420 * i.naturalWidth / i.naturalHeight))}px`;
+}, true);
 
 // Copy buttons: a finding's code, or the code block the button sits on.
 async function copy(btn, text){

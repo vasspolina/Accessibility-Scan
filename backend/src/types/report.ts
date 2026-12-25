@@ -554,6 +554,9 @@ export const accessibilityReportSchema = z.object({
     )
     .optional(),
   pagePreview: z.string().optional(),
+  // The first screen at phone width, for findings about the phone layout as a
+  // whole. Missing only when that capture failed.
+  phonePreview: z.string().optional(),
   // The same preview with the consent layer hidden — present only when a
   // banner was detected, so the report can show the page rather than the
   // wall wherever that is the honest choice (the vision simulator).
