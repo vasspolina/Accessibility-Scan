@@ -104,7 +104,7 @@ export async function shootElement(
 
 /** Fits a picture to the size and weight the report sends. Never enlarges.
  *  4:4:4 keeps the edges of coloured words, which the default halves. */
-export function encodeShot(image: sharp.Sharp): Promise<Buffer> {
+export function encodeShot(image: ReturnType<typeof sharp>): Promise<Buffer> {
   return image
     .resize({ width: SHOT_MAX_PX, height: SHOT_MAX_PX, fit: "inside", withoutEnlargement: true })
     .jpeg({ quality: SHOT_QUALITY, chromaSubsampling: "4:4:4" })
