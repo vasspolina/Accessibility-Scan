@@ -8,8 +8,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STEPS = [["load","Page load"],["rules","Automated rules"],["screen-reader","Screen reader"],["photograph","Screenshots"],["keyboard","Keyboard"],["text-resize","Text at 200%"],["phone","Phone width"],["ai-review","AI review"],["report","Report"]];
 const SEV = {critical:["Critical","var(--crit)"],serious:["Serious","var(--ser)"],moderate:["Moderate","var(--mod)"],minor:["Minor","var(--min)"]};
-const STATUS = {"failed":["Failed","var(--crit)"],"needs-review":["Needs review","var(--mod)"],"not-measured":["Not measured","var(--min)"]};
+const STATUS = {"failed":["Failed","var(--crit)"],"needs-review":["Needs review","var(--mod)"],"not-measured":["Not tested","var(--min)"]};
 let data = null, filter = "all", busy = false, lastErr = "";
+
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+// The first `keep` of a list stay on screen; the rest wait behind one button.
+const fold = (items, keep, label) => items.length <= keep ? items.join("") :
+  items.slice(0, keep).join("") + items.slice(keep).map(h => h.replace(/^<(\w+)/, "<$1 hidden data-more")).join("") +
+  `<button type="button" class="showmore">${label(items.length)}</button>`;
 
 function normalise(v){
   v = v.trim();
@@ -81,13 +87,17 @@ function render(scroll = true){
     img.src = d.pagePreview.startsWith("data:") ? d.pagePreview : "data:image/jpeg;base64," + d.pagePreview;
     stage.append(img);
     const cap = document.createElement("div"); cap.className = "cap";
-    cap.innerHTML = [new URL(d.url).host, `Score ${d.score}`, `${s.total ?? 0} findings`].map(t => `<span>${esc(t)}</span>`).join("");
+    cap.innerHTML = [new URL(d.url).host, `Score ${d.score}`, plural(s.total ?? 0, "problem")].map(t => `<span>${esc(t)}</span>`).join("");
     stage.append(cap);
   }
 
   $("when").textContent = `${new URL(d.url).host} · scanned ${new Date(d.scannedAt).toLocaleString([], {dateStyle:"medium", timeStyle:"short"})}`;
   $("kpis").innerHTML = `<div class="kpi score"><span class="l">Score out of 100</span><div><div class="meter"><i style="width:${Math.max(0,Math.min(100,+d.score||0))}%"></i></div><span class="n">${esc(d.score)}</span></div></div>` +
     Object.entries(SEV).map(([k,[l,c]]) => `<div class="kpi${s[k] ? ` sevc" style="background:${c}` : ""}"><span class="l">${l}</span><span class="n">${esc(s[k] ?? 0)}</span></div>`).join("");
+
+  const urgent = (s.critical || 0) + (s.serious || 0), total = s.total ?? (d.findings || []).length;
+  $("verdict").textContent = !total ? "The scan found no problems. Check the page by hand too." :
+    `The scan found ${plural(total, "problem")}. ` + (urgent ? `Fix the ${urgent === 1 ? "one" : urgent} marked critical or serious first.` : "None is critical or serious.");
 
   renderFindings();
 
@@ -103,7 +113,7 @@ function render(scroll = true){
 
   const lines = d.screenReaderScript?.lines || [];
   $("reader").hidden = !lines.length;
-  $("script").innerHTML = lines.slice(0,40).map(l => `<p><span>${esc(l.kind)}</span>${esc(l.text)}</p>`).join("") + (d.screenReaderScript?.truncated ? `<p><span></span>…</p>` : "");
+  $("script").innerHTML = fold(lines.slice(0,40).map(l => `<p><span>${esc(l.kind)}</span>${esc(l.text)}</p>`), 8, n => `Show all ${n} lines`) + (d.screenReaderScript?.truncated ? `<p><span></span>…</p>` : "");
 
   const cf = d.conformance;
   $("conformance").hidden = !cf;
@@ -112,10 +122,16 @@ function render(scroll = true){
     const parts = [["failed",cf.failed],["needs-review",cf.needsReview],["not-measured",cf.notMeasured]].filter(p=>p[1]>0);
     $("bar").innerHTML = parts.map(([k,n]) => `<div style="flex:${n};background:${STATUS[k][1]}">${n}</div>`).join("");
     $("legend").innerHTML = parts.map(([k,n]) => `<span class="sevc" style="background:${STATUS[k][1]}">${STATUS[k][0]} · ${n}</span>`).join("");
-    $("crit").innerHTML = (cf.criteria||[]).filter(c => c.status !== "no-issues-found").map(c => `<div class="st-${esc(c.status)}">
+    const open = (cf.criteria||[]).filter(c => c.status !== "no-issues-found");
+    const broken = open.filter(c => c.status === "failed").length;
+    $("crit").innerHTML = fold([...open].sort((a,b) => (b.status === "failed") - (a.status === "failed")).map(c => `<div class="st-${esc(c.status)}">
       <div class="top"><span>${esc(c.id)} · ${esc(c.level)}</span><span class="s">${esc(STATUS[c.status]?.[0] || c.status)}${c.findingCount?` · ${esc(c.findingCount)}`:""}</span></div>
-      <p>${esc(c.status==="failed" ? c.failing : c.plain)}</p><span class="nm">${esc(c.name)}</span></div>`).join("");
+      <p>${esc(c.status==="failed" ? c.failing : c.plain)}</p><span class="nm">${esc(c.name)}</span></div>`), broken || 8, n => broken ? `Show ${n - broken} more rules to check` : `Show all ${n} rules`);
   }
+
+  // Chapters are numbered in the order they are on screen.
+  let n = 0;
+  for (const sec of $("results").children) if (!sec.hidden) sec.querySelector(".num").textContent = `${++n} `;
 
   $("results").hidden = false;
   if (scroll) $("overview").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
@@ -133,30 +149,100 @@ const titleFor = f => RULES[f.ruleId]?.plain || f.description;
 // Screenshots arrive as base64 JPEG; only that alphabet goes into the src.
 const shotSrc = b => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b) ? b : /^[A-Za-z0-9+/=]+$/.test(b) ? "data:image/jpeg;base64," + b : "";
 
+// The chapters of the problems list, in plain words. The first that fits a finding takes it.
+const TOPICS = [
+  ["pressure", "Cookie banners and sales pressure", f => f.category === "dark-pattern" || /^dark-/.test(f.ruleId || "")],
+  ["keyboard", "Keyboard and pop-ups", /^(keyboard-|tabindex$|skip-link|component-skip|scrollable-region|reading-order|forced-colors-focus|aria-hidden-focus|activation-|dialog-|aria-dialog|consent-)/],
+  ["reading", "Text, colour and zoom", /^(color-contrast|contrast-|typo-|readability|link-in-text|mobile-|reflow-|meta-viewport|text-zoom|text-spacing)/],
+  ["media", "Pictures and movement", /^(image-|svg-img|input-image|sr-filename|motion-|timing-|forced-colors-icon)/],
+  ["controls", "Forms, links and buttons", /^(label$|select-name|form-|component-(form|input|required|submit)|aria-required-attr|control-faint|link-|button-name|sr-|label-content|nested-interactive|nav-)/],
+  ["structure", "Page structure", /^(landmark|heading|page-has|empty-heading|region$|list$|listitem$|aria-|document-title|html-|frame-title|markup|duplicate-id|component-(table|nav)|presentation)/],
+  ["other", "Other problems", /^/]
+];
+const topicOf = f => TOPICS.find(t => typeof t[2] === "function" ? t[2](f) : t[2].test(f.ruleId || ""))[0];
+const RANK = {critical: 0, serious: 1, moderate: 2, minor: 3};
+
+// What a picture shows when it is not simply the element.
+const SHOWS = {container:"The element is hidden here until it opens.", focused:"This shows up when the keyboard reaches it.", top:"The top of a longer area.", covered:"Something lies over the element."};
+const PHONE = /^(mobile-|reflow-|meta-viewport|color-contrast-mobile)/;
+// Every problem gets a picture: the element, or the page it is on.
+function pictureOf(x){
+  if (x.elementScreenshot) return {src: shotSrc(x.elementScreenshot), box: x.elementBox, note: SHOWS[x.pictureShows], alt: `Screenshot of the element: ${x.elementSnippet || x.selector}`};
+  const phone = PHONE.test(x.ruleId || "") && data.phonePreview, b = phone || data.pagePreview;
+  if (!b) return null;
+  const whole = x.selector === "html" || x.selector === "body", at = phone ? "The top of the page on a phone." : "The top of the page.";
+  return {src: shotSrc(b), note: whole ? at : `${at} The element has no picture of its own.`, alt: phone ? "Screenshot of the page on a phone" : "Screenshot of the page"};
+}
+
+function card(x){
+  const [sl, sc] = SEV[x.severity] || [x.severity, "var(--min)"];
+  const r = RULES[x.ruleId], code = x.elementSnippet || x.selector || "", st = fixFor(x);
+  const pic = pictureOf(x), box = pic?.box, pc = n => `${(n * 100).toFixed(2)}%`;
+  return `<article class="card">
+    <div class="shot"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span>
+      ${pic?.src ? `<span class="pic"><img loading="lazy" alt="${esc(pic.alt)}" src="${pic.src}">${box ? `<i style="left:${pc(box.x)};top:${pc(box.y)};width:${pc(box.width)};height:${pc(box.height)}"></i>` : ""}</span>` : ""}
+      ${pic?.note ? `<span class="cap">${esc(pic.note)}</span>` : ""}</div>
+    <div class="code"><span class="sel">${esc(x.selector)}</span>
+      ${code ? `<button type="button" class="copy" data-id="${esc(x.id)}" aria-label="Copy code for: ${esc(titleFor(x))}">Copy code</button>` : ""}
+      <pre>${esc(code)}</pre></div>
+    <h4>${esc(titleFor(x))}</h4>
+    ${r?.impact ? `<p class="found">${esc(r.impact)}</p>` : ""}
+    <details><summary>How to fix</summary><div class="fix">
+      ${r?.plain && x.description ? `<p>${esc(x.description)}</p>` : ""}
+      ${st.length ? `<ol>${st.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+      <div class="tags">${x.ruleId?`<span class="tag">${esc(x.ruleId)}</span>`:""}${x.wcagCriterion && !/see rule/i.test(x.wcagCriterion)?`<span class="tag">WCAG ${esc(x.wcagCriterion)}</span>`:""}${x.helpUrl && /^https?:/.test(x.helpUrl)?`<a class="tag" href="${esc(x.helpUrl)}" target="_blank" rel="noopener">Rule help ↗</a>`:""}</div>
+      <button type="button" class="askit" data-id="${esc(x.id)}">Ask how to fix this</button>
+    </div></details>
+  </article>`;
+}
+
 function renderFindings(){
   const f = data.findings || [];
   const counts = f.reduce((a,x) => (a[x.severity]=(a[x.severity]||0)+1, a), {});
   $("findings").hidden = !f.length;
-  $("filters").innerHTML = [["all","All findings",f.length], ...Object.entries(SEV).map(([k,[l]]) => [k,l,counts[k]||0])]
+  $("filters").innerHTML = [["all","All",f.length], ...Object.entries(SEV).map(([k,[l]]) => [k,l,counts[k]||0])]
     .filter(r => r[2] > 0).map(([k,l,n]) => `<button type="button" data-f="${k}" aria-pressed="${filter===k}"${filter===k && SEV[k] ? ` class="sevc" style="background:${SEV[k][1]}"` : ""}>${l}<sup>${n}</sup></button>`).join("");
-  const shown = f.filter(x => filter === "all" || x.severity === filter);
-  $("grid").innerHTML = shown.length ? shown.map(x => {
-    const [sl, sc] = SEV[x.severity] || [x.severity, "var(--min)"];
-    return `<article class="card">
-      ${x.elementScreenshot
-        ? `<div class="code shot"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span><img loading="lazy" alt="Screenshot of the element: ${esc(x.elementSnippet || x.selector)}" src="${shotSrc(x.elementScreenshot)}"><span class="sel">${esc(x.selector)}</span></div>`
-        : `<div class="code"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span><pre>${esc(x.elementSnippet || x.selector)}</pre><span class="sel">${esc(x.selector)}</span></div>`}
-      <h3>${esc(titleFor(x))}</h3>
-      ${RULES[x.ruleId]?.plain && x.description ? `<p class="found">${esc(x.description)}</p>` : ""}
-      <div class="tags">${x.ruleId?`<span class="tag">${esc(x.ruleId)}</span>`:""}${x.category?`<span class="tag">${esc(x.category.replace(/([A-Z])/g," $1").toLowerCase())}</span>`:""}${x.wcagCriterion && !/see rule/i.test(x.wcagCriterion)?`<span class="tag">${esc(x.wcagCriterion)}</span>`:""}${x.helpUrl && /^https?:/.test(x.helpUrl)?`<a class="tag" href="${esc(x.helpUrl)}" target="_blank" rel="noopener">Rule help ↗</a>`:""}</div>
-      <details><summary>How to fix</summary><div class="fix">
-        ${(() => { const st = fixFor(x); return st.length ? `<ol>${st.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""; })()}
-        ${RULES[x.ruleId]?.impact ? `<p class="who">${esc(RULES[x.ruleId].impact)}</p>` : ""}
-        <button type="button" class="askit" data-id="${esc(x.id)}">Ask about this element</button>
-      </div></details>
-    </article>`;
-  }).join("") : "";
+  // The worst first, inside a chapter and between chapters.
+  const shown = f.filter(x => filter === "all" || x.severity === filter).sort((a,b) => (RANK[a.severity] ?? 9) - (RANK[b.severity] ?? 9));
+  const groups = TOPICS.map(([k,l]) => [k, l, shown.filter(x => topicOf(x) === k)]).filter(g => g[2].length)
+    .sort((a,b) => (RANK[a[2][0].severity] ?? 9) - (RANK[b[2][0].severity] ?? 9));
+  $("topics").hidden = groups.length < 2;
+  $("topics").innerHTML = groups.map(([k,l,list]) => `<a href="#t-${k}">${l}<sup>${list.length}</sup></a>`).join("");
+  $("grid").innerHTML = groups.map(([k,l,list]) => `<section class="topic" id="t-${k}" aria-labelledby="h-${k}">
+    <h3 id="h-${k}">${l}<sup>${list.length}</sup></h3>
+    <div class="grid">${fold(list.map(card), innerWidth < 760 ? 4 : 8, n => `Show all ${n} in ${l}`)}</div></section>`).join("");
 }
+
+// A picture is never drawn larger than it stays sharp at on this screen.
+$("grid").addEventListener("load", e => {
+  const i = e.target; if (i.tagName === "IMG") i.style.width = `${Math.round(Math.min(i.naturalWidth / Math.min(devicePixelRatio || 1, 1.5), 420 * i.naturalWidth / i.naturalHeight))}px`;
+}, true);
+
+// Copy buttons: a finding's code, or the code block the button sits on.
+async function copy(btn, text){
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0";
+    document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    t.remove();
+    if (!ok) { $("said").textContent = "Couldn’t copy. Select the code and copy it by hand."; return; }
+  }
+  btn.dataset.l ||= btn.textContent;
+  btn.textContent = "Copied"; $("said").textContent = "Code copied.";
+  clearTimeout(btn.t); btn.t = setTimeout(() => { btn.textContent = btn.dataset.l; $("said").textContent = ""; }, 2000);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".copy, .showmore"); if (!b) return;
+  if (b.classList.contains("copy")) {
+    const f = b.dataset.id && (data?.findings || []).find(x => x.id === b.dataset.id);
+    return copy(b, f ? f.elementSnippet || f.selector || "" : b.parentElement.querySelector("pre")?.textContent || "");
+  }
+  const more = [...b.parentElement.querySelectorAll(":scope > [data-more]")];
+  more.forEach(m => m.hidden = false);
+  if (more[0]) { more[0].tabIndex = -1; more[0].focus({preventScroll: true}); }
+  b.remove();
+});
 
 $("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; renderFindings(); $("filters").querySelector("[aria-pressed=true]")?.focus({preventScroll:true}); });
 /* ---------- chat ---------- */
@@ -190,7 +276,7 @@ function md(src){
   let i = 0;
   while (i < L.length) {
     const l = L[i];
-    if (/^```/.test(l)) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(`<pre><code>${esc(b.join("\n"))}</code></pre>`); continue; }
+    if (/^```/.test(l)) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(`<div class="pre"><button type="button" class="copy">Copy code</button><pre><code>${esc(b.join("\n"))}</code></pre></div>`); continue; }
     if (/^#{1,6}\s/.test(l)) { out.push(`<h4>${inl(l.replace(/^#+\s/, ""))}</h4>`); i++; continue; }
     if (item.test(l)) {
       const tag = /^\s*\d+\./.test(l) ? "ol" : "ul", it = [];
@@ -288,7 +374,7 @@ async function ask(text){
         note(`Scanning ${u ? new URL(u).host : r.scan.url}…`);
         ctrl = null; setBtn();
         const rep = u ? await scan(u, !!r.scan.aiReview, false) : null;
-        if (rep) note(`Scanned ${new URL(rep.url).host}: score ${rep.score}, ${rep.summary?.total ?? 0} findings. The full report is below.`);
+        if (rep) note(`Scanned ${new URL(rep.url).host}: score ${rep.score}, ${plural(rep.summary?.total ?? 0, "problem")}. The report is below.`);
         else note(lastErr || "The scan did not complete.", true);
         results.push({type:"tool_result", tool_use_id: r.scan.toolUseId,
           content: rep ? JSON.stringify(summary(rep)) : `The scan did not complete: ${lastErr || "the address could not be read."}`, ...(rep ? {} : {is_error: true})});
@@ -320,7 +406,7 @@ $("f").addEventListener("submit", async e => {
     const u = normalise(v);
     addMsg("me", esc(v));
     const rep = await scan(u);
-    if (rep) { ctx = brief(rep); note(`Scanned ${new URL(rep.url).host}: score ${rep.score}, ${rep.summary?.total ?? 0} findings. Ask me anything about it.`); }
+    if (rep) { ctx = brief(rep); note(`Scanned ${new URL(rep.url).host}: score ${rep.score}, ${plural(rep.summary?.total ?? 0, "problem")}. Ask me anything about it.`); }
     else note(lastErr, true);
   } else ask(v);
 });

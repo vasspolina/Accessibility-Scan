@@ -761,7 +761,10 @@ export async function scanUrlToReport(
         ...documentUndecidedRows(documents),
       ]
     ),
-    pagePreview: await downscalePreview(renderResult.screenshotBase64),
+    pagePreview:
+      (await downscalePreview(renderResult.previewShot?.toString("base64") ?? "")) ??
+      (await downscalePreview(renderResult.screenshotBase64)),
+    phonePreview: await downscalePreview(renderResult.phoneShot?.toString("base64") ?? ""),
     pagePreviewBehindConsent: renderResult.screenshotBehindConsentBase64
       ? await downscalePreview(renderResult.screenshotBehindConsentBase64)
       : undefined,

@@ -1,5 +1,6 @@
 import type { ElementHandle, Frame, Locator, Page, Response } from "playwright";
 import { createRequire } from "node:module";
+import { encodeShot, shootElement, shootRect, shootView } from "./sharpShots.js";
 import sharp from "sharp";
 import { env } from "../../config/env.js";
 import { withPage } from "./browserPool.js";
@@ -360,6 +361,12 @@ export interface RenderResult {
   // confusing layouts are fundamentally perceptual and don't show up in a
   // DOM-only summary.
   screenshotBase64: string;
+  // The same viewport at two pixels for each CSS pixel, for the report's
+  // own preview. Null when that capture failed; the one above stands in.
+  previewShot: Buffer | null;
+  // The first screen at phone width, just as sharp: the picture for a finding
+  // about the phone layout as a whole.
+  phoneShot: Buffer | null;
   // The same viewport with the consent layer hidden — only when a consent
   // banner was detected. The page a visitor meets is a wall; this is the
   // page. Style-only hide, reverted immediately after capture.
@@ -1387,7 +1394,10 @@ function collectCandidateSelectors(
 // (critical elements first), enforce an overall wall-clock budget, and make
 // every capture best-effort — a single element that's detached, mid-animation,
 // or slow to settle must never fail or stall the whole scan.
-const MAX_ELEMENT_SHOTS = 45;
+// 105 and the fifteen below, inside twelve seconds: a picture costs about 30ms
+// (35 took 1.1s on moma.org, 25 December 2026), and at sixty that page left ten
+// images to the slower second visit, which ran out of time.
+const MAX_ELEMENT_SHOTS = 105;
 const ELEMENT_SHOT_BUDGET_MS = 12_000;
 // Kept clear at the end of the render budget for the unbudgeted tail: the
 // dialog probe, the preference probe, and assembling the result. Without it
@@ -1508,8 +1518,15 @@ async function captureElementScreenshots(
       // discards, losing exactly the pixels the alt-text suggester needs.
       // Scroll first, then wait until the underlying <img> has actually
       // decoded real pixels (complete + naturalWidth) before shooting.
-      if (imageSelectors.has(selector)) {
-        await locator.scrollIntoViewIfNeeded({ timeout: 1_000 }).catch(() => {});
+      //
+      // The scroll is for every element, not only images: the check below asks
+      // what is painted at the element's place, and off the screen that is
+      // nothing. Without it, whatever lay below the fold was skipped here and
+      // left to the soft crop or the capped second visit (on moma.org, eleven
+      // images got no picture at all).
+      await locator.scrollIntoViewIfNeeded({ timeout: 1_000 }).catch(() => {});
+      const isImage = await locator.evaluate((el) => el instanceof HTMLImageElement).catch(() => false);
+      if (isImage || imageSelectors.has(selector)) {
         await locator
           .evaluate(
             (el) =>
@@ -1560,11 +1577,8 @@ async function captureElementScreenshots(
         if (withContext) result[selector] = withContext;
         continue;
       }
-      const raw = await locator.screenshot({ type: "jpeg", quality: 72, timeout: 1_500, animations: "disabled" });
-      const resized = await sharp(raw)
-        .resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
-        .jpeg({ quality: 62 })
-        .toBuffer();
+      const { raw } = await shootElement(page, locator, 2_500);
+      const resized = await encodeShot(sharp(raw));
 
       // Some flagged elements (invisible/covered overlay buttons, empty
       // transparent hit-targets, off-screen carousel slides) screenshot as a
@@ -1708,19 +1722,16 @@ async function contextAncestor(locator: Locator): Promise<ElementHandle<Node> | 
 
 // Element-only capture: crop, downscale, and reject a frame that turned out to
 // be a single flat colour (an invisible or covered element).
-async function captureLocator(locator: Locator | ElementHandle<Node>): Promise<string | null> {
+async function captureLocator(page: Page, locator: Locator | ElementHandle<Node>): Promise<string | null> {
   try {
-    const raw = await locator.screenshot({ type: "jpeg", quality: 72, timeout: 2_500, animations: "disabled" });
+    const { raw, scale } = await shootElement(page, locator, 2_500);
     // A frame this small can't show anything a reader could act on — it
     // renders as a blurry smudge next to the finding and undermines the very
     // point of showing evidence. The written element label does that job
     // better at this size.
     const rawMeta = await sharp(raw).metadata().catch(() => null);
-    if (!rawMeta?.width || !rawMeta.height || rawMeta.width < 80 || rawMeta.height < 20) return null;
-    const resized = await sharp(raw)
-      .resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 62 })
-      .toBuffer();
+    if (!rawMeta?.width || !rawMeta.height || rawMeta.width < 80 * scale || rawMeta.height < 20 * scale) return null;
+    const resized = await encodeShot(sharp(raw));
     const stats = await sharp(resized).stats().catch(() => null);
     const maxStdev = stats ? Math.max(...stats.channels.map((c) => c.stdev)) : 1;
     if (maxStdev < BLANK_STDEV) return null;
@@ -1782,17 +1793,13 @@ async function settleLayout(page: Page): Promise<void> {
  * The element is photographed as it is and then cut to its top, so the frame
  * starts where the region starts.
  */
-async function captureTopOf(target: Locator | ElementHandle<Node>): Promise<string | null> {
+async function captureTopOf(page: Page, target: Locator | ElementHandle<Node>): Promise<string | null> {
   try {
-    const raw = await target.screenshot({ type: "jpeg", quality: 72, timeout: 4_000, animations: "disabled" });
+    const { raw, scale } = await shootElement(page, target, 4_000);
     const meta = await sharp(raw).metadata().catch(() => null);
-    if (!meta?.width || !meta.height || meta.width < 80 || meta.height < 20) return null;
-    const height = Math.min(meta.height, Math.max(TOP_CROP_MIN_HEIGHT_PX, Math.round(meta.width * TOP_CROP_ASPECT)));
-    const resized = await sharp(raw)
-      .extract({ left: 0, top: 0, width: meta.width, height })
-      .resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 62 })
-      .toBuffer();
+    if (!meta?.width || !meta.height || meta.width < 80 * scale || meta.height < 20 * scale) return null;
+    const height = Math.min(meta.height, Math.max(TOP_CROP_MIN_HEIGHT_PX * scale, Math.round(meta.width * TOP_CROP_ASPECT)));
+    const resized = await encodeShot(sharp(raw).extract({ left: 0, top: 0, width: meta.width, height }));
     const stats = await sharp(resized).stats().catch(() => null);
     const maxStdev = stats ? Math.max(...stats.channels.map((c) => c.stdev)) : 1;
     if (maxStdev < BLANK_STDEV) return null;
@@ -1853,17 +1860,8 @@ async function captureInPlace(
     const width = right - left;
     const height = bottom - top;
     if (width < 80 || height < 20) return null;
-    const raw = await page.screenshot({
-      type: "jpeg",
-      quality: 72,
-      timeout: 2_500,
-      animations: "disabled",
-      clip: { x: left, y: top, width, height },
-    });
-    const resized = await sharp(raw)
-      .resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 62 })
-      .toBuffer();
+    const { raw } = await shootRect(page, { x: left, y: top, width, height }, 2_500);
+    const resized = await encodeShot(sharp(raw));
     const stats = await sharp(resized).stats().catch(() => null);
     const maxStdev = stats ? Math.max(...stats.channels.map((c) => c.stdev)) : 1;
     if (maxStdev < BLANK_STDEV) return null;
@@ -1917,7 +1915,7 @@ async function captureWithContext(
 
   const target =
     box.height <= REGION_CAPTURE_MAX_HEIGHT_PX ? await contextAncestor(locator) : null;
-  const image = await captureLocator(target ?? locator);
+  const image = await captureLocator("mainFrame" in scope ? scope : scope.page(), target ?? locator);
   if (!image) return null;
   if (!target) return { image };
   // The frame holds the element's surroundings, so the picture has to say
@@ -2096,7 +2094,7 @@ export async function captureSelectorsFresh(
             // either, and every element pointed at gets a picture. Its top,
             // then, cut to a frame, and the reader is told it is the top of a
             // region.
-            const top = await captureTopOf((await locate(scope, selector)));
+            const top = await captureTopOf(page, await locate(scope, selector));
             if (top) {
               result.shots[selector] = top;
               result.shows![selector] = "top";
@@ -2167,7 +2165,7 @@ export async function captureSelectorsFresh(
           const container = await visibleContainer(locator);
           if (container) {
             await container.scrollIntoViewIfNeeded({ timeout: 1_000 }).catch(() => {});
-            const shot = await captureTopOf(container);
+            const shot = await captureTopOf(page, container);
             if (shot) {
               result.shots[selector] = shot;
               result.shows![selector] = "container";
@@ -2304,17 +2302,8 @@ async function captureRegionAround(
     const height = bottom - top;
     if (width < 8 || height < 8) return null;
 
-    const raw = await page.screenshot({
-      type: "jpeg",
-      quality: 70,
-      clip: { x: left, y: top, width, height },
-      timeout: 3_000,
-      animations: "disabled",
-    });
-    const resized = await sharp(raw)
-      .resize({ width: 640, height: 640, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 62 })
-      .toBuffer();
+    const { raw } = await shootRect(page, { x: left, y: top, width, height }, 3_000);
+    const resized = await encodeShot(sharp(raw));
 
     const stats = await sharp(resized).stats().catch(() => null);
     const maxStdev = stats ? Math.max(...stats.channels.map((c) => c.stdev)) : 1;
@@ -2381,14 +2370,8 @@ async function collectTextResizeSignals(page: Page): Promise<TextResizeSignals> 
       // Sideways scrolling belongs to the page, not to any element, so the
       // viewport itself is the only thing that can show it.
       if (captureViewport && result.documentScrollWidth > result.viewportWidth + 5) {
-        const viewportShot = await page
-          .screenshot({ type: "jpeg", quality: 60, timeout: 3_000, animations: "disabled" })
-          .then((buf) =>
-            sharp(buf)
-              .resize({ width: 640, withoutEnlargement: true })
-              .jpeg({ quality: 62 })
-              .toBuffer()
-          )
+        const viewportShot = await shootView(page)
+          .then((buf) => (buf ? encodeShot(sharp(buf)) : null))
           .catch(() => null);
         if (viewportShot) {
           const vStats = await sharp(viewportShot).stats().catch(() => null);
@@ -4500,6 +4483,11 @@ export async function renderAndScan(
         })
       );
 
+      // The same view again for the person reading the report, sharp. The one
+      // above stays as it is: it goes to the AI review, which is charged by
+      // the pixel.
+      const previewShot = await timed("previewShot", () => shootView(page));
+
       // Runs after the above-the-fold screenshot (which should show the page
       // exactly as a visitor sees it) but before anything used for
       // thumbnail cropping, so bounding boxes and the full-page capture
@@ -4640,9 +4628,7 @@ export async function renderAndScan(
               }
             );
             await page.waitForTimeout(120);
-            behindConsentShot = await page
-              .screenshot({ type: "jpeg", quality: 70, animations: "disabled" })
-              .catch(() => null);
+            behindConsentShot = await shootView(page);
           } catch (err) {
             // Best-effort: no behind-banner shot beats a failed scan. But it
             // stays best-effort out loud — this swallowed every failure in
@@ -4872,6 +4858,7 @@ export async function renderAndScan(
       let mobileContrastFailed = false;
       let mobileElementScreenshots: Record<string, Shot> = {};
       let mobileSelectors: string[] = [];
+      let phoneShot: Buffer | null = null;
       try {
         await timed("mobileSwitch", async () => {
           await page.setViewportSize({ width: 390, height: 844 });
@@ -4995,6 +4982,10 @@ export async function renderAndScan(
           ...(mobileSignals.reflow320?.clippedText?.map((c) => c.selector) ?? []),
           ...mobileSignals.smallTapTargets.slice(4, 8).map((t) => t.selector),
         ].filter((s) => s && s !== "body" && s !== "html");
+        phoneShot = await timed("mobileShots", async () => {
+          await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })).catch(() => {});
+          return shootView(page);
+        });
         if (mobileSelectors.length > 0) {
           mobileElementScreenshots = await timed("mobileShots", () =>
             captureMobileElementScreenshots(page, renderDeadline, mobileSelectors)
@@ -5118,6 +5109,8 @@ export async function renderAndScan(
         renderTimeMs: Date.now() - start,
         phaseMs,
         screenshotBase64: screenshotBuffer.toString("base64"),
+        previewShot,
+        phoneShot,
         screenshotBehindConsentBase64: behindConsentShot
           ? (behindConsentShot as Buffer).toString("base64")
           : undefined,

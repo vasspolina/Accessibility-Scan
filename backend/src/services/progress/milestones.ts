@@ -40,6 +40,7 @@ const PHASE_TO_MILESTONE: Record<string, MilestoneId> = {
   screenReader: "screen-reader",
   settleLayout: "photograph",
   viewportShot: "photograph",
+  previewShot: "photograph",
   fullPageShot: "photograph",
   behindConsentShot: "photograph",
   elementShots: "photograph",
