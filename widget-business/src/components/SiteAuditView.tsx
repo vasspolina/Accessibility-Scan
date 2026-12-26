@@ -9,6 +9,9 @@ import { Tag } from "./Tag";
 import { DataTable } from "./DataTable";
 import { failureText } from "../lib/failureText";
 import { HandChecks } from "./HandChecks";
+import { UndecidedChecks } from "./UndecidedChecks";
+import { Wcag22Readiness } from "./Wcag22Readiness";
+import { siteDocumentRows } from "../lib/siteDocuments";
 
 const severityLabel = {
   critical: "Fix first",
@@ -43,6 +46,7 @@ function checkedSentence(scanned: number, failed: number): string {
 export function SiteAuditView({ audit }: { audit: SiteAudit }) {
   const worst = audit.worstPage;
   const { professional } = useReportView();
+  const documentRows = siteDocumentRows(audit.documents);
 
   return (
     <div className="a11y-report">
@@ -162,6 +166,8 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
 
       <ConformanceView conformance={audit.conformance} showBfsgNote={!professional} />
 
+      {audit.wcag22 && <Wcag22Readiness readiness={audit.wcag22} site />}
+
       <section className="a11y-section" aria-labelledby="a11y-audit-pages-heading">
         <h2 className="a11y-section-title" id="a11y-audit-pages-heading" data-nav-label={t("Page by page")}>{t("Page by page")}</h2>
         <p className="a11y-section-desc">
@@ -231,6 +237,10 @@ export function SiteAuditView({ audit }: { audit: SiteAudit }) {
         </ul>
         )}
       </section>
+
+      {/* The documents the pages link to: files to hand on, so in the list a
+          page report hands to the designer and developer. */}
+      {documentRows.length > 0 && <UndecidedChecks rows={documentRows} />}
 
       {/* After the pages: each kind of check to do by hand, once, with the
           pages it applies to. */}

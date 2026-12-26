@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA: fields that act by themselves, and fields Tab skips</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Four faults, one of each kind, all in a page that is otherwise sound:
+     1. #city has tabindex="-1": on screen, usable with a mouse, never reached by Tab (2.1.1).
+     2. #country sends the browser to another page as soon as an option is chosen (3.2.2).
+     3. #post opens a new window when the person tabs on from it (3.2.2).
+     4. h2.promo turns a pale violet under the pointer (1.4.3). At rest it is black. -->
+<style>
+  body { font: 18px/1.5 sans-serif; color: #111; background: #fff; margin: 0; padding: 24px; }
+  label { display: block; margin-top: 16px; }
+  input[type="text"], select { font: inherit; min-height: 44px; border: 1px solid #555; }
+  .promo:hover { color: violet; }
+  :focus-visible { outline: 3px solid #1a3fd6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Delivery details</h1>
+  <h2 class="promo">Free delivery this week</h2>
+  <form action="#" id="delivery">
+    <label for="street">Street</label>
+    <input type="text" id="street" name="street" autocomplete="address-line1">
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" autocomplete="address-level2" tabindex="-1">
+    <label for="country">Country</label>
+    <select id="country" name="country" autocomplete="country-name">
+      <option value="de">Germany</option>
+      <option value="fr">France</option>
+    </select>
+    <fieldset>
+      <legend>How should it arrive?</legend>
+      <input type="radio" id="courier" name="how"><label for="courier" style="display:inline">Courier</label>
+      <input type="radio" id="post" name="how"><label for="post" style="display:inline">Post</label>
+    </fieldset>
+    <p><button type="submit">Save</button></p>
+  </form>
+</main>
+<script>
+  document.getElementById("country").addEventListener("change", function () { location.href = "qa-fixture.html?country=" + this.value; });
+  document.getElementById("post").addEventListener("blur", function () { window.open("qa-fixture.html"); });
+</script>
+</body>
+</html>

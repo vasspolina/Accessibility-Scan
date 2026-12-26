@@ -32,7 +32,12 @@ export async function historyRoutes(app: FastifyInstance) {
     const account = await requireAccount(request, reply);
     if (!account) return;
     const q = z
-      .object({ origin: z.string().optional(), limit: z.coerce.number().int().positive().optional() })
+      .object({
+        // Every page of a site, or one page of it.
+        origin: z.string().optional(),
+        url: z.string().optional(),
+        limit: z.coerce.number().int().positive().optional(),
+      })
       .safeParse(request.query ?? {});
     // A bad limit used to fall back to no options at all, which silently
     // dropped the origin filter too — the caller asked about one site and

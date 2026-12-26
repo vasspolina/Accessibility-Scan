@@ -524,6 +524,21 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Tastatur bleibt hinter dem geöffneten Pop-up",
     impact: "Blinde Menschen mit Screenreader erfahren nie, dass es sich geöffnet hat. Wer die Tastatur nutzt, muss erst durch die ganze Seite dahinter.",
   },
+  "form-changes-page": {
+    found: () => "Ein Formularfeld hat beim Ausfüllen von selbst die Seite gewechselt, ein Fenster geöffnet oder die Tastatur an eine andere Stelle gesetzt. Die Beschriftung kündigt das nicht an.",
+    plain: "Ein Formularfeld verändert die Seite von selbst",
+    impact: "Blinde Menschen mit Screenreader verlieren die Stelle, ohne dass es ihnen gesagt wird. Wer mit der Tastatur arbeitet, wird weggeführt, bevor die Auswahl fertig ist.",
+  },
+  "keyboard-field-skipped": {
+    found: (n) => (n === 1 ? "Die Tabulatortaste überspringt ein Formularfeld, das sichtbar ist und funktioniert." : `Die Tabulatortaste überspringt ${n} Formularfelder, die sichtbar sind und funktionieren.`),
+    plain: "Die Tabulatortaste überspringt ein Formularfeld",
+    impact: "Wer statt der Maus die Tastatur nutzt, kann das Feld nicht ausfüllen. Ist es ein Pflichtfeld, lässt sich das Formular nicht absenden.",
+  },
+  "color-contrast-state": {
+    found: () => "Text verliert seinen Kontrast, sobald die Maus oder die Tastatur darauf steht.",
+    plain: "Text verblasst beim Zeigen mit der Maus",
+    impact: "Menschen mit Sehschwäche verlieren die Wörter genau dann, wenn sie darauf klicken wollen.",
+  },
   "hover-content-stays-open": {
     found: () => "Beim Zeigen mit der Maus oder beim Ansteuern mit der Tastatur öffnete sich ein Feld über dem Inhalt. Escape schloss es nicht.",
     plain: "Escape schließt ein aufgeklapptes Feld nicht",
@@ -822,6 +837,12 @@ export const FIXES_DE: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Lassen Sie die Escape-Taste das Pop-up schließen.",
   "dialog-focus-not-moved": "Holen Sie die Tastatur beim Öffnen in das Pop-up.",
+  "form-changes-page": [
+    "Lassen Sie das Feld nur die Antwort aufnehmen und fügen Sie einen Knopf hinzu, der sie ausführt.",
+    "Muss das Feld sofort handeln, sagen Sie es in der Beschriftung.",
+  ],
+  "keyboard-field-skipped": "Entfernen Sie tabindex=\"-1\" vom Feld.",
+  "color-contrast-state": "Machen Sie die Farben beim Zeigen und beim Ansteuern so kräftig wie die normalen.",
   "hover-content-stays-open": "Lassen Sie die Escape-Taste das Feld schließen, während Maus oder Tastatur an ihrem Platz bleiben.",
   "dialog-focus-lost-on-close": "Schicken Sie die Tastatur beim Schließen zurück zu dem Knopf oder Link, der das Pop-up geöffnet hat.",
   "dialog-no-close": [

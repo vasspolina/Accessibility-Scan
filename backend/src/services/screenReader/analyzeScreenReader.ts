@@ -22,11 +22,15 @@ import type { AccessibilityFinding, ScreenReaderLine, ScreenReaderScript } from 
 export type { ScreenReaderLine, ScreenReaderScript };
 
 const MAX_LINES = 120;
+/* How far the names are read, past what the preview shows. The checks on
+   names read the preview's own 120 lines, so a filename alt on line 121 was
+   never judged and 1.1.1 could still say "no issues found". */
+export const MAX_LINES_READ = 1500;
 
 // Runs inside the browser page context via page.evaluate — must be fully
 // self-contained (no closures over outer-scope variables, all helpers inline).
 export function collectScreenReaderScriptInPage(): ScreenReaderScript {
-  const MAX = 120;
+  const MAX = 1500; // MAX_LINES_READ, repeated: nothing outside this function reaches the page.
 
   function cssPath(el: Element): string {
     if (el.id && document.querySelectorAll(`#${CSS.escape(el.id)}`).length < 2) return `#${CSS.escape(el.id)}`;

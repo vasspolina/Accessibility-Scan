@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { criterionOf, enClauseOf, fingerprintOf, SEVERITY_ORDER } from "../../cliFormats.js";
 import type { AccessibilityFinding, AccessibilityReport, Severity } from "../../types/report.js";
+import { doneWhen } from "./doneWhen.js";
 
 // A report's findings as tickets for the team that fixes them: the text of
 // a GitHub issue or a Jira issue, one for each fault on each page.
@@ -89,6 +90,7 @@ function draftFor(page: string, group: AccessibilityFinding[]): TicketDraft {
   const standard = [
     criterion ? `WCAG ${criterion}${worst.wcagLevel ? ` (Level ${worst.wcagLevel})` : ""}` : null,
     clause ? `EN 301 549 ${clause}` : null,
+    worst.ictBaseline ? `ICT Baseline ${worst.ictBaseline}` : null,
   ].filter(Boolean);
 
   const lines: string[] = [
@@ -114,13 +116,15 @@ function draftFor(page: string, group: AccessibilityFinding[]): TicketDraft {
     }
   }
   if (group.length > MAX_ELEMENTS) lines.push(`- and ${group.length - MAX_ELEMENTS} more`);
+  const byHand = doneWhen(criterion);
   const snippet = group.find((f) => f.elementSnippet)?.elementSnippet;
   if (snippet) lines.push("", "Example element:", "", fence(snippet.slice(0, 1200)));
   lines.push(
     "",
     "### Check it is fixed",
     "",
-    "Scan the page again: the fault is gone when the scan no longer reports it. A person using a keyboard or a screen reader is the final check.",
+    ...(byHand ? [`- ${byHand}`] : []),
+    "- A new scan of the page no longer reports it.",
     "",
     `Fingerprints: ${group.map(fingerprintOf).slice(0, MAX_ELEMENTS).join(", ")}`,
     "",

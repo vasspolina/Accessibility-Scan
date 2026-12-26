@@ -26,6 +26,21 @@ describe("one fault, one card — the axe/own-probe echoes", () => {
     expect(out.map((x) => x.ruleId)).toEqual(["meta-refresh", "image-alt"]);
   });
 
+  it("drops axe's tabindex row when the walk ran and the order held", () => {
+    const out = dropAxeEchoes([f("tabindex", { wcagCriterion: "2.4.3" }), f("keyboard-positive-tabindex-advisory")]);
+    expect(out.map((x) => x.ruleId)).toEqual(["keyboard-positive-tabindex-advisory"]);
+  });
+
+  it("drops axe's unnamed-landmark row for a menu our menu card covers, and keeps it for other landmarks", () => {
+    const out = dropAxeEchoes([
+      f("component-nav-labels"),
+      f("landmark-unique", { id: "nav", elementSnippet: '<nav class="footer">' }),
+      f("landmark-unique", { id: "role", elementSnippet: '<div role="navigation">' }),
+      f("landmark-unique", { id: "aside", elementSnippet: "<aside>" }),
+    ]);
+    expect(out.map((x) => x.id)).toEqual(["component-nav-labels", "aside"]);
+  });
+
   it("drops axe's video-caption open question when our media row asks the same thing", () => {
     const merged = mergeUndecided(
       [{ ruleId: "video-caption", count: 1, help: "axe", helpUrl: "u" }],

@@ -38,6 +38,10 @@ import { ticketsFor, ticketsMarkdown } from "./services/tickets/tickets.js";
 import { manualChecksMarkdown } from "./services/manualChecks/manualChecksMarkdown.js";
 import { fileInGithub, REPO_PATTERN } from "./services/tickets/fileTickets.js";
 import { describeOverlay } from "./services/overlay/analyzeOverlay.js";
+import { unsafeWhenSignedIn } from "./services/crawl/discoverPages.js";
+import { filterUrls, hasPatterns, patternsError, type UrlPatterns } from "./services/crawl/urlPatterns.js";
+import { assertSignedIn, openSession, readSignIn, safeMessage, type SignIn } from "./cliSignIn.js";
+import type { AuthConfig } from "./services/auth/authenticate.js";
 import type { AccessibilityFinding, AccessibilityReport, Severity } from "./types/report.js";
 
 export { toSarif };
@@ -66,6 +70,11 @@ interface Options {
   urlsFile?: string;
   /** The most pages a sitemap may add. */
   maxPages?: number;
+  /** Path patterns the sitemap's pages must match, and must not. */
+  include?: string[];
+  exclude?: string[];
+  /** How to sign in, when the run does. Holds secrets: never printed. */
+  signIn?: SignIn;
   minScore?: number;
   failOn?: Severity;
   maxNew?: number;
@@ -92,6 +101,7 @@ interface Options {
 export function parseArgs(argv: string[]): Options | { error: string } {
   const positional: string[] = [];
   const opts: Partial<Options> = { writeBaseline: false, quiet: false, ai: false };
+  const signInOptions: Parameters<typeof readSignIn>[0] = {};
   // A missing value is an error, never a silently-dropped option.
   //
   // It used to be the second thing. `--baseline` with nothing after it left
@@ -140,6 +150,12 @@ export function parseArgs(argv: string[]): Options | { error: string } {
       }
       case "--sitemap": opts.sitemap = next(); break;
       case "--urls": opts.urlsFile = next(); break;
+      case "--include": (opts.include ??= []).push(next()); break;
+      case "--exclude": (opts.exclude ??= []).push(next()); break;
+      case "--login-url": signInOptions.loginUrl = next(); break;
+      case "--username-selector": signInOptions.usernameSelector = next(); break;
+      case "--password-selector": signInOptions.passwordSelector = next(); break;
+      case "--submit-selector": signInOptions.submitSelector = next(); break;
       case "--json": opts.json = next(); break;
       case "--sarif": opts.sarif = next(); break;
       case "--junit": opts.junit = next(); break;
@@ -162,7 +178,15 @@ export function parseArgs(argv: string[]): Options | { error: string } {
       case "-h":
       case "--help": return { error: "help" };
       default:
-        if (a.startsWith("-")) return { error: `Unknown option ${a}` };
+        if (a.startsWith("-")) {
+          // The name only: "--password=…" would otherwise be printed whole.
+          const name = a.split("=")[0];
+          return {
+            error: /^--(user(name)?|pass(word)?|cookies?)$/.test(name)
+              ? `${name} is not an option. Sign-in details are read from the environment: A11Y_COOKIES, or A11Y_USERNAME and A11Y_PASSWORD with --login-url.`
+              : `Unknown option ${name}`,
+          };
+        }
         positional.push(a);
     }
   }
@@ -183,6 +207,15 @@ export function parseArgs(argv: string[]): Options | { error: string } {
   if (opts.maxPages !== undefined && !opts.sitemap) {
     return { error: "--max-pages limits the pages taken from a sitemap. Add --sitemap <url>." };
   }
+  // The same for the patterns: an address a person named is always scanned.
+  if ((opts.include || opts.exclude) && !opts.sitemap) {
+    return { error: "--include and --exclude choose among the pages of a sitemap. Add --sitemap <url>." };
+  }
+  const patternProblem = patternsError(opts);
+  if (patternProblem) return { error: patternProblem };
+  const signIn = readSignIn(signInOptions, process.env);
+  if ("error" in signIn) return signIn;
+  if (signIn.signIn) opts.signIn = signIn.signIn;
   // --max-new only ever applied inside the baseline comparison, so on its
   // own it was a threshold that quietly did nothing — the same green-forever
   // failure as above, arrived at from the other direction.
@@ -203,7 +236,16 @@ const HELP = `a11y-scan – accessibility scan for a pipeline
 
   --sitemap <url>       scan the pages a sitemap lists
   --max-pages <n>       take at most n pages from the sitemap (default ${DEFAULT_MAX_PAGES})
+  --include <pattern>   take only the sitemap's pages under this path
+                        pattern, such as "/products/**" (may be repeated)
+  --exclude <pattern>   leave these out (may be repeated)
   --urls <file>         scan the addresses in a text file, one on each line
+
+  --login-url <url>     sign in through this form first, with the account in
+                        A11Y_USERNAME and A11Y_PASSWORD. A session's cookies
+                        in A11Y_COOKIES sign in without a form
+  --username-selector, --password-selector, --submit-selector <css>
+                        the form's fields, when they are not found without
 
   --min-score <0-100>   fail when the score is below this
   --fail-on <severity>  fail on any finding at this severity or worse
@@ -311,6 +353,9 @@ async function fetchTriage(
   try {
     const res = await fetch(new URL(`/api/findings/state?origin=${encodeURIComponent(url)}`, server), {
       headers: { Authorization: `Bearer ${apiKey}` },
+      // The tickets wait for this answer, so a server that never gives one
+      // must not hold them.
+      signal: AbortSignal.timeout(15_000),
     });
     const body = (await res.json().catch(() => ({}))) as { states?: Array<{ fingerprint: string; state: string }>; error?: string };
     if (!res.ok) return { ok: false, error: `${res.status} ${body.error ?? ""}`.trim() };
@@ -356,6 +401,12 @@ export interface PageList {
   urls: string[];
   /** How many addresses the sitemap listed, when one was read. */
   sitemapListed?: number;
+  /** How many of those the include and exclude patterns let through, when
+   *  there are any patterns. */
+  sitemapMatching?: number;
+  /** How many a signed-in run left out because their address reads as
+   *  signing out or changing the account. */
+  sitemapUnsafe?: number;
   /** How many of those this run scans: not over the cap, and not counting
    *  a page that was already named. */
   sitemapTaken?: number;
@@ -364,13 +415,23 @@ export interface PageList {
 /**
  * Puts the three sources of addresses into one list, in the order a person
  * would expect: the ones they typed, the ones in their file, then the
- * sitemap's, cut to `maxPages`. Only the sitemap is ever cut: an address a
- * person named is scanned.
+ * sitemap's, cut to `maxPages`. Only the sitemap is ever cut, by the cap or
+ * by the patterns: an address a person named is scanned.
  *
  * The same page named twice is scanned once. "The same" is the address
  * without its fragment and without a trailing slash, as the crawl has it.
  */
-export function buildPageList(named: string[], fromFile: string[], fromSitemap: string[], maxPages: number): PageList {
+export function buildPageList(
+  named: string[],
+  fromFile: string[],
+  fromSitemap: string[],
+  maxPages: number,
+  patterns: UrlPatterns = {},
+  // Opening an address such as /logout with a customer's session ends it, so
+  // a signed-in run takes none of those from a sitemap, as the crawl takes
+  // none from a page's links.
+  signedIn = false
+): PageList {
   const seen = new Set<string>();
   const urls: string[] = [];
   const add = (raw: string): boolean => {
@@ -390,12 +451,43 @@ export function buildPageList(named: string[], fromFile: string[], fromSitemap: 
   };
   for (const url of named) add(url);
   for (const url of fromFile) add(url);
+  const matching = filterUrls(fromSitemap, patterns);
+  const safe = signedIn ? matching.filter((url) => !URL.canParse(url) || !unsafeWhenSignedIn(new URL(url), "")) : matching;
   let taken = 0;
-  for (const url of fromSitemap) {
+  for (const url of safe) {
     if (taken >= maxPages) break;
     if (add(url)) taken += 1;
   }
-  return { urls, ...(fromSitemap.length ? { sitemapListed: fromSitemap.length, sitemapTaken: taken } : {}) };
+  return {
+    urls,
+    ...(fromSitemap.length ? { sitemapListed: fromSitemap.length, sitemapTaken: taken } : {}),
+    ...(fromSitemap.length && hasPatterns(patterns) ? { sitemapMatching: matching.length } : {}),
+    ...(safe.length < matching.length ? { sitemapUnsafe: matching.length - safe.length } : {}),
+  };
+}
+
+/** What the owner decided about a finding on a page, when they have. */
+export type StateOf = (report: AccessibilityReport, f: AccessibilityFinding) => string | undefined;
+
+/** Ignored and false positive: decided not to be work. "Fixed" is not among
+ *  them. It is a claim about the page, and a scan that still finds the fault
+ *  has just disproved it. */
+export function isSetAside(state: string | undefined): boolean {
+  return state === "ignored" || state === "false-positive";
+}
+
+/**
+ * The reports as tickets are written from them: without what the owner set
+ * aside. Copies, so the triage reaches neither the files this run writes
+ * nor the report it saves. The findings carry no state either, because
+ * ticketsFor() leaves out every state but "open", "fixed" included: right
+ * for a report somebody sends to the API, and wrong for a page just scanned.
+ */
+export function reportsForTickets(reports: AccessibilityReport[], stateOf: StateOf): AccessibilityReport[] {
+  return reports.map((report) => ({
+    ...report,
+    findings: report.findings.filter((f) => !isSetAside(stateOf(report, f))),
+  }));
 }
 
 /** The key a finding has in a baseline. One page: the fingerprint alone, as
@@ -509,8 +601,20 @@ export function missingBrowserHint(message: string): string {
   return `Chromium is not installed for the scanner. Run: npx playwright${version ? `@${version}` : ""} install chromium --with-deps`;
 }
 
-async function main(): Promise<number> {
-  const parsed = parseArgs(process.argv.slice(2));
+/** What a run does outside its own process, so that the rest of it is
+ *  tested without a browser. */
+export interface RunDeps {
+  scan: typeof scanUrlToReport;
+  openSession: typeof openSession;
+  assertSignedIn: (url: string, session: AuthConfig, loginUrl?: string) => Promise<void>;
+}
+
+/** The whole command: takes its arguments, returns its exit code. */
+export async function run(
+  argv: string[],
+  deps: RunDeps = { scan: scanUrlToReport, openSession, assertSignedIn }
+): Promise<number> {
+  const parsed = parseArgs(argv);
   if ("error" in parsed) {
     if (parsed.error === "help") {
       console.log(HELP);
@@ -555,16 +659,48 @@ async function main(): Promise<number> {
     }
   }
 
-  const list = buildPageList(opts.urls, fromFile, fromSitemap, opts.maxPages ?? DEFAULT_MAX_PAGES);
+  const list = buildPageList(
+    opts.urls,
+    fromFile,
+    fromSitemap,
+    opts.maxPages ?? DEFAULT_MAX_PAGES,
+    opts,
+    Boolean(opts.signIn)
+  );
   const several = list.urls.length > 1;
+  if (list.sitemapMatching === 0) {
+    // Exit 2 for the reason an empty sitemap is: a site that renamed
+    // /products to /shop must not turn the job into one that passes on
+    // nothing. Also with addresses named beside it, since the pages the
+    // patterns were written for are still not scanned.
+    const listed = list.sitemapListed ?? 0;
+    console.error(
+      `None of the ${listed} page${listed === 1 ? "" : "s"} in ${opts.sitemap} matches the --include and --exclude patterns, so nothing was scanned.`
+    );
+    return 2;
+  }
+  if (!list.urls.length) {
+    console.error(
+      `Every page taken from ${opts.sitemap} has an address that reads as signing out or changing the account, so nothing was scanned.`
+    );
+    return 2;
+  }
   if (opts.sitemap && !opts.quiet) {
     const listed = list.sitemapListed ?? 0;
     const taken = list.sitemapTaken ?? 0;
+    const matching = list.sitemapMatching;
     // Said, because a cap that is not announced reads as coverage.
     console.log(
-      `  sitemap lists ${listed} page${listed === 1 ? "" : "s"}; scanning ${taken}` +
-        (taken >= (opts.maxPages ?? DEFAULT_MAX_PAGES) && taken < listed ? ` (raise --max-pages to scan more)` : "")
+      `  sitemap lists ${listed} page${listed === 1 ? "" : "s"}; ` +
+        (matching !== undefined ? `${matching} match${matching === 1 ? "es" : ""} the patterns; ` : "") +
+        `scanning ${taken}` +
+        (taken >= (opts.maxPages ?? DEFAULT_MAX_PAGES) && taken < (matching ?? listed) ? ` (raise --max-pages to scan more)` : "")
     );
+    if (list.sitemapUnsafe) {
+      console.log(
+        `  ${list.sitemapUnsafe} left out: signed in, an address that reads as signing out or changing the account is not opened`
+      );
+    }
   }
 
   // Deliberately NOT the server's assertSafeUrl, and the difference is the
@@ -595,6 +731,27 @@ async function main(): Promise<number> {
     }
   }
 
+  let session: AuthConfig | undefined;
+  if (opts.signIn) {
+    // Cookies given without a domain are set for the host being scanned, so
+    // a second host in the run would be sent the first one's session.
+    const hosts = [...new Set(list.urls.map((url) => new URL(url).hostname))];
+    if (hosts.length > 1) {
+      console.error(`A signed-in run scans one host, and these addresses are on ${hosts.length}: ${hosts.slice(0, 5).join(", ")}. Run each on its own.`);
+      return 2;
+    }
+    // Said, because the environment alone can turn it on.
+    if (!opts.quiet) {
+      console.log(`  scanning signed in (${opts.signIn.auth.kind === "cookies" ? "session from A11Y_COOKIES" : "account from A11Y_USERNAME"})`);
+    }
+    try {
+      session = await deps.openSession(opts.signIn, list.urls[0]);
+    } catch (err) {
+      console.error(`Scan failed: could not sign in. ${missingBrowserHint(safeMessage(err, opts.signIn))}`);
+      return 2;
+    }
+  }
+
   // One page that cannot be scanned ends a run of one, as it always has. In
   // a run of several it is recorded and the rest go on: the other pages'
   // findings are most wanted on exactly the run where one page broke.
@@ -607,12 +764,22 @@ async function main(): Promise<number> {
       if (index >= list.urls.length) return;
       const url = list.urls[index];
       try {
+        // A PDF is downloaded and not opened as a page, with no session, so
+        // there is no page to look at. One behind the login answers with
+        // something that is not a PDF and fails there.
+        if (session && !/\.pdf$/i.test(new URL(url).pathname)) {
+          await deps.assertSignedIn(url, session, opts.signIn?.loginUrl);
+        }
         // The last argument is the local-trust flag — see scanUrlToReport. It
         // is what lets this command scan http://localhost:3000, which is the
         // address a hosted scanner can never reach.
-        slots[index] = await scanUrlToReport(url, opts.ai, undefined, true, undefined, true);
+        //
+        // No pictures of the elements when signed in (the fourth argument).
+        // Those the render did not take come from a second visit to the page
+        // that carries no session, and it would picture the sign-in form.
+        slots[index] = await deps.scan(url, opts.ai, session, !session, undefined, true);
       } catch (err) {
-        slots[index] = { error: missingBrowserHint(err instanceof Error ? err.message : String(err)) };
+        slots[index] = { error: missingBrowserHint(safeMessage(err, opts.signIn)) };
       }
       done += 1;
       if (several && !opts.quiet) {
@@ -664,8 +831,58 @@ async function main(): Promise<number> {
     writeFileSync(opts.markdown, toMarkdown(reports, failedPages));
     if (!opts.quiet) console.log(`  summary written to ${opts.markdown}`);
   }
+
+  // The owner's triage, when there is a server to ask. A finding marked
+  // ignored or a false positive is left out of the thresholds and gets no
+  // ticket — and that is SAID, because a gate that quietly stopped counting
+  // things is the failure this command exists to refuse. The score is
+  // untouched: triage is what the owner decided, the score is what was
+  // measured.
+  //
+  // Read once, before the tickets. It used to be read after them, so a
+  // ticket was filed for every finding the owner had already set aside.
+  //
+  // Triage is kept for a site, so it is asked for once for each origin in
+  // the run and not once for each page.
+  const originOf = (report: AccessibilityReport) => new URL(report.url).origin;
+  const triageByOrigin = new Map<string, Awaited<ReturnType<typeof fetchTriage>>>();
+  if (opts.server && opts.apiKey) {
+    for (const report of reports) {
+      const origin = originOf(report);
+      if (!triageByOrigin.has(origin)) triageByOrigin.set(origin, await fetchTriage(opts.server, opts.apiKey, report.url));
+    }
+  }
+  const stateOf: StateOf = (report, f) => {
+    const triage = triageByOrigin.get(originOf(report));
+    return triage?.ok ? triage.states.get(fingerprint(f)) : undefined;
+  };
+  for (const [origin, triage] of triageByOrigin) {
+    if (!triage.ok && !opts.quiet) {
+      console.log(`  NOTE: could not read the triage for ${origin} (${triage.error}), so every finding counts`);
+    }
+  }
+  const found: Counted[] = reports.flatMap((report) =>
+    report.findings.filter((f) => f.category === "accessibility").map((f) => ({ report, f }))
+  );
+  // "Fixed" is a claim the scan can test, and here it is being tested: a
+  // finding marked fixed that is still found is worth a line of its own,
+  // still counts, and still gets a ticket.
+  const stillFound = found.filter((c) => stateOf(c.report, c.f) === "fixed");
+  if (stillFound.length && !opts.quiet) {
+    console.log(`  ${stillFound.length} finding${stillFound.length === 1 ? "" : "s"} marked fixed ${stillFound.length === 1 ? "is" : "are"} still found, and counted`);
+  }
+  const counted = found.filter((c) => !isSetAside(stateOf(c.report, c.f)));
+  const setAside = found.length - counted.length;
+  if (setAside && !opts.quiet) {
+    console.log(
+      `  ${setAside} finding${setAside === 1 ? "" : "s"} set aside by the site's triage (ignored or false positive), not counted against thresholds` +
+        (opts.tickets || opts.githubIssues ? " and given no ticket" : "")
+    );
+  }
+  const ticketReports = reportsForTickets(reports, stateOf);
+
   if (opts.tickets) {
-    writeFileSync(opts.tickets, ticketsMarkdown(ticketsFor(reports)));
+    writeFileSync(opts.tickets, ticketsMarkdown(ticketsFor(ticketReports)));
     if (!opts.quiet) console.log(`  tickets written to ${opts.tickets}`);
   }
   if (opts.manualChecks) {
@@ -675,7 +892,19 @@ async function main(): Promise<number> {
   if (opts.githubIssues) {
     // Filing is a report, never a gate: a refused token says so and the
     // exit code still follows the thresholds alone.
-    const filed = await fileInGithub({ kind: "github", repo: opts.githubIssues, token: process.env.GITHUB_TOKEN ?? "" }, ticketsFor(reports));
+    //
+    // Nothing is filed for a site whose triage could not be read. An issue
+    // cannot be taken back the way a file can be written again, and which
+    // findings the owner set aside is exactly what is not known. The next
+    // run that can read the triage files them.
+    const unread = [...triageByOrigin].filter(([, triage]) => !triage.ok).map(([origin]) => origin);
+    for (const origin of unread) {
+      console.error(`  WARNING: no GitHub issues filed for ${origin}, because its triage could not be read`);
+    }
+    const filed = await fileInGithub(
+      { kind: "github", repo: opts.githubIssues, token: process.env.GITHUB_TOKEN ?? "" },
+      ticketsFor(ticketReports.filter((report) => !unread.includes(originOf(report))))
+    );
     const count = (s: string) => filed.filter((f) => f.status === s).length;
     const firstError = filed.find((f) => f.error)?.error;
     console.log(
@@ -697,48 +926,6 @@ async function main(): Promise<number> {
         // to refuse. Not exit 2 though — the scan itself was completed and
         // the thresholds still deserve their verdict.
         console.error(`  WARNING: could not save ${report.url} to ${opts.server}: ${saved.error}`);
-      }
-    }
-  }
-
-  // The owner's triage, when there is a server to ask. A finding marked
-  // ignored or a false positive is left out of the thresholds — and SAID,
-  // because a gate that quietly stopped counting things is the failure
-  // this command exists to refuse. The score is untouched: triage is what
-  // the owner decided, the score is what was measured.
-  //
-  // Triage is kept for a site, so it is asked for once for each origin in
-  // the run and not once for each page.
-  let counted: Counted[] = reports.flatMap((report) =>
-    report.findings.filter((f) => f.category === "accessibility").map((f) => ({ report, f }))
-  );
-  if (opts.server && opts.apiKey) {
-    const byOrigin = new Map<string, Awaited<ReturnType<typeof fetchTriage>>>();
-    for (const report of reports) {
-      const origin = new URL(report.url).origin;
-      if (!byOrigin.has(origin)) byOrigin.set(origin, await fetchTriage(opts.server, opts.apiKey, report.url));
-    }
-    const stateOf = (c: Counted): string | undefined => {
-      const triage = byOrigin.get(new URL(c.report.url).origin);
-      return triage && triage.ok ? triage.states.get(fingerprint(c.f)) : undefined;
-    };
-    for (const [origin, triage] of byOrigin) {
-      if (!triage.ok && !opts.quiet) {
-        console.log(`  NOTE: could not read the triage for ${origin} (${triage.error}), so every finding counts`);
-      }
-    }
-    // "Fixed" is a claim the scan can test, and here it is being tested:
-    // a finding marked fixed that is still found is worth a line of its
-    // own, and still counts.
-    const stillFound = counted.filter((c) => stateOf(c) === "fixed");
-    if (stillFound.length && !opts.quiet) {
-      console.log(`  ${stillFound.length} finding${stillFound.length === 1 ? "" : "s"} marked fixed ${stillFound.length === 1 ? "is" : "are"} still found, and counted`);
-    }
-    const setAside = counted.filter((c) => ["ignored", "false-positive"].includes(stateOf(c) ?? ""));
-    if (setAside.length) {
-      counted = counted.filter((c) => !setAside.includes(c));
-      if (!opts.quiet) {
-        console.log(`  ${setAside.length} finding${setAside.length === 1 ? "" : "s"} set aside by the site's triage (ignored or false positive), not counted against thresholds`);
       }
     }
   }
@@ -810,7 +997,7 @@ async function main(): Promise<number> {
 // Only when run as a command. Importing this file — which the argument
 // tests do — must not start a scan or exit the process.
 if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
-  main()
+  run(process.argv.slice(2))
     .then((code) => process.exit(code))
     .catch((err) => {
       console.error(err);

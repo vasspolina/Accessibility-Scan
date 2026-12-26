@@ -7,7 +7,7 @@
   <style>body { font: 16px/1.5 system-ui, sans-serif; margin: 1em; } .err { color: #b00020; }</style>
 </head>
 <body>
-  <!-- Built to be correct: opening the panel finds nothing, and both forms explain a refused submit. -->
+  <!-- Built to be correct: opening the panel finds nothing, and all three forms explain a refused submit. -->
   <main>
     <h1>Opening and submitting, done right</h1>
 
@@ -48,6 +48,22 @@
           field.setAttribute("aria-invalid", "true");
           document.getElementById("l-name-err").textContent = "Enter your name.";
           field.focus();
+        }
+      });
+    </script>
+
+    <h2>Callback</h2>
+    <!-- Says what is wrong in an alert(). The box takes the focus and a screen reader reads it, so the form is not silent. -->
+    <form id="alerted" novalidate action="/callback" method="post">
+      <label for="a-tel">Phone</label>
+      <input id="a-tel" name="tel" type="tel" autocomplete="tel" required>
+      <button type="submit">Call me back</button>
+    </form>
+    <script>
+      document.getElementById("alerted").addEventListener("submit", (e) => {
+        if (!document.getElementById("a-tel").value) {
+          e.preventDefault();
+          alert("Enter your phone number.");
         }
       });
     </script>

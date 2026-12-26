@@ -6,6 +6,7 @@ import {
   type CriterionLevel,
 } from "./wcagCriteria.js";
 import { criterionText, type ReportLang } from "./criteriaText.js";
+import type { IncompleteCheck } from "../render/incompleteChecks.js";
 
 // Builds the conformance view: WCAG 2.1 A/AA criterion by criterion, which is
 // the standard EN 301 549 points at and therefore what the European
@@ -57,10 +58,10 @@ export interface CriterionResult {
  * wcag22Readiness already sets for itself — only map a check whose failure
  * really does leave that criterion unmeasured.
  *
- * Deliberately absent: "reading level" (its only criterion, 3.1.5, is AAA and
- * outside this list), and every probe whose criteria are also decided by axe.
+ * "reading level" maps to nothing: its only criterion, 3.1.5, is AAA. Every
+ * other probe whose criteria axe also decides is left out.
  */
-const CHECK_TO_CRITERIA: Record<string, string[]> = {
+const CHECK_TO_CRITERIA: Record<IncompleteCheck, string[]> = {
   // analyzeKeyboard emits all four, and is the ONLY emitter of 1.4.11.
   "keyboard navigation": ["1.4.11", "2.1.1", "2.1.2", "2.4.3", "2.4.7"],
   "mouse-only controls": ["2.1.1"],
@@ -82,7 +83,30 @@ const CHECK_TO_CRITERIA: Record<string, string[]> = {
   "screen reader names": ["1.1.1", "2.4.4", "2.4.6", "4.1.2"],
   // The only automated test of 1.4.10: the 390px pass alone cannot fail it.
   "320px reflow": ["1.4.10"],
+  // The criterion's other half: text that has to scroll both ways at 256px.
+  "256px-tall reflow": ["1.4.10"],
   "open dialogs": ["2.1.2"],
+  "dialog openers": ["2.4.3", "4.1.2"],
+  // The empty submit is the only measurement behind 3.3.1. The AI review
+  // reads the page as it loads, before any error is on it.
+  "form errors": ["3.3.1"],
+  "reading level": [],
+};
+
+/* A measured fault that also bears on a second criterion.
+ *
+ * A finding holds one criterion, and one fault gets one card and one penalty.
+ * The second row still cannot say "no issues found" beside that card: a field
+ * with no name in the code (4.1.2) may have no visible label either (3.3.2),
+ * and a page whose visual order differs from its code (2.4.3) may read in an
+ * order that changes its meaning (1.3.2). A link that says only "Link" (2.4.9)
+ * fails 2.4.4 too unless the words round it say where it goes. A person
+ * settles all three. */
+const ALSO_BEARS_ON: Record<string, string> = {
+  label: "3.3.2",
+  "select-name": "3.3.2",
+  "reading-order-mismatch": "1.3.2",
+  "link-text-vague": "2.4.4",
 };
 
 export interface ConformanceSummary {
@@ -135,8 +159,11 @@ export function buildConformance(
 ): ConformanceSummary {
   const lang = opts?.lang ?? "en";
   const countByCriterion = new Map<string, number>();
+  const openedByFinding = new Set<string>();
   for (const finding of findings) {
     if (finding.category !== "accessibility") continue;
+    const second = ALSO_BEARS_ON[finding.ruleId ?? ""];
+    if (second) openedByFinding.add(second);
     const id = normalizeCriterionId(finding.wcagCriterion);
     if (!id) continue;
     countByCriterion.set(id, (countByCriterion.get(id) ?? 0) + 1);
@@ -153,7 +180,7 @@ export function buildConformance(
     unmeasured.set(id, list);
   };
   for (const check of opts?.incompleteChecks ?? []) {
-    for (const id of CHECK_TO_CRITERIA[check] ?? []) markUnmeasured(id, check);
+    for (const id of CHECK_TO_CRITERIA[check as IncompleteCheck] ?? []) markUnmeasured(id, check);
   }
   for (const id of opts?.axeIncompleteCriteria ?? []) {
     const norm = normalizeCriterionId(id);
@@ -176,6 +203,8 @@ export function buildConformance(
       status = "needs-review";
     } else if (c.aiAssisted && opts?.aiRan === false) {
       // The only check behind this row is the AI review, and it did not run.
+      status = "needs-review";
+    } else if (openedByFinding.has(c.id)) {
       status = "needs-review";
     } else if (notMeasured) {
       // We meant to look, and could not. Distinct from needs-review, which

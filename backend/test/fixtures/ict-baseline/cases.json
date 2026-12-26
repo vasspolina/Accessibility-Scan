@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TC01.A-1-fail-1",
+    "name": "Keyboard Access - functionality not keyboard accessible",
+    "expected": "FAIL",
+    "criterion": "2.1.1",
+    "file": "01.A-1-fail-1.html"
+  },
+  {
+    "id": "TC06.A-1-fail-1",
+    "name": "Image - no accessible name or description",
+    "expected": "FAIL",
+    "criterion": "1.1.1",
+    "file": "06.A-1-fail-1.html"
+  },
+  {
+    "id": "TC08.A-2-fail-3",
+    "name": "Contrast - Insufficient contrast ratio for small text, when color changes on hover/focus",
+    "expected": "FAIL",
+    "criterion": "1.4.3",
+    "file": "08.A-2-fail-3.html"
+  },
+  {
+    "id": "TC10.A-1-fail-1",
+    "name": "Form Names - no accessible name or description",
+    "expected": "FAIL",
+    "criterion": "4.1.2",
+    "file": "10.A-1-fail-1.html"
+  },
+  {
+    "id": "TC10.C-3-fail-1",
+    "name": "On Input - form submitted unexpectedly after exiting form field",
+    "expected": "FAIL",
+    "criterion": "3.2.2",
+    "file": "10.C-3-fail-1.html"
+  },
+  {
+    "id": "TC10.C-3-fail-3",
+    "name": "On Input - focus moved to unexpected component after select list item is selected",
+    "expected": "FAIL",
+    "criterion": "3.2.2",
+    "file": "10.C-3-fail-3.html"
+  },
+  {
+    "id": "TC12.A-4-fail-1",
+    "name": "Data table with no `&lt;th&gt;` elements",
+    "expected": "FAIL",
+    "criterion": "1.3.1",
+    "file": "12.A-4-fail-1.html"
+  },
+  {
+    "id": "TC15.A-2-fail-1",
+    "name": "Language of Page - not identified",
+    "expected": "FAIL",
+    "criterion": "3.1.1",
+    "file": "15.A-2-fail-1.html"
+  },
+  {
+    "id": "TC06.A-all-pass-1",
+    "name": "Meaningful Image - text equivalent in alt attribute",
+    "expected": "PASS",
+    "criterion": "1.1.1",
+    "file": "06.A-all-pass-1.html"
+  },
+  {
+    "id": "TC12.A-all-pass-1",
+    "name": "Simple table with `&lt;th&gt;` elements to denote headers",
+    "expected": "PASS",
+    "criterion": "1.3.1",
+    "file": "12.A-all-pass-1.html"
+  },
+  {
+    "id": "TC14.A-all-pass-1",
+    "name": "Link Purpose (In Context) - The purpose of each link can be determined from the link text",
+    "expected": "PASS",
+    "criterion": "2.4.4",
+    "file": "14.A-all-pass-1.html"
+  },
+  {
+    "id": "TC15.A-all-pass-1",
+    "name": "Language of Page - Pass",
+    "expected": "PASS",
+    "criterion": "3.1.1",
+    "file": "15.A-all-pass-1.html"
+  }
+]

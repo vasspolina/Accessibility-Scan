@@ -61,6 +61,14 @@ describe("tickets from a report", () => {
     expect(drafts[1].labels).toEqual(["accessibility", "severity:serious", "wcag-1.1.1"]);
   });
 
+  it("says how a person sees that it is fixed, for a criterion it knows", () => {
+    const check = (criterion: string) =>
+      ticketsFor([report("https://shop.test/", [finding({ wcagCriterion: criterion })])])[0].body.split("### Check it is fixed")[1];
+    expect(check("2.1.1")).toContain("- Tab reaches the control, and Enter or Space does what a click does.\n- A new scan of the page no longer reports it.");
+    // No line of its own: no test is made up.
+    expect(check("1.4.5").trim().split("\n")[0]).toBe("- A new scan of the page no longer reports it.");
+  });
+
   it("leaves out design notes and findings the owner set aside", () => {
     const all = ticketsMarkdown(ticketsFor([shop]));
     expect(all).not.toContain("link-name");

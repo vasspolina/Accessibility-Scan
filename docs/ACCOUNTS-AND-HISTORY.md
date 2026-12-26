@@ -23,7 +23,9 @@ mounted volume and set `DB_DURABLE=true` to say so.
 
 `size` says how much is stored and `retention` what is pruned: scans older
 than `SCAN_RETENTION_DAYS` (365) or beyond `SCANS_PER_SITE_MAX` (200) per
-site go when a new one is saved. Verdicts are never pruned — they are the
+site go when a new one is saved. Site audits are held to the same two
+limits, counted apart from page scans. Audits kept from before they had a
+limit are pruned the next time an audit of that site is saved. Verdicts are never pruned — they are the
 record. Schema changes are migrated in place on start (`PRAGMA
 user_version`), so an older database file catches up rather than failing on
 the first new column.
@@ -67,6 +69,11 @@ GET    /api/account/export    everything this account holds, as one
                               backup a person can take without asking
 ```
 
+The export holds `keys` (names and prefixes), `verdicts`,
+`findingDecisions` (every triage decision, the replaced ones too), `scans`,
+`audits` and `schedules`. No key, webhook address or `webhookSecret` is in
+it: a schedule's webhook is masked, as in the list.
+
 ## History
 
 Send the key with a scan and it is kept:
@@ -89,12 +96,19 @@ report as the body. The CLI does this itself with `--server` and
 
 ```
 POST   /api/scans                    save a report scanned elsewhere
-GET    /api/scans?origin=…&limit=…   the list, newest first, each with
-                                     scoreChange against the previous scan
-                                     of the same site
+GET    /api/scans?origin=…&limit=…   every page of a site, newest first,
+                                     each with scoreChange against the
+                                     previous scan of the same page
+GET    /api/scans?url=…&limit=…      the same for one page
 GET    /api/scans/:id                the full report as it was
 DELETE /api/scans/:id                remove one
 ```
+
+Two addresses are the same page when they differ only in a trailing slash or
+in what follows `#`. The query counts: `?id=2` and `?id=3` are two pages. The
+widget's own browser history uses the same rule. A site audit is never
+compared with a page scan: audits are kept apart, and `POST /api/scans`
+refuses one.
 
 ## Guided manual testing
 
@@ -228,6 +242,14 @@ the previous run did not have. Only then is the email sent — and only when
 `MAIL_API_KEY` and `MAIL_FROM` are set; `GET /api/schedules` reports whether
 mail is configured and what the scheduler last did.
 
+A run can also fail: the site is down, refuses the scanner, or takes too
+long. One failure can be a passing outage, so it is only recorded. On the
+second in a row the schedule's email and webhook are told once that the site
+could not be scanned and why, and not again until a run has worked. The
+alert gives no score, because nothing was measured. If neither channel
+accepts it, it is sent with the next failure. `failureCount` and
+`failureAlertedAt` on the schedule say where it stands.
+
 A schedule can also alert a webhook, with or without mail:
 
 ```bash
@@ -242,7 +264,9 @@ Google Chat get `text` plus the numbers (`event`, `url`, `score`,
 `previousScore`, `newFindings`, `scanId`, `findings`). Discord gets
 `content`. A Teams Workflows address (`*.logic.azure.com`,
 `*.powerplatform.com`) gets one Adaptive Card. Any other https address gets
-the same fields as Slack. The answer to the create request carries
+the same fields as Slack. `event` is `scan.worse`, `scan.failed` or `test`.
+A `scan.failed` body has `text`, `event`, `url`, `error` (the reason) and
+`failures` (how many runs in a row), and none of the score fields. The answer to the create request carries
 `webhookSecret`, shown that once. Every alert has an `x-a11y-signature:
 sha256=…` header, the HMAC-SHA256 of the body under that secret, so a
 receiver can check who sent it. The address is a secret too: it is checked
@@ -250,6 +274,21 @@ against the private-address guard when saved and again before each send,
 redirects are refused, and lists show only its host and last four
 characters. `POST /api/schedules/:id/test-webhook` sends a test alert at
 once, because a first run never alerts (there is nothing to be worse than).
+
+`POST /api/schedules/:id` changes the interval, the email or the webhook.
+Send only what changes; `null` removes an email or a webhook:
+
+```bash
+curl -X POST https://your-scanner/api/schedules/SCHEDULE_ID \
+  -H "Authorization: Bearer ascan_…" -H "Content-Type: application/json" \
+  -d '{"everyHours":168,"notifyEmail":null}'
+```
+
+A new interval counts from the last run, and a run that is already due stays
+due. A new webhook address gets a new `webhookSecret`, shown in that answer
+only; the same address again keeps its secret. The page's address cannot be
+changed: its history would then be another page's. Any other field is
+refused with 400.
 
 The scheduler runs inside the server, one scan at a time, on a tick of
 `SCHEDULER_TICK_SECONDS` (60). With several instances on one database, set
@@ -259,6 +298,8 @@ The scheduler runs inside the server, one scan at a time, on a tick of
 GET    /api/schedules              the list, with the scheduler's status
 POST   /api/schedules              create; the URL passes the same
                                    private-address guard as a scan
+POST   /api/schedules/:id          change everyHours, notifyEmail or
+                                   notifyWebhook
 POST   /api/schedules/:id/run      make it due now
 POST   /api/schedules/:id/enabled  {"enabled": false} to pause
 POST   /api/schedules/:id/test-webhook  send a test alert now

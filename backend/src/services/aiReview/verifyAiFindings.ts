@@ -1,5 +1,6 @@
 import type { AccessibilityFinding } from "../../types/report.js";
 import type { PageReviewContext } from "../contextExtraction/extractContext.js";
+import { contradictionFor, type MeasuredPage } from "./contradictedClaims.js";
 
 /**
  * Holds every AI finding to what the page itself says.
@@ -10,13 +11,15 @@ import type { PageReviewContext } from "../contextExtraction/extractContext.js";
  * gave the selector of a button, so the report outlined "Auswahl bestätigen"
  * as its picture of a checkbox.
  *
- * Four checks, all in code. A finding that fails one is dropped, not reworded:
+ * Five checks, all in code. A finding that fails one is dropped, not reworded:
  *
  * 1. Its selector names something the scan listed, or something round it.
  * 2. Where its title names a kind of element, that kind is there.
  * 3. The words it quotes from the page are on the page.
  * 4. It is not a guess at a size, a gap or how noticeable a thing is. Sizes
  *    and gaps are measured by the phone pass; "easy to miss" is an opinion.
+ * 5. It does not say something is missing that the scan measured as present
+ *    (contradictedClaims.ts).
  */
 
 type Kind = "image" | "heading" | "link" | "button" | "checkbox" | "radio" | "field" | "media";
@@ -106,6 +109,9 @@ function listedElements(context: PageReviewContext): Array<{ selector: string; k
     }
     for (const e of form.errorMessages) out.push({ selector: e.selector });
   }
+  // The submit test writes its own path to a form, which can differ from the
+  // one above.
+  for (const f of context.messagesAfterEmptySubmit ?? []) out.push({ selector: f.form });
   for (const a of context.animatedElements) {
     out.push({ selector: a.selector, ...(a.isAutoplayMedia ? { kind: "media" as const } : {}) });
   }
@@ -114,7 +120,7 @@ function listedElements(context: PageReviewContext): Array<{ selector: string; k
   return out;
 }
 
-export type Rejection = "selector" | "kind" | "quote" | "opinion";
+export type Rejection = "selector" | "kind" | "quote" | "opinion" | "contradicted";
 
 export function rejectionFor(
   finding: Pick<AccessibilityFinding, "selector" | "title" | "description">,
@@ -146,13 +152,17 @@ export function rejectionFor(
 export function dropUnverifiedAiFindings(
   findings: AccessibilityFinding[],
   context: PageReviewContext,
-  words: string
-): { kept: AccessibilityFinding[]; dropped: Array<{ title: string; why: Rejection }> } {
+  words: string,
+  /** What the scan measured. Without it the fifth check is not made. */
+  page?: MeasuredPage
+): { kept: AccessibilityFinding[]; dropped: Array<{ title: string; why: Rejection; claim?: string }> } {
   const kept: AccessibilityFinding[] = [];
-  const dropped: Array<{ title: string; why: Rejection }> = [];
+  const dropped: Array<{ title: string; why: Rejection; claim?: string }> = [];
   for (const f of findings) {
     const why = f.source === "ai-review" ? rejectionFor(f, context, words) : null;
+    const claim = f.source === "ai-review" && !why && page ? contradictionFor(f, page) : null;
     if (why) dropped.push({ title: f.title ?? "", why });
+    else if (claim) dropped.push({ title: f.title ?? "", why: "contradicted", claim });
     else kept.push(f);
   }
   return { kept, dropped };

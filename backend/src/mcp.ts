@@ -32,6 +32,7 @@ import { createInterface } from "node:readline";
 import { SEVERITY_ORDER, criterionOf, enClauseOf } from "./cliFormats.js";
 import { manualChecksMarkdown } from "./services/manualChecks/manualChecksMarkdown.js";
 import { documentsLine } from "./services/documents/inventoryDocuments.js";
+import { filterUrls, hasPatterns, patternsError } from "./services/crawl/urlPatterns.js";
 import type { AccessibilityFinding, AccessibilityReport, Severity } from "./types/report.js";
 
 /** The protocol revisions this server answers in. A client that asks for one
@@ -98,6 +99,17 @@ export const TOOLS = [
       properties: {
         sitemap: { type: "string", description: "A sitemap's address, or the site's address to find its sitemap from." },
         urls: { type: "array", items: { type: "string" }, description: "Page addresses to scan." },
+        include: {
+          type: "array",
+          items: { type: "string" },
+          description:
+            "Take only the sitemap's pages whose path matches one of these patterns. * is any run of characters inside one path segment, ** is any number of whole segments: /products/**, /help/*-guide. Addresses in urls are not filtered.",
+        },
+        exclude: {
+          type: "array",
+          items: { type: "string" },
+          description: "Leave out the sitemap's pages whose path matches one of these patterns. Wins over include.",
+        },
         maxPages: {
           type: "integer",
           minimum: 1,
@@ -162,7 +174,8 @@ export function digestReport(report: AccessibilityReport, shown: number = FINDIN
     lines.push(
       `${i + 1}. [${f.severity}] ${f.ruleId ?? "finding"}` +
         (wcag ? ` · WCAG ${wcag}${f.wcagLevel ? ` ${f.wcagLevel}` : ""}` : "") +
-        (en ? ` · EN 301 549 ${en}` : "")
+        (en ? ` · EN 301 549 ${en}` : "") +
+        (f.ictBaseline ? ` · ICT Baseline ${f.ictBaseline}` : "")
     );
     if (f.selector) lines.push(`   Element: ${oneLine(f.selector, 200)}`);
     if (f.elementSnippet) lines.push(`   Markup: ${oneLine(f.elementSnippet, 240)}`);
@@ -261,6 +274,16 @@ export function digestSite(reports: AccessibilityReport[], failed: Array<{ url: 
   return lines.join("\n");
 }
 
+/** A list of patterns as the client sent it. Anything else is refused, not
+ *  ignored: a filter that is dropped scans the pages it was meant to spare. */
+function patternList(raw: unknown, name: string): string[] {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw) || raw.some((item) => typeof item !== "string")) {
+    throw new Error(`${name} must be a list of path patterns, such as ["/products/**"].`);
+  }
+  return raw as string[];
+}
+
 function checkUrl(raw: unknown): string {
   if (typeof raw !== "string" || !raw.trim()) throw new Error("url must be a web address.");
   let parsed: URL;
@@ -290,8 +313,15 @@ async function callTool(name: string, args: Record<string, unknown>, deps: ScanD
       Math.max(1, typeof args.maxPages === "number" ? Math.floor(args.maxPages) : SITE_DEFAULT_PAGES)
     );
     const named = Array.isArray(args.urls) ? args.urls.map(checkUrl) : [];
+    const patterns = { include: patternList(args.include, "include"), exclude: patternList(args.exclude, "exclude") };
+    const problem = patternsError(patterns);
+    if (problem) throw new Error(problem);
+    const fromSitemap = typeof args.sitemap === "string" && args.sitemap.trim();
+    if (hasPatterns(patterns) && !fromSitemap) {
+      throw new Error("include and exclude choose among the pages of a sitemap: give sitemap as well.");
+    }
     let listed: string[] = [];
-    if (typeof args.sitemap === "string" && args.sitemap.trim()) {
+    if (fromSitemap) {
       listed = (await deps.readSitemapPages(checkUrl(args.sitemap))).flatMap((url) => {
         try {
           return [checkUrl(url)];
@@ -299,6 +329,13 @@ async function callTool(name: string, args: Record<string, unknown>, deps: ScanD
           return [];
         }
       });
+      const matching = filterUrls(listed, patterns);
+      if (listed.length && !matching.length) {
+        throw new Error(
+          `None of the ${listed.length} page${listed.length === 1 ? "" : "s"} in the sitemap matches the include and exclude patterns, so nothing was scanned.`
+        );
+      }
+      listed = matching;
     }
     const urls = [...new Set([...named, ...listed])].slice(0, limit);
     if (!urls.length) throw new Error("Nothing to scan: give urls, or a sitemap that lists pages.");

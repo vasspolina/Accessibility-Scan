@@ -22,10 +22,12 @@ export function wcagTagsToLabel(tags: string[]): string {
   return wcagTags.length > 0 ? wcagTags.join(", ") : "WCAG (see rule help)";
 }
 
-// Verified against the installed axe-core package — this is the complete,
-// closed set of WCAG-level tags it emits (no wcag22a or wcag2x-aaa variants
-// exist beyond wcag2aaa). A whitelist rather than a regex so an unexpected
-// future tag never silently gets misclassified.
+// The level tags the installed axe-core emits, read from its rules (4.14.1).
+// One more exists and is left out on purpose: "wcag2a-obsolete", on the two
+// duplicate-id rules for 4.1.1, a criterion that no longer counts. There is
+// no wcag22a, and no AAA tag but wcag2aaa. A whitelist rather than a regex so
+// an unexpected future tag never silently gets misclassified;
+// mergeFindings.test.ts fails when axe adds one.
 const LEVEL_TAGS: Record<"A" | "AA" | "AAA", string[]> = {
   AAA: ["wcag2aaa"],
   AA: ["wcag2aa", "wcag21aa", "wcag22aa"],
@@ -220,20 +222,25 @@ export function replaceLongDashes(text: string): string {
  * flip is an overclaim, and the row is what a buyer acts on.
  *
  * 2.3.1 is deliberately absent even though the prompt mentions flashing:
- * three flashes within one second cannot be evidenced by one frame. */
-const AI_CLAIMABLE_CRITERIA = new Set([
-  "1.1.1", // alt quality, from the screenshot
-  "1.3.1", // structure vs presentation, from the aria snapshot
-  "1.3.2", // reading order, from the aria snapshot (registry: aiAssisted)
-  "1.4.1", // use of colour, from the screenshot (registry: aiAssisted)
-  "1.4.3", // contrast in context the automated pass could not judge
-  "2.2.2", // autoplaying motion with no pause, from animatedElements
-  "2.4.4", // link purpose, from the links list
-  "2.4.6", // headings and labels describing content (registry: aiAssisted)
-  "3.3.1", // error identification (registry: aiAssisted)
-  "3.3.3", // error suggestion (registry: aiAssisted)
-  "4.1.2", // name/role/value judged from the aria snapshot
-]);
+ * three flashes within one second cannot be evidenced by one frame.
+ *
+ * Each one carries the name of its page in W3C's "Understanding WCAG 2.2",
+ * so an AI card links to the standard's own words the way a measured card
+ * does. Read from the index at w3.org/WAI/WCAG22/Understanding on 25 Dec
+ * 2026. A criterion cannot be added here without one. */
+export const AI_CLAIMABLE_CRITERIA: Readonly<Record<string, string>> = {
+  "1.1.1": "non-text-content", // alt quality, from the screenshot
+  "1.3.1": "info-and-relationships", // structure vs presentation, from the aria snapshot
+  "1.3.2": "meaningful-sequence", // reading order, from the aria snapshot (registry: aiAssisted)
+  "1.4.1": "use-of-color", // from the screenshot (registry: aiAssisted)
+  "1.4.3": "contrast-minimum", // contrast in context the automated pass could not judge
+  "2.2.2": "pause-stop-hide", // autoplaying motion with no pause, from animatedElements
+  "2.4.4": "link-purpose-in-context", // from the links list
+  "2.4.6": "headings-and-labels", // describing content (registry: aiAssisted)
+  "3.3.1": "error-identification", // (registry: aiAssisted)
+  "3.3.3": "error-suggestion", // (registry: aiAssisted)
+  "4.1.2": "name-role-value", // judged from the aria snapshot
+};
 
 export function aiToFindings(aiFindings: AiFinding[]): AccessibilityFinding[] {
   return aiFindings.map((f) => {
@@ -241,13 +248,17 @@ export function aiToFindings(aiFindings: AiFinding[]): AccessibilityFinding[] {
     // The canonical id, never the model's raw string — "1.4.1 Use of Color
     // (A)" and every fuzzier variant collapse to "1.4.1", so downstream
     // reads one spelling and the reader sees the standard's own number.
-    const criterion = claimed && AI_CLAIMABLE_CRITERIA.has(claimed) ? claimed : "N/A";
+    const page = claimed ? AI_CLAIMABLE_CRITERIA[claimed] : undefined;
+    const criterion = claimed && page ? claimed : "N/A";
     return {
     id: randomUUID(),
     source: "ai-review" as const,
     severity: f.severity,
     category: f.category,
     wcagCriterion: f.category === "accessibility" ? criterion : undefined,
+    ...(f.category === "accessibility" && page
+      ? { helpUrl: `https://www.w3.org/WAI/WCAG22/Understanding/${page}.html` }
+      : {}),
     selector: f.selector,
     title: f.title ? replaceLongDashes(stripScreenshotReferences(f.title)) : undefined,
     description: replaceLongDashes(stripScreenshotReferences(f.description)),

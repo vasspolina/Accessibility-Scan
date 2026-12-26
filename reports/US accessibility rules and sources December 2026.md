@@ -1,8 +1,8 @@
 # US deadlines moved back a year; the standard did not change
 
-Checked on 24 December 2026; the Texas judgment was added on 25 December. This is general information, not legal advice.
+Checked on 24 and 25 December 2026. This is general information, not legal advice.
 
-The main change in official US web accessibility rules in 2026 is a delay. The Department of Justice and the Department of Health and Human Services each moved their website deadlines back one year. The standard in both rules is still WCAG 2.1 Level AA. No federal rule sets a web standard or a deadline for a private business. The scanner's research lines still match their sources. The report's assistant now carries these facts; before this pass it was told nothing about US law.
+The main change in official US web accessibility rules in 2026 is a delay. The Department of Justice and the Department of Health and Human Services each moved their website deadlines back one year. The standard in both rules is still WCAG 2.1 Level AA. No federal rule sets a web standard or a deadline for a private business. Federal agencies have a public set of test pages for comparing testing tools, and the scanner now uses it.
 
 ## Who has to do what, and by when
 
@@ -19,7 +19,7 @@ The main change in official US web accessibility rules in 2026 is a delay. The D
 
 **Expected, not law.** The Justice Department says it may propose changes to the rule itself during the delay. No proposal was found. The National Federation of the Blind sued on 21 May 2026 to restore the earlier dates (D. Md., 1:26-cv-02007). It asked for summary judgment on 28 September; no ruling was found as of 18 November, and the source for that is a practitioner's summary, not the court docket.
 
-**A Texas judgment that left the web rules alone.** On 23 September 2026 a federal court in Texas removed the "most integrated setting" parts of the health department's 2024 Section 504 rule (*Texas v. Kennedy*, N.D. Tex., 5:24-CV-225-H, [order and final judgment](https://www.aapd.com/wp-content/uploads/2026/09/125._Order_and_Final_Judgment.pdf)). The order lists what it removes: the definition in 45 CFR 84.10, the last sentence of 84.22(b), 84.43(d), 84.68(d), all of 84.76 and the last sentence of 84.93(b). The web, mobile app and kiosk sections (84.82 to 84.89) are not on the list, so the 11 May 2027 and 10 May 2028 dates stand. The states and the government asked for this judgment together and the court granted their joint motion; it was not a contested ruling. The other claims were dismissed without prejudice and the case is closed. The order was read in full for this report.
+**A Texas judgment that left the web rules alone.** On 23 September 2026 a federal court in Texas removed the "most integrated setting" parts of the health department's 2024 Section 504 rule (*Texas v. Kennedy*, N.D. Tex., 5:24-CV-225-H, [order and final judgment](https://www.aapd.com/wp-content/uploads/2026/09/125._Order_and_Final_Judgment.pdf)). The order lists what it removes: the definition in 45 CFR 84.10, the last sentence of 84.22(b), 84.43(d), 84.68(d), all of 84.76 and the last sentence of 84.93(b). The web, mobile app and kiosk sections (84.82 to 84.89) are not on the list, so the 11 May 2027 and 10 May 2028 dates stand. The states and the government asked for this judgment together and the court granted their joint motion; it was not a contested ruling. The other claims were dismissed without prejudice and the case is closed.
 
 **Private businesses.** The Justice Department's guidance of 18 March 2022 is still published ([ADA.gov](https://www.ada.gov/resources/web-guidance/)). It says the ADA covers what a business open to the public offers on the web. It calls WCAG and the Section 508 standards helpful guidance and leaves the business to choose how it complies. It does not bind. Neither California nor New York has enacted a web standard for private businesses; New York's notice bills (S3237, A6898) are in committee. Businesses are sued all the same. Seyfarth Shaw, a law firm, counted 3,117 federal website suits in 2025, up from 2,452. UsableNet, a vendor, counted 5,114 including New York and California state courts, most against companies under $25 million in revenue. Neither is a court statistic.
 
@@ -31,9 +31,36 @@ The main change in official US web accessibility rules in 2026 is a delay. The D
 
 **Not settled in 2026.** Kiosk rules: the Access Board's draft was withdrawn in January 2025 and no date is planned. The FCC proposed changes to its accessibility rules on 29 October 2026; comments close 11 January 2027.
 
+## The US framework for comparing testing tools
+
+The General Services Administration (GSA) publishes the [ICT Testing Baseline Alignment Framework](https://baselinealignment.section508.gov/): sample web pages with the result a tester should reach on each. A team runs its tool or process on them and sees where it disagrees with the federal tests for Section 508, the [ICT Testing Baseline for Web 3.1](https://ictbaseline.access-board.gov/web-baselines/) of April 2024.
+
+The [repository](https://github.com/GSA/baselinealignment) dates from August 2017, so the framework is not new. The site was rebuilt in September 2026: each case now names its Baseline version and standard, and all of them download as JSON or CSV. GSA's [2026 assessment of Section 508](https://www.section508.gov/manage/section-508-assessment/2026/reading/) plans more cases and better reporting. No federal testing tool launched in 2026 was found.
+
+There are 147 cases: 70 pages that should fail, 50 that should pass and 27 where the test does not apply. They cover WCAG 2.0 A and AA, and the Section 508 rule on media player buttons. GSA says they "do not constitute a complete accessibility test process or certification of a tool".
+
+The scanner ran on all 147, with the AI review off, before this work and after it.
+
+| The 70 pages that should fail | Before | After |
+|---|---|---|
+| Reported as a finding | 16 | 21 |
+| Given as a check to do by hand | 34 | 39 |
+| Neither | 20 | 10 |
+
+Two of the last ten are reported under a neighbouring criterion. Three forms are marked "needs review". Three pages test the caption and description buttons of a media player, which WCAG does not ask for and the scanner does not test. Two are missed: low contrast inside a picture of text, and a page of five words marked with the wrong language.
+
+On the other 77 pages the scanner reports the tested fault twice, and both stay. One is an image and one a form field, each with a description (`aria-describedby`) and no name. The Baseline accepts that and WCAG asks for a name.
+
+The run also exposed a false alarm. Able Player, a video player built for keyboard and screen reader users, was reported as critical on all eleven of its pages because a click on the picture also plays the video. That is fixed.
+
+Two related projects:
+
+- The Access Board and the University of Maryland are writing a method that joins automated and manual tests on the same Baseline. It is due in fiscal year 2027 and nothing is published yet ([Access Board](https://www.access-board.gov/about/cj2027.html)).
+- The new leads of the US Web Design System plan to automate its accessibility testing with AI code review. Its former lead says about 30% can be automated reliably ([FedScoop](https://fedscoop.com/trump-team-automate-uswds-accessibility-testing-ai/)).
+
 ## A11yNYC talks, 2025 and 2026
 
-Twenty-two of twenty-four months were confirmed from the recordings at archive.org (`a11ynycMMYY`). December 2025 was not found; December 2026 was a social with no talk. The points below come from the published summaries, several of which are marked AI-generated, and from keyword searches of the transcripts. The transcripts were not read end to end.
+Twenty-two of twenty-four months were confirmed from the recordings at archive.org (`a11ynycMMYY`). December 2025 was not found; December 2026 was a social with no talk. The eleven talks of 2026 were read in full from their transcripts, and so were three of 2025: April, July and Damian Sian's in June. The other 2025 points come from published summaries, several of them marked AI-generated, and keyword searches.
 
 | Date | Talk | Speaker |
 |---|---|---|
@@ -60,16 +87,26 @@ Twenty-two of twenty-four months were confirmed from the recordings at archive.o
 | 14 Oct 2026 | Subways, Wheelchairs and Maps | Sasha Blair-Goldensohn (Google Maps) |
 | 10 Nov 2026 | Introduction to the W3C Accessibility Guidelines (WCAG 3) | Rachael Bradley Montgomery (WCAG 3 editor) |
 
-What bears on the scanner:
+On AI checks:
 
-- **WCAG 3 (Nov 2026).** Not ready for adoption. The first candidate version is aimed at late 2027 or early 2028. This agrees with W3C's own page and with what the assistant is now told.
-- **Free tools and their limit (Apr, May, Jun 2025).** Linters and browser checkers catch a minority of problems; one speaker put it at 20 to 40 percent. Automated tools miss repeated link names that a screen reader's links list exposes. This is the reason the scanner writes checks to do by hand.
-- **Plain language (Aug 2025).** Aim for a 7th to 9th grade reading level, sentences of 15 to 25 words, no idioms. The scanner's readability probe and its own copy rules point the same way.
-- **Charts and PDFs (Sep 2025, Apr 2026).** Never colour alone; give every chart a table. Avoid PDF-only delivery unless the file is tagged and tested. AI remediation of PDFs still needs a person to review each decision.
-- **Tickets (Feb 2026).** Put keyboard and screen reader behaviour into each ticket's acceptance criteria.
-- **The deadline (Apr, Jun 2026).** Two speakers named 24 April 2026 as the Title II date, and the June speaker noted it was extended a year. Both match the rule.
+- Models report faults that are not there. TestParty (July 2025) proposes a second agent that looks only for commonly invented errors. The scanner does this in code: sixteen kinds of "X is missing" claim are dropped when the page has X, and the report counts what was refused.
+- One attendee's team gave Copilot faulty HTML and PDF files. It addressed 70% of the planted errors, and a good share of its repairs were faulty (July 2025). No data was published.
+- TestParty put the share of web faults that automation finds at 25 to 30% by most accounts and about 50% by Deque's. Four chatbots, asked what AI could cover, guessed 70 to 95% (July 2025).
+- Equalify Reflow (April 2026) gives each page its own agent, takes the words from a text extractor and logs every decision for a person to review.
+- Models learned from poor websites and tend to add ARIA a page does not need (February 2026). The scanner's code suggestions are told to prefer plain HTML.
 
-No talk discussed overlays or Section 508.
+On testing:
+
+- New York State's own reference site passed a scan while a logo and an illustration carried the same two-sentence description (June 2026). The scanner now lists different pictures that share a description.
+- In Slack's canvas editor the Tab key types an indent, and F6 leaves (September 2026). The scanner no longer calls such an editor a keyboard trap.
+- Slack's simpler layout helped people who use eye tracking, a head mouse or a screen reader, and made things worse for people who use a screen magnifier (September 2026). The zoom check now has a magnifier step.
+- A speaker with aphasia no longer types and dictates his messages (August 2026). The screen reader check now has a voice control step.
+- A ticket gets fixed when it says which key to press and what should happen (February 2026). The scanner's tickets now say so for 21 criteria.
+- A scan with no errors does not show that a site is accessible (Deque, April 2025).
+- WCAG 3 has about 260 requirements in draft. A candidate version is aimed at late 2027 or early 2028, and its editor says to keep working to WCAG 2.2 (November 2026).
+- For plain language, aim for a 7th to 9th grade reading level and sentences of 15 to 25 words (August 2025).
+
+None of the fourteen transcripts mentions accessibility overlays or Section 508.
 
 ## The sources the scanner already cites
 
@@ -82,13 +119,16 @@ No talk discussed overlays or Section 508.
 | Click-Away Pound | 2019, still the latest | None |
 | WCAG 2.2 | Recommendation, republished 12 December 2024 | None |
 
-These figures were read from the sources' pages in this pass but were not put through a second check.
+These figures were read once from the sources' pages and not checked a second time.
 
 ## What was changed
 
-`backend/src/services/chat/chatPrompt.ts`: the assistant's "Laws and standards" section now states the US rules above, by who runs the site, with the dates and the 24 December check. It is told never to give the old dates, never to tell a US business it has a federal deadline or is exempt, to name whose count a lawsuit figure is, and to search the web before saying the dates still stand. It also carries the FTC order and the status of WCAG 3. Since 25 December it also states the Texas judgment, so the assistant does not tell a clinic that the Section 504 rule was struck down.
-
-Nothing else was changed. The research lines needed no edit.
+- Each finding names the federal Baseline test it fails, in the professional table, the CSV and SARIF files, the tickets and the MCP answer.
+- Twelve of GSA's pages are part of the scanner's own tests. `backend/scripts/ict-baseline-run.mjs` scans all 147 and prints the table above.
+- New findings: a form field that changes the page by itself (3.2.2), a visible field that Tab skips (2.1.1), and text that loses contrast under the pointer or on focus (1.4.3).
+- New checks by hand: a review step before sending, CAPTCHAs, lines that look like headings, lists typed by hand, the page's language, and passages in another language.
+- The assistant states the US rules above by who runs the site. It gives no old dates, tells no US business that it has a federal deadline or is exempt, and says of no tool that it is certified for Section 508.
+- The scanner's backlog was worked through. What was built and what is open is in `docs/CHECKER-GAPS.md`.
 
 ## What to re-check
 

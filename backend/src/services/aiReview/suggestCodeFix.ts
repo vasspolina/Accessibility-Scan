@@ -6,6 +6,7 @@ import { withTimeout } from "../../utils/timeout.js";
 import type { AccessibilityFinding, Severity } from "../../types/report.js";
 import type { ReportLang } from "../conformance/criteriaText.js";
 import { getClaudeClient, CLAUDE_MODEL } from "./claudeClient.js";
+import { cutLists } from "./cutLists.js";
 
 /**
  * The AI fix: a corrected version of the failing element's own markup.
@@ -269,8 +270,17 @@ async function requestFixes(
   const toolUse = response.content.find(
     (block): block is Extract<typeof block, { type: "tool_use" }> => block.type === "tool_use"
   );
-  if (!toolUse) return;
-  const parsed = fixResponseSchema.safeParse(toolUse.input);
+  if (toolUse) readFixAnswer(toolUse.input, candidates, out);
+}
+
+/** Puts the fixes in the model's answer that pass validateCodeFix into `out`.
+ *  Exported for testing. */
+export function readFixAnswer(
+  input: unknown,
+  candidates: AccessibilityFinding[],
+  out: Map<string, CodeFix>
+): void {
+  const parsed = fixResponseSchema.safeParse(cutLists(input, ["fixes"]));
   if (!parsed.success) {
     logger.warn({ err: parsed.error }, "Code fix response failed schema validation");
     return;

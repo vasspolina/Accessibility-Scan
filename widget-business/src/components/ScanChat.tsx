@@ -564,12 +564,15 @@ function outcomeLine(outcome: ScanOutcome): string {
 
 const resultKeyOf = (o: { scannedAt: string }) => o.scannedAt;
 
-/** The incomplete-check labels (renderPage's incompleteChecks) that belong
- *  to each step's line. A step whose check did not finish says so: "Nothing
- *  found" over a check that never ran reads as a pass. */
-const STEP_CHECKS: Record<string, string[]> = {
+/** The incomplete-check labels (the backend's render/incompleteChecks.ts)
+ *  that belong to each step's line. A step whose check did not finish says
+ *  so: "Nothing found" over a check that never ran reads as a pass. A check
+ *  stands under the step that counts its findings, so form errors and the
+ *  256px-tall window are under the rules and not under the phone. */
+export const STEP_CHECKS: Record<string, string[]> = {
+  rules: ["form errors", "256px-tall reflow"],
   "screen-reader": ["screen reader names"],
-  keyboard: ["keyboard navigation", "mouse-only controls", "state changes", "open dialogs"],
+  keyboard: ["keyboard navigation", "mouse-only controls", "state changes", "open dialogs", "dialog openers"],
   "text-resize": ["text resizing"],
   phone: ["phone layout", "phone-width contrast", "320px reflow"],
 };

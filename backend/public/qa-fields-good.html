@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA: fields that behave</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Each section is close to a fault in qa-fields.html and is not one. None
+     of keyboard-field-skipped, form-changes-page and color-contrast-state may
+     appear on this page.
+     1. A hidden spam trap with tabindex="-1", off screen.
+     2. A list that filters the results under it and rewrites the address bar.
+     3. A list whose label says it opens a new page.
+     4. A form sent by a list with the page's own script stopping the submit.
+     5. A number beside its slider, taken out of the Tab order.
+     6. Links and headings whose hover colours keep their contrast. -->
+<style>
+  body { font: 18px/1.5 sans-serif; color: #111; background: #fff; margin: 0; padding: 24px; }
+  label { display: block; margin-top: 16px; }
+  input, select { font: inherit; min-height: 44px; border: 1px solid #555; }
+  .trap { position: absolute; left: -9999px; }
+  h2:hover, a:hover { color: #1a3fd6; }
+  a { color: #0b2a8f; transition: color 2s; }
+  :focus-visible { outline: 3px solid #1a3fd6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Find a kettle</h1>
+  <h2>Results change as you choose</h2>
+  <p><a href="qa-fixture.html">Read how the kettles were tested</a></p>
+  <form action="#" id="find">
+    <div class="trap"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <label for="colour">Colour</label>
+    <select id="colour"><option value="red">Red</option><option value="blue">Blue</option></select>
+    <label for="shop">Shop (opens that shop's page)</label>
+    <select id="shop"><option value="berlin">Berlin</option><option value="paris">Paris</option></select>
+    <label for="sort">Sort by</label>
+    <select id="sort"><option value="price">Price</option><option value="name">Name</option></select>
+    <div>
+      <label for="max">Highest price</label>
+      <input type="range" id="max" min="10" max="90" value="50">
+      <input type="number" id="max-number" aria-label="Highest price as a number" value="50" tabindex="-1">
+    </div>
+  </form>
+  <p id="results" role="status">Four red kettles</p>
+</main>
+<script>
+  document.getElementById("colour").addEventListener("change", function () {
+    document.getElementById("results").textContent = "Three " + this.value + " kettles";
+    try { history.replaceState(null, "", "#" + this.value); } catch (e) {}
+  });
+  document.getElementById("shop").addEventListener("change", function () { location.href = "qa-fixture.html"; });
+  document.getElementById("find").addEventListener("submit", function (e) { e.preventDefault(); document.getElementById("results").textContent = "Sorted"; });
+  document.getElementById("sort").addEventListener("change", function () { this.form.requestSubmit(); });
+</script>
+</body>
+</html>

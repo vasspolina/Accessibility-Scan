@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual checks fixture: a page marked with the wrong language</title>
+<!--
+  QA fixture for the manual checks page-language and language-parts.
+
+  The html element says English and the page is in German. The French
+  paragraph (#french) is in a third language. The English one (#english)
+  carries its own lang and is right, so nothing is asked about it.
+
+  The German paragraphs are one question about the page. A list of nine
+  passages "in another language" would be the same question nine times.
+-->
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; background: #fff; max-width: 60em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kessel, die lange halten</h1>
+  <p>Der Kessel ist aus Stahl und hält bei normalem Gebrauch mehr als zehn Jahre. Wir reparieren ihn auch dann noch, wenn die Garantie schon vorbei ist.</p>
+  <p>Sie können die Ware innerhalb von dreißig Tagen zurückgeben, wenn sie nicht benutzt wurde. Das Porto für die Rücksendung zahlen wir.</p>
+  <p>Wir haben in einer kleinen Werkstatt angefangen und reparieren noch heute jeden Kessel, der zu uns zurückkommt.</p>
+  <p id="french">La bouilloire est en acier et elle dure plus de dix ans avec un usage normal dans la cuisine.</p>
+  <p id="english" lang="en">The kettle is made of steel and it will last for more than ten years in the kitchen.</p>
+</main>
+</body>
+</html>

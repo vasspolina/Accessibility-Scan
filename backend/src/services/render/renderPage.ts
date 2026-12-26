@@ -23,7 +23,7 @@ import {
   collectScreenReaderScriptInPage,
   condenseScreenReaderScript,
 } from "../screenReader/analyzeScreenReader.js";
-import { collectControlBoundariesInPage, type ControlBoundarySample } from "../contrast/analyzeControlContrast.js";
+import { collectControlBoundariesInPage, type ControlBoundaries } from "../contrast/analyzeControlContrast.js";
 import {
   measureTextClippingInPage,
   TEXT_SPACING_CSS,
@@ -36,12 +36,22 @@ import type { ReadabilitySignals } from "../readability/analyzeReadability.js";
 import { collectReflowHeightInPage, REFLOW_HEIGHT, type ReflowHeightSignals } from "../reflowHeight/analyzeReflowHeight.js";
 import { measureUndecidedContrast, type PixelContrastResult } from "../contrast/pixelContrast.js";
 import { probeHoverContent, type HoverContentResult } from "../interaction/hoverContent.js";
+import { collectStructureInPage, type StructureSignals } from "../structure/collectStructure.js";
+import { collectCaptchasInPage, type CaptchaSignal } from "../structure/collectCaptchas.js";
+import { collectLanguageBlocksInPage, type LanguageBlock } from "../language/collectLanguageBlocks.js";
+import { FIELDS_GONE, probeInputChange, REMEMBER_FIELDS, type InputChangeResult } from "../interaction/inputChange.js";
+import { FIND_UNREACHABLE_FIELDS, type UnreachableField } from "../keyboard/unreachableFields.js";
+import { probeStateContrast, type StateContrastResult } from "../contrast/stateContrast.js";
 import { openAndMeasure, type FormErrorProbe, type OpenedPanel } from "../interaction/openAndMeasure.js";
-import type {
-  FocusStyles,
-  KeyboardNavResult,
-  MouseOnlyControl,
-  TabStop,
+import { SKIP_LINK_PATTERN } from "../components/skipLinkWords.js";
+import { INCOMPLETE_CHECKS, type IncompleteCheck } from "./incompleteChecks.js";
+import {
+  collectStopContextInPage,
+  type FocusStyles,
+  type KeyboardNavResult,
+  type MouseOnlyControl,
+  type StopContext,
+  type TabStop,
 } from "../keyboard/analyzeKeyboard.js";
 import { logger } from "../../utils/logger.js";
 import { authenticate, AuthError, sessionWasLost, type AuthConfig } from "../auth/authenticate.js";
@@ -60,7 +70,7 @@ export interface DomSignals {
   /* Data tables, for 1.3.1: a grid of cells with no header cell anywhere
      is one the screen reader cannot navigate by column or row. Layout
      tables (role presentation/none) are not data and are not listed. */
-  tables: Array<{ selector: string; rows: number; cols: number; hasHeaderCells: boolean; hasCaption: boolean; textCells: number }>;
+  tables: Array<{ selector: string; rows: number; cols: number; hasHeaderCells: boolean; hasCaption: boolean; textCells: number; holdsLayout?: boolean }>;
   /* Same-page links near the top that read like skip links, and whether
      their target exists. axe checks only skip links that are visually
      offscreen; a visible one pointing at nothing was "inapplicable". */
@@ -92,6 +102,9 @@ export interface DomSignals {
     }>;
     errorMessages: Array<{ selector: string; text: string; isAssociatedWithField: boolean }>;
   }>;
+  /** Fields in no <form>, beside a button: a form to the person filling it
+   *  in, and to the checks by hand. No scored rule reads these. */
+  looseForms?: DomSignals["forms"];
   // Every link on the page with its accessible text and destination, kept
   // out of the Claude payload so it can be complete rather than capped at 60.
   // Feeds the vague-link-text check (WCAG 2.4.4).
@@ -335,7 +348,7 @@ export interface RenderResult {
   domSignals: DomSignals;
   /** Border colours of visible form controls, for the 1.4.11 boundary check.
    *  undefined when the probe failed. */
-  controlBoundaries?: ControlBoundarySample[];
+  controlBoundaries?: ControlBoundaries;
   /** What happened when disclosure controls were actually activated.
    *  undefined when the pass failed. */
   activation?: DisclosureActivation;
@@ -408,6 +421,8 @@ export interface RenderResult {
   // Approximation of what a screen reader announces, in reading order —
   // rendered as a playable preview in the widget.
   screenReaderScript: ScreenReaderScript;
+  /** Every line read, for the checks on names. The script above is the part shown. */
+  screenReaderNames: ScreenReaderScript;
   // Measurements of the page before and after the WCAG text-spacing and
   // 200%-text overrides — evaluated into resize findings
   // (services/textResize/analyzeTextResize.ts).
@@ -420,6 +435,18 @@ export interface RenderResult {
   /** What opened over the page on hover or focus, and whether Escape closed
    *  it (services/interaction/hoverContent.ts). Absent when it did not run. */
   hoverContent?: HoverContentResult[];
+  /** What the manual checks on typed lists, lines that look like headings,
+   *  the language of the words, and CAPTCHAs are written from. No finding
+   *  reads them. Each is absent when its pass did not run. */
+  structure?: StructureSignals;
+  languageBlocks?: LanguageBlock[];
+  captchas?: CaptchaSignal[];
+  /** Fields that left the page, opened a window or moved the focus when changed (3.2.2). */
+  inputChange?: InputChangeResult[];
+  /** Fields on screen that the finished Tab walk never reached (2.1.1). */
+  unreachableFields?: UnreachableField[];
+  /** Text that loses its contrast under the pointer or the focus (1.4.3). */
+  stateContrast?: StateContrastResult[];
   // How the page answers reduced-motion and forced-colours, measured by
   // asking for them rather than reading the stylesheet
   // (services/motion/analyzeMotion.ts).
@@ -437,6 +464,8 @@ export interface RenderResult {
   // Text over pictures and gradients that axe left undecided, measured from
   // the pixels (services/contrast/pixelContrast.ts).
   pixelContrast?: PixelContrastResult[];
+  /** Text axe could not decide in the dark or phone run and had decided in the main one. */
+  contrastOpenElsewhere?: boolean;
   // Axe run inside menus, accordions and tabs opened one at a time, and the
   // empty-submit test of the page's forms with the network blocked
   // (services/interaction/openAndMeasure.ts). Absent when they did not run.
@@ -453,12 +482,18 @@ export interface RenderResult {
   // keyboard, mobile and text-resize passes ran on one and silently gave up on
   // the others. A site must not look twenty points better because our own
   // checks fell over.
-  incompleteChecks: string[];
+  incompleteChecks: IncompleteCheck[];
 }
 
 // Runs inside the browser page context via page.evaluate — must be fully
 // self-contained (no closures over outer-scope variables).
-function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
+function extractDomSignalsInPage({
+  overlayMarkerSelectors,
+  skipLinkPattern,
+}: {
+  overlayMarkerSelectors: string[];
+  skipLinkPattern: string;
+}): DomSignals {
   function cssPath(el: Element): string {
     // CSS.escape, because an id is not automatically a valid CSS identifier.
     // Generated markup routinely produces ids starting with a digit, and
@@ -516,11 +551,23 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     selector: cssPath(h),
   }));
 
+  // In the order a browser names a landmark. aria-label alone called two menus
+  // unnamed when each pointed at its own heading with aria-labelledby.
+  function landmarkName(el: Element): string | null {
+    const byId = (el.getAttribute("aria-labelledby") ?? "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((id) => document.getElementById(id)?.textContent?.trim() ?? "")
+      .join(" ")
+      .trim();
+    return byId || el.getAttribute("aria-label")?.trim() || el.getAttribute("title")?.trim() || null;
+  }
+
   const landmarkSelectors =
     "header, nav, main, footer, aside, [role=banner], [role=navigation], [role=main], [role=contentinfo], [role=complementary]";
   const landmarks = Array.from(document.querySelectorAll(landmarkSelectors)).map((el) => ({
     role: el.getAttribute("role") ?? el.tagName.toLowerCase(),
-    label: el.getAttribute("aria-label"),
+    label: landmarkName(el),
     selector: cssPath(el),
   }));
 
@@ -531,25 +578,42 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     .filter((t) => !/^(presentation|none)$/i.test(t.getAttribute("role") ?? "") && t.getClientRects().length > 0)
     .slice(0, 20)
     .map((t) => {
-      const rows = t.querySelectorAll("tr").length;
-      const cols = Math.max(0, ...Array.from(t.querySelectorAll("tr")).map((r) => r.children.length));
+      // The table's own rows and cells. A nested table's were counted as its
+      // parent's, which made a page laid out in tables look like a grid.
+      const ownRows = Array.from(t.querySelectorAll("tr")).filter((r) => r.closest("table") === t);
+      const ownCells = ownRows.flatMap((r) => Array.from(r.children));
+      const rows = ownRows.length;
+      const cols = Math.max(0, ...ownRows.map((r) => r.children.length));
       return {
         selector: cssPath(t),
         rows,
         cols,
         hasHeaderCells: t.querySelector("th, [role=columnheader], [role=rowheader]") !== null,
         hasCaption: t.querySelector("caption") !== null || t.hasAttribute("aria-label") || t.hasAttribute("aria-labelledby"),
-        textCells: Array.from(t.querySelectorAll("td")).filter((c) => (c.textContent ?? "").trim().length > 0).length,
+        textCells: ownCells.filter((c) => c.tagName === "TD" && (c.textContent ?? "").trim().length > 0).length,
+        holdsLayout:
+          t.querySelector("table, input, select, textarea, button") !== null ||
+          ownCells.some((c) => c.querySelector("h1, h2, h3, h4, h5, h6, ul, ol, section, article") !== null || c.querySelectorAll("p").length > 1),
       };
     });
 
+  // Filtered before it is cut to eight: on a page with a table of contents
+  // the skip link was often the ninth in-page link and was never looked at.
+  const skipLinkWords = new RegExp(skipLinkPattern, "i");
   const skipLinks = Array.from(document.querySelectorAll('a[href^="#"]'))
+    .filter((a) => skipLinkWords.test((a.textContent ?? "") + " " + (a.getAttribute("aria-label") ?? "")))
     .slice(0, 8)
-    .filter((a) => /skip|jump|go to (main|content)|zum (inhalt|hauptinhalt)|aller au contenu|saltar/i.test((a.textContent ?? "") + " " + (a.getAttribute("aria-label") ?? "")))
     .map((a) => {
       const id = (a.getAttribute("href") ?? "").slice(1);
-      let targetExists = false;
-      try { targetExists = id.length > 0 && (document.getElementById(id) !== null || document.querySelector(`a[name="${CSS.escape(id)}"]`) !== null); } catch { targetExists = false; }
+      // The browser tries the fragment as written, then percent-decoded, so
+      // "#%C3%BCber" reaches id="über". An empty fragment and #top are valid
+      // addresses for the top of the page.
+      let decoded = id;
+      try { decoded = decodeURIComponent(id); } catch { /* Not percent-encoded. */ }
+      const targetExists =
+        id === "" ||
+        id.toLowerCase() === "top" ||
+        [id, decoded].some((x) => document.getElementById(x) !== null || document.querySelector(`a[name="${CSS.escape(x)}"]`) !== null);
       return { selector: cssPath(a), href: a.getAttribute("href") ?? "", text: (a.textContent ?? "").trim().slice(0, 60), targetExists };
     });
 
@@ -588,8 +652,8 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
       };
     });
 
-  const forms = Array.from(document.querySelectorAll("form")).map((form) => {
-    const fields = Array.from(form.querySelectorAll("input, select, textarea")).map((field) => {
+  const readForm = (form: Element, members: Element[]) => {
+    const fields = members.map((field) => {
       const id = field.getAttribute("id");
       const explicitLabel = id ? document.querySelector(`label[for="${CSS.escape(id)}"]`) : null;
       const wrappingLabel = field.closest("label");
@@ -649,7 +713,29 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     });
 
     return { selector: cssPath(form), fields, errorMessages };
-  });
+  };
+  const FIELDS = "input, select, textarea";
+  const forms = Array.from(document.querySelectorAll("form")).map((form) => readForm(form, Array.from(form.querySelectorAll(FIELDS))));
+
+  // Three of the US federal test pages for form errors have no <form> at all.
+  // The nearest box that also holds a button is taken for one, within two
+  // steps of the field's own and never the page itself or its header: a language menu beside a
+  // menu button is not a form. A search field is left alone, as in a form.
+  const hasLooseButton = (box: Element) =>
+    Array.from(box.querySelectorAll('button, [role="button"], input[type="button"], input[type="submit"]')).some((b) => !b.closest("form"));
+  const looseGroups = new Map<Element, Element[]>();
+  for (const field of Array.from(document.querySelectorAll(FIELDS))) {
+    if ((field as HTMLInputElement).form || field.closest('form, [role="search"], search, header, nav, footer')) continue;
+    if (/^(hidden|search|button|submit|reset|image)$/i.test(field.getAttribute("type") ?? "") || field.getClientRects().length === 0) continue;
+    let box = field.parentElement;
+    for (let i = 0; box && i < 2 && !hasLooseButton(box); i++) box = box.parentElement;
+    if (!box || box.matches("body, main, html") || !hasLooseButton(box)) continue;
+    // A box inside a box already taken is the same form.
+    const known = Array.from(looseGroups.keys()).find((k) => k.contains(field));
+    const at = known ?? box;
+    looseGroups.set(at, [...(looseGroups.get(at) ?? []), field]);
+  }
+  const looseForms = Array.from(looseGroups).slice(0, 4).map(([box, members]) => readForm(box, members));
 
   const focusable = Array.from(
     document.querySelectorAll(
@@ -1230,6 +1316,7 @@ function extractDomSignalsInPage(overlayMarkerSelectors: string[]): DomSignals {
     skipLinks,
     interactiveElements,
     forms,
+    ...(looseForms.length > 0 ? { looseForms } : {}),
     linkTexts,
     focusOrderSample,
     animatedElements,
@@ -2329,17 +2416,20 @@ async function collectTextResizeSignals(page: Page): Promise<TextResizeSignals> 
     documentScrollWidth: 0,
     viewportWidth: 0,
   };
+  let resizeFailed = false;
+  // A measurement that threw is an empty one, and an empty one reads as
+  // "nothing was cut off", so it is also a check that did not finish.
   const measure = () =>
-    page
-      .evaluate<ClipMeasurement>(toBrowserScript(measureTextClippingInPage))
-      .catch(() => empty);
+    page.evaluate<ClipMeasurement>(toBrowserScript(measureTextClippingInPage)).catch(() => {
+      resizeFailed = true;
+      return empty;
+    });
 
   // Baseline first: anything already clipping its own content is a
   // pre-existing layout bug, not something the resize broke.
   const baseline = await measure();
 
   const baselineClipped = new Set(baseline.clipped);
-  let resizeFailed = false;
 
   const withCss = async (css: string, captureViewport: boolean): Promise<ClipMeasurement> => {
     try {
@@ -2451,15 +2541,19 @@ const KEYBOARD_BUDGET_MS = 6_000;
 
 async function captureKeyboardNavigation(
   page: Page,
-  hardDeadline: number
+  hardDeadline: number,
+  dialogSelectors: string[]
 ): Promise<KeyboardNavResult> {
   const stops: TabStop[] = [];
   let reachedEnd = false;
   let failed = false;
   let truncated = false;
+  let nothingToFocus = false;
 
-  const readActive = () =>
-    page.evaluate(() => {
+  // Through toBrowserScript: the reader has a named inner helper, and under
+  // `npm run dev` that helper threw "__name is not defined", so every scan
+  // from the dev server lost the whole keyboard walk.
+  const activeStop = () => {
       // document.activeElement stops at a shadow host: focus anywhere inside a
       // web component reports the host itself. Every Tab press then returns the
       // same element and the walk concludes focus is stuck.
@@ -2514,8 +2608,6 @@ async function captureKeyboardNavigation(
       // behind the element, not on the element's own background — and that is
       // what 1.4.11 means by "adjacent background". Walk up for the first
       // ancestor with a non-transparent background, defaulting to white.
-      // Written as an inline loop with no named inner function: esbuild's
-      // keepNames rewrites those into __name calls that do not exist here.
       let backdropColor = "rgb(255, 255, 255)";
       let bgNode: Element | null = el.parentElement;
       while (bgNode) {
@@ -2535,26 +2627,30 @@ async function captureKeyboardNavigation(
       // BELOW the element in the stacking order does not count.
       let obscured: { coveredBy: string } | null = null;
       try {
-        const w = window as unknown as { __a11yPinned?: Element[] };
-        if (!w.__a11yPinned) {
-          w.__a11yPinned = Array.from(document.querySelectorAll("*")).filter((e) => {
-            const pos = getComputedStyle(e).position;
-            return (pos === "fixed" || pos === "sticky") && e.getClientRects().length > 0;
-          });
-        }
+        // Read from what is on top at the stop's own centre, at this scroll
+        // position. The pinned elements used to be listed once, at the first
+        // stop, so a header that turns fixed further down was never in the
+        // list and focus hidden under it went unreported.
         const rect = el.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          for (const pin of w.__a11yPinned) {
-            if (pin === el || pin.contains(el) || el.contains(pin)) continue;
+          let top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          while (top?.shadowRoot) {
+            const deeper = top.shadowRoot.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            if (!deeper || deeper === top) break;
+            top = deeper;
+          }
+          const up = (n: Element): Element | null => n.parentElement ?? ((n.getRootNode() as ShadowRoot).host ?? null);
+          const holds = (outer: Element, inner: Element | null) => {
+            for (let n = inner; n; n = up(n)) if (n === outer) return true;
+            return false;
+          };
+          for (let pin = top; pin && !holds(pin, el) && !holds(el, pin); pin = up(pin)) {
+            const pos = getComputedStyle(pin).position;
+            if (pos !== "fixed" && pos !== "sticky") continue;
             const pr = pin.getBoundingClientRect();
             const ix = Math.max(0, Math.min(rect.right, pr.right) - Math.max(rect.left, pr.left));
             const iy = Math.max(0, Math.min(rect.bottom, pr.bottom) - Math.max(rect.top, pr.top));
-            if (ix * iy < rect.width * rect.height * 0.995) continue;
-            const atPoint = document.elementFromPoint(
-              rect.left + rect.width / 2,
-              rect.top + rect.height / 2
-            );
-            if (atPoint && (atPoint === pin || pin.contains(atPoint))) {
+            if (ix * iy >= rect.width * rect.height * 0.995) {
               let pinSel = pin.tagName.toLowerCase();
               if (pin.id) pinSel = "#" + CSS.escape(pin.id);
               else if (pin.className && typeof pin.className === "string" && pin.className.trim()) {
@@ -2582,7 +2678,9 @@ async function captureKeyboardNavigation(
           backdropColor,
         },
       };
-    });
+    };
+  const readActive = () =>
+    page.evaluate(toBrowserScript(activeStop)) as Promise<ReturnType<typeof activeStop>>;
 
   const readUnfocused = (selector: string) =>
     page.evaluate((sel: string) => {
@@ -2612,10 +2710,28 @@ async function captureKeyboardNavigation(
       window.scrollTo(0, 0);
     });
 
+    // A page of plain text has nothing for Tab to reach. Pressing it 400
+    // times took 3-4s and ended as "did not finish", on 82 of the 147 US
+    // federal test pages. Frames count: the focus may be inside one.
+    nothingToFocus = await page.evaluate(() => {
+      const wanted =
+        "a[href], area[href], button, input, select, textarea, summary, iframe, frame, object, embed, audio, video, [tabindex], [contenteditable]";
+      const roots: Array<Document | ShadowRoot> = [document];
+      for (let i = 0; i < roots.length; i++) {
+        if (roots[i].querySelector(wanted)) return false;
+        for (const e of Array.from(roots[i].querySelectorAll("*"))) {
+          if (e.shadowRoot) roots.push(e.shadowRoot);
+          // A closed root hides what it holds, so a component is not "nothing".
+          else if (e.tagName.includes("-")) return false;
+        }
+      }
+      return true;
+    });
+
     const deadline = Math.min(Date.now() + KEYBOARD_BUDGET_MS, hardDeadline);
     let pending: { selector: string; tag: string; styles: FocusStyles; obscured: { coveredBy: string } | null } | null = null;
 
-    for (let i = 0; i < MAX_TAB_STOPS; i++) {
+    for (let i = 0; i < MAX_TAB_STOPS && !nothingToFocus; i++) {
       if (Date.now() > deadline) {
         // Out of time rather than out of page. Only counts as truncation if
         // the cycle had not already wrapped round to the start.
@@ -2623,6 +2739,18 @@ async function captureKeyboardNavigation(
         break;
       }
       await page.keyboard.press("Tab");
+      // A press is quicker than a frame, and a header that pins itself on
+      // scroll does it in the next one. Read before that, the stop looked
+      // clear of a bar that covers it. Only a press that scrolled waits.
+      await page.evaluate(() => {
+        const w = window as unknown as { __a11yScrollY?: number };
+        if (w.__a11yScrollY === window.scrollY) return undefined;
+        w.__a11yScrollY = window.scrollY;
+        return new Promise<void>((done) => {
+          setTimeout(done, 400); // a page that draws no frames; 80 ms was too short on a busy machine
+          requestAnimationFrame(() => requestAnimationFrame(() => done()));
+        });
+      });
       const active = await readActive();
 
       // Focus moved on (or left the page) — now the previous element can be
@@ -2696,7 +2824,7 @@ async function captureKeyboardNavigation(
   // downstream then found nothing to complain about and said so. A silent
   // pass on a page nobody tested is the failure mode `failed` exists to
   // prevent, so an empty walk counts as one.
-  if (stops.length === 0) failed = true;
+  if (stops.length === 0 && !nothingToFocus) failed = true;
 
   // The cap is a truncation too. Exiting at MAX_TAB_STOPS without wrapping
   // means the verdicts describe the first stops of a longer page — the
@@ -2746,9 +2874,21 @@ async function captureKeyboardNavigation(
     }
   }
 
+  // Which stops sit in a dialog or an editor, read now, while the dialog the
+  // walk may have gone round is still open.
+  const stopContext = await page
+    .evaluate<StopContext>(
+      toBrowserScript(collectStopContextInPage, {
+        stops: [...new Set(stops.map((st) => st.selector))],
+        dialogs: dialogSelectors,
+      })
+    )
+    .catch(() => undefined);
+
   const mouseOnly = await collectMouseOnlyControls(page);
   return {
     stops,
+    stopContext,
     orderAnomalies,
     reachedEnd,
     failed,
@@ -2778,6 +2918,7 @@ async function captureKeyboardNavigation(
  *     handler is a dismiss shortcut rather than the only way to do something
  *   - an inline onclick that only goes to an address a reachable link on the
  *     page also goes to: a mouse shortcut on a card, not a locked-out control
+ *   - a video or its box, where the player has a Play button Tab reaches
  *
  * Verified against qa-layers.html, which holds both faults and the five
  * correct patterns beside them: both faults reported, all five rejected, and
@@ -2878,6 +3019,32 @@ async function collectMouseOnlyControls(page: Page): Promise<MouseOnlyControl[] 
         return reachableLinks.has(target);
       };
 
+      // A click on the picture of a video plays or pauses it, which is what
+      // the player's own Play button does. Measured on the US federal sample
+      // pages (25 December 2026): Able Player, a player built for keyboard and
+      // screen reader users, was carded as critical on all eleven of its
+      // pages, five of them pages that pass. The click is a shortcut where
+      // the browser draws the controls, where a button near it says play, or
+      // where any button sits right beside the picture: an icon with no name
+      // is a fault of its own and not this one.
+      const PLAY = /play|pause|abspiel|wiedergabe|lecture|\blire\b|reproduc|riproduc|afspelen|odtw|spela/i;
+      const repeatsPlay = (el) => {
+        const media = el.matches("video, audio") ? el : el.querySelector("video, audio");
+        if (!media) return false;
+        if (media.controls) return true;
+        let box = el.parentElement;
+        for (let i = 0; box && box !== document.body; box = box.parentElement, i++) {
+          // Past the player: this box holds a second one, with its own button.
+          if (i >= 3 && box.querySelectorAll("video, audio").length > 1) break;
+          for (const b of box.querySelectorAll('button, [role="button"], input[type="button"]')) {
+            if (!keyboardUsable(b) || b.disabled || b.closest("[inert]") || b.getClientRects().length === 0) continue;
+            const says = [b.getAttribute("aria-label"), b.getAttribute("title"), b.getAttribute("class"), b.value, b.textContent].join(" ");
+            if (i < 3 || PLAY.test(says)) return true;
+          }
+        }
+        return false;
+      };
+
       // An element in a web component's shadow root is named through the
       // component: its path goes on from the shadow root to the host, and
       // Playwright's child combinator follows it back in. Measured on
@@ -2951,6 +3118,7 @@ async function collectMouseOnlyControls(page: Page): Promise<MouseOnlyControl[] 
             if (keyboardUsable(c)) { childUsable = true; break; }
           }
           if (childUsable) continue;
+          if (repeatsPlay(el)) continue;
           const cs = getComputedStyle(el);
           if (cs.display === "none" || cs.visibility === "hidden" || cs.pointerEvents === "none") continue;
           if (parseFloat(cs.opacity) === 0) continue;
@@ -3359,6 +3527,12 @@ export interface DialogKeyboardResult {
   closedByEscape: boolean;
   /** Only measured when Escape failed: can Tab move focus out at all? */
   focusEscapes: boolean;
+  /**
+   * Tab was seen to go from inside the dialog to outside it. focusEscapes is
+   * also true when focus stood elsewhere on the page and never went in, which
+   * says nothing about getting out.
+   */
+  tabLeftFromInside?: boolean;
   /** Only meaningful when it closed: focus fell back to nothing. */
   focusLostAfterClose: boolean;
   /**
@@ -3559,11 +3733,15 @@ async function probeDisclosureActivation(
       }, t.selector);
 
     try {
-      const before = await read();
-      if (!before) continue;
+      // Focus first, then the reading. The other way round, a :focus colour
+      // was a change between the two readings, so a button that did nothing
+      // was carded as one whose state lies.
       await page.evaluate((sel: string) => {
         (document.querySelector(sel) as HTMLElement | null)?.focus();
       }, t.selector);
+      await page.waitForTimeout(150);
+      const before = await read();
+      if (!before) continue;
       const navigatedAway = async () => {
         if (page.url() === urlBefore) return false;
         // A "control" that navigates. Undo it and stop pressing things.
@@ -3628,6 +3806,17 @@ async function probeDisclosureActivation(
         if (await navigatedAway()) break;
         const back = await read();
         restored = back?.state === before.state;
+      } else if (after.panelSignature !== before.panelSignature) {
+        // The panel opened and the state did not say so. That is the finding,
+        // and the panel still has to be closed: left open, it covered the
+        // controls the next readings were about.
+        await page.evaluate((sel: string) => {
+          (document.querySelector(sel) as HTMLElement | null)?.focus();
+        }, t.selector);
+        await page.keyboard.press(usedKey);
+        await page.waitForTimeout(200);
+        if (await navigatedAway()) break;
+        restored = (await read())?.panelSignature === before.panelSignature;
       } else {
         restored = true; // nothing changed, nothing to restore
       }
@@ -3639,13 +3828,15 @@ async function probeDisclosureActivation(
         after: after.state,
         // Two evidence paths, both scoped to what this control governs: the
         // panel it names, or — for a toggle, which IS its own panel — its
-        // own rendered signature. A disclosure with no resolvable panel
-        // makes no claim at all rather than guessing from page churn.
+        // own rendered signature, which counts for nothing else: a button
+        // that shades itself on a press has not opened anything. A
+        // disclosure with no resolvable panel makes no claim at all rather
+        // than guessing from page churn.
         domChanged:
           (before.panelSignature !== null &&
             after.panelSignature !== null &&
             after.panelSignature !== before.panelSignature) ||
-          after.selfSignature !== before.selfSignature,
+          (/^aria-(pressed|checked)$/.test(before.stateName) && after.selfSignature !== before.selfSignature),
         restored,
       });
     } catch {
@@ -3805,9 +3996,11 @@ async function probeDialogKeyboard(
       // trap depends on one further question: can the keyboard get out at
       // all? Tab around and find out, rather than assuming either way.
       let focusEscapes = false;
+      let wasInside = after.focusInside;
       for (let i = 0; i < 15; i++) {
         await page.keyboard.press("Tab");
         const probe = await inspect(selector);
+        wasInside ||= probe.focusInside;
         if (!probe.focusInside && !probe.activeIsBody) {
           focusEscapes = true;
           break;
@@ -3833,6 +4026,7 @@ async function probeDialogKeyboard(
         focusMovedIn: dialog.hasFocusInside,
         closedByEscape: false,
         focusEscapes: focusEscapes || !!keyboardExit,
+        tabLeftFromInside: focusEscapes && wasInside,
         focusLostAfterClose,
         ...(keyboardExit ? { keyboardExit } : {}),
       });
@@ -4330,6 +4524,17 @@ export async function renderAndScan(
       // finding in the pipeline. Bounded to eight seconds and never fatal.
       let pixelContrast: PixelContrastResult[] | undefined;
       const undecidedContrast = axe.incomplete?.find((r) => r.id === "color-contrast");
+      // The dark and phone runs kept their failures and dropped what axe could
+      // not decide there, so 1.4.3 read clean over text nobody had measured in
+      // that palette. Text the main run already left open is not counted
+      // twice: the pixel pass above has its answer, or the row is open anyway.
+      const openInMainRun = new Set((undecidedContrast?.nodes ?? []).map((n) => axeTargetToSelector(n.target)));
+      let contrastOpenElsewhere = false;
+      const noteUndecidedContrast = (run: AxeRunResult) => {
+        contrastOpenElsewhere ||= (run.incomplete ?? []).some(
+          (r) => r.id === "color-contrast" && r.nodes.some((n) => !openInMainRun.has(axeTargetToSelector(n.target)))
+        );
+      };
       if (undecidedContrast && undecidedContrast.nodes.length > 0 && remaining() > 15_000) {
         pixelContrast = await timed("pixelContrast", () =>
           measureUndecidedContrast(
@@ -4355,7 +4560,10 @@ export async function renderAndScan(
         page.locator("body").ariaSnapshot({ timeout: 8_000 }).catch(() => "")
       );
       const domSignals = await timed("domSignals", () =>
-        page.evaluate<DomSignals>(toBrowserScript(extractDomSignalsInPage, OVERLAY_MARKER_SELECTORS))
+        page.evaluate<DomSignals>(toBrowserScript(extractDomSignalsInPage, {
+            overlayMarkerSelectors: OVERLAY_MARKER_SELECTORS,
+            skipLinkPattern: SKIP_LINK_PATTERN,
+          }))
       );
       const typographyBlocks = await timed("typography", () =>
         page
@@ -4367,9 +4575,16 @@ export async function renderAndScan(
       // nothing bordered", not "the probe died".
       const controlBoundaries = await timed("controlBoundaries", () =>
         page
-          .evaluate<ControlBoundarySample[]>(toBrowserScript(collectControlBoundariesInPage))
+          .evaluate<ControlBoundaries>(toBrowserScript(collectControlBoundariesInPage))
           .catch(() => undefined)
       );
+      // For the manual checks only. Read-only passes with their own time
+      // limits; one that fails costs its check and nothing else.
+      const [structure, languageBlocks, captchas] = await timed("manualSignals", async () => [
+        await page.evaluate<StructureSignals>(toBrowserScript(collectStructureInPage)).catch(() => undefined),
+        await page.evaluate<LanguageBlock[]>(toBrowserScript(collectLanguageBlocksInPage)).catch(() => undefined),
+        await page.evaluate<CaptchaSignal[]>(toBrowserScript(collectCaptchasInPage)).catch(() => undefined),
+      ] as const);
       // Collected while the page is in its initial desktop state, before the
       // keyboard walk-through and mobile pass mutate it — consent banners and
       // opt-in forms are exactly what those later passes disturb.
@@ -4421,10 +4636,9 @@ export async function renderAndScan(
       // pristine desktop state. Best-effort: an empty script just hides the
       // preview rather than costing the report.
       let screenReaderFailed = false;
-      const screenReaderScript = await timed("screenReader", () =>
+      const screenReaderNames = await timed("screenReader", () =>
         page
           .evaluate<ScreenReaderScript>(toBrowserScript(collectScreenReaderScriptInPage))
-          .then(condenseScreenReaderScript)
           .catch(() => {
             // Declared in incompleteChecks: the walk is the only source of
             // the screen-reader name findings, so an empty one is not a pass.
@@ -4432,6 +4646,7 @@ export async function renderAndScan(
             return { lines: [], truncated: false } as ScreenReaderScript;
           })
       );
+      const screenReaderScript = condenseScreenReaderScript(screenReaderNames);
       // Wait for the layout to stop moving before photographing it.
       //
       // Found on usbank.com, whose hero is a JS-driven carousel: the preview
@@ -4686,9 +4901,21 @@ export async function renderAndScan(
 
       // Real keyboard walk-through — after the screenshots, because Tab
       // presses scroll the page and flip elements into their :focus styles.
+      await page.evaluate(REMEMBER_FIELDS).catch(() => {});
       const keyboardNav = await timed("keyboard", () =>
-        captureKeyboardNavigation(page, renderDeadline)
+        captureKeyboardNavigation(page, renderDeadline, domSignals.dialogs.map((d) => d.selector).filter(Boolean))
       );
+      const formsGone = await page.evaluate<InputChangeResult[]>(FIELDS_GONE).catch((): InputChangeResult[] => []);
+      // Fields the finished walk never came to. Not read after a walk that was
+      // cut short: the field may simply have been further on.
+      let unreachableFields: UnreachableField[] | undefined;
+      if (!keyboardNav.failed && !keyboardNav.truncated) {
+        const reached = new Set(keyboardNav.stops.map((stop) => stop.selector));
+        unreachableFields = await page
+          .evaluate<UnreachableField[]>(FIND_UNREACHABLE_FIELDS)
+          .then((fields) => fields.filter((f) => !reached.has(f.selector)))
+          .catch(() => undefined);
+      }
 
       // Where Tab goes while a consent banner is up. Eight presses from the
       // top of the document, each checked for landing inside the banner —
@@ -4748,6 +4975,7 @@ export async function renderAndScan(
               )
             )) as AxeRunResult;
             darkContrast = run.violations;
+            noteUndecidedContrast(run);
           } else {
             // Measured: the page has no dark palette. An empty list, so a
             // died pass (undefined) stays distinguishable and disclosable.
@@ -4813,9 +5041,9 @@ export async function renderAndScan(
       // this will almost never trigger — but a report that arrives without a
       // reading-order check beats one that does not arrive.
       const readingOrder =
-        remaining() > 0 ? await collectReadingOrder(page) : { reorderedRows: [] };
+        remaining() > 0 ? await collectReadingOrder(page) : { reorderedRows: [], failed: true };
       const readability =
-        remaining() > 0 ? await collectReadability(page) : { text: "", lang: "" };
+        remaining() > 0 ? await collectReadability(page) : { text: "", lang: "", failed: true };
 
       // Text-resize passes — done at desktop width, before the viewport is
       // changed for the mobile pass below.
@@ -4954,6 +5182,7 @@ export async function renderAndScan(
             )
           )) as AxeRunResult;
           mobileContrast = run.violations;
+          noteUndecidedContrast(run);
         }).catch((err) => {
           // Logged like the mobile pass above it: a check marked unfinished
           // with its reason swallowed cannot be fixed.
@@ -5079,26 +5308,84 @@ export async function renderAndScan(
       // The form test, last of all: it submits each form empty with every
       // network request aborted, so nothing reaches the site, and it leaves
       // error messages on the page that no probe above should have seen.
+      // Text colours that arrive with :hover and :focus (1.4.3).
+      let stateContrast: StateContrastResult[] | undefined;
+      if (dialogProbeRan && !arrivalStillOpen && remaining() > 7000) {
+        stateContrast = await timed("stateContrast", () =>
+          probeStateContrast(page, Math.min(5000, remaining() - 5000))
+        ).catch(() => undefined);
+      }
+
       let formErrors: FormErrorProbe[] | undefined;
+      const formsToSubmit = domSignals.forms.some((f) => f.fields.some((field) => field.required));
       if (remaining() > 3000) {
         formErrors = (await timed("formErrors", () =>
           openAndMeasure(page, Math.min(4000, remaining() - 1500), "forms")
         ).catch(() => undefined)) as FormErrorProbe[] | undefined;
       }
 
+      // Fields that change the page round the person using them (3.2.2). After
+      // the form test, because one that does it leaves another page behind.
+      let inputChange: InputChangeResult[] | undefined = formsGone.length ? formsGone : undefined;
+      if (dialogProbeRan && !arrivalStillOpen && remaining() > 3000) {
+        inputChange = await timed("inputChange", () =>
+          probeInputChange(page, Math.min(5000, remaining() - 1500))
+        ).then((found) => [...formsGone, ...found], () => inputChange);
+      }
+
       // Final check — a late subresource (lazy-loaded image, polling XHR)
       // could have triggered a rebind after the initial navigation settled.
       if (rebindingDetected) throw rebindingDetected;
+
+      const unfinished: Record<IncompleteCheck, boolean> = {
+        "keyboard navigation": Boolean(keyboardNav.failed || keyboardNav.truncated),
+        "mouse-only controls": Boolean(keyboardNav.mouseOnlyFailed),
+        "phone layout": Boolean(mobileFailed),
+        "text resizing": Boolean(textResizeSignals.failed),
+        "display preferences": Boolean(userPreferences.failed),
+        // A crashed renderer takes out every probe after it, each caught and
+        // logged so the scan still returns a report. That resilience is
+        // right, and silently dropping the checks is not: a reader would be
+        // told nothing about reading order on a page where the check never
+        // ran. Anything that could not run says so here.
+        "reading order": Boolean(readingOrder.failed),
+        "reading level": Boolean(readability.failed),
+        // Also when the page has more bordered controls than are read: the
+        // rest were never looked at.
+        "control boundaries": !controlBoundaries || controlBoundaries.limitReached,
+        // The re-audit's rule, applied to the re-audit's own passes: a
+        // check that dies says so, or its silence reads as coverage.
+        "state changes": activation === undefined,
+        "dark-scheme contrast": Boolean(darkContrastFailed),
+        "phone-width contrast": Boolean(mobileContrastFailed),
+        // Three that used to fail without a word: the screen-reader walk,
+        // the 320px reflow measurement (its own catch swallowed the
+        // error), and the dialog probe when it was skipped or threw.
+        "screen reader names": screenReaderFailed || screenReaderNames.truncated,
+        "320px reflow": !mobileFailed && !mobileSignals.reflow320,
+        "256px-tall reflow": !reflowHeight,
+        "open dialogs": !dialogProbeRan && domSignals.dialogs.some((d) => d.selector),
+        "dialog openers": dialogOpeners === undefined && (domSignals.widgets ?? []).some((w) => w.kind === "dialog-trigger"),
+        "form errors": formErrors === undefined && formsToSubmit,
+      };
+      const incompleteChecks = INCOMPLETE_CHECKS.filter((check) => unfinished[check]);
 
       return {
         dialogKeyboard,
         dialogOpeners,
         hoverContent,
+        structure,
+        languageBlocks,
+        captchas,
+        inputChange,
+        unreachableFields,
+        stateContrast,
         userPreferences,
         readingOrder,
         readability,
         reflowHeight,
         pixelContrast,
+        contrastOpenElsewhere,
         openedPanels,
         formErrors,
         pageTitle: domSignals.pageTitle,
@@ -5132,34 +5419,9 @@ export async function renderAndScan(
         darkContrast,
         mobileContrast,
         screenReaderScript,
+        screenReaderNames,
         textResizeSignals,
-        incompleteChecks: [
-          ...(keyboardNav.failed || keyboardNav.truncated ? ["keyboard navigation"] : []),
-          ...(keyboardNav.mouseOnlyFailed ? ["mouse-only controls"] : []),
-          ...(mobileFailed ? ["phone layout"] : []),
-          ...(textResizeSignals.failed ? ["text resizing"] : []),
-          ...(userPreferences.failed ? ["display preferences"] : []),
-          // A crashed renderer takes out every probe after it, each caught and
-          // logged so the scan still returns a report. That resilience is
-          // right, and silently dropping the checks is not: a reader would be
-          // told nothing about reading order on a page where the check never
-          // ran. Anything that could not run says so here.
-          ...(readingOrder.failed ? ["reading order"] : []),
-          ...(readability.failed ? ["reading level"] : []),
-          ...(controlBoundaries === undefined ? ["control boundaries"] : []),
-          // The re-audit's rule, applied to the re-audit's own passes: a
-          // check that dies says so, or its silence reads as coverage.
-          ...(activation === undefined ? ["state changes"] : []),
-          ...(darkContrastFailed ? ["dark-scheme contrast"] : []),
-          ...(mobileContrastFailed ? ["phone-width contrast"] : []),
-          // Three that used to fail without a word: the screen-reader walk,
-          // the 320px reflow measurement (its own catch swallowed the
-          // error), and the dialog probe when it was skipped or threw.
-          ...(screenReaderFailed ? ["screen reader names"] : []),
-          ...(!mobileFailed && !mobileSignals.reflow320 ? ["320px reflow"] : []),
-          ...(!reflowHeight ? ["256px-tall reflow"] : []),
-          ...(!dialogProbeRan && domSignals.dialogs.some((d) => d.selector) ? ["open dialogs"] : []),
-        ],
+        incompleteChecks,
       };
     } finally {
       page.off("response", onResponse);

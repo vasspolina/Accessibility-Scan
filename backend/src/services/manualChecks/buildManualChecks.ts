@@ -1,8 +1,13 @@
-import type { DomSignals } from "../render/renderPage.js";
+import type { DialogOpenerResult, DomSignals } from "../render/renderPage.js";
 import type { KeyboardNavResult } from "../keyboard/analyzeKeyboard.js";
 import type { FormErrorProbe } from "../interaction/openAndMeasure.js";
 import type { HoverContentResult } from "../interaction/hoverContent.js";
 import type { CaptionState } from "../media/captionTracks.js";
+import type { StructureSignals, TypedList } from "../structure/collectStructure.js";
+import type { CaptchaSignal } from "../structure/collectCaptchas.js";
+import type { LanguageBlock } from "../language/collectLanguageBlocks.js";
+import { languageQuestions } from "../language/languageQuestions.js";
+import { groupByPicture, sharedDescriptions } from "./imagePictures.js";
 import type { ManualCheck, ManualCheckTarget } from "../../types/report.js";
 import { WCAG_21_AA_CRITERIA } from "../conformance/wcagCriteria.js";
 import { WCAG_22_NEW_AA } from "../conformance/wcag22Readiness.js";
@@ -22,13 +27,18 @@ import { WCAG_22_NEW_AA } from "../conformance/wcag22Readiness.js";
  * fields. Video gives the captions check, naming the videos and what their
  * provider said. A dialog, a menu, tabs or a carousel each give the keyboard
  * test for that component. Images that have a description give the review
- * of those descriptions. A page with none of them gets none of them: the
- * silence is the tailoring as much as the words are.
+ * of those descriptions. A line that only looks like a heading, a list typed
+ * by hand, words in another language and a CAPTCHA each give theirs. A page
+ * with none of them gets none of them: the silence is the tailoring as much
+ * as the words are.
  *
  * Four checks are about the page as a whole and are written for every page
  * with something to test: the Tab walk, the focus indicator, zoom, and a
  * screen reader pass. They are tailored by what the scan measured there (the
  * number of Tab stops, the skip link, the headings a listener should hear).
+ * The screen magnifier is a step of the zoom check and voice control a step
+ * of the screen reader check. As checks of their own they would stand on
+ * every page and send the tester round the same controls once more.
  *
  * Pure: signals in, checks out, no browser. Nothing here is a finding. The
  * score, the counts and the conformance table never see it, and a check
@@ -54,9 +64,19 @@ export interface ManualCheckSignals {
   disclosuresPressed?: number;
   /** What opened on hover or focus, and what Escape did to it. */
   hoverContent?: HoverContentResult[];
-  /** Elements the report already states a fault for. An image whose
-   *  description is a file name is a finding, not a question. */
-  statedSelectors?: ReadonlySet<string>;
+  /** Dialogs the scan opened from their controls with the keyboard. */
+  dialogOpeners?: DialogOpenerResult[];
+  /** Lists typed by hand and lines that look like headings. */
+  structure?: StructureSignals;
+  /** The page's passages, each with the nearest `lang`. */
+  languageBlocks?: LanguageBlock[];
+  /** CAPTCHAs on screen. */
+  captchas?: CaptchaSignal[];
+  /** The criteria the report already states a fault under, by element. An
+   *  image whose description is a file name is a finding, not a question. The
+   *  same image being too wide for a phone says nothing about its
+   *  description, and once took a CAPTCHA off this list. */
+  statedFaults?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
 /**
@@ -79,14 +99,23 @@ export const MANUAL_CHECK_ORDER: readonly string[] = [
   "form-labels",
   "form-errors",
   "form-keyboard",
+  "form-review",
+  "captcha",
   "media-captions",
   "media-audio-description",
   "media-transcript",
   "image-alt-quality",
   "image-decorative",
+  "headings-visual",
+  "lists-typed",
+  "page-language",
+  "language-parts",
   "zoom-reflow",
   "screen-reader",
 ];
+
+/** In the dialog check only where the scan did not already see Escape work. */
+export const DIALOG_ESCAPE_STEP = "Press Escape. The dialog should close.";
 
 /** The first few elements are listed; the count says how many there are. */
 export const TARGETS_SHOWN = 8;
@@ -161,6 +190,14 @@ type Field = Form["fields"][number];
 const NOT_A_FIELD = new Set(["hidden", "submit", "button", "reset", "image"]);
 const TYPED = new Set(["email", "tel", "url", "number", "date", "datetime-local", "time", "month", "week", "password"]);
 
+/** Whether the report states a fault for this element under one of these. */
+const stated = (s: ManualCheckSignals, selector: string, ...criteria: string[]) =>
+  criteria.some((id) => s.statedFaults?.get(selector)?.has(id));
+
+/** The page's forms, and its fields that sit beside a button in no form. */
+const formsOf = (s: ManualCheckSignals): Form[] =>
+  [...s.dom.forms, ...(s.dom.looseForms ?? [])].filter((f) => fieldsOf(f).length > 0);
+
 function fieldsOf(form: Form): Field[] {
   return form.fields.filter((f) => f.visible && !NOT_A_FIELD.has(f.type.toLowerCase()));
 }
@@ -211,7 +248,7 @@ function wrongValueStep(fields: Field[]): string | null {
 }
 
 function formChecks(s: ManualCheckSignals): ManualCheck[] {
-  const forms = s.dom.forms.filter((f) => fieldsOf(f).length > 0);
+  const forms = formsOf(s);
   if (forms.length === 0) return [];
   const all = forms.flatMap(fieldsOf);
   const targets = formTargets(forms, s.formErrors);
@@ -269,7 +306,7 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
         probed.length > 0
           ? `The scan sent ${plural(probed.length, "form", "forms")} on this page empty, with the network blocked, and read what appeared.`
           : `The scan found ${plural(withErrors.length, "form", "forms")} on this page that can be filled in wrongly and did not send ${withErrors.length === 1 ? "it" : "them"}.`,
-      why: "The scan types no wrong value and cannot tell whether an error message says how to correct it.",
+      why: "The scan gives no wrong answer and cannot tell whether an error message says how to correct one.",
       needs: "You need a mouse and a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
       ...firstTargets(errTargets),
       steps: [
@@ -295,11 +332,11 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
     title: "Fill in and send each form by keyboard",
     criteria: criteria("2.1.1", "3.2.1", "3.2.2"),
     found:
-      `The scan walked this page with the Tab key and did not type into ${several ? "its forms" : "its form"}.` +
+      `The scan walked this page with the Tab key and did not fill in ${several ? "its forms" : "its form"}.` +
       (actsOnChange > 0
         ? ` ${plural(actsOnChange, "control looks", "controls look")} built to act as soon as the value changes.`
         : ""),
-    why: "Typing into a live form can send it, so the scan does not type.",
+    why: "The scan changes a few fields at most, one at a time and with the network blocked. It does not fill in a whole form and send it.",
     needs: "You need to use a keyboard. Use made-up answers, and do not send a form that places an order or a booking.",
     ...firstTargets(targets),
     steps: [
@@ -319,7 +356,103 @@ function formChecks(s: ManualCheckSignals): ManualCheck[] {
     pass: "Every field and the send button work from the keyboard. The page changes only when you send the form.",
     fail: "A field or the send button needs a mouse, or choosing an option reloads the page.",
   });
+
+  // Review before sending. Only where sending the form costs money or
+  // changes an account: a contact form can be sent twice.
+  const final = forms.flatMap((form) => {
+    const kind = commitmentOf(form);
+    return kind ? [{ form, kind }] : [];
+  });
+  if (final.length > 0) {
+    const paid = final.filter((f) => f.kind.what === "payment").length;
+    const finalTargets = final.map(({ form, kind }) => ({
+      ...formTargets([form], s.formErrors)[0],
+      detail: `Asks for ${kind.what === "payment" ? "payment details" : "a new password"}: ${listNames(kind.fields.map(fieldName), 4)}.`,
+    }));
+    out.push({
+      id: "form-review",
+      title: "Look for a review step before sending",
+      criteria: criteria("3.3.4"),
+      found: `The scan found ${plural(final.length, "form", "forms")} on this page that ${final.length === 1 ? "asks" : "ask"} for ${
+        paid === final.length ? "payment details" : paid === 0 ? "a new password" : "payment details or a new password"
+      }, and did not fill ${final.length === 1 ? "it" : "them"} in.`,
+      why: "What the page shows between the last answer and the final press appears only when the form is filled in.",
+      needs: "You need made-up answers, and test payment details from the site's owner if the form takes a payment. Stop before you place a real order.",
+      ...firstTargets(finalTargets),
+      steps: [
+        `Fill in ${named(finalTargets[0], "the form")} up to the last button, and read what that button says it does.`,
+        "Look for a step that shows all your answers before the form is final. Change one answer there. The others should be kept.",
+        "If there is no such step, give one wrong answer and press the button. The form should name the mistake and wait for you to correct it.",
+        "If it does neither, look for a way to cancel afterwards, with the time you have to do it.",
+        ...(final.length > 1 ? ["Repeat for each form in the list."] : []),
+      ],
+      pass: "You can read and correct your answers before the form is final. A form with no such step passes if it checks the answers for mistakes, or if what it did can be cancelled.",
+      fail: "One press places the order or changes the account, with no check of the answers before it and no way to cancel after it.",
+    });
+  }
   return out;
+}
+
+const CARD_TOKEN = /\bcc-(number|exp|csc|name|type)/i;
+const CARD_WORDS =
+  /\b(card ?number|credit ?card|debit ?card|cvv|cvc|sort code|iban|bank account|kartennummer|kreditkarte|kontonummer|num[eé]ro de (la )?carte|carte bancaire|n[uú]mero de (la )?tarjeta|tarjeta de cr[eé]dito|kaartnummer|rekeningnummer|numero (della )?carta|n[uú]mero do cart[aã]o)\b/i;
+const NEW_PASSWORD_WORDS =
+  /\b(new|create|choose|confirm|repeat|re-?enter|neues|wiederholen|best[aä]tigen|nouveau|confirmer|r[eé]p[eé]ter|nueva|confirmar|repetir|nieuw|herhaal|nuova|conferma|nova)\b/i;
+
+/**
+ * Whether sending the form pays for something or changes an account, and
+ * the fields that say so. A sign-in form has a password too, and signing in
+ * commits a person to nothing, so one password field counts only when its
+ * own words or its autocomplete value call it a new one.
+ */
+function commitmentOf(form: Form): { what: "payment" | "account"; fields: Field[] } | null {
+  const fields = fieldsOf(form);
+  const wordsOf = (f: Field) => [f.accessibleLabel, f.placeholder, f.title, (f.name ?? "").replace(/[_-]+|(?<=[a-z])(?=[A-Z])/g, " ")].join(" ");
+  const card = fields.filter((f) => CARD_TOKEN.test(f.autocomplete ?? "") || CARD_WORDS.test(wordsOf(f)));
+  if (card.length > 0) return { what: "payment", fields: card };
+  const passwords = fields.filter((f) => f.type.toLowerCase() === "password");
+  const fresh = passwords.filter((f) => /new-password/i.test(f.autocomplete ?? "") || NEW_PASSWORD_WORDS.test(wordsOf(f)));
+  if (fresh.length > 0 || passwords.length > 1) return { what: "account", fields: fresh.length > 0 ? fresh : passwords };
+  return null;
+}
+
+// ---- CAPTCHA ------------------------------------------------------------------
+
+function captchaChecks(s: ManualCheckSignals): ManualCheck[] {
+  // Whatever else is wrong with it, nothing the scan states is about a second
+  // kind of CAPTCHA.
+  const captchas = s.captchas ?? [];
+  if (captchas.length === 0) return [];
+  const targets: ManualCheckTarget[] = captchas.map((c) => ({
+    selector: c.selector,
+    label: c.service
+      ? `the CAPTCHA (${c.service})`
+      : c.kind === "image"
+        ? `the CAPTCHA image${c.name ? ` ${q(c.name, 60)}` : ""}`
+        : c.kind === "field" || c.kind === "button"
+          ? `the CAPTCHA ${c.kind}${c.name ? ` ${q(c.name, 60)}` : ""}`
+          : `the CAPTCHA${c.name ? ` ${q(c.name, 60)}` : " in a frame"}`,
+  }));
+  return [
+    {
+      id: "captcha",
+      title: "Find a second kind of CAPTCHA",
+      criteria: criteria("1.1.1"),
+      found: `The scan found ${plural(captchas.length, "CAPTCHA", "CAPTCHAs")} on this page and did not try to answer ${captchas.length === 1 ? "it" : "them"}.`,
+      why: "The scan does not press or answer a CAPTCHA, so what it offers a person who cannot see or hear it is not measured.",
+      needs: "You need the sound on, and a screen reader for the last step. Use a private window, where a CAPTCHA is more likely to ask for a full answer.",
+      ...firstTargets(targets),
+      steps: [
+        `Fill in the fields round ${named(targets[0], "the CAPTCHA")} with made-up answers and start it. Do not send the form.`,
+        "Note what it asks of you, such as to read letters in a picture. One that asks only for a tick, on a second try too, needs no second kind.",
+        "Look beside it for a second kind that uses a different sense, such as a sound for a CAPTCHA made of pictures. Answer the second kind without looking at the first.",
+        "Turn on the screen reader and move to the CAPTCHA. You should hear what it is for and how to get the second kind.",
+        ...(targets.length > 1 ? ["Repeat for each CAPTCHA in the list."] : []),
+      ],
+      pass: "The page offers a second kind of CAPTCHA that uses a different sense, or the only one never asks for more than a tick. A screen reader says what it is for.",
+      fail: "The only CAPTCHA has to be seen or has to be heard, or a screen reader reads it without saying what it is for.",
+    },
+  ];
 }
 
 // ---- Audio and video -------------------------------------------------------
@@ -442,38 +575,51 @@ function mediaChecks(s: ManualCheckSignals): ManualCheck[] {
 
 function imageChecks(s: ManualCheckSignals): ManualCheck[] {
   const out: ManualCheck[] = [];
-  const stated = s.statedSelectors ?? new Set<string>();
-  // One row for each distinct picture: a logo in the header and the footer
-  // is one description to judge.
-  const seen = new Set<string>();
-  const described = s.dom.images.filter((img) => {
-    const alt = (img.alt ?? "").trim();
-    if (!alt || stated.has(img.selector)) return false;
-    const key = `${img.src}\n${alt}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  // One row for each distinct picture: a logo in the header and the footer,
+  // or a photo served in two sizes, is one description to judge.
+  const described = groupByPicture(s.dom.images.filter((img) => (img.alt ?? "").trim() && !stated(s, img.selector, "1.1.1", "2.4.4", "4.1.2")));
   if (described.length > 0) {
     const linked = described.filter((i) => i.inLink).length;
-    const targets = described.map((img) => ({
-      selector: img.selector,
-      label: q(img.alt ?? "", 120),
-      detail: [fileName(img.src), img.inLink ? "inside a link or a button" : ""].filter(Boolean).join(", "),
-    }));
+    // Different pictures with one description come first: the list shows
+    // eight, and these are the ones to look at side by side.
+    const shared = sharedDescriptions(described);
+    const sharing = described.filter((img) => shared.has(img));
+    const groups = new Set(sharing.map((img) => shared.get(img)!.key)).size;
+    const targets = [...sharing, ...described.filter((img) => !shared.has(img))].map((img) => {
+      const others = shared.get(img)?.others ?? 0;
+      return {
+        selector: img.selector,
+        label: q(img.alt ?? "", 120),
+        detail: [
+          fileName(img.src),
+          img.inLink ? "inside a link or a button" : "",
+          others > 0 ? `the same description as ${others === 1 ? "a different picture" : `${others} different pictures`}` : "",
+        ]
+          .filter(Boolean)
+          .join(", "),
+      };
+    });
     out.push({
       id: "image-alt-quality",
       title: "Read each image description against its image",
       criteria: criteria("1.1.1", "1.4.5"),
       found:
         `${plural(described.length, "image on this page has", "images on this page have")} a description.` +
-        (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : ""),
+        (linked > 0 ? ` ${plural(linked, "is", "are")} inside a link or a button.` : "") +
+        (groups === 1
+          ? ` ${sharing.length} different pictures have the same description, ${q(sharing[0].alt ?? "", 80)}.`
+          : groups > 1
+            ? ` ${sharing.length} have the same description as a different picture.`
+            : ""),
       why: "The scan reports a file name or a placeholder as a finding. It does not judge whether a description says what its image shows.",
       needs: "You need the page open beside this list.",
       ...firstTargets(targets),
       steps: [
         "Find each image in the list on the page and read its description beside it.",
         "Cover the image. The description should tell you what you would have learned from it, in a sentence or less.",
+        ...(sharing.length > 0
+          ? ["Look at the pictures with the same description side by side. If they show different things, each needs a description of its own."]
+          : []),
         ...(linked > 0
           ? [`For the ${plural(linked, "image", "images")} inside a link or a button, the description should say where the link goes or what the button does.`]
           : []),
@@ -485,7 +631,7 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
     });
   }
 
-  const empty = s.dom.images.filter((img) => img.alt !== null && img.alt.trim() === "" && !stated.has(img.selector));
+  const empty = s.dom.images.filter((img) => img.alt !== null && img.alt.trim() === "" && !stated(s, img.selector, "1.1.1", "2.4.4", "4.1.2"));
   if (empty.length > 0) {
     const linked = empty.filter((i) => i.inLink).length;
     const targets = empty.map((img) => ({
@@ -518,6 +664,145 @@ function imageChecks(s: ManualCheckSignals): ManualCheck[] {
   return out;
 }
 
+// ---- Headings, lists and language ------------------------------------------
+
+/** "at least 12" where the pass over the page's text was cut short. */
+function counted(n: number, truncated: boolean, one: string, many: string): string {
+  return `${truncated ? "at least " : ""}${plural(n, one, many)}`;
+}
+
+const LIST_DETAIL: Record<TypedList["kind"], (n: number) => string> = {
+  bullets: (n) => `${n} lines in a row start with a typed bullet or dash. They are in no list in the code.`,
+  numbers: (n) => `${n} lines in a row start with a typed number. They are in no list in the code.`,
+  letters: (n) => `${n} lines in a row start with a typed letter. They are in no list in the code.`,
+  "numbers-in-bullets": (n) => `A bulleted list in the code. ${n} of its items start with a typed number.`,
+};
+
+function structureChecks(s: ManualCheckSignals): ManualCheck[] {
+  const structure = s.structure;
+  if (!structure) return [];
+  const out: ManualCheck[] = [];
+  const open = <T extends { selector: string }>(all: T[]) => all.filter((x) => !stated(s, x.selector, "1.3.1"));
+
+  const headings = open(structure.visualHeadings);
+  if (headings.length > 0) {
+    // Lines the report already states a fault for are not counted either.
+    const total = structure.visualHeadingCount - (structure.visualHeadings.length - headings.length);
+    const targets = headings.map((h) => ({
+      selector: h.selector,
+      label: q(h.text, 80),
+      detail: h.larger
+        ? `${h.bold ? "Bold, " : ""}${h.sizePx}px, above text of ${h.bodySizePx}px.`.replace(/^./, (c) => c.toUpperCase())
+        : "Bold, above text that is not.",
+    }));
+    out.push({
+      id: "headings-visual",
+      title: "Check the lines that look like headings",
+      criteria: criteria("1.3.1"),
+      found: `The scan found ${counted(total, structure.truncated, "short line that is", "short lines that are")} bold or larger than the text under ${total === 1 ? "it" : "them"} and ${total === 1 ? "is not a heading" : "are not headings"} in the code.`,
+      why: "The scan compares the size and weight of the text. It cannot tell a heading from a price or a name set in bold.",
+      needs: "You need the page open beside this list, and a screen reader for the third step.",
+      ...firstTargets(targets),
+      targetCount: total,
+      steps: [
+        `Find ${targets[0].label} on the page. If it names the text under it, it is a heading.`,
+        "A line that names nothing under it, such as a price or a person's name, is not a heading and passes as it is.",
+        "Open the screen reader's list of headings (VoiceOver: Ctrl, Option and U; NVDA: Insert and F7). Every line you judged to be a heading should be in it.",
+        "Its level should fit the section it is in: one step below the heading of that section.",
+        ...(total > 1 ? ["Repeat for each line in the list."] : []),
+      ],
+      pass: "Every line that works as a heading is in the screen reader's list of headings, at a level that fits its section.",
+      fail: "A line that names the text under it is missing from that list, so a person who moves from heading to heading goes past it.",
+    });
+  }
+
+  const lists = open(structure.typedLists);
+  if (lists.length > 0) {
+    const total = structure.typedListCount - (structure.typedLists.length - lists.length);
+    const outside = lists.filter((l) => l.kind !== "numbers-in-bullets").length;
+    const targets = lists.map((l) => ({ selector: l.selector, label: `the list that starts ${q(l.first, 60)}`, detail: LIST_DETAIL[l.kind](l.items) }));
+    out.push({
+      id: "lists-typed",
+      title: "Check the lists typed by hand",
+      criteria: criteria("1.3.1"),
+      found: `The scan found ${counted(total, structure.truncated, "place", "places")} on this page where the bullets or numbers of a list are typed as text.`,
+      why: "The scan sees the typed marks. It cannot tell a list from the lines of a dialogue that start with a dash.",
+      needs: "You need a screen reader, and the page open beside this list.",
+      ...firstTargets(targets),
+      targetCount: total,
+      steps: [
+        `Find ${targets[0].label} on the page.`,
+        ...(outside > 0 ? ["If its lines do not belong together as a list, as in a dialogue, it passes as it is."] : []),
+        "Move to it with the screen reader. You should hear that it is a list and how many items it has.",
+        "Where the order matters, as in steps, you should hear each item's number once and no bullet.",
+        ...(total > 1 ? ["Repeat for each place in the list."] : []),
+      ],
+      pass: "Each list is announced as a list with its number of items, and a numbered one is announced with its numbers.",
+      fail: "The lines are read as plain text with the bullet or the number as a part of it, or a numbered list is announced with bullets.",
+    });
+  }
+  return out;
+}
+
+const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language", fallback: "code" });
+
+function languageName(code: string): string {
+  return LANGUAGE_NAMES.of(code) ?? code;
+}
+
+function languageChecks(s: ManualCheckSignals): ManualCheck[] {
+  const { page, parts: all } = languageQuestions(s.languageBlocks ?? []);
+  const out: ManualCheck[] = [];
+  if (page) {
+    const looks = languageName(page.detected);
+    out.push({
+      id: "page-language",
+      title: "Check which language the page is marked as",
+      criteria: criteria("3.1.1"),
+      found: `The code marks this page as ${languageName(page.declared)} (lang=${q(page.attribute, 20)}). Of the ${page.words} words the scan read for this, ${page.matching} are in passages that look ${looks}.`,
+      why: "The scan counts short common words. Which language the page is meant to be in is for a person to say.",
+      needs: "You need to know the language the page is meant to be in, and a screen reader for the last step.",
+      targets: [{ selector: "html", label: `lang=${q(page.attribute, 20)}`, detail: `Most of the page's words look ${looks}.` }],
+      targetCount: 1,
+      steps: [
+        "Read a few paragraphs from different parts of the page and note the language they are in.",
+        `If most of the page is in ${looks}, the html element should say lang="${page.detected}". The scan read lang=${q(page.attribute, 20)} there.`,
+        "Turn on the screen reader and listen to one paragraph. It should be read with the pronunciation of the language it is written in.",
+      ],
+      pass: "The html element names the language most of the page is written in.",
+      fail: "The html element names a different language, so a screen reader reads the page with the wrong pronunciation.",
+    });
+  }
+
+  const parts = all.filter((p) => !stated(s, p.selector, "3.1.1", "3.1.2"));
+  if (parts.length > 0) {
+    const targets = parts.map((p) => ({
+      selector: p.selector,
+      label: q(p.text, 80),
+      detail: `Looks ${languageName(p.detected)}. The code says ${languageName(p.declared)}.`,
+    }));
+    const first = parts[0];
+    out.push({
+      id: "language-parts",
+      title: "Check the passages in another language",
+      criteria: criteria("3.1.2"),
+      found: `The scan found ${plural(parts.length, "passage whose words look", "passages whose words look")} like a different language from the one the code gives ${parts.length === 1 ? "it" : "them"}.`,
+      why: "The scan counts short common words. It cannot tell a passage in another language from a title or a phrase that people use in both.",
+      needs: "You need the page open beside this list, and a screen reader for the last step.",
+      ...firstTargets(targets),
+      steps: [
+        `Find ${q(first.text, 60)} on the page. If it is in ${languageName(first.declared)}, or is only a name or a title, it passes as it is.`,
+        `If it is in ${languageName(first.detected)}, look at it in the browser's developer tools. The element round those words should have lang="${first.detected}".`,
+        "Turn on the screen reader and listen to the passage. It should be read with the pronunciation of its own language.",
+        ...(parts.length > 1 ? ["Repeat for each passage in the list, with its own language."] : []),
+      ],
+      pass: "Each passage in another language has a lang attribute for that language, and the screen reader changes its pronunciation there.",
+      fail: "A passage in another language has no lang attribute of its own, and is read with the pronunciation of the text round it.",
+    });
+  }
+  return out;
+}
+
 // ---- Dialogs and other components -----------------------------------------
 
 type Widget = NonNullable<DomSignals["widgets"]>[number];
@@ -529,54 +814,115 @@ function widgetTargets(widgets: Widget[], what: string): ManualCheckTarget[] {
   }));
 }
 
+/** What the scan did with the dialogs it opened, and what each of them did. */
+function openedWords(opened: DialogOpenerResult[]): string {
+  const n = opened.length;
+  const inside = opened.filter((o) => o.focusMovedIn).length;
+  const escaped = opened.filter((o) => o.closedByEscape).length;
+  const back = opened.filter((o) => o.focusAfterClose === "opener").length;
+  const start = `The scan opened ${plural(n, "dialog from its button", "dialogs from their buttons")} with the Enter key.`;
+  if (n === 1) {
+    return `${start} The focus ${inside ? "moved into it" : "did not move into it"}, Escape ${escaped ? "closed it" : "did not close it"}, and the focus ${back ? "went back" : "did not go back"} to the button.`;
+  }
+  if (inside === n && escaped === n && back === n) {
+    return `${start} Each time the focus moved into the dialog, Escape closed it, and the focus went back to the button.`;
+  }
+  return `${start} The focus moved into ${inside} of the ${n}, Escape closed ${escaped}, and the focus went back to the button from ${back}.`;
+}
+
 function componentChecks(s: ManualCheckSignals): ManualCheck[] {
   const out: ManualCheck[] = [];
   const widgets = s.dom.widgets ?? [];
   const of = (kind: Widget["kind"]) => widgets.filter((w) => w.kind === kind);
 
-  // Dialogs: the controls that open one, and the dialogs in the code.
+  // Dialogs: the controls that open one, the dialogs in the code, and the
+  // ones the scan opened itself. What it opened, closed and followed the
+  // focus out of is measured, so the list keeps to the rest.
   const triggers = of("dialog-trigger");
   const dialogs = s.dom.dialogs;
-  if (triggers.length + dialogs.length > 0) {
-    const targets: ManualCheckTarget[] = [
-      ...widgetTargets(triggers, "the control"),
-      ...dialogs.map((d, i) => ({
-        selector: d.selector,
-        label: `dialog ${i + 1}`,
-        detail: d.visible ? "Open when the page loaded." : "Closed when the page loaded.",
-      })),
+  const opened = s.dialogOpeners ?? [];
+  if (triggers.length + dialogs.length + opened.length > 0) {
+    const pressed = new Set(opened.map((o) => o.openerSelector));
+    const seen = new Set(opened.map((o) => o.dialogSelector));
+    const triggersLeft = triggers.filter((t) => !pressed.has(t.selector));
+    const left: ManualCheckTarget[] = [
+      ...widgetTargets(triggersLeft, "the control"),
+      ...dialogs
+        .filter((d) => !seen.has(d.selector))
+        .map((d, i) => ({
+          selector: d.selector,
+          label: `dialog ${i + 1}`,
+          detail: d.visible ? "Open when the page loaded." : "Closed when the page loaded.",
+        })),
     ];
+    const openedTargets: ManualCheckTarget[] = opened.map((o) => ({
+      selector: o.openerSelector,
+      label: o.openerText ? `the control ${q(o.openerText, 48)}` : "a control with no text",
+      detail: o.name ? `Opens the dialog named ${q(o.name, 60)}.` : "Opens a dialog with no name.",
+    }));
+    const clean = (o: DialogOpenerResult) => o.focusMovedIn && o.closedByEscape && o.focusAfterClose === "opener";
+    // Everything opened and closed as it should: only what the scan does not
+    // try inside a dialog is left.
+    const restOnly = opened.length > 0 && left.length === 0 && opened.every(clean);
+    const targets = left.length > 0 ? left : openedTargets;
     const probed = s.dialogsProbed ?? 0;
     const closed = dialogs.filter((d) => !d.visible).length;
+    const inCode = [
+      triggers.length > 0 ? plural(triggers.length, "control that opens a dialog", "controls that open a dialog") : "",
+      dialogs.length > 0 ? plural(dialogs.length, "dialog in the page's code", "dialogs in the page's code") : "",
+    ].filter(Boolean);
+    const found = [
+      inCode.length > 0 ? `The scan found ${inCode.join(" and ")}.` : "",
+      opened.length > 0 ? openedWords(opened) : "",
+      probed > 0 ? `It pressed Escape and Tab in ${plural(probed, "dialog that was", "dialogs that were")} open when the page loaded.` : "",
+      opened.length > 0
+        ? left.length > 0
+          ? "The list holds what it did not open that way."
+          : ""
+        : triggers.length + closed > 0
+          ? "A dialog that opens on a click was not opened."
+          : "",
+    ];
     out.push({
       id: "dialog-keyboard",
       title: "Open and close each dialog by keyboard",
       criteria: criteria("2.1.2", "2.4.3", "2.1.1"),
-      found:
-        `The scan found ${[
-          triggers.length > 0 ? plural(triggers.length, "control that opens a dialog", "controls that open a dialog") : "",
-          dialogs.length > 0 ? plural(dialogs.length, "dialog in the page's code", "dialogs in the page's code") : "",
-        ]
-          .filter(Boolean)
-          .join(" and ")}.` +
-        (probed > 0 ? ` It pressed Escape and Tab in ${plural(probed, "dialog that was", "dialogs that were")} open when the page loaded.` : "") +
-        (triggers.length + closed > 0 ? " A dialog that opens on a click was not opened." : ""),
-      why: "The scan does not click a control to open a dialog, so where the focus goes when one opens and closes is not measured.",
+      found: found.filter(Boolean).join(" "),
+      why:
+        opened.length > 0
+          ? "The scan opens three dialogs at most, and does not press Tab through every control inside one."
+          : "The scan opened no dialog on this page, so where the focus goes when one opens and closes is not measured.",
       needs: "You need to use a keyboard.",
       ...firstTargets(targets),
-      steps: [
-        triggers.length > 0
-          ? `Press Tab until the focus is on ${named(targets[0], "the control that opens the dialog")}, then press Enter.`
-          : "Use the page until a dialog opens, for example with the button that opens a sign-up, a search or a basket. Open it from the keyboard.",
-        "Press Tab once. The focus should be inside the dialog.",
-        "Keep pressing Tab through every control in the dialog. The focus should stay inside and come round to the first control.",
-        "Press Escape. The dialog should close.",
-        "Press Tab once more. The focus should move on from the control that opened the dialog, not from the top of the page.",
-        "Open the dialog again and close it with its own close button. The focus should return the same way.",
-        ...(targets.length > 1 ? ["Repeat for each control and dialog in the list."] : []),
-      ],
-      pass: "The focus moves into the dialog when it opens and stays inside while it is open. Escape closes it, and the focus returns to the control that opened it.",
-      fail: "The focus stays behind when the dialog opens, Tab reaches the page behind it, Escape does nothing, or after closing the focus is at the top of the page.",
+      steps: restOnly
+        ? [
+            `Press Tab until the focus is on ${named(targets[0], "the control that opens the dialog")}, then press Enter.`,
+            "Keep pressing Tab through every control in the dialog. The focus should stay inside and come round to the first control.",
+            "Close the dialog with its own close button. Press Tab once more. The focus should move on from the control that opened the dialog, not from the top of the page.",
+            ...(targets.length > 1 ? ["Repeat for each control in the list."] : []),
+          ]
+        : [
+            triggersLeft.length > 0 || left.length === 0
+              ? `Press Tab until the focus is on ${named(targets[0], "the control that opens the dialog")}, then press Enter.`
+              : "Use the page until a dialog opens, for example with the button that opens a sign-up, a search or a basket. Open it from the keyboard.",
+            "Press Tab once. The focus should be inside the dialog.",
+            "Keep pressing Tab through every control in the dialog. The focus should stay inside and come round to the first control.",
+            DIALOG_ESCAPE_STEP,
+            "Press Tab once more. The focus should move on from the control that opened the dialog, not from the top of the page.",
+            "Open the dialog again and close it with its own close button. The focus should return the same way.",
+            ...(targets.length > 1 ? [left.length > 0 ? "Repeat for each control and dialog in the list." : "Repeat for each control in the list."] : []),
+            ...(left.length > 0 && opened.length > 0
+              ? [
+                  `The scan also opened a dialog from ${listNames(openedTargets.map((t) => t.label!), 3)}. Open ${opened.length === 1 ? "it" : "each"} and press Tab through every control. The focus should stay inside.`,
+                ]
+              : []),
+          ],
+      pass: restOnly
+        ? "The focus stays inside each dialog while it is open, and closing it with its own button returns the focus to the control that opened it."
+        : "The focus moves into the dialog when it opens and stays inside while it is open. Escape closes it, and the focus returns to the control that opened it.",
+      fail: restOnly
+        ? "Tab reaches the page behind an open dialog, or after its close button the focus is at the top of the page."
+        : "The focus stays behind when the dialog opens, Tab reaches the page behind it, Escape does nothing, or after closing the focus is at the top of the page.",
     });
   }
 
@@ -608,7 +954,7 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
   // where it can; a button it would have had to press is left to a person,
   // and so is resting the pointer on what opened, which it does not try.
   const hover = (s.hoverContent ?? []).filter((r) => r.outcome !== "stays-open");
-  const hovered = [...new Map(hover.map((r) => [r.selector, r])).values()].filter((r) => !s.statedSelectors?.has(r.selector));
+  const hovered = [...new Map(hover.map((r) => [r.selector, r])).values()].filter((r) => !stated(s, r.selector, "1.4.13"));
   if (hovered.length > 0) {
     const open = hovered.filter((r) => r.outcome === "undecided").length;
     const targets = hovered.map((r) => ({
@@ -693,8 +1039,8 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       id: "widget-combobox",
       title: "Use each suggestion field by keyboard",
       criteria: criteria("2.1.1", "4.1.2", "4.1.3"),
-      found: `The scan found ${plural(comboboxes.length, "field that offers suggestions", "fields that offer suggestions")} on this page and did not type into ${comboboxes.length === 1 ? "it" : "them"}.`,
-      why: "The list of suggestions exists only after a person types, so the scan never sees it.",
+      found: `The scan found ${plural(comboboxes.length, "field that offers suggestions", "fields that offer suggestions")} on this page and did not read what ${comboboxes.length === 1 ? "it suggests" : "they suggest"}.`,
+      why: "The list of suggestions comes only after typing, and the scan does not open it.",
       needs: "You need to use a keyboard.",
       ...firstTargets(targets),
       steps: [
@@ -777,14 +1123,14 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
   const out: ManualCheck[] = [];
   const stops = s.keyboard?.stops ?? [];
   const walked = s.keyboard && !s.keyboard.failed && stops.length > 0;
-  const hasControls = stops.length > 0 || s.dom.interactiveElements.length > 0 || s.dom.forms.some((f) => fieldsOf(f).length > 0);
+  const hasControls = stops.length > 0 || s.dom.interactiveElements.length > 0 || formsOf(s).length > 0;
   const skip = s.dom.skipLinks.find((l) => l.text.trim().length > 0);
 
   if (hasControls) {
     // A stop is named by the link's or button's own words, or by its
     // field's label.
     const nameOf = new Map<string, string>([
-      ...s.dom.forms.flatMap((f) => fieldsOf(f).map((x) => [x.selector, fieldName(x)] as const)),
+      ...formsOf(s).flatMap((f) => fieldsOf(f).map((x) => [x.selector, fieldName(x)] as const)),
       ...s.dom.interactiveElements.map((e) => [e.selector, e.accessibleName] as const),
     ]);
     const stopTargets: ManualCheckTarget[] = stops.map((stop, i) => {
@@ -844,17 +1190,19 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
 
   // Zoom. Every page with something to read.
   const tables = s.dom.tables.length;
-  const forms = s.dom.forms.filter((f) => fieldsOf(f).length > 0);
+  const forms = formsOf(s);
   const menus = (s.dom.widgets ?? []).filter((w) => w.kind === "menu").length;
   out.push({
     id: "zoom-reflow",
     title: "Read the page at 400% zoom",
-    criteria: criteria("1.4.10", "1.4.4"),
+    criteria: criteria("1.4.10", "1.4.4", ...(hasControls ? ["2.4.7"] : [])),
     found:
       "The scan measured this page at a width of 320 pixels and with its text at 200%." +
       (tables > 0 ? ` The page has ${plural(tables, "data table", "data tables")}.` : ""),
     why: "The scan measures what overflows and what is cut off. It does not use the page at that size.",
-    needs: "You need a desktop browser and a window 1280 pixels wide.",
+    needs:
+      "You need a desktop browser and a window 1280 pixels wide." +
+      (hasControls ? " The last step uses the screen magnifier built into the computer." : ""),
     targets: [],
     targetCount: 0,
     steps: [
@@ -868,9 +1216,16 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
         : []),
       "No header, banner or button fixed to the window should cover most of it.",
       "Zoom back to 200%. No text should be cut off or lie over other text.",
+      ...(hasControls
+        ? ["Zoom back to 100% and turn on the screen magnifier at 400%, set to follow the keyboard focus. Press Tab through five controls. Each should come into view with its outline."]
+        : []),
     ],
-    pass: "At 400% the page is one column that scrolls in one direction, and every text and control of the page is still there.",
-    fail: "You scroll sideways to read a line, text is cut off or overlaps, a control that is there at 100% is gone, or a fixed bar covers most of the window.",
+    pass:
+      "At 400% the page is one column that scrolls in one direction, and every text and control of the page is still there." +
+      (hasControls ? " The magnifier shows each control as Tab reaches it." : ""),
+    fail:
+      "You scroll sideways to read a line, text is cut off or overlaps, a control that is there at 100% is gone, or a fixed bar covers most of the window." +
+      (hasControls ? " With the magnifier on, Tab goes to a control that stays out of view." : ""),
   });
 
   // A screen reader pass, written from what a listener should hear.
@@ -880,14 +1235,25 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
   const firstForm = forms[0];
   const describedImage = s.dom.images.find((i) => (i.alt ?? "").trim().length > 0);
   const title = s.dom.pageTitle.trim();
+  // A control to call by its words, for voice control. One the Tab walk
+  // stopped at is on screen; a menu button can be hidden at this width.
+  const reached = new Set(stops.map((stop) => stop.selector));
+  const callable = s.dom.interactiveElements.filter(
+    (e) => e.hasVisibleText && e.accessibleName.trim() && e.accessibleName.trim().length <= 40 && e.selector !== skip?.selector
+  );
+  const onStops = callable.filter((e) => reached.has(e.selector));
+  const choice = walked ? onStops : callable;
+  const spoken = choice.find((e) => e.type === "button") ?? choice[0];
   out.push({
     id: "screen-reader",
-    title: "Listen to the page with a screen reader",
-    criteria: criteria("1.3.1", "2.4.6", "4.1.2", "2.4.2"),
+    title: spoken ? "Use a screen reader, then voice control" : "Listen to the page with a screen reader",
+    criteria: criteria("1.3.1", "2.4.6", "4.1.2", "2.4.2", ...(spoken ? ["2.5.3"] : [])),
     found:
       `The scan read this page's code and found ${plural(headings.length, "heading", "headings")} and ${plural(s.dom.landmarks.length, "landmark", "landmarks")}.`,
     why: "The report's screen reader simulation is built from the page's code. A screen reader can read that code differently, and only a listener can say whether what is read makes sense.",
-    needs: "You need a screen reader: VoiceOver on a Mac (Cmd and F5) or an iPhone, NVDA on Windows, TalkBack on Android.",
+    needs:
+      "You need a screen reader: VoiceOver on a Mac (Cmd and F5) or an iPhone, NVDA on Windows, TalkBack on Android." +
+      (spoken ? " The last step uses Voice Control on a Mac or Voice Access on Windows, and a microphone." : ""),
     targets: headings.slice(0, 5).map((h) => ({ selector: h.selector, label: `heading level ${h.level}, ${q(h.text, 60)}` })),
     targetCount: headings.length,
     steps: [
@@ -905,15 +1271,31 @@ function pageChecks(s: ManualCheckSignals): ManualCheck[] {
         : []),
       ...(describedImage ? [`Move to the image described as ${q(describedImage.alt ?? "", 60)} and listen to how it is read.`] : []),
       "Press Tab through five controls. Each should be read with a name and a kind, such as Search, button.",
+      ...(spoken
+        ? [`Turn the screen reader off and voice control on. Say Click and then the words you see on ${q(spoken.accessibleName, 40)}, and do the same with four other controls. Each should work as it does with a click.`]
+        : []),
     ],
-    pass: "The title, the headings, the images and each control are read with words that make sense without seeing the page.",
-    fail: "The screen reader says button or link with no name, or skips content that is on screen or reads it in a different order from the screen.",
+    pass:
+      "The title, the headings, the images and each control are read with words that make sense without seeing the page." +
+      (spoken ? " A control works when you say the words written on it." : ""),
+    fail:
+      "The screen reader says button or link with no name, or skips content that is on screen or reads it in a different order from the screen." +
+      (spoken ? " With voice control on, a control does not answer to the words written on it." : ""),
   });
   return out;
 }
 
 /** The manual checks for one scanned page, in MANUAL_CHECK_ORDER. */
 export function buildManualChecks(signals: ManualCheckSignals): ManualCheck[] {
-  const checks = [...pageChecks(signals), ...componentChecks(signals), ...formChecks(signals), ...mediaChecks(signals), ...imageChecks(signals)];
+  const checks = [
+    ...pageChecks(signals),
+    ...componentChecks(signals),
+    ...formChecks(signals),
+    ...captchaChecks(signals),
+    ...mediaChecks(signals),
+    ...imageChecks(signals),
+    ...structureChecks(signals),
+    ...languageChecks(signals),
+  ];
   return checks.sort((a, b) => MANUAL_CHECK_ORDER.indexOf(a.id) - MANUAL_CHECK_ORDER.indexOf(b.id));
 }

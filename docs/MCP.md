@@ -43,10 +43,20 @@ review available. Without it scans still run.
 
 | Tool | What it does |
 | --- | --- |
-| `scan_page` | Scans one page. Returns the score, how many WCAG 2.1 A/AA criteria fail, and each finding with its element, markup, rule, criterion, EN 301 549 clause and fix. It also names the manual checks written for the page, with the first one's steps; `manualChecks: true` adds every check in full. |
-| `scan_site` | Scans several pages, from a sitemap or a list (5 by default, 25 at most), one at a time. Returns each page's findings and the rules that fail on every page. |
+| `scan_page` | Scans one page. Returns the score, how many WCAG 2.1 A/AA criteria fail, and each finding with its element, markup, rule, criterion, EN 301 549 clause, ICT Baseline test and fix. It also names the manual checks written for the page, with the first one's steps; `manualChecks: true` adds every check in full. |
+| `scan_site` | Scans several pages, from a sitemap or a list (5 by default, 25 at most), one at a time. Returns each page's findings and the rules that fail on every page. `include` and `exclude` choose among the sitemap's pages. |
 
 A scan takes 15 to 60 seconds for each page.
+
+`include` and `exclude` are lists of path patterns with `*` and `**`, the
+same as the command's (see Choosing pages in `CLI.md`). They apply to the
+sitemap's pages. Addresses given in `urls` are not filtered. When the patterns
+leave no page, or one cannot be used, nothing is scanned and the answer says
+which.
+
+Both tools scan signed out. The command's sign-in (`A11Y_COOKIES`,
+`A11Y_USERNAME`, `A11Y_PASSWORD`) is not read here: use the command for a page
+behind a login.
 
 The answer is text written for the assistant: up to forty findings, most
 serious first, and a count of the rest. Screenshots, the screen-reader

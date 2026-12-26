@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { aiToFindings, wcagLevelFromTags } from "../src/services/merge/mergeFindings.js";
+import axe from "axe-core";
+import { AI_CLAIMABLE_CRITERIA, aiToFindings, wcagLevelFromTags } from "../src/services/merge/mergeFindings.js";
+import { WCAG_21_AA_CRITERIA } from "../src/services/conformance/wcagCriteria.js";
 
 describe("wcagLevelFromTags", () => {
   it("returns A for wcag2a", () => {
@@ -39,6 +41,11 @@ describe("wcagLevelFromTags", () => {
   it("returns undefined for an empty tag list", () => {
     expect(wcagLevelFromTags([])).toBeUndefined();
   });
+
+  it("knows every level tag the installed axe uses, but the one for 4.1.1", () => {
+    const tags = new Set(axe.getRules().flatMap((r) => r.tags).filter((t) => /^wcag/.test(t) && !/^wcag\d{3,4}$/.test(t)));
+    expect([...tags].filter((t) => wcagLevelFromTags([t]) === undefined)).toEqual(["wcag2a-obsolete"]);
+  });
 });
 
 describe("the AI review may not flip rows it has no evidence for", () => {
@@ -73,5 +80,25 @@ describe("the AI review may not flip rows it has no evidence for", () => {
 
   it("strips an invented criterion string", () => {
     expect(aiToFindings([ai("9.9.9 Made Up (AAA)")])[0].wcagCriterion).toBe("N/A");
+  });
+
+  it("links a claim it keeps to W3C's page on the criterion", () => {
+    expect(aiToFindings([ai("1.1.1 Non-text Content (A)")])[0].helpUrl).toBe(
+      "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+    );
+  });
+
+  it("has a page for every criterion it may claim, named after it", () => {
+    expect(Object.keys(AI_CLAIMABLE_CRITERIA)).toHaveLength(11);
+    for (const [id, page] of Object.entries(AI_CLAIMABLE_CRITERIA)) {
+      const name = WCAG_21_AA_CRITERIA.find((c) => c.id === id)?.name ?? "";
+      const slug = name.toLowerCase().replace(/[(),]/g, "").replace(/\s+/g, "-");
+      expect(page, id).toBe(slug);
+    }
+  });
+
+  it("links to nothing when the criterion was refused or there is none", () => {
+    expect(aiToFindings([ai("2.3.1")])[0]).not.toHaveProperty("helpUrl");
+    expect(aiToFindings([{ ...ai("1.1.1"), category: "design-clarity" as const }])[0]).not.toHaveProperty("helpUrl");
   });
 });

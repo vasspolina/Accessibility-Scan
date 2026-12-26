@@ -15,6 +15,11 @@
       .table-scroll { overflow-x: auto; }
       table { border-collapse: collapse; width: 640px; }
       td, th { border: 1px solid #999; padding: 8px 12px; text-align: left; }
+      /* The same exception with no container: a data table and a diagram that
+         make the whole page scroll at 320px. Everything else still fits, so
+         there is nothing to report. The figure is as wide as its diagram, and
+         its caption stays on the screen. */
+      figure { width: max-content; margin: 24px 0; }
       /* Comfortable targets with room between them. */
       .actions { display: flex; gap: 16px; margin-top: 24px; }
       .actions button {
@@ -52,6 +57,27 @@
           </tbody>
         </table>
       </div>
+      <table>
+        <caption>Visitors by country</caption>
+        <thead>
+          <tr><th scope="col">Country</th><th scope="col">January</th><th scope="col">February</th><th scope="col">March</th><th scope="col">April</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Germany</td><td>9,120</td><td>9,408</td><td>10,033</td><td>9,871</td></tr>
+          <tr><td>France</td><td>4,377</td><td>4,502</td><td>4,618</td><td>4,590</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <svg width="640" height="160" role="img" aria-label="An order goes from the shop to the warehouse, then to the customer">
+          <g fill="none" stroke="#16335b" stroke-width="3">
+            <rect x="10" y="40" width="140" height="80" />
+            <rect x="250" y="40" width="140" height="80" />
+            <rect x="490" y="40" width="140" height="80" />
+            <path d="M150 80h100M390 80h100" />
+          </g>
+        </svg>
+        <figcaption>The way an order travels</figcaption>
+      </figure>
       <div class="actions">
         <button type="button">Save draft</button>
         <button type="button">Delete</button>
