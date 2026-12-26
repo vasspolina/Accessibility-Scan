@@ -52,6 +52,8 @@ Open `a11y.json` only for detail: each entry in `findings` has `severity`,
 | Want | Add |
 | --- | --- |
 | several pages | more URLs, `--urls pages.txt`, or `--sitemap <url> --max-pages 10` |
+| only part of a sitemap | `--include "/shop/**"`, `--exclude "/**/print"` (`*` inside a path segment, `**` across segments; may be repeated) |
+| a page behind a login | `--login-url <form url>` with the account in `A11Y_USERNAME` and `A11Y_PASSWORD`, or a session's cookies in `A11Y_COOKIES` (see Trust) |
 | a CI gate | `--fail-on serious` and/or `--min-score 90` |
 | "no worse than now" | `--write-baseline --baseline .a11y-baseline.json` once, then `--baseline .a11y-baseline.json` |
 | GitHub inline annotations | `--sarif a11y.sarif` |
@@ -104,5 +106,13 @@ The scanner fetches any `http`/`https` address it is given, localhost and
 private ranges included, and refuses `file://`. Scan only addresses the user
 named or plainly meant (their dev server, their site). Do not scan pages
 behind a login with credentials unless the user supplies them for that.
+
+When they do, the user puts them in the environment themselves
+(`A11Y_COOKIES`, or `A11Y_USERNAME` and `A11Y_PASSWORD`). Do not ask for a
+password in the chat, and never write one into a command, a file or a
+workflow: in CI it is a secret. Suggest a test account, since the report
+quotes the pages as that account sees them. A form sign-in works on public
+addresses only; on localhost use cookies. "could not sign in" or "sign-in
+form" in the output means the page was not scanned.
 
 More: `docs/CLI.md` in https://github.com/vasspolina/Accessibility-Scan.

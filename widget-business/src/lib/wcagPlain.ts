@@ -685,6 +685,21 @@ export const PLAIN_RULE_EXPLANATIONS: Record<string, PlainRule> = {
     impact:
       "Blind people using a screen reader are never told it opened. People using a keyboard must go through the whole page behind it first.",
   },
+  "form-changes-page": {
+    plain: "Form field changes the page itself",
+    impact:
+      "Blind people using a screen reader lose their place without being told. People using a keyboard are taken away before they have finished choosing.",
+  },
+  "keyboard-field-skipped": {
+    plain: "Tab key skips a form field",
+    impact:
+      "People who use a keyboard instead of a mouse cannot fill it in. If the field is required, they cannot send the form.",
+  },
+  "color-contrast-state": {
+    plain: "Text fades under the pointer",
+    impact:
+      "People with low vision lose the words at the moment they are about to press them.",
+  },
   "hover-content-stays-open": {
     plain: "Hover panel ignores the Escape key",
     impact:
@@ -1084,6 +1099,12 @@ export const PLAIN_RULE_FIXES: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Let the Escape key close the pop-up.",
   "dialog-focus-not-moved": "When the pop-up opens, move the keyboard into it.",
+  "form-changes-page": [
+    "Let the field only take the answer, and add a button that acts on it.",
+    "If it has to act at once, say so in the label.",
+  ],
+  "keyboard-field-skipped": "Remove tabindex=\"-1\" from the field.",
+  "color-contrast-state": "Make the hover and focus colours as strong as the ordinary ones.",
   "hover-content-stays-open": "Let the Escape key close the panel while the pointer or the keyboard stays where it is.",
   "dialog-focus-lost-on-close": "When the pop-up closes, send the keyboard back to the button or link that opened it.",
   "dialog-no-close": [

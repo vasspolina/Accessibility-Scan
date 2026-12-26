@@ -1,5 +1,5 @@
 import type { ManualCheck, ManualCheckTarget } from "../../types/report.js";
-import { MANUAL_CHECK_ORDER } from "./buildManualChecks.js";
+import { DIALOG_ESCAPE_STEP, MANUAL_CHECK_ORDER } from "./buildManualChecks.js";
 
 /**
  * The manual checks of several pages as one list for the site.
@@ -36,8 +36,11 @@ export function unionManualChecks(
       seen.pages.push(row);
       // The page with the most to test is the one worth writing the steps
       // for. The first page keeps its place on a tie: it is the entry page.
-      const best = Math.max(...seen.pages.slice(0, -1).map((p) => p.targetCount));
-      if (check.targetCount > best) {
+      // The dialog check is shorter where the scan opened every dialog on a
+      // page itself, and those steps would leave out most of the test for a
+      // page where it opened none, so the full ones win over them.
+      const full = (c: ManualCheck) => c.id !== "dialog-keyboard" || c.steps.includes(DIALOG_ESCAPE_STEP);
+      if (full(check) === full(seen) ? check.targetCount > seen.targetCount : full(check)) {
         byId.set(check.id, { ...check, writtenFor: page.url, pages: seen.pages });
       }
     }

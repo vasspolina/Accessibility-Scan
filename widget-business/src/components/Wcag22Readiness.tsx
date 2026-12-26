@@ -22,7 +22,25 @@ const STATUS_LABEL: Record<Readiness["criteria"][number]["status"], string> = {
   "not-measured": "Not measured",
 };
 
-export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
+/** Why an item needs a person. The server writes it for the page it was
+ *  given, and for one item that is wrong of a site: 3.3.8 says the scan saw
+ *  one page and the sign-in is probably on another. */
+export function whyAPerson(c: Pick<Readiness["criteria"][number], "id" | "whyManual">, site: boolean): string | undefined {
+  if (site && c.id === "3.3.8" && c.whyManual) {
+    return t("The scan looks at each page on its own. Whether there is another way to sign in is a question about the whole sign-in.");
+  }
+  return c.whyManual;
+}
+
+/** How many findings an item has, in the page's report or over the site. */
+export function countSentence(count: number, site: boolean): string {
+  if (site) return count === 1 ? t("1 finding on the pages checked") : tf("{count} findings on the pages checked", { count });
+  return count === 1 ? t("1 finding in this report") : tf("{count} findings in this report", { count });
+}
+
+/** `site` when the readiness is a site audit's: its sentences then speak of
+ *  the site and the pages checked, where the page report says "this page". */
+export function Wcag22Readiness({ readiness, site = false }: { readiness: Readiness; site?: boolean }) {
   const { total, criteria, parsingNoLongerCounts } = readiness;
   // The backend writes the date in English ("late 2026"). Looked up like the
   // backend's check names: a date with no translation stays as it came.
@@ -127,9 +145,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
                     failing item ever has one. */}
                 {c.findingCount > 0 && (
                   <span className="a11y-w22-count">
-                    {c.findingCount === 1
-                      ? t("1 finding in this report")
-                      : tf("{count} findings in this report", { count: c.findingCount })}
+                    {countSentence(c.findingCount, site)}
                   </span>
                 )}
                 <div id={detailId} className="a11y-w22-detail" hidden={!isOpen}>
@@ -140,7 +156,7 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
                     {" — "}
                     <span className="a11y-w22-name">{c.name}</span>
                   </p>
-                  {c.whyManual && <p className="a11y-w22-why">{c.whyManual}</p>}
+                  {c.whyManual && <p className="a11y-w22-why">{whyAPerson(c, site)}</p>}
                 </div>
               </li>
             );
@@ -149,7 +165,9 @@ export function Wcag22Readiness({ readiness }: { readiness: Readiness }) {
 
         {parsingNoLongerCounts && (
           <p className="a11y-notice">
-            {t("WCAG 2.2 drops 4.1.1 Parsing, so this page's 4.1.1 failure will no longer count against it.")}
+            {site
+              ? t("WCAG 2.2 drops 4.1.1 Parsing, so this site's 4.1.1 failure will no longer count against it.")
+              : t("WCAG 2.2 drops 4.1.1 Parsing, so this page's 4.1.1 failure will no longer count against it.")}
           </p>
         )}
       </div>

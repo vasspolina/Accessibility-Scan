@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { AccessibilityFinding } from "../../types/report.js";
+import type { DialogKeyboardResult } from "../render/renderPage.js";
 import { contrastRatio, parseColour, type Rgb } from "../contrast/suggestAccessibleColour.js";
 
 /** 1.4.11 Non-text Contrast: 3:1 for anything identifying a component state. */
@@ -51,8 +52,19 @@ export interface MouseOnlyControl {
   focusable: boolean;
 }
 
+/** What the walk's stops sit in, by stop selector. The trap rule needs it:
+ *  focus that stays put is right inside an open dialog and usual in an editor. */
+export interface StopContext {
+  /** The dialogs holding each stop, by the selectors the dialog probe uses. */
+  dialogsOf: Record<string, string[]>;
+  /** Stops in editable text or a code editor, where Tab types a tab. */
+  editors: string[];
+}
+
 export interface KeyboardNavResult {
   stops: TabStop[];
+  /** Absent when it could not be read; the trap rule then excuses nothing. */
+  stopContext?: StopContext;
   /** The recorded tab sequence compared against document order — the
    *  comparison the walk collected the data for and never made. */
   orderAnomalies?: {
@@ -81,6 +93,102 @@ export interface KeyboardNavResult {
   // than failing outright, and the degrading has to be visible or the report
   // claims a clean keyboard pass it never finished.
   truncated?: boolean;
+}
+
+/** Runs inside the browser page through toBrowserScript, right after the walk
+ *  and before any later probe can close a dialog. Self-contained. */
+export function collectStopContextInPage(arg: { stops: string[]; dialogs: string[] }): StopContext {
+  const find = (selector: string): Element | null => {
+    try {
+      return document.querySelector(selector);
+    } catch {
+      return null;
+    }
+  };
+  const dialogs = arg.dialogs.map((selector) => ({ selector, el: find(selector) }));
+  const dialogsOf: Record<string, string[]> = {};
+  const editors: string[] = [];
+  for (const stop of arg.stops) {
+    const el = find(stop);
+    if (!el) continue;
+    const around = dialogs.filter((d) => d.el?.contains(el)).map((d) => d.selector);
+    if (around.length > 0) dialogsOf[stop] = around;
+    if ((el as HTMLElement).isContentEditable || el.closest(".monaco-editor, .CodeMirror, .cm-editor, .ace_editor")) {
+      editors.push(stop);
+    }
+  }
+  return { dialogsOf, editors };
+}
+
+/**
+ * The lap a walk was going round when it ended, as positions in the walk.
+ * An open dialog that holds focus gives one: a, b, c, a, b, c and so on until
+ * the presses run out. Null when the walk ended on new ground.
+ */
+function closingLap(selectors: string[]): { start: number; length: number } | null {
+  const last = selectors.length - 1;
+  let lap: { start: number; length: number } | null = null;
+  let most = 0;
+  for (let length = 2; length <= last; length++) {
+    let same = 0;
+    while (last - same - length >= 0 && selectors[last - same] === selectors[last - same - length]) same++;
+    if (same > most) {
+      most = same;
+      lap = { start: last - same - length + 1, length };
+    }
+  }
+  return lap;
+}
+
+/**
+ * The backward moves that say something about the page's order.
+ *
+ * Focus going round an open dialog has to come back to the first control, and
+ * that move goes backwards on every correct dialog. The walk counted it once
+ * per lap, so a well-made dialog read as over a hundred jumps. One backward
+ * move per lap is therefore left out, and each other move counts once however
+ * often it was repeated. A walk that reached the end of the page went round
+ * nothing, so it loses none.
+ */
+function realInversions(nav: KeyboardNavResult): Array<{ earlierStop: string; laterStop: string }> {
+  const key = (from: string, to: string) => `${from}\n${to}`;
+  const moves = new Map((nav.orderAnomalies?.domInversions ?? []).map((m) => [key(m.earlierStop, m.laterStop), m]));
+  const walked = nav.stops.map((s) => s.selector);
+  const lap = nav.reachedEnd ? null : closingLap(walked);
+  if (lap) {
+    let wrap: string | undefined;
+    for (let i = lap.start; i < lap.start + lap.length; i++) {
+      const move = key(walked[i], walked[i + 1]);
+      if (moves.has(move)) wrap = move;
+    }
+    if (wrap !== undefined) moves.delete(wrap);
+  }
+  return [...moves.values()];
+}
+
+/**
+ * Whether the dialog probe has already settled what holds these stops.
+ *
+ * Holding focus inside an open dialog is correct, so two buttons taking turns
+ * in one are no trap once a way out was seen to work: Escape closed it, one of
+ * its own buttons closed it, or Tab left it. Being in a dialog excuses nothing
+ * by itself. "Tab left it" counts only when focus was inside first, because
+ * focus that started elsewhere on the page never tried to get out.
+ *
+ * Where the probe proved the opposite, it reports the dialog itself
+ * (dialog-keyboard-trap), and a second critical card for a button inside it
+ * would be the same fault twice.
+ */
+function settledByDialogProbe(
+  stops: string[],
+  context: StopContext | undefined,
+  dialogs: DialogKeyboardResult[]
+): boolean {
+  return dialogs.some(
+    (d) =>
+      stops.every((s) => context?.dialogsOf[s]?.includes(d.selector)) &&
+      (d.closedByEscape || !!d.keyboardExit || !d.focusEscapes || d.tabLeftFromInside === true)
+  );
 }
 
 function hasVisibleIndicator(stop: TabStop): boolean {
@@ -200,7 +308,10 @@ function makeFinding(
  * Pure and deterministic — one grouped finding per rule, consistent with the
  * typography and motion checks.
  */
-export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFinding[] {
+export function evaluateKeyboardNav(
+  nav: KeyboardNavResult,
+  dialogs: DialogKeyboardResult[] = []
+): AccessibilityFinding[] {
   const findings: AccessibilityFinding[] = [];
 
   // Controls only a mouse can use. Checked before the tab-stop rules and
@@ -267,7 +378,11 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
   // 2.4.3 Focus Order, from the comparison the walk now actually makes.
   // Positive tabindex is the cause and the inversions are its symptom, so
   // when both are present only the cause is carded — one fault, one card.
-  const anomalies = nav.orderAnomalies;
+  const anomalies = nav.orderAnomalies && {
+    // Once per control: a walk going round a dialog meets the same one again.
+    positiveTabindex: [...new Map(nav.orderAnomalies.positiveTabindex.map((p) => [p.selector, p])).values()],
+    domInversions: realInversions(nav),
+  };
   if (anomalies && anomalies.positiveTabindex.length > 0 && anomalies.domInversions.length > 0) {
     const first = anomalies.positiveTabindex[0];
     findings.push(
@@ -328,10 +443,15 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
     // stuck focus.
     const tag = (nav.stops[i].tag ?? "").toLowerCase();
     const isFrame = tag === "iframe" || tag === "frame";
-    if (!isFrame && nav.stops[i].selector === nav.stops[i - 1].selector) {
+    const { selector } = nav.stops[i];
+    if (!isFrame && selector === nav.stops[i - 1].selector) {
       runLength += 1;
-      if (runLength >= 3) {
-        trappedSelector = nav.stops[i].selector;
+      // An editor types a tab when Tab is pressed, and WCAG allows that where
+      // the page says which other key leaves it. The walk presses Tab alone,
+      // so it cannot tell. The walk still ends there and is marked cut short.
+      const undecided = nav.stopContext?.editors.includes(selector);
+      if (runLength >= 3 && !undecided && !settledByDialogProbe([selector], nav.stopContext, dialogs)) {
+        trappedSelector = selector;
         break;
       }
     } else {
@@ -350,7 +470,7 @@ export function evaluateKeyboardNav(nav: KeyboardNavResult): AccessibilityFindin
       t[0] === t[2] && t[2] === t[4] &&
       t[1] === t[3] && t[3] === t[5] &&
       t[0] !== t[1];
-    if (twoCycle) trappedSelector = t[4];
+    if (twoCycle && !settledByDialogProbe([t[4], t[5]], nav.stopContext, dialogs)) trappedSelector = t[4];
   }
   if (trappedSelector) {
     findings.push(

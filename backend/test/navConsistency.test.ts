@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { compareNavigation, type PageNavigation } from "../src/services/crawl/consistency.js";
+import { compareNavigation, navigationCompared, type PageNavigation } from "../src/services/crawl/consistency.js";
 
 function page(url: string, links: Array<[string, string]>): PageNavigation {
   return {
@@ -117,5 +117,20 @@ describe("compareNavigation", () => {
     ]);
     const order = rows.find((r) => r.ruleId === "nav-order-inconsistent")!;
     expect(order.pages).toEqual(["https://s.com/a", "https://s.com/b"]);
+  });
+});
+
+describe("navigationCompared", () => {
+  it("claims both rows when two pages share a menu", () => {
+    expect(navigationCompared([page("https://s.com/a", MENU), page("https://s.com/b", MENU)])).toEqual(["3.2.3", "3.2.4"]);
+  });
+
+  it("claims neither when no page has a readable menu, or only one does", () => {
+    expect(navigationCompared([page("https://s.com/a", []), page("https://s.com/b", [])])).toEqual([]);
+    expect(navigationCompared([page("https://s.com/a", MENU), page("https://s.com/b", [])])).toEqual([]);
+  });
+
+  it("claims names but not order when the menus share one link", () => {
+    expect(navigationCompared([page("https://s.com/a", MENU), page("https://s.com/b", MENU.slice(0, 1))])).toEqual(["3.2.4"]);
   });
 });

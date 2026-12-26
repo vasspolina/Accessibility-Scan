@@ -582,6 +582,24 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     impact:
       "A las personas ciegas que usan un lector de pantalla nunca se les dice que se ha abierto. Quienes usan el teclado deben recorrer antes toda la página de detrás.",
   },
+  "form-changes-page": {
+    found: () => "Un campo del formulario, por sí solo, salió de la página, abrió una ventana o llevó el teclado a otro sitio. Su etiqueta no lo avisa.",
+    plain: "Un campo del formulario cambia la página solo",
+    impact:
+      "Las personas ciegas que usan un lector de pantalla pierden su sitio sin que nadie se lo diga. Quien usa el teclado acaba en otro lugar antes de terminar de elegir.",
+  },
+  "keyboard-field-skipped": {
+    found: (n) => (n === 1 ? "La tecla Tab se salta un campo del formulario que se ve y funciona." : `La tecla Tab se salta ${n} campos del formulario que se ven y funcionan.`),
+    plain: "La tecla Tab se salta un campo del formulario",
+    impact:
+      "Quien usa el teclado en lugar del ratón no puede rellenarlo. Si el campo es obligatorio, no puede enviar el formulario.",
+  },
+  "color-contrast-state": {
+    found: () => "Un texto pierde contraste cuando el ratón o el teclado está encima.",
+    plain: "Un texto se apaga al pasar el ratón",
+    impact:
+      "Las personas con baja visión pierden las palabras justo cuando van a pulsarlas.",
+  },
   "hover-content-stays-open": {
     found: () => "Al pasar el ratón o llegar con el teclado se abrió un panel sobre el contenido. Escape no lo cerró.",
     plain: "Escape no cierra un panel desplegado",
@@ -901,6 +919,12 @@ export const FIXES_ES: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Deje que la tecla Escape cierre la ventana emergente.",
   "dialog-focus-not-moved": "Cuando la ventana emergente se abra, lleve el teclado a ella.",
+  "form-changes-page": [
+    "Deje que el campo solo recoja la respuesta y añada un botón que actúe.",
+    "Si el campo tiene que actuar al momento, dígalo en su etiqueta.",
+  ],
+  "keyboard-field-skipped": "Quite tabindex=\"-1\" del campo.",
+  "color-contrast-state": "Haga los colores del ratón y del teclado tan fuertes como los normales.",
   "hover-content-stays-open": "Deje que la tecla Escape cierre el panel sin mover el ratón ni el teclado de su sitio.",
   "dialog-focus-lost-on-close": "Cuando la ventana emergente se cierre, devuelva el teclado al botón o enlace que la abrió.",
   "dialog-no-close": [

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import type { AccessibilityFinding, AccessibilityReport, SiteAudit } from "../src/api/scanClient";
-import { stepResult } from "../src/components/ScanChat";
+import { STEP_CHECKS, stepResult } from "../src/components/ScanChat";
 import { digestAudit, digestReport } from "../src/lib/reportDigest";
 import { setLang } from "../src/lib/i18n";
 
@@ -44,6 +44,18 @@ describe("the scan's step lines", () => {
     expect(stepResult("keyboard", r)).toBe("Did not finish");
     expect(stepResult("phone", r)).toBe("Did not finish");
     expect(stepResult("text-resize", r)).toBe("Nothing found");
+  });
+
+  it("marks the step each check belongs to, and no other", () => {
+    for (const [step, checks] of Object.entries(STEP_CHECKS)) {
+      for (const check of checks) {
+        const r = report([], { incompleteChecks: [check] }, { screenReaderScript: { lines: [] } as never });
+        expect(stepResult(step, r), `${check} on ${step}`).toMatch(/Did not finish/);
+        for (const other of Object.keys(STEP_CHECKS).filter((s) => s !== step)) {
+          expect(stepResult(other, r), `${check} on ${other}`).toBe("Nothing found");
+        }
+      }
+    }
   });
 
   it("keep a count beside an unfinished check", () => {

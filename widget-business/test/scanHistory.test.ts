@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { diffScans, historyKey, toHistoryEntry, type HistoryEntry, scoresComparable, SCORING_VERSION } from "../src/lib/scanHistory";
-import type { AccessibilityFinding, AccessibilityReport } from "../src/api/scanClient";
+import type { AccessibilityFinding, AccessibilityReport, StoredScanSummary } from "../src/api/scanClient";
+import { serverHistoryEntries } from "../src/components/ScanHistory";
+import { everyOptionsFor } from "../src/components/ScheduleRow";
+import { pageKey } from "../../backend/src/storage/pageKey";
 
 function entry(overrides: Partial<HistoryEntry> = {}): HistoryEntry {
   return {
@@ -267,5 +270,44 @@ describe("scoresComparable", () => {
 
   it("stamps new entries with the current version", () => {
     expect(SCORING_VERSION).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("the account's history of a page", () => {
+  const stored = (id: string, url: string, score: number): StoredScanSummary => ({
+    id, url, origin: "https://example.com", scannedAt: "2026-12-01T00:00:00.000Z", score, findingCount: 0,
+    ruleIds: ["link-name"], severity: { critical: 0, serious: 1, moderate: 0, minor: 0 }, conformanceFailed: 1,
+  });
+
+  it("leaves out other pages of the site and the scan just saved", () => {
+    // What a server without the url filter answers with.
+    const scans = [
+      stored("now", "https://example.com/pricing", 70),
+      stored("home", "https://example.com/", 95),
+      stored("before", "https://example.com/pricing/", 60),
+      stored("other", "https://example.com/pricing?plan=2", 40),
+    ];
+    const entries = serverHistoryEntries(scans, "https://example.com/pricing#faq", "now");
+    expect(entries.map((e) => e.score)).toEqual([60]);
+    expect(entries[0]).toMatchObject({ serious: 1, conformanceFailed: 1, ruleIds: ["link-name"], scoringVersion: SCORING_VERSION });
+  });
+
+  it("names a page by the rule the server uses", () => {
+    // Two files, one rule: the browser's history and the account's must pair
+    // the same two scans.
+    for (const url of [
+      "https://example.com", "https://example.com/", "https://example.com/about/", "https://example.com/about//",
+      "https://example.com/about#team", "https://example.com/p?id=2", "https://EXAMPLE.com/A/?q=1#x", "not a url",
+    ]) {
+      expect(pageKey(url), url).toBe(historyKey(url));
+    }
+  });
+});
+
+describe("the intervals a schedule can be changed to", () => {
+  it("keep one that is not in the list, so saving the form does not change it", () => {
+    expect(everyOptionsFor(12)[0]).toEqual({ value: "12", label: "12 h" });
+    expect(everyOptionsFor(24)).toHaveLength(3);
+    expect(everyOptionsFor()).toHaveLength(3);
   });
 });

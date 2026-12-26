@@ -65,6 +65,35 @@ export function setFindingState(
   return { decision };
 }
 
+type Row = {
+  id: string; origin: string; fingerprint: string; state: string; note: string | null; decided_by: string; decided_at: string;
+};
+
+const toDecision = (r: Row): FindingDecision => ({
+  id: r.id,
+  origin: r.origin,
+  fingerprint: r.fingerprint,
+  state: r.state as FindingState,
+  note: r.note,
+  decidedBy: r.decided_by,
+  decidedAt: r.decided_at,
+});
+
+/** Every decision an account has made, superseded ones too, for export: a
+ *  decision never overwrites, so the ones before it are part of the record. */
+export function allFindingDecisions(accountId: string): FindingDecision[] {
+  const db = getDb();
+  if (!db) return [];
+  return (
+    db
+      .prepare(
+        `SELECT id, origin, fingerprint, state, note, decided_by, decided_at
+           FROM finding_states WHERE account_id = ? ORDER BY origin, fingerprint, decided_at DESC, rowid DESC`
+      )
+      .all(accountId) as Row[]
+  ).map(toDecision);
+}
+
 /** The current state of every triaged finding on a site. */
 export function findingStates(accountId: string, origin: string): Map<string, FindingDecision> {
   const db = getDb();
@@ -76,20 +105,10 @@ export function findingStates(accountId: string, origin: string): Map<string, Fi
          FROM finding_states WHERE account_id = ? AND origin = ?
         ORDER BY fingerprint, decided_at DESC, rowid DESC`
     )
-    .all(accountId, originOf(origin)) as Array<{
-    id: string; origin: string; fingerprint: string; state: string; note: string | null; decided_by: string; decided_at: string;
-  }>;
+    .all(accountId, originOf(origin)) as Row[];
   for (const r of rows) {
     if (out.has(r.fingerprint)) continue;
-    out.set(r.fingerprint, {
-      id: r.id,
-      origin: r.origin,
-      fingerprint: r.fingerprint,
-      state: r.state as FindingState,
-      note: r.note,
-      decidedBy: r.decided_by,
-      decidedAt: r.decided_at,
-    });
+    out.set(r.fingerprint, toDecision(r));
   }
   return out;
 }

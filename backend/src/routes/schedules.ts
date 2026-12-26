@@ -11,11 +11,49 @@ import {
   requestRun,
   scheduleSecrets,
   setScheduleEnabled,
+  updateSchedule,
   MAX_EVERY_HOURS,
   MIN_EVERY_HOURS,
+  type Schedule,
 } from "../storage/schedules.js";
 import { schedulerStatus } from "../services/scheduler.js";
 import { sendWebhook, webhookShapeError } from "../services/notify/webhook.js";
+
+const everyHours = z.number().int().min(MIN_EVERY_HOURS).max(MAX_EVERY_HOURS);
+const notifyEmail = z.string().email();
+// Slack, Teams (Workflows), Discord or any https endpoint. See
+// services/notify/webhook.ts for the shapes each one is sent.
+const notifyWebhook = z.string().max(2000);
+
+/** Why a webhook address can't be used, or null. */
+async function webhookError(address: string): Promise<string | null> {
+  const shape = webhookShapeError(address);
+  if (shape) return shape;
+  try {
+    await assertSafeUrl(address);
+    return null;
+  } catch (err) {
+    if (err instanceof UnsafeUrlError) return "That webhook address can't be used.";
+    throw err;
+  }
+}
+
+/** What the answer to a create or an update says besides the schedule. */
+function savedAnswer(schedule: Schedule, webhookSecret: string | undefined) {
+  const status = schedulerStatus();
+  const warnings = [
+    ...(status.enabled ? [] : ["The scheduler is off on this server (SCHEDULER_ENABLED), so this will not run until it is on."]),
+    ...(schedule.notifyEmail && !status.mail ? ["Mail is not configured on this server, so no email will be sent."] : []),
+  ];
+  return {
+    schedule,
+    scheduler: status,
+    // Shown this once: each alert carries x-a11y-signature, the HMAC-SHA256
+    // of its body under this secret, so a receiver can check the sender.
+    ...(webhookSecret ? { webhookSecret } : {}),
+    ...(warnings.length ? { warnings } : {}),
+  };
+}
 
 /**
  * Scheduled scans. The URL goes through the same private-address guard as
@@ -36,11 +74,9 @@ export async function scheduleRoutes(app: FastifyInstance) {
     const body = z
       .object({
         url: z.string().min(1),
-        everyHours: z.number().int().min(MIN_EVERY_HOURS).max(MAX_EVERY_HOURS),
-        notifyEmail: z.string().email().optional(),
-        // Slack, Teams (Workflows), Discord or any https endpoint. See
-        // services/notify/webhook.ts for the shapes each one is sent.
-        notifyWebhook: z.string().max(2000).optional(),
+        everyHours,
+        notifyEmail: notifyEmail.optional(),
+        notifyWebhook: notifyWebhook.optional(),
       })
       .safeParse(request.body);
     if (!body.success) return reply.status(400).send({ error: "Something in that request wasn't right. Reload the page and try again.", details: body.error.flatten() });
@@ -52,30 +88,42 @@ export async function scheduleRoutes(app: FastifyInstance) {
       throw err;
     }
     if (body.data.notifyWebhook) {
-      const shape = webhookShapeError(body.data.notifyWebhook);
-      if (shape) return reply.status(400).send({ error: shape });
-      try {
-        await assertSafeUrl(body.data.notifyWebhook);
-      } catch (err) {
-        if (err instanceof UnsafeUrlError) return reply.status(400).send({ error: "That webhook address can't be used." });
-        throw err;
-      }
+      const refused = await webhookError(body.data.notifyWebhook);
+      if (refused) return reply.status(400).send({ error: refused });
     }
     const { schedule, webhookSecret, error } = createSchedule(account.id, { ...body.data, url: url.toString() });
     if (error || !schedule) return reply.status(400).send({ error });
-    const status = schedulerStatus();
-    const warnings = [
-      ...(status.enabled ? [] : ["The scheduler is off on this server (SCHEDULER_ENABLED), so this will not run until it is on."]),
-      ...(body.data.notifyEmail && !status.mail ? ["Mail is not configured on this server, so nobody will be written to when the site gets worse."] : []),
-    ];
-    return {
-      schedule,
-      scheduler: status,
-      // Shown this once: each alert carries x-a11y-signature, the HMAC-SHA256
-      // of its body under this secret, so a receiver can check the sender.
-      ...(webhookSecret ? { webhookSecret } : {}),
-      ...(warnings.length ? { warnings } : {}),
-    };
+    return savedAnswer(schedule, webhookSecret);
+  });
+
+  // Changes the interval, the email or the webhook, any one of them alone:
+  // what is left out stays, and null takes an email or a webhook away.
+  // Strict, so a field this route does not change (the address, or a
+  // misspelt one) is refused instead of answered 200 and dropped.
+  app.post("/api/schedules/:id", { config: storedRouteLimit }, async (request, reply) => {
+    const account = await requireAccount(request, reply);
+    if (!account) return;
+    const { id } = request.params as { id: string };
+    if (!getSchedule(account.id, id)) return reply.status(404).send({ error: "No such schedule." });
+    const body = z
+      .object({
+        everyHours: everyHours.optional(),
+        notifyEmail: notifyEmail.nullable().optional(),
+        notifyWebhook: notifyWebhook.nullable().optional(),
+      })
+      .strict()
+      .refine((b) => Object.keys(b).length > 0, "Send everyHours, notifyEmail or notifyWebhook.")
+      .safeParse(request.body);
+    if (!body.success) return reply.status(400).send({ error: "Something in that request wasn't right. Reload the page and try again.", details: body.error.flatten() });
+    if (body.data.notifyWebhook) {
+      const refused = await webhookError(body.data.notifyWebhook);
+      if (refused) return reply.status(400).send({ error: refused });
+    }
+    const { schedule, webhookSecret, error } = updateSchedule(account.id, id, body.data);
+    if (error) return reply.status(400).send({ error });
+    // Deleted while the webhook's address was being looked up.
+    if (!schedule) return reply.status(404).send({ error: "No such schedule." });
+    return savedAnswer(schedule, webhookSecret);
   });
 
   // Sends a test alert now, so a person setting up a webhook sees it arrive

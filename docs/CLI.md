@@ -87,7 +87,11 @@ scanner as a clean site.
 | `--write-baseline` | write the baseline from this run and exit 0 |
 | `--sitemap <url>` | scan the pages a sitemap lists (see Several pages) |
 | `--max-pages <n>` | take at most n pages from the sitemap (default 25) |
+| `--include <pattern>` | take only the sitemap's pages under this path pattern; may be repeated (see Choosing pages) |
+| `--exclude <pattern>` | leave these out; may be repeated |
 | `--urls <file>` | scan the addresses in a text file, one on each line |
+| `--login-url <url>` | sign in through this form first (see Pages behind a login) |
+| `--username-selector`, `--password-selector`, `--submit-selector <css>` | the form's fields and button, when they are not found without |
 | `--json <file>` | write the full report as JSON |
 | `--sarif <file>` | write the findings as SARIF 2.1.0, which GitHub shows inline on the pull request |
 | `--junit <file>` | write the findings as JUnit XML, the test report GitLab, Jenkins and Azure Pipelines read |
@@ -109,6 +113,64 @@ private ranges have to be blocked — that is a confused deputy. A command has
 no stranger: the person who typed the URL owns the machine doing the
 fetching, the same trust model as `curl`. Only the scheme is still checked,
 because `file://` reads the local disk.
+
+### Pages behind a login
+
+The command can sign in and then scan. Give it one of two things, always in
+the environment:
+
+| Variable | What it holds |
+| --- | --- |
+| `A11Y_COOKIES` | the cookies of a session you opened in a browser, as `name=value; name2=value2` or as a JSON list of `{"name","value","domain","path"}` |
+| `A11Y_USERNAME` and `A11Y_PASSWORD` | an account, used with `--login-url` |
+
+```yaml
+      - name: Scan the account pages
+        env:
+          A11Y_USERNAME: ${{ secrets.TEST_ACCOUNT }}
+          A11Y_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
+        run: a11y-scan --urls account-pages.txt --login-url https://staging.example.com/login
+```
+
+There is no option for a password or a cookie, because options are kept in
+shell history and printed in job logs. The command never prints them, and
+takes them out of any browser error it prints. They are held in memory for
+the run and written nowhere.
+
+The user name field, the password field and the button are found without help
+on most forms. When they are not, name them with `--username-selector`,
+`--password-selector` and `--submit-selector`. The form is filled once,
+however many pages the run has, and every page starts from that session. A
+form with a second step (a code by text message, a CAPTCHA) cannot be used:
+open a session yourself and give its cookies.
+
+The form's address has to be public. On localhost and private addresses a
+form sign-in is refused, and cookies are the way in:
+
+```bash
+a11y-scan http://localhost:3000/account     # with A11Y_COOKIES set
+```
+
+A page the sign-in did not open is a page that could not be scanned (exit 2,
+or 1 when a threshold was missed on another page). The sign-in form is never
+reported in its place. Each page is opened once with the session before it is
+scanned. A page that goes to a sign-in form, or that shows the same password
+form with the session as without it, is not scanned, and the run says so.
+With cookies, add `--login-url` when the form's address does not look like
+one: it is then used to recognise the form. An unset secret, which reaches a
+job as an empty string, stops the run as well.
+
+What else changes in a signed-in run:
+
+- Every address has to be on one host, so a session is never sent to another
+  site.
+- From a sitemap, no page is opened whose address reads as signing out,
+  deleting, cancelling or unsubscribing. The run prints how many it left out.
+  An address you name is opened.
+- The report has no pictures of the elements.
+- PDFs, linked or named, are fetched without the session.
+- The report quotes the pages as that account sees them, and so do the files,
+  the tickets and a saved report. Use a test account.
 
 ## Several pages
 
@@ -137,6 +199,53 @@ pages the sitemap lists and how many it took:
 
 Two pages are scanned at a time, which is what the browser pool allows.
 
+### Choosing pages
+
+`--include` and `--exclude` choose among a sitemap's pages by their path:
+
+```bash
+a11y-scan --sitemap https://example.com/sitemap.xml --include "/shop/**" --include /contact --exclude "/**/print"
+```
+
+| In a pattern | Means |
+| --- | --- |
+| `*` | any run of characters inside one path segment: `/shop/*`, `/help/*-guide` |
+| `**` | any number of whole segments, none included: `/shop/**` is `/shop` and everything under it |
+
+There are no other wildcards, and a pattern that uses one from another
+language (`{a,b}`, `[ab]`, `?`) is refused. A pattern starts with `/`, covers
+the whole path, and keeps upper and lower case apart. The query string is not
+looked at. A page is taken when it matches one of the includes, if there are
+any, and none of the excludes. Put quotes round a pattern, or the shell may
+read the stars. Up to 20 of each can be given.
+
+```
+  sitemap lists 312 pages; 40 match the patterns; scanning 25 (raise --max-pages to scan more)
+```
+
+An address you named is scanned whatever the patterns say. When no page of
+the sitemap matches, nothing is scanned and the run exits 2: a section that
+was renamed must not turn the job into one that passes on nothing.
+
+The hosted service takes the same patterns for a site audit, as `include` and
+`exclude` on `POST /api/audit`:
+
+```bash
+curl -X POST https://your-scanner/api/audit -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com","maxPages":10,"include":["/shop/**"],"exclude":["/**/print"]}'
+```
+
+The address in `url` is always scanned. The audit's `patterns` field says how
+many of the pages it found matched and how many were left out. When none
+matched, only that address was scanned and `patterns.message` says so.
+
+A site audit that finds more pages than it may scan takes pages of different
+kinds. Addresses of one shape are read as one kind (`/product/1` and
+`/product/2`, or a list of articles under `/news`), and one page of each kind
+is taken before a second of any. Contact, booking, shop and legal pages still
+come first. `--sitemap` does not do this: it takes the sitemap's pages in the
+sitemap's own order.
+
 What changes with more than one page:
 
 - `--min-score` applies to every page, and the failure names the pages
@@ -162,7 +271,7 @@ What changes with more than one page:
 | --- | --- |
 | `--sarif` | GitHub code scanning; Azure DevOps with the SARIF tab extension |
 | `--junit` | the test report in GitLab, Jenkins, Azure Pipelines, CircleCI, Bitbucket |
-| `--csv` | a spreadsheet: page, severity, rule, WCAG criterion and level, EN 301 549 clause, issue, what to do, element, fingerprint |
+| `--csv` | a spreadsheet: page, severity, rule, WCAG criterion and level, EN 301 549 clause, ICT Baseline test, issue, what to do, element, fingerprint |
 | `--markdown` | `$GITHUB_STEP_SUMMARY`, or a pull request comment |
 
 Every format holds accessibility findings only. Design notes and dark
@@ -176,6 +285,11 @@ green ticks in a build's test tab would say exactly that.
 The EN 301 549 clause is the WCAG criterion with 9 in front (1.4.3 is
 clause 9.1.4.3), for Level A and AA. AAA has no clause in the standard and
 gets none here. It is in the SARIF `properties` as `en301549` too.
+
+The ICT Baseline test is the check US federal agencies use for the same fault
+under Section 508, from the [ICT Testing Baseline for Web](https://ictbaseline.access-board.gov/web-baselines/)
+3.1 (`8.A` is contrast). It covers WCAG 2.0 A and AA only, so a WCAG 2.1 or 2.2
+criterion has none. In SARIF it is `ictBaseline`.
 
 A cell in the CSV that starts with `=`, `+`, `-` or `@` gets a leading
 apostrophe. Those cells hold text from the scanned page, and a spreadsheet
@@ -302,9 +416,13 @@ so GitHub keeps a finding's identity across runs the same way.
 `--tickets a11y-tickets.md` writes one ticket for each fault on each page,
 worst first. A fault on forty elements is one ticket that lists the forty
 selectors (up to twenty, then a count), not forty tickets. Each ticket has
-the page, severity, WCAG criterion and level, EN 301 549 clause, rule, what
-to do, the elements, an example element and the fingerprints. Findings the
-owner marked ignored, false positive or fixed are left out.
+the page, severity, WCAG criterion and level, EN 301 549 clause, ICT
+Baseline test, rule, what to do, the elements, an example element and the
+fingerprints.
+
+With a server (see Into the hosted history), findings the owner marked
+ignored or false positive get no ticket. A finding marked fixed that the scan
+still finds does get one.
 
 `--github-issues owner/name` files the same tickets as issues, labelled
 `accessibility`, `severity:<level>` and `wcag-<criterion>`:
@@ -325,12 +443,16 @@ run reads the open issues labelled `accessibility`, so a fault that already
 has an open issue is not filed again; closing the issue lets a fault that
 comes back be filed anew. At most 25 are filed in one run. Filing never
 changes the exit code: a refused token is printed and the thresholds still
-decide.
+decide. When a site's triage cannot be read, no issues are filed for that
+site and the run says so, because it cannot tell which findings were set
+aside.
 
 The hosted service does the same over HTTP. `POST /api/tickets/draft` with
 `{"reports":[…]}` returns the ticket text with no token. `POST /api/tickets`
 with a `target` files them: `{"kind":"github","repo":"owner/name","token":"…"}`
 or `{"kind":"jira","site":"https://team.atlassian.net","email":"…","token":"…","projectKey":"WEB"}`.
+Findings that a report marks as ignored, false positive or fixed are left out
+there.
 The token is used for that request only: never stored, logged or sent back.
 Requests go only to `api.github.com` or the caller's own `*.atlassian.net`
 site. In Jira the key is a label (`a11y-<key>`), and an issue counts as open
@@ -354,10 +476,12 @@ A save that fails is printed as a warning and does not change the exit
 code: the scan completed and the thresholds still get their verdict.
 
 With a server the run also reads the site's triage. Findings the owner has
-marked ignored or false positive are left out of `--fail-on` and the
-baseline comparison, and the run prints how many it left out — a gate that
-quietly stopped counting things is the failure this command refuses. The
-score is never adjusted.
+marked ignored or false positive are left out of `--fail-on`, the baseline
+comparison and the tickets, and the run prints how many it left out: a gate
+that quietly stopped counting things is the failure this command refuses. A
+finding marked fixed that is still found counts, and the run says so. The
+score is never adjusted, and the JSON, SARIF, JUnit, CSV and Markdown files
+leave no finding out for its triage.
 
 Swap the baseline line for `--min-score 90 --fail-on serious` once the
 backlog is cleared and you want to hold a standard rather than a position.
@@ -398,7 +522,11 @@ saw on that page. A page with a form gets the label, wrong-answer and
 keyboard checks about that form and its fields; a page with video gets the
 captions check about those videos; a dialog, a menu, tabs or a carousel each
 get that component's keyboard test; images that have a description get the
-review of those descriptions. A page with no video gets no captions check.
+review of those descriptions. A form that takes a payment or a new password
+gets a check for a review step, and a CAPTCHA one for a second kind. Lines set
+like headings, lists typed by hand and passages that look like another language
+than the code says are listed for a person to judge. A page with no video gets
+no captions check.
 Four checks are written for every page: the Tab walk, the focus outline,
 400% zoom, and a screen reader pass.
 
@@ -413,8 +541,8 @@ were written. They are not findings: nothing in them is counted in the
 score, a threshold or the baseline.
 
 A check that is missing means the scan did not see that kind of element as
-the page loaded. A player built when a visitor presses play, and anything
-behind a login, are not seen.
+the page loaded. A player built when a visitor presses play is not seen, and
+neither is anything behind a login in a run that does not sign in.
 
 ## Checks that did not finish
 

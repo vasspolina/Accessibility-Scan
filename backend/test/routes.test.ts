@@ -295,3 +295,132 @@ describe("running a schedule by hand", () => {
     expect(run.statusCode).toBe(409);
   });
 });
+
+/** A schedule of this account, written straight to storage: the create route
+ *  looks its address up, and a test must not need a name server. */
+async function storedSchedule(key: string, input: { everyHours?: number; notifyEmail?: string; notifyWebhook?: string } = {}) {
+  const { createSchedule } = await import("../src/storage/schedules.js");
+  const me = await app.inject({ method: "GET", url: "/api/account", headers: auth(key) });
+  return createSchedule(me.json().account.id, { url: "https://sched.test/", everyHours: 24, ...input });
+}
+
+describe("changing a schedule", () => {
+  // A public address written as numbers, which the guard passes unasked.
+  const HOOK = "https://93.184.215.14/hook/topsecretvalue";
+  const change = (key: string, id: string, payload: unknown) =>
+    app.inject({ method: "POST", url: `/api/schedules/${id}`, headers: auth(key), payload: payload as object });
+
+  it("changes what is sent and leaves the rest as it was", async () => {
+    const key = await mintKey("change@t.invalid");
+    const { schedule } = await storedSchedule(key, { notifyEmail: "o@t.invalid" });
+    const id = schedule!.id;
+
+    const hours = await change(key, id, { everyHours: 168 });
+    expect(hours.statusCode).toBe(200);
+    expect(hours.json().schedule).toMatchObject({ id, everyHours: 168, notifyEmail: "o@t.invalid", notifyWebhook: null });
+    // Same warning as creation: this server has no mail.
+    expect(hours.json().warnings?.some((w: string) => /Mail is not configured/.test(w))).toBe(true);
+
+    const hook = await change(key, id, { notifyWebhook: HOOK });
+    expect(hook.statusCode).toBe(200);
+    expect(hook.json().webhookSecret).toMatch(/^[0-9a-f]{48}$/);
+    expect(hook.json().schedule.everyHours).toBe(168);
+    expect(hook.body).not.toContain("topsecret");
+
+    const cleared = await change(key, id, { notifyEmail: null, notifyWebhook: null });
+    expect(cleared.json().schedule).toMatchObject({ notifyEmail: null, notifyWebhook: null, everyHours: 168 });
+    expect(cleared.json().webhookSecret).toBeUndefined();
+  });
+
+  it("holds each field to the rules creation holds it to", async () => {
+    const key = await mintKey("changebad@t.invalid");
+    const id = (await storedSchedule(key)).schedule!.id;
+    for (const payload of [
+      {},
+      { everyHours: 0 },
+      { everyHours: 1.5 },
+      { notifyEmail: "not an address" },
+      { notifyWebhook: "http://93.184.215.14/hook" },
+      // The guard's own case: an address inside the server's network.
+      { notifyWebhook: "https://127.0.0.1/hook" },
+      { notifyWebhook: "https://169.254.169.254/latest" },
+      // Not changeable here, so refused and not dropped behind a 200.
+      { url: "https://elsewhere.test/" },
+      { everyHours: 48, enabled: false },
+    ]) {
+      expect((await change(key, id, payload)).statusCode, JSON.stringify(payload)).toBe(400);
+    }
+    const list = await app.inject({ method: "GET", url: "/api/schedules", headers: auth(key) });
+    expect(list.json().schedules[0]).toMatchObject({ everyHours: 24, notifyEmail: null, notifyWebhook: null });
+  });
+
+  it("is refused without a key and unknown to another account", async () => {
+    const mine = await mintKey("changemine@t.invalid");
+    const theirs = await mintKey("changetheirs@t.invalid");
+    const id = (await storedSchedule(mine)).schedule!.id;
+    expect((await app.inject({ method: "POST", url: `/api/schedules/${id}`, payload: { everyHours: 48 } })).statusCode).toBe(401);
+    expect((await change(theirs, id, { everyHours: 48 })).statusCode).toBe(404);
+    expect((await change(mine, "no-such-id", { everyHours: 48 })).statusCode).toBe(404);
+    const list = await app.inject({ method: "GET", url: "/api/schedules", headers: auth(mine) });
+    expect(list.json().schedules[0].everyHours).toBe(24);
+  });
+});
+
+describe("the history of one page", () => {
+  it("is listed by its address, while the origin still lists the site", async () => {
+    const key = await mintKey("page@t.invalid");
+    for (const [path, score] of [["/", 90], ["/pricing", 60], ["/pricing/", 65]] as const) {
+      await app.inject({ method: "POST", url: "/api/scans", headers: auth(key), payload: report(`https://pg.test${path}`, score) });
+    }
+    const get = async (query: string) => (await app.inject({ method: "GET", url: `/api/scans?${query}`, headers: auth(key) })).json().scans;
+    const site = await get(`origin=${encodeURIComponent("https://pg.test")}`);
+    expect(site.map((s: { scoreChange?: number }) => s.scoreChange)).toEqual([5, undefined, undefined]);
+    const page = await get(`url=${encodeURIComponent("https://pg.test/pricing")}`);
+    expect(page.map((s: { score: number }) => s.score)).toEqual([65, 60]);
+  });
+
+  it("takes no site audit in among the page scans", async () => {
+    const key = await mintKey("noaudit@t.invalid");
+    const res = await app.inject({
+      method: "POST",
+      url: "/api/scans",
+      headers: auth(key),
+      payload: { entryUrl: "https://na.test/", scannedAt: new Date().toISOString(), pagesScanned: 2, pagesFailed: 0, averageScore: 50, pages: [], siteWide: [], consistency: [] },
+    });
+    expect(res.statusCode).toBe(400);
+    expect((await app.inject({ method: "GET", url: "/api/scans", headers: auth(key) })).json().scans).toHaveLength(0);
+  });
+});
+
+describe("the account export", () => {
+  it("holds all six kinds of record, and no secret", async () => {
+    const key = await mintKey("export@t.invalid");
+    const { saveAudit } = await import("../src/storage/audits.js");
+    const me = await app.inject({ method: "GET", url: "/api/account", headers: auth(key) });
+    const { webhookSecret } = await storedSchedule(key, { notifyWebhook: "https://hooks.slack.com/services/T1/B1/topsecretvalue" });
+    expect(webhookSecret).toBeTruthy();
+    await app.inject({ method: "POST", url: "/api/scans", headers: auth(key), payload: report("https://ex.test/") });
+    saveAudit(me.json().account.id, {
+      entryUrl: "https://ex.test/", scannedAt: new Date().toISOString(), pagesScanned: 2, pagesFailed: 0, averageScore: 55, pages: [], siteWide: [], consistency: [],
+    } as never);
+    await app.inject({ method: "POST", url: "/api/verdicts", headers: auth(key), payload: { origin: "https://ex.test", criterion: "1.2.2", status: "supports", decidedBy: "T" } });
+    // Decided twice: the first decision is part of the record.
+    for (const state of ["ignored", "open"]) {
+      await app.inject({ method: "POST", url: "/api/findings/state", headers: auth(key), payload: { origin: "https://ex.test", fingerprint: "0123456789abcdef", state, decidedBy: "T" } });
+    }
+
+    const exp = await app.inject({ method: "GET", url: "/api/account/export", headers: auth(key) });
+    const body = exp.json();
+    expect(body.keys).toHaveLength(1);
+    expect(body.scans).toHaveLength(1);
+    expect(body.verdicts).toHaveLength(1);
+    expect(body.audits.map((a: { entryUrl: string }) => a.entryUrl)).toEqual(["https://ex.test/"]);
+    expect(body.findingDecisions.map((d: { state: string }) => d.state)).toEqual(["open", "ignored"]);
+    expect(body.schedules).toHaveLength(1);
+    expect(body.schedules[0].url).toBe("https://sched.test/");
+    expect(exp.body).not.toContain(webhookSecret!);
+    expect(exp.body).not.toContain("topsecret");
+    expect(exp.body).not.toContain(key);
+  });
+});
+

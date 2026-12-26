@@ -177,6 +177,33 @@ describe("scan_site", () => {
     expect(res.result.content[0].text).toContain("https://a.test/broken: NOT SCANNED (timed out)");
   });
 
+  it("takes the sitemap's pages the patterns let through, and leaves named addresses alone", async () => {
+    const d = deps({ readSitemapPages: async () => ["https://a.test/", "https://a.test/shop/a", "https://a.test/shop/b", "https://a.test/shop/b/print"] });
+    const res = (await createMcpHandler(d)(
+      request("tools/call", {
+        name: "scan_site",
+        arguments: { sitemap: "https://a.test/sitemap.xml", urls: ["https://a.test/blog"], include: ["/shop/**"], exclude: ["/**/print"] },
+      })
+    )) as any;
+    expect(res.result.isError).toBeUndefined();
+    expect(d.scanned).toEqual(["https://a.test/blog", "https://a.test/shop/a", "https://a.test/shop/b"]);
+  });
+
+  it("scans nothing when the patterns leave no page or cannot be used, and says which", async () => {
+    const d = deps({ readSitemapPages: async () => ["https://a.test/", "https://a.test/b"] });
+    const answer = async (args: object) => {
+      const res = (await createMcpHandler(d)(request("tools/call", { name: "scan_site", arguments: args }))) as any;
+      expect(res.result.isError).toBe(true);
+      return res.result.content[0].text;
+    };
+    const sitemap = "https://a.test/sitemap.xml";
+    expect(await answer({ sitemap, include: ["/shop/**"] })).toContain("None of the 2 pages in the sitemap matches");
+    expect(await answer({ sitemap, exclude: ["blog"] })).toContain("starts with /");
+    expect(await answer({ sitemap, exclude: "/blog/**" })).toContain("exclude must be a list");
+    expect(await answer({ urls: ["https://a.test/"], include: ["/shop/**"] })).toContain("give sitemap as well");
+    expect(d.scanned).toEqual([]);
+  });
+
   it("is an error when there is nothing to scan", async () => {
     const res = (await createMcpHandler(deps())(request("tools/call", { name: "scan_site", arguments: {} }))) as any;
     expect(res.result.isError).toBe(true);
@@ -189,11 +216,11 @@ describe("what the assistant is told", () => {
     const text = digestReport(
       report("https://example.com/", 70, [
         finding({ severity: "minor", ruleId: "small" }),
-        finding({ severity: "critical", ruleId: "big", elementSnippet: '<a class="cta"   href="/x"></a>' }),
+        finding({ severity: "critical", ruleId: "big", ictBaseline: "14.A", elementSnippet: '<a class="cta"   href="/x"></a>' }),
       ])
     );
     expect(text.indexOf("[critical] big")).toBeLessThan(text.indexOf("[minor] small"));
-    expect(text).toContain("WCAG 2.4.4 A · EN 301 549 9.2.4.4");
+    expect(text).toContain("WCAG 2.4.4 A · EN 301 549 9.2.4.4 · ICT Baseline 14.A");
     expect(text).toContain("Element: main > a.cta");
     expect(text).toContain('Markup: <a class="cta" href="/x"></a>');
     expect(text).toContain("Fix: Give it text.");

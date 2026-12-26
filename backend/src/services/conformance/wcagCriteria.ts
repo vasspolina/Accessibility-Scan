@@ -64,8 +64,8 @@ export const WCAG_21_AA_CRITERIA: WcagCriterion[] = [
   { id: "1.3.4", name: "Orientation", level: "AA", coverage: "manual", plain: "Does the page work held sideways?", failing: "The page doesn't work when the phone is held sideways" },
   // partial, not automated: axe's autocomplete-valid fires only on syntactically
   // invalid tokens. The commoner failure — identity fields with NO token — is
-  // detected by component-form-autocomplete, which is deliberately filed as
-  // design-clarity advice and so never reaches this table.
+  // detected by component-form-autocomplete from the field's own words, in
+  // the languages AUTOCOMPLETE_HINTS knows.
   { id: "1.3.5", name: "Identify Input Purpose", level: "AA", coverage: "partial", plain: "Do form fields say what they're for, so browsers can fill them in?", failing: "Form fields don't say what they're for, so browsers can't fill them in" },
   { id: "1.4.1", name: "Use of Color", level: "A", coverage: "partial", aiAssisted: true, plain: "Is anything shown by colour alone?", failing: "Colour alone carries the meaning, so colour-blind visitors miss it" },
   { id: "1.4.2", name: "Audio Control", level: "A", coverage: "automated", plain: "Can sound that starts on its own be turned off?", failing: "Sound starts on its own and can't be turned off" },
@@ -73,7 +73,10 @@ export const WCAG_21_AA_CRITERIA: WcagCriterion[] = [
   { id: "1.4.4", name: "Resize Text", level: "AA", coverage: "automated", plain: "Does text stay readable when people make it bigger?", failing: "Text gets cut off when people make it bigger" },
   { id: "1.4.5", name: "Images of Text", level: "AA", coverage: "manual", plain: "Is text real text, rather than a picture of text?", failing: "Pictures of text blur when people enlarge them" },
   { id: "1.4.10", name: "Reflow", level: "AA", coverage: "automated", plain: "Does the page fit a phone screen without scrolling sideways?", failing: "The page scrolls sideways on a phone" },
-  { id: "1.4.11", name: "Non-text Contrast", level: "AA", coverage: "automated", plain: "Are buttons and icons dark enough to make out?", failing: "Buttons and icons are too pale to make out" },
+  // partial, not automated: the scan measures the borders of form fields and
+  // the focus rings a site draws itself. The icons, chart lines and coloured
+  // state marks the criterion also covers are never measured.
+  { id: "1.4.11", name: "Non-text Contrast", level: "AA", coverage: "partial", plain: "Are buttons and icons dark enough to make out?", failing: "Buttons and icons are too pale to make out" },
   { id: "1.4.12", name: "Text Spacing", level: "AA", coverage: "automated", plain: "Does the page still work when people space out the text to read it?", failing: "Text overlaps and runs together when people space it out to read it" },
   { id: "1.4.13", name: "Content on Hover or Focus", level: "AA", coverage: "manual", plain: "Can pop-ups be closed, and do they stay out of the way?", failing: "Pop-ups can't be closed, or cover what you were reading" },
 
@@ -115,7 +118,7 @@ export const WCAG_21_AA_CRITERIA: WcagCriterion[] = [
   { id: "3.2.3", name: "Consistent Navigation", level: "AA", coverage: "manual", plain: "Does the menu stay in the same place on every page?", failing: "The menu moves around from page to page" },
   { id: "3.2.4", name: "Consistent Identification", level: "AA", coverage: "manual", plain: "Is the same thing called the same name everywhere?", failing: "The same thing is called different names in different places" },
   { id: "3.3.1", name: "Error Identification", level: "A", coverage: "partial", aiAssisted: true, plain: "Do form errors say which field is wrong?", failing: "Form errors don't say which field is wrong" },
-  { id: "3.3.2", name: "Labels or Instructions", level: "A", coverage: "automated", plain: "Do form fields say what to type?", failing: "Form fields don't say what to type" },
+  { id: "3.3.2", name: "Labels or Instructions", level: "A", coverage: "partial", plain: "Do form fields say what to type?", failing: "Form fields don't say what to type" },
   { id: "3.3.3", name: "Error Suggestion", level: "AA", coverage: "partial", aiAssisted: true, plain: "Do error messages say how to fix the problem?", failing: "Error messages don't say how to fix the problem" },
   { id: "3.3.4", name: "Error Prevention (Legal, Financial, Data)", level: "AA", coverage: "manual", plain: "Can important submissions be checked or undone?", failing: "Important submissions can't be checked or undone" },
 

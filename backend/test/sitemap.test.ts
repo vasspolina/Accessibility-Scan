@@ -90,6 +90,28 @@ describe("parseRobotsTxt", () => {
     expect(rules.sitemaps).toEqual(["https://example.com/a.xml", "https://example.com/b.xml"]);
   });
 
+  it.each([
+    ["/*.pdf$", "/files/a.pdf", false],
+    ["/*.pdf$", "/files/a.pdf?x=1", true],
+    ["/*.pdf", "/files/a.pdf?x=1", false],
+    ["/a*b*c$", "/a-b-c-c", false],
+    ["/a*b*c$", "/a-c-b", true],
+    ["/a*a$", "/a", true],
+    ["/shop$", "/shop", false],
+    ["/shop$", "/shops", true],
+    ["/*", "/", false],
+    ["/a.b", "/axb", true],
+  ])("reads the stars and the end mark of Disallow: %s for %s", (rule, path, allowed) => {
+    expect(parseRobotsTxt(`User-agent: *\nDisallow: ${rule}\n`).isAllowed(path)).toBe(allowed);
+  });
+
+  it("is not slowed down by a rule full of stars", () => {
+    const rules = parseRobotsTxt(`User-agent: *\nDisallow: /${"*a".repeat(40)}*b$\n`);
+    const started = Date.now();
+    expect(rules.isAllowed("/" + "a".repeat(2000))).toBe(true);
+    expect(Date.now() - started).toBeLessThan(200);
+  });
+
   it("always allows robots.txt itself", () => {
     expect(parseRobotsTxt("User-agent: *\nDisallow: /\n").isAllowed("/robots.txt")).toBe(true);
   });

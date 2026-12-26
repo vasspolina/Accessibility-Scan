@@ -3,7 +3,8 @@ import { t, tf } from "../lib/strings";
 import { getLang, type Lang } from "../lib/i18n";
 import { createPortal } from "react-dom";
 import { Dialog } from "./Dialog";
-import { clearHistory, diffScans, scoresComparable, type HistoryEntry } from "../lib/scanHistory";
+import type { StoredScanSummary } from "../api/scanClient";
+import { clearHistory, diffScans, historyKey, SCORING_VERSION, scoresComparable, type HistoryEntry } from "../lib/scanHistory";
 import { plainForRule } from "../lib/wcagPlain";
 
 // Shows whether the work actually moved anything. A score on its own is a
@@ -84,6 +85,32 @@ function groupByYear(entries: Run[]): { year: string; runs: Run[] }[] {
     else out.push({ year, runs: [e] });
   }
   return out;
+}
+
+/**
+ * The account's saved scans of one page, as the entries this section reads.
+ *
+ * Held to the page here as well as in the request: a server from before the
+ * `url` filter answers with every page of the site, and "since last time"
+ * would then set /pricing against the home page. The scan just saved is in
+ * the answer too, and is not one of its own predecessors.
+ */
+export function serverHistoryEntries(scans: StoredScanSummary[], url: string, savedAs?: string): HistoryEntry[] {
+  const page = historyKey(url);
+  return scans
+    .filter((s) => s.id !== savedAs && historyKey(s.url) === page)
+    .map((s) => ({
+      url: s.url,
+      scannedAt: s.scannedAt,
+      score: s.score,
+      critical: s.severity.critical,
+      serious: s.severity.serious,
+      moderate: s.severity.moderate,
+      minor: s.severity.minor,
+      conformanceFailed: s.conformanceFailed,
+      ruleIds: s.ruleIds,
+      scoringVersion: SCORING_VERSION,
+    }));
 }
 
 export function ScanHistory({

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createHmac } from "node:crypto";
-import { maskWebhook, sendWebhook, webhookBody, webhookFlavour, type WebhookAlert } from "../src/services/notify/webhook.js";
+import { maskWebhook, sendWebhook, webhookBody, webhookFlavour, type ScanFailedAlert, type WebhookAlert } from "../src/services/notify/webhook.js";
 
 const alert: WebhookAlert = {
   event: "scan.worse",
@@ -70,5 +70,32 @@ describe("webhook alerts", () => {
     }) as typeof fetch;
     expect((await sendWebhook("http://ci.example.com/hook", alert, null, never)).ok).toBe(false);
     expect((await sendWebhook("https://127.0.0.1/hook", alert, null, never)).ok).toBe(false);
+  });
+});
+
+describe("the alert that a schedule keeps failing", () => {
+  const failed: ScanFailedAlert = {
+    event: "scan.failed",
+    url: "https://shop.test/",
+    error: "The site did not answer. It may be down.",
+    failures: 2,
+  };
+
+  it("says the site could not be scanned and why, and that this is no result", () => {
+    const { text } = webhookBody(failed, "slack") as { text: string };
+    expect(text).toContain("https://shop.test/ could not be scanned. The last 2 scheduled scans failed.");
+    expect(text).toContain("Reason: The site did not answer. It may be down.");
+    expect(text).toContain("This says nothing about how accessible the site is.");
+    expect(text).not.toMatch(/score|worse|finding|\/100/i);
+  });
+
+  it("carries no score and no findings, so nothing reads it as a result of nought", () => {
+    expect(webhookBody(failed, "generic")).toEqual({
+      text: expect.any(String), event: "scan.failed", url: failed.url, error: failed.error, failures: 2,
+    });
+    expect(webhookBody(failed, "discord").content).toContain("could not be scanned");
+    const teams = webhookBody(failed, "teams");
+    expect(JSON.stringify(teams)).toContain("could not be scanned");
+    expect(JSON.stringify(teams)).not.toContain("undefined");
   });
 });

@@ -38,6 +38,13 @@ describe("the empty-submit form test", () => {
     const done = evaluateFormErrors([probe({ newText: ["Enter your name."], markedInvalid: 1, linked: 1, focusMoved: true })]);
     expect(done).toEqual({ findings: [], undecided: [] });
   });
+
+  it("takes an alert() as said, since it is read out as it opens", () => {
+    expect(evaluateFormErrors([probe({ dialog: "Enter your phone number." })])).toEqual({ findings: [], undecided: [] });
+    // Words on the page as well: whether they belong to a field is still open.
+    const both = evaluateFormErrors([probe({ dialog: "Check the form.", newText: ["Phone is required"] })]);
+    expect(both.undecided.map((r) => r.ruleId)).toEqual(["form-error-unlinked"]);
+  });
 });
 
 describe("findings from opened panels", () => {

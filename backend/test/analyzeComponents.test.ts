@@ -51,6 +51,28 @@ describe("evaluateComponents", () => {
     expect(rules(d)).toContain("component-form-autocomplete");
   });
 
+  const labels = (...names: string[]) =>
+    dom({ forms: [{ selector: "form", fields: names.map((accessibleLabel, i) => field({ name: `f${i}`, accessibleLabel })), errorMessages: [] }] });
+
+  it.each([
+    ["German", "Vorname *"], ["German", "E-Mail-Adresse"], ["French", "Prénom"], ["French", "Nom de famille :"],
+    ["Spanish", "Apellidos"], ["Italian", "Cognome"], ["Dutch", "Achternaam (verplicht)"],
+  ])("knows a personal field by its %s label: %s", (_, label) => {
+    expect(rules(labels(label))).toContain("component-form-autocomplete");
+  });
+
+  it("does not read a longer label for the word inside it", () => {
+    for (const label of ["Ort der Veranstaltung", "Nombre del producto", "Rue du commerce : votre avis"]) {
+      expect(rules(labels(label))).not.toContain("component-form-autocomplete");
+    }
+  });
+
+  it("takes a postcode on its own for a search, and beside a name for an address", () => {
+    expect(rules(labels("Postleitzahl"))).not.toContain("component-form-autocomplete");
+    expect(rules(labels("Postcode"))).not.toContain("component-form-autocomplete");
+    expect(rules(labels("Nachname", "Postleitzahl"))).toContain("component-form-autocomplete");
+  });
+
   it("does not flag an email field that already has autocomplete", () => {
     const d = dom({
       forms: [{ selector: "form", fields: [field({ name: "email", accessibleLabel: "Email", autocomplete: "email" })], errorMessages: [] }],
@@ -371,6 +393,11 @@ describe("a data table with no header cells (1.3.1)", () => {
     expect(rules(dom({ tables: [table({ hasHeaderCells: true })] }))).not.toContain("component-table-no-headers");
     expect(rules(dom({ tables: [table({ rows: 1 })] }))).not.toContain("component-table-no-headers");
     expect(rules(dom({ tables: [table({ textCells: 2 })] }))).not.toContain("component-table-no-headers");
+  });
+  it("leaves alone a table that lays out the page, and counts the rest beside the first", () => {
+    expect(rules(dom({ tables: [table({ holdsLayout: true })] }))).not.toContain("component-table-no-headers");
+    const two = evaluateComponents(dom({ tables: [table(), table({ selector: "#b" }), table({ selector: "#c", holdsLayout: true })] }));
+    expect(two.find((f) => f.ruleId === "component-table-no-headers")!.description).toContain("One more table on this page has none either.");
   });
 });
 
