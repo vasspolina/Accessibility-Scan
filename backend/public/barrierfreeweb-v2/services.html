@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services – BarrierFreeWeb</title>
 <meta name="description" content="Building websites that work for everyone.">
-<link rel="stylesheet" href="styles.css?v=first1">
-<script src="app.js?v=first1" defer></script>
+<link rel="stylesheet" href="styles.css?v=print1">
+<script src="app.js?v=print1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     <li class="card card--t150 card--link"><a class="card__link" href="#ai"><span class="card__term">Accessibility testing</span><span class="card__text">In the end, real people with real disabilities test your site.</span></a></li>
   </ol>
   <ol class="cards__list">
-    <li class="card card--t125 card--quote card--row"><div class="card__text"><p>Think of it this way: A door that only opens if you’re exactly 5'10" isn’t a broken door — it’s a badly designed one. Good design works for&nbsp;everyone.</p></div></li>
+    <li class="card card--t125 card--quote card--row"><div class="card__text"><p><i>Think of it this way:</i> A door that only opens if you’re exactly 5'10" isn’t a broken door — it’s a badly designed one. Good design works for&nbsp;everyone.</p></div></li>
   </ol>
   <h2 class="cards__title" id="approach">Our&nbsp;approach</h2>
   <ol class="cards__list cards__list--3 cards__list--grid">
@@ -53,7 +53,7 @@
   </ol>
   <h2 class="cards__title" id="why-not-fix">Why not just fix your current&nbsp;site?</h2>
   <ol class="cards__list">
-    <li class="card card--span2 card--t150"><div class="card__text"><p>Retrofitting older websites — especially those built on HTML 4 or earlier — is like trying to make a flip phone run Instagram. Technically possible? Maybe. Worth it?&nbsp;No.</p><p>Legacy code and inaccessible design make true WCAG compliance nearly impossible. Most websites need redesigning every 3–5 years anyway to stay competitive. Delaying this risks excluding users and falling out of&nbsp;compliance.</p></div></li>
+    <li class="card card--span2 card--t150"><div class="card__text"><p>Retrofitting older websites — especially those built on HTML 4 or earlier — is like trying to make a flip phone run Instagram. Technically possible? <i>Maybe.</i> Worth it?&nbsp;<i>No.</i></p><p>Legacy code and inaccessible design make true WCAG compliance nearly impossible. Most websites need redesigning every 3–5 years anyway to stay competitive. Delaying this risks excluding users and falling out of&nbsp;compliance.</p></div></li>
   </ol>
   <h2 class="cards__title" id="deadline">The EAA deadline has&nbsp;passed.</h2>
   <div class="cards__lede cards__lede--line"><p>As of 28 June 2025, the European Accessibility Act requires EU websites to meet accessibility standards. Fines for non-compliance can <span class="nb">reach €100,000.</span></p></div>
@@ -76,8 +76,21 @@
   </ul>
   <h2 class="cards__title" id="ai">But can’t I just use&nbsp;AI?</h2>
   <ol class="cards__list">
-    <li class="card card--span2 card--t150 card--text"><div class="card__text card__text--cols"><div class="card__col"><p>No. AI’s great for breakup texts or visa forms — not accessibility&nbsp;compliance.</p><p>It can flag missing alt text or contrast errors, but it can’t tell “<span class="nowrap">K-pop</span> band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans&nbsp;have.</p></div><div class="card__col"><p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine&nbsp;ticks.</p></div></div></li>
+    <li class="card card--span2 card--t150 card--text"><div class="card__text card__text--cols"><div class="card__col"><p><i>No.</i> AI’s great for breakup texts or visa forms — not accessibility&nbsp;compliance.</p><p>It can flag missing alt text&nbsp;<a class="num" href="#figure-1" aria-label="Figure 1">1</a> or contrast errors&nbsp;<a class="num" href="#figure-2" aria-label="Figure 2">2</a>, but it can’t tell “<span class="nowrap">K-pop</span> band posing with fans” from “group of people.” Real accessibility needs judgment and empathy, which only humans&nbsp;have.</p></div><div class="card__col"><p>In the end, real people with real disabilities test your site. Their verdict depends on how it feels to use, not how many boxes a machine&nbsp;ticks.</p></div></div></li>
   </ol>
+  <section class="plate plate--two" aria-labelledby="captions">
+    <div class="plate__field">
+      <figure class="fig fig--1" id="figure-1"><div class="fig__pic"><img src="figures/alt.webp?v=print1" width="1640" height="1360" alt="A magazine page with a picture of five singers on a stage in front of a crowd. The picture is outlined." loading="lazy"><span class="num" aria-hidden="true">1</span></div><pre class="fig__code"><code><mark>&lt;img src="IMG_4471.jpg"&gt;</mark></code></pre></figure>
+      <figure class="fig fig--2" id="figure-2"><div class="fig__pic"><img src="figures/contrast.webp?v=print1" width="1800" height="1500" alt="A shop page with three vases. The price of the first, €84.00, is outlined: it is pale grey on white, while the other prices are black." loading="lazy"><span class="num" aria-hidden="true">2</span></div><pre class="fig__code"><code><mark>.price { color: #b4b4ac; }</mark>
+&lt;p class="price"&gt;€84.00&lt;/p&gt;</code></pre></figure>
+    </div>
+    <h3 class="plate__title" id="captions">Captions</h3>
+    <ol class="captions">
+      <li><span class="num">1</span><p><i>Images without alt text.</i> The picture has no description, so a screen reader may read out the file name.</p><p class="captions__share">26% of&nbsp;sites</p></li>
+      <li><span class="num">2</span><p><i>Low-contrast text.</i> The price is pale grey on white, a contrast of 2.1:1. WCAG asks for 4.5:1.</p><p class="captions__share">60% of&nbsp;sites</p></li>
+    </ol>
+    <p class="plate__note">The percentages come from our own scan of 810 home pages, among the most visited in the 27&nbsp;<span class="caps">EU</span> countries, on <span class="nowrap">26–27&nbsp;September&nbsp;2026</span>. The pages pictured are examples made for this&nbsp;site.</p>
+  </section>
   <h2 class="cards__title" id="benefits">Benefits of accessibility&nbsp;compliance</h2>
   <ul class="cards__list cards__list--grid" data-deck>
     <li class="card card--span2 card--t150"><div class="card__text"><p>Legal&nbsp;protection</p></div></li>
