@@ -121,18 +121,23 @@ export function parseRobotsTxt(text: string, agent: string = ROBOTS_AGENT): Robo
   };
 }
 
+/* Read left to right, taking the earliest place each part fits, which is all
+   a pattern of plain text and stars needs. It was a regular expression built
+   from the site's own file, and one rule with six stars kept the server busy
+   for 71 seconds on a path of 100 characters. */
 function matchesRobotsPattern(pattern: string, path: string): boolean {
   const anchored = pattern.endsWith("$");
-  const body = anchored ? pattern.slice(0, -1) : pattern;
-  const source = body
-    .split("*")
-    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .join(".*");
-  try {
-    return new RegExp(`^${source}${anchored ? "$" : ""}`).test(path);
-  } catch {
-    return false;
+  const [first, ...rest] = (anchored ? pattern.slice(0, -1) : pattern).split("*");
+  if (!path.startsWith(first)) return false;
+  let at = first.length;
+  if (rest.length === 0) return !anchored || at === path.length;
+  const last = anchored ? rest.pop()! : "";
+  for (const part of rest) {
+    const found = path.indexOf(part, at);
+    if (found < 0) return false;
+    at = found + part.length;
   }
+  return !anchored || (path.length - last.length >= at && path.endsWith(last));
 }
 
 export interface ParsedSitemap {

@@ -14,6 +14,8 @@
 // Same-origin only. Following off-site links would scan somebody else's
 // property without their consent, and bill this service for it.
 
+import { templateGroups } from "./templateGroups.js";
+
 export interface DiscoveredPage {
   url: string;
   // Link text that led here — used to label the page in the report when its
@@ -47,6 +49,12 @@ export function unsafeWhenSignedIn(url: URL, text: string): boolean {
  * Picks up to `limit` same-origin pages from the links found on the entry
  * page, including the entry page itself as the first result.
  *
+ * The order is by importance, and one page of each kind comes before a
+ * second page of any: with ten places and a home page that links to thirty
+ * articles, one article is scanned and the other places go to pages built
+ * from other templates. Kinds are told apart by the shape of the address
+ * (templateGroups.ts). When there is room for every page, all are taken.
+ *
  * Pure and deterministic given the same input, so the selection can be
  * unit-tested without a browser.
  */
@@ -61,7 +69,11 @@ export function selectPagesToAudit(
   // Told how many candidates the rules took out, so the audit can say so.
   onExcluded?: (url: string) => void,
   // The crawl runs signed in: skip links that sign out or change the account.
-  signedIn = false
+  signedIn = false,
+  // The caller's own include and exclude patterns, asked once for each
+  // candidate and before robots.txt, so what robots.txt took out is counted
+  // among the pages the caller wanted. Never asked about the entry page.
+  inScope?: (pathname: string) => boolean
 ): DiscoveredPage[] {
   let entry: URL;
   try {
@@ -81,9 +93,8 @@ export function selectPagesToAudit(
     .map((link) => ({ link, score: link.fromSitemap ? sitemapImportance(link.href) : pageImportance(link) }))
     .sort((a, b) => b.score - a.score);
 
+  const candidates: Array<{ url: URL; normalized: string; label: string }> = [];
   for (const { link } of ranked) {
-    if (pages.length >= limit) break;
-
     let url: URL;
     try {
       url = new URL(link.href, entry);
@@ -101,13 +112,37 @@ export function selectPagesToAudit(
     if (seen.has(normalized)) continue;
     seen.add(normalized);
 
-    if (isAllowed && !isAllowed(`${url.pathname}${url.search}`)) {
-      onExcluded?.(normalized);
-      continue;
-    }
+    if (inScope && !inScope(url.pathname)) continue;
 
     const label = link.text.replace(/\s+/g, " ").trim().slice(0, 60);
-    pages.push({ url: normalized, label: label || url.pathname });
+    candidates.push({ url, normalized, label: label || url.pathname });
+  }
+
+  // The entry page is a page of its kind too, so it counts as that kind's
+  // first.
+  const [entryGroup, ...groups] = templateGroups([entry, ...candidates.map((c) => c.url)], isPageName);
+  const taken = new Map([[entryGroup, 1]]);
+  let waiting = candidates.map((candidate, i) => ({ candidate, group: groups[i] }));
+  for (let round = 1; waiting.length && pages.length < limit; round++) {
+    const nextRound: typeof waiting = [];
+    for (const item of waiting) {
+      if (pages.length >= limit) break;
+      const count = taken.get(item.group) ?? 0;
+      if (count >= round) {
+        nextRound.push(item);
+        continue;
+      }
+      const { url, normalized, label } = item.candidate;
+      // Asked when a page's turn comes and not before: a sitemap can hold
+      // two thousand addresses and only a handful are wanted.
+      if (isAllowed && !isAllowed(`${url.pathname}${url.search}`)) {
+        onExcluded?.(normalized);
+        continue;
+      }
+      taken.set(item.group, count + 1);
+      pages.push({ url: normalized, label });
+    }
+    waiting = nextRound;
   }
 
   return pages;
@@ -127,13 +162,15 @@ function normalize(url: URL): URL {
 
 // The kinds of page worth auditing first, by consequence to the business:
 // somewhere a visitor transacts or makes contact, over somewhere they browse.
-const PAGE_KINDS: Array<[string, number]> = [
-  ["contact|enquir|inquir|support|help", 100],
+// "once" marks what a site has one of. Products, services and articles come
+// in lists, so a name such as product-7 is an item and not a page's name.
+const PAGE_KINDS: Array<[words: string, score: number, once?: "once"]> = [
+  ["contact|enquir|inquir|support|help", 100, "once"],
   ["book|reserv|appointment|register|sign[- ]?up|join", 95],
   ["shop|product|store|pricing|price|plan|buy", 90],
-  ["about|team|who[- ]we[- ]are", 80],
+  ["about|team|who[- ]we[- ]are", 80, "once"],
   ["service|what[- ]we[- ]do|solution", 75],
-  ["accessib|terms|privacy|legal", 70],
+  ["accessib|terms|privacy|legal", 70, "once"],
   ["news|blog|article|event", 40],
 ];
 
@@ -149,7 +186,8 @@ const PAGE_KINDS: Array<[string, number]> = [
 // name: one short segment such as /contact or /about-us (or the same under a
 // language code, /en/contact-us), with the keyword at the start of a word.
 // Every other sitemap page ranks under any link a visitor can see on the
-// entry page, and is scanned only when those run out.
+// entry page: in each round of the selection it comes after them, so it is
+// scanned only when the kinds of page the entry page links to run out.
 const SITEMAP_FILL = 5;
 function sitemapImportance(href: string): number {
   let segments: string[];
@@ -160,16 +198,23 @@ function sitemapImportance(href: string): number {
   }
   if (segments.length === 2 && /^[a-z]{2}(-[a-z]{2})?$/i.test(segments[0])) segments = segments.slice(1);
   if (segments.length !== 1) return SITEMAP_FILL;
-  const words = segments[0]
+  return kindNamedBy(segments[0])?.[1] ?? SITEMAP_FILL;
+}
+
+// The kind a segment names, when the segment is short enough to be a page's
+// name and has the keyword at the start of a word.
+function kindNamedBy(segment: string): (typeof PAGE_KINDS)[number] | undefined {
+  const words = segment
     .replace(/\.[a-z0-9]+$/i, "")
     .toLowerCase()
     .split(/[-_]+/);
-  if (words.length > 3) return SITEMAP_FILL;
+  if (words.length > 3) return undefined;
   const name = words.join(" ");
-  for (const [kind, score] of PAGE_KINDS) {
-    if (new RegExp(`\\b(?:${kind})`).test(name)) return score;
-  }
-  return SITEMAP_FILL;
+  return PAGE_KINDS.find(([kind]) => new RegExp(`\\b(?:${kind})`).test(name));
+}
+
+function isPageName(segment: string): boolean {
+  return kindNamedBy(segment)?.[2] === "once";
 }
 
 // Higher is more worth auditing.

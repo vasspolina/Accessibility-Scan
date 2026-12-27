@@ -22,8 +22,9 @@ import type { AccessibilityFinding, AccessibilityReport } from "../api/scanClien
 import { enClauseFor } from "./audienceMode";
 import { t } from "./strings";
 
-/** The English column titles, which are also the keys t() looks up. WCAG and
- *  EN 301 549 are names of standards and read the same in every language. */
+/** The English column titles, which are also the keys t() looks up. WCAG,
+ *  EN 301 549 and the ICT Baseline are names of standards and read the same
+ *  in every language. */
 export const FINDINGS_CSV_COLUMNS = [
   "Page",
   "Severity",
@@ -31,6 +32,7 @@ export const FINDINGS_CSV_COLUMNS = [
   "WCAG",
   "Level",
   "EN 301 549",
+  "ICT Baseline",
   "Issue",
   "What to do",
   "Element",
@@ -72,6 +74,7 @@ export function findingsCsv(report: AccessibilityReport): string {
       criterionOf(f),
       f.wcagLevel ?? "",
       enClauseOf(f),
+      f.ictBaseline ?? "",
       f.title ? `${f.title}. ${f.description}` : f.description,
       f.suggestedFix ?? "",
       f.selector ?? "",

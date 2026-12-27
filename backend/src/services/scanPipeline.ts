@@ -38,6 +38,9 @@ import { evaluateKeyboardNav } from "./keyboard/analyzeKeyboard.js";
 import { evaluateComponents, formErrorAssociationUndecided } from "./components/analyzeComponents.js";
 import { evaluateDialogs } from "./dialog/analyzeDialogs.js";
 import { evaluateHoverContent } from "./interaction/hoverContent.js";
+import { evaluateInputChange } from "./interaction/inputChange.js";
+import { evaluateUnreachableFields } from "./keyboard/unreachableFields.js";
+import { evaluateStateContrast } from "./contrast/stateContrast.js";
 import { evaluateForcedColors } from "./forcedColors/analyzeForcedColors.js";
 import { evaluateReadingOrder } from "./readingOrder/analyzeReadingOrder.js";
 import { evaluateReadability } from "./readability/analyzeReadability.js";
@@ -52,6 +55,7 @@ import { evaluateOverlay } from "./overlay/analyzeOverlay.js";
 import { buildManualChecks } from "./manualChecks/buildManualChecks.js";
 import { summarizeSeverity, scoreFindings, summarizeCategories } from "./merge/scoring.js";
 import { buildConformance } from "./conformance/buildConformance.js";
+import { ictBaselineTestOf } from "./conformance/ictBaseline.js";
 import { normalizeReportLang } from "./conformance/criteriaText.js";
 import { buildWcag22Readiness } from "./conformance/wcag22Readiness.js";
 import { checkPdfDocument } from "./documents/checkPdf.js";
@@ -193,7 +197,7 @@ async function attachEvidence(
 
   // Runs last: it needs each flagged image's captured thumbnail to suggest alt
   // text from what the image actually shows.
-  await attachAltTextSuggestions(findings, includeAiReview);
+  await attachAltTextSuggestions(findings, includeAiReview, renderResult.readability.lang);
 }
 
 /**
@@ -291,7 +295,17 @@ const AXE_ECHOES: Record<string, string> = {
   // Positive tabindex: our card names the cause and the measured jumps;
   // axe's names each attribute. Same fault.
   "keyboard-positive-tabindex": "tabindex",
+  // The walk ran and the order held. axe's row for the same attribute is
+  // filed under 2.4.3, so leaving it failed a criterion the walk had just
+  // found nothing against.
+  "keyboard-positive-tabindex-advisory": "tabindex",
 };
+
+/* axe's landmark-unique covers every kind of landmark and our nav card only
+   the menus, so this echo is matched on the element: an unnamed second
+   <aside> keeps its axe row. */
+const isNavEcho = (f: AccessibilityFinding) =>
+  f.ruleId === "landmark-unique" && /^<nav\b|^<[^>]*\brole="navigation"/i.test(f.elementSnippet ?? "");
 
 export function dropAxeEchoes(findings: AccessibilityFinding[]): AccessibilityFinding[] {
   const present = new Set(findings.map((f) => f.ruleId));
@@ -300,7 +314,9 @@ export function dropAxeEchoes(findings: AccessibilityFinding[]): AccessibilityFi
       .filter(([ours]) => present.has(ours))
       .map(([, axeRule]) => axeRule)
   );
-  return drop.size ? findings.filter((f) => !drop.has(f.ruleId ?? "")) : findings;
+  const menusCarded = present.has("component-nav-labels");
+  if (!drop.size && !menusCarded) return findings;
+  return findings.filter((f) => !drop.has(f.ruleId ?? "") && !(menusCarded && isNavEcho(f)));
 }
 
 /**
@@ -310,8 +326,8 @@ export function dropAxeEchoes(findings: AccessibilityFinding[]): AccessibilityFi
  * one is a fact about the scan reaching an iframe, not about the page, so it
  * must not turn a criterion into "not measured".
  */
-export function axeIncompleteCriteria(axe: AxeRunResult): string[] {
-  const ids = new Set<string>();
+export function axeIncompleteCriteria(axe: AxeRunResult, contrastOpenElsewhere = false): string[] {
+  const ids = new Set<string>(contrastOpenElsewhere ? ["1.4.3"] : []);
   for (const r of axe.incomplete ?? []) {
     if (r.id === "frame-tested" || r.nodes.length === 0) continue;
     const label = wcagTagsToLabel(r.tags ?? []);
@@ -527,10 +543,13 @@ export async function scanUrlToReport(
     )
   );
   deterministic.push(...evaluateTiming(renderResult.domSignals));
-  deterministic.push(...evaluateKeyboardNav(renderResult.keyboardNav));
+  deterministic.push(...evaluateKeyboardNav(renderResult.keyboardNav, renderResult.dialogKeyboard));
   deterministic.push(...evaluateComponents(renderResult.domSignals));
   deterministic.push(...evaluateDialogs(renderResult.domSignals.dialogs, renderResult.dialogKeyboard, renderResult.dialogOpeners ?? []));
   deterministic.push(...evaluateHoverContent(renderResult.hoverContent));
+  deterministic.push(...evaluateInputChange(renderResult.inputChange));
+  deterministic.push(...evaluateUnreachableFields(renderResult.unreachableFields));
+  deterministic.push(...evaluateStateContrast(renderResult.stateContrast, renderResult.axe));
   deterministic.push(
     ...evaluateForcedColors(renderResult.keyboardNav.stops, renderResult.userPreferences)
   );
@@ -567,7 +586,7 @@ export async function scanUrlToReport(
   deterministic.push(...evaluateConsentA11y(renderResult.darkPatternSignals));
   // Names that exist and help nobody — filename alts, "click here", "×".
   // Detected since the screen-reader preview landed, findings only now.
-  deterministic.push(...evaluateScreenReaderScript(renderResult.screenReaderScript));
+  deterministic.push(...evaluateScreenReaderScript(renderResult.screenReaderNames));
   // Faint control borders — the 1.4.11 subject the row always claimed.
   deterministic.push(...evaluateControlContrast(renderResult.controlBoundaries));
   // What actually happened when disclosure controls were pressed.
@@ -614,7 +633,8 @@ export async function scanUrlToReport(
   // folds into that card as its supporting note: one repair, one card.
   //
   // Before any of that, each claim is held to the page: its element, the kind
-  // of element, and the words it quotes (aiReview/verifyAiFindings.ts).
+  // of element, the words it quotes, and whether what it calls missing was
+  // measured there (aiReview/verifyAiFindings.ts).
   const verified = dropUnverifiedAiFindings(
     aiToFindings(aiReview.findings),
     context,
@@ -625,19 +645,18 @@ export async function scanUrlToReport(
       renderResult.typographyBlocks,
       renderResult.screenReaderScript,
       renderResult.darkPatternSignals
-    )
+    ),
+    renderResult
   );
   if (verified.dropped.length > 0) logger.info({ dropped: verified.dropped }, "AI findings the page did not bear out");
+  const believed = dropSpeculativeFindings(
+    dropContradictedConsentClaims(verified.kept, renderResult.darkPatternSignals.consentBanner)
+  );
+  // Refused, not repeated: a claim that only retells a measured fault goes
+  // too, in the next step, and is not counted here.
+  const aiClaimsDropped = aiReview.findings.length - believed.length;
   const aiFindings = foldAiIntoMeasured(
-    dropSpeculativeFindings(
-      dropDuplicateConsentClaims(
-        dropContradictedConsentClaims(
-          verified.kept,
-          renderResult.darkPatternSignals.consentBanner
-        ),
-        deterministic
-      )
-    ),
+    dropDuplicateConsentClaims(believed, deterministic),
     [...automatedFindings, ...deterministic]
   );
   const merged = mergeFindings(automatedFindings, aiFindings);
@@ -694,7 +713,7 @@ export async function scanUrlToReport(
     // Without them a probe that threw and a page with nothing wrong produced
     // the same row, which is the overclaim buildConformance exists to refuse.
     incompleteChecks: renderResult.incompleteChecks,
-    axeIncompleteCriteria: axeIncompleteCriteria(renderResult.axe),
+    axeIncompleteCriteria: axeIncompleteCriteria(renderResult.axe, renderResult.contrastOpenElsewhere),
   });
   const wcag22 = buildWcag22Readiness(findings, {
     incompleteChecks: renderResult.incompleteChecks,
@@ -719,7 +738,14 @@ export async function scanUrlToReport(
     dialogsProbed: renderResult.dialogKeyboard.length,
     disclosuresPressed: renderResult.activation?.results.length,
     hoverContent: renderResult.hoverContent,
-    statedSelectors: new Set(findings.filter((f) => f.category === "accessibility").map((f) => f.selector)),
+    dialogOpeners: renderResult.dialogOpeners,
+    structure: renderResult.structure,
+    languageBlocks: renderResult.languageBlocks,
+    captchas: renderResult.captchas,
+    statedFaults: findings.reduce((by, f) => {
+      if (f.category !== "accessibility" || !f.wcagCriterion) return by;
+      return by.set(f.selector, (by.get(f.selector) ?? new Set<string>()).add(f.wcagCriterion));
+    }, new Map<string, Set<string>>()),
   });
 
   return {
@@ -728,7 +754,10 @@ export async function scanUrlToReport(
     score,
     summary,
     categorySummary,
-    findings: findings.map((f) => ({ ...f, fingerprint: fingerprintFinding(f) })),
+    findings: findings.map((f) => {
+      const ictBaseline = ictBaselineTestOf(f);
+      return { ...f, fingerprint: fingerprintFinding(f), ...(ictBaseline ? { ictBaseline } : {}) };
+    }),
     ...(manualChecks.length > 0 ? { manualChecks } : {}),
     ...(documents.total > 0 ? { documents } : {}),
     screenReaderScript: renderResult.screenReaderScript,
@@ -783,10 +812,11 @@ export async function scanUrlToReport(
       // "Nothing found" on criteria axe could not decide, while the per-page
       // disclosure never left the server.
       axeIncomplete: (() => {
-        const ids = axeIncompleteCriteria(renderResult.axe);
+        const ids = axeIncompleteCriteria(renderResult.axe, renderResult.contrastOpenElsewhere);
         return ids.length ? ids : undefined;
       })(),
       aiReviewErrorKind: aiReview.errorKind,
+      aiClaimsDropped: aiReview.status === "completed" ? aiClaimsDropped : undefined,
       model: aiReview.model,
       plainLanguage: plainRewrite.meta,
       // Evaluated here, in the return, and nowhere above: by this line the

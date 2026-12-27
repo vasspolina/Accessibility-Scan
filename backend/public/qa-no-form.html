@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA: a form without a form element, a CAPTCHA and two players</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- For the checks by hand:
+     1. #sign-up is a form to the person filling it in, with no form element.
+     2. #letters is a CAPTCHA picture that is also too wide for a phone. The
+        second fault must not take it off the list. #sound is one to listen to.
+     Not forms: the language list beside the menu button, the search, and the
+     list that sorts and has no button near it.
+     For keyboard-mouse-only:
+     3. #clip plays on a click and nothing else on the page plays it.
+     4. #film does too, and its player has a Play button that Tab reaches. -->
+<style>
+  body { font: 18px/1.5 sans-serif; color: #111; background: #fff; margin: 0; padding: 24px; }
+  label { display: block; margin-top: 16px; }
+  input, select, button { font: inherit; min-height: 44px; border: 1px solid #555; }
+  video { display: block; width: 300px; height: 150px; background: #222; }
+  :focus-visible { outline: 3px solid #1a3fd6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <button type="button">Menu</button>
+  <label for="lang">Language</label>
+  <select id="lang"><option>English</option><option>Deutsch</option></select>
+</header>
+<main>
+  <h1>Kettle club</h1>
+  <div role="search"><label for="find">Search</label><input id="find" type="text"><button type="button">Search</button></div>
+  <div><div><div><div>
+    <label for="sort">Sort by</label>
+    <select id="sort"><option>Price</option><option>Name</option></select>
+  </div></div></div></div>
+  <h2>Join</h2>
+  <div id="sign-up">
+    <label for="who">Your name</label>
+    <input id="who" type="text" autocomplete="name">
+    <label for="mail">Email address</label>
+    <input id="mail" type="email" autocomplete="email">
+    <p><button type="button">Join the club</button></p>
+  </div>
+  <h2>Show that you are a person</h2>
+  <section id="picture">
+    <label for="seen">Type the letters you see</label>
+    <img id="letters" alt="Visual CAPTCHA" style="width:700px;height:60px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='60'%3E%3Ctext x='20' y='40' font-size='32'%3EK4TL%3C/text%3E%3C/svg%3E">
+    <input id="seen" type="text">
+  </section>
+  <section id="listening">
+    <label for="heard">Type the letters you hear</label>
+    <button type="button" id="sound" aria-label="Play the audio CAPTCHA">Play</button>
+    <input id="heard" type="text">
+  </section>
+  <h2>Films</h2>
+  <div><div><div><div><video id="clip"></video></div></div></div></div>
+  <div class="player">
+    <div><div><div><div><video id="film"></video></div></div></div></div>
+    <div><button type="button" id="play" aria-label="Play">&#9654;</button></div>
+  </div>
+</main>
+<script>
+  for (const id of ["clip", "film"]) document.getElementById(id).addEventListener("click", function () { this.play().catch(function () {}); });
+  document.getElementById("play").addEventListener("click", function () { document.getElementById("film").play().catch(function () {}); });
+</script>
+</body>
+</html>

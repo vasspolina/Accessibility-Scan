@@ -13,6 +13,24 @@
   image with a description, an image inside a link, and an image marked as
   decoration.
 
+  In #by-hand, one true case of each check about what is typed and drawn:
+    #descaling            a bold line that is a heading to the eye only
+    #typed-bullets        three lines of one paragraph, each with a typed bullet
+    #step-1               the first of three paragraphs numbered by hand
+    #numbered-in-bullets  a bulleted list with the numbers typed in its items
+    #french               a passage in French, marked with nothing
+    #badge, #workshop     two pictures with one description
+    #captcha-image        a CAPTCHA made of a picture, with its field
+    #order-form           a form that asks for a card number
+
+  In #right, what looks like each of them and must stay silent: a real
+  heading, a real list, one line that starts with a hyphen, a bold sentence
+  in a paragraph, a bold line that ends in a full stop, a name under a
+  quotation, a passage in German marked with its language, a row of brand
+  names, one picture used twice, a picture of a CAPTCHA with nothing to fill
+  in, and the box of an invisible reCAPTCHA. The contact form is the one that
+  must not be taken for a form with a payment.
+
   It has no <video>, no <audio> and no embedded player, on purpose: the test
   reads this page to prove that no captions, audio description or transcript
   check is written for a page without media.
@@ -87,6 +105,81 @@
     <textarea id="message" name="message" rows="4"></textarea>
     <p><button type="submit">Send message</button></p>
   </form>
+
+  <section id="by-hand">
+    <h2>Care and orders</h2>
+
+    <p id="descaling"><b>Descaling</b></p>
+    <p>Fill the kettle with equal parts of water and white vinegar and leave it for an hour.</p>
+
+    <p id="typed-bullets">• Rinse the kettle twice<br>• Fill it with fresh water<br>• Boil it once and pour the water away</p>
+
+    <p id="step-1">1. Unplug the kettle</p>
+    <p id="step-2">2. Take the filter out</p>
+    <p id="step-3">3. Hold the filter under the tap</p>
+
+    <ul id="numbered-in-bullets">
+      <li>1. Find your receipt</li>
+      <li>2. Pack the kettle in its box</li>
+      <li>3. Hand the box in at the post office</li>
+    </ul>
+
+    <p id="french">La bouilloire est en acier et elle dure plus de dix ans avec un usage normal dans la cuisine.</p>
+
+    <img id="badge" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='38' fill='%23b3261e'/%3E%3C/svg%3E" width="80" height="80" alt="Kettle and Co repairs kettles in Leeds. The workshop opened in 1962.">
+    <img id="workshop" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80'%3E%3Crect width='240' height='80' fill='%230b57d0'/%3E%3C/svg%3E" width="240" height="80" alt="Kettle and Co repairs kettles in Leeds. The workshop opened in 1962.">
+
+    <div id="post">
+      <img id="captcha-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='50'%3E%3Ctext x='10' y='35' font-size='30'%3EK7tq%3C/text%3E%3C/svg%3E" width="160" height="50" alt="CAPTCHA">
+      <label for="letters">Letters in the picture</label>
+      <input id="letters" name="captcha_answer">
+    </div>
+
+    <form id="order-form" action="/order" method="post">
+      <label for="card">Card number</label>
+      <input id="card" name="card" autocomplete="cc-number" inputmode="numeric" required>
+      <label for="expiry">Expiry date</label>
+      <input id="expiry" name="expiry" autocomplete="cc-exp" required>
+      <p><button type="submit">Pay 45 euros</button></p>
+    </form>
+  </section>
+
+  <section id="right">
+    <h2>Written right</h2>
+
+    <h3 id="real-heading">Cleaning the lid</h3>
+    <p>Wipe the lid with a damp cloth and dry it before you put it back.</p>
+
+    <ul id="real-list">
+      <li>A lid with a steel knob</li>
+      <li>A filter you can wash</li>
+      <li>A cord of one metre</li>
+    </ul>
+
+    <p id="one-hyphen">- This one line starts with a hyphen and the next one does not.</p>
+
+    <p id="bold-sentence"><b>Keep the lid shut</b> while the water boils, because the steam is hot enough to burn a hand.</p>
+
+    <p id="bold-stop"><b>Never put the kettle in water.</b></p>
+    <p>The base holds the electric parts and they do not dry out once they are wet.</p>
+
+    <p>I bought this kettle for my first flat and it still boils water every morning.</p>
+    <p id="who-said-it"><b>Anna Schmidt</b></p>
+    <div style="height: 40px"></div>
+    <p>The guarantee runs for ten years from the day on the receipt.</p>
+
+    <blockquote id="german" lang="de"><p>Der Kessel ist aus Stahl und hält bei normalem Gebrauch mehr als zehn Jahre.</p></blockquote>
+    <p id="brands">Sold by Bosch, Siemens, Miele, Tefal, De Longhi, Le Creuset, Villeroy and La Cafetiere.</p>
+
+    <img id="teapot" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23146c2e'/%3E%3C/svg%3E" width="60" height="60" alt="A green teapot on a shelf">
+    <img id="teapot-again" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23146c2e'/%3E%3C/svg%3E" width="60" height="60" alt="A green teapot on a shelf">
+
+    <figure>
+      <img id="about-captchas" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='50'%3E%3Crect width='160' height='50' fill='%23555'/%3E%3C/svg%3E" width="160" height="50" alt="A captcha from 2009 with two bent words">
+      <figcaption>We stopped using these in 2015.</figcaption>
+    </figure>
+    <div id="score-only" class="g-recaptcha" data-size="invisible" style="width: 256px; height: 60px"></div>
+  </section>
 </main>
 <script>
   document.getElementById("menu-button").addEventListener("click", function () {

@@ -728,3 +728,84 @@ Not found, checked: tenancy on every new table (route tests); the private-
 address guard on scheduled URLs; the scheduler's one-at-a-time and
 advance-on-failure rules (tick tests); account deletion cascading to the
 three new tables; the origin normalisation on every new lookup.
+
+---
+
+# Status, 25 December 2026
+
+Every item above was checked against today's code before anything was built.
+
+**Scanner, built**
+
+- A check that did not finish shows as "not measured" on every criterion it
+  was meant to settle. The labels live in one typed list
+  (`render/incompleteChecks.ts`).
+- 3.3.2 and 1.3.2 read "needs review" when a label or reading-order fault was
+  measured under another criterion.
+- 1.4.11 judges a border against what is painted behind it, and only on
+  controls that need one.
+- 1.4.3 is measured under the pointer and on focus. Contrast that stayed
+  undecided in dark mode or on a phone now shows.
+- 1.4.10 leaves out data tables and diagrams, which the criterion exempts.
+- 2.4.3 and 2.1.2: a Tab walk that comes round again is no longer a jump, and
+  a dialog that closes on Escape is no longer a trap.
+- 2.4.11 sees a header that becomes fixed on scroll.
+- 1.3.5 reads field names in German, French, Spanish, Italian and Dutch.
+- Names past the 120th screen reader line are read.
+- A click on a video is no longer called mouse-only where the player has a
+  Play button. The US federal test pages showed it: Able Player was carded as
+  critical on all eleven of its pages.
+- A link that says only "Link" makes 2.4.4 read "needs review". It read "no
+  issues found" beside the card about that link.
+- An error shown in an alert box is no longer called unannounced.
+- New: fields that change the page (3.2.2) and visible fields that Tab skips
+  (2.1.1).
+- Six new checks by hand: a review step before sending, CAPTCHAs, lines set
+  like headings, lists typed by hand, the page's language and passages in
+  another language. The screen reader check has a voice control step and the
+  zoom check a magnifier step.
+- Fields that sit beside a button in no `<form>` get the form checks by hand.
+- An unrelated fault on an element no longer takes it off a check by hand.
+
+**AI review, built**
+
+- Sixteen kinds of "X is missing" claim are dropped when the page has X. The
+  report counts what was refused.
+- The error messages an empty form shows reach the review.
+- An AI finding links to W3C's page on its criterion.
+- Suggested alt text is in the page's language, and never empty on a control.
+
+**Site audit, command and storage, built**
+
+- `include` and `exclude` patterns, and one page of each kind before a second.
+- The command signs in, and leaves ignored findings out of tickets.
+- A rule in a site's robots.txt can no longer hold the server up.
+- Saved audits are pruned like scans, the account export is complete, and a
+  page is compared with its own last scan.
+- A schedule can be changed after it is made, and its owner is told once when
+  it keeps failing.
+- The schedule list no longer carries the last run's address and error, which
+  could be another account's.
+
+**Open, and needs a decision first**
+
+- Shareable report links: who may open one, and for how long.
+- Priority by traffic: needs a connection to an analytics account.
+- Comparison with named competitors.
+- Turning rules off: it changes what a score means.
+- npm publishing, the API as a product, a browser extension, native apps.
+
+**Open, and larger than this pass**
+
+- Scheduled site audits, and a rerun tied to one fixed finding.
+- A finding that keeps its identity when its element moves. The hash is in
+  every saved baseline and triage decision, so the old one has to match too.
+- Multi-step flows, and a mode for component libraries.
+- Tables, heading order and figure descriptions inside PDFs.
+- The scored form rules (1.3.5, 3.3.2) read fields inside a `<form>` only.
+- Controls that only a mouse can use, under React. React adds empty click
+  handlers, so the obvious rule would report correct pages.
+- 3.2.6 and 3.3.7 across pages, and status messages (4.1.3) beyond the note
+  that a page has no live region.
+- A signed-in scan's element pictures and markup check are still taken
+  signed out.

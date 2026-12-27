@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { getDb } from "./db.js";
+import { pruneSite } from "./prune.js";
 import type { SiteAudit } from "../services/crawl/aggregateAudit.js";
 
 /**
@@ -28,10 +29,30 @@ export function saveAudit(accountId: string, audit: SiteAudit): string | null {
   const db = getDb();
   if (!db) return null;
   const id = randomUUID();
+  const origin = originOf(audit.entryUrl);
   db.prepare(
     "INSERT INTO audits (id, account_id, entry_url, origin, scanned_at, average_score, audit_json) VALUES (?, ?, ?, ?, ?, ?, ?)"
-  ).run(id, accountId, audit.entryUrl, originOf(audit.entryUrl), audit.scannedAt, Math.round(audit.averageScore), JSON.stringify(audit));
+  ).run(id, accountId, audit.entryUrl, origin, audit.scannedAt, Math.round(audit.averageScore), JSON.stringify(audit));
+  pruneSite("audits", accountId, origin);
   return id;
+}
+
+/** Every site audit an account has, in full, for export. */
+export function allAudits(accountId: string): SiteAudit[] {
+  const db = getDb();
+  if (!db) return [];
+  const rows = db
+    .prepare("SELECT audit_json FROM audits WHERE account_id = ? ORDER BY scanned_at DESC, rowid DESC")
+    .all(accountId) as Array<{ audit_json: string }>;
+  const out: SiteAudit[] = [];
+  for (const r of rows) {
+    try {
+      out.push(JSON.parse(r.audit_json));
+    } catch {
+      // Dropped rather than failing the whole export, as in allScans.
+    }
+  }
+  return out;
 }
 
 export function listAudits(accountId: string, opts?: { origin?: string; limit?: number }): StoredAuditSummary[] {

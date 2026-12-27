@@ -324,3 +324,35 @@ describe("1.4.10: each measurement names only its own culprits", () => {
     });
   });
 });
+
+describe("1.4.10: content that is allowed to scroll both ways", () => {
+  const table = { selector: "table", snippet: "<table>", overflowPx: 266 };
+
+  it("reports nothing when a wide data table is all that makes the page scroll", () => {
+    // The 390 collector knows no exception and still lists the table. It must
+    // come back neither as a row on body nor as a phone-width note.
+    const m = signals({
+      documentScrollWidth: 656,
+      overflowingElements: [table],
+      reflow320: { viewportWidth: 320, documentScrollWidth: 656, overflowingElements: [], exemptContentOnly: true },
+    });
+    expect(evaluateMobile(m)).toEqual([]);
+  });
+
+  it("names the banner, and only the banner, when the page has both", () => {
+    const m = signals({
+      documentScrollWidth: 656,
+      overflowingElements: [table, { selector: "div.banner", snippet: "<div class='banner'>", overflowPx: 226 }],
+      reflow320: {
+        viewportWidth: 320,
+        documentScrollWidth: 656,
+        overflowingElements: [{ selector: "div.banner", snippet: "<div class='banner'>", overflowPx: 296 }],
+        exemptContentOnly: false,
+      },
+    });
+    const f = evaluateMobile(m);
+    expect(f.map((x) => [x.ruleId, x.wcagCriterion, x.selector])).toEqual([
+      ["mobile-horizontal-scroll", "1.4.10", "div.banner"],
+    ]);
+  });
+});

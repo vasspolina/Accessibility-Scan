@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { getDb } from "./db.js";
+import { pageKey } from "./pageKey.js";
+import { pruneSite } from "./prune.js";
 import type { AccessibilityReport } from "../types/report.js";
 import { env } from "../config/env.js";
 
@@ -18,7 +20,7 @@ export interface StoredScanSummary {
   scannedAt: string;
   score: number;
   findingCount: number;
-  /** Present from the second scan of a site onward. */
+  /** Present from the second scan of a page onward. */
   scoreChange?: number;
   /** Enough of the report for the widget's "since last time" comparison —
    *  which rules were present, and how many of each severity — without
@@ -44,30 +46,11 @@ export function saveScan(accountId: string, report: AccessibilityReport): string
   db.prepare(
     "INSERT INTO scans (id, account_id, url, origin, scanned_at, score, report_json) VALUES (?, ?, ?, ?, ?, ?, ?)"
   ).run(id, accountId, report.url, origin, report.scannedAt, report.score, JSON.stringify(report));
-  prune(accountId, origin);
+  pruneSite("scans", accountId, origin);
   return id;
 }
 
-/**
- * Keeps a site's history bounded: older than SCAN_RETENTION_DAYS, or beyond
- * the newest SCANS_PER_SITE_MAX, goes. Runs on every save so the ceiling is
- * always in force, and only for the site just saved so the cost is one
- * small DELETE. Verdicts are untouched — they are the record, and a
- * decision about a site does not expire with the scan that prompted it.
- */
-function prune(accountId: string, origin: string): void {
-  const db = getDb();
-  if (!db) return;
-  const cutoff = new Date(Date.now() - env.SCAN_RETENTION_DAYS * 86_400_000).toISOString();
-  db.prepare("DELETE FROM scans WHERE account_id = ? AND origin = ? AND scanned_at < ?").run(accountId, origin, cutoff);
-  db.prepare(
-    `DELETE FROM scans WHERE account_id = ? AND origin = ? AND id NOT IN (
-       SELECT id FROM scans WHERE account_id = ? AND origin = ?
-        ORDER BY scanned_at DESC, rowid DESC LIMIT ?)`
-  ).run(accountId, origin, accountId, origin, env.SCANS_PER_SITE_MAX);
-}
-
-/** Everything an account has, for export — the GDPR Article 15 answer. */
+/** Every scan an account has, for export — the GDPR Article 15 answer. */
 export function allScans(accountId: string): AccessibilityReport[] {
   const db = getDb();
   if (!db) return [];
@@ -88,9 +71,15 @@ export function allScans(accountId: string): AccessibilityReport[] {
 
 /**
  * The list, newest first, each row carrying the change since the previous
- * scan of the same site.
+ * scan of the same page.
  *
- * The comparison is computed in SQL, over the whole of that site's history,
+ * The same page and not the same site: partitioned by origin, a scan of
+ * /pricing was compared with the home page scanned before it, and the score
+ * was said to have moved when nothing on either page had. `origin` still lists
+ * every page of a site; `url` lists one page. A site audit is never in here to
+ * be compared with: it is kept in a table of its own (audits.ts).
+ *
+ * The comparison is computed in SQL, over the whole of that page's history,
  * and not by looking at the neighbouring row in the returned window. It was
  * done the second way and it was wrong: the oldest row in any window
  * reported NO previous scan, because there was none IN THE WINDOW. With the
@@ -98,7 +87,7 @@ export function allScans(accountId: string): AccessibilityReport[] {
  * first, which is the reading an absent scoreChange is supposed to carry.
  * Measured with five scans and limit 3.
  */
-export function listScans(accountId: string, opts?: { origin?: string; limit?: number }): StoredScanSummary[] {
+export function listScans(accountId: string, opts?: { origin?: string; url?: string; limit?: number }): StoredScanSummary[] {
   const db = getDb();
   if (!db) return [];
   const limit = Math.min(Math.max(opts?.limit ?? 50, 1), 200);
@@ -107,16 +96,20 @@ export function listScans(accountId: string, opts?: { origin?: string; limit?: n
   // "https://example.com/pricing" and being told the site had no scans at
   // all, because the column stores the origin.
   const origin = opts?.origin ? originOf(opts.origin) : undefined;
-  const select = `SELECT id, url, origin, scanned_at, score, report_json, prev_score FROM (
-      SELECT id, url, origin, scanned_at, score, report_json, rowid,
-             LAG(score) OVER (PARTITION BY origin ORDER BY scanned_at, rowid) AS prev_score
-        FROM scans WHERE account_id = ?%s
-    ) ORDER BY scanned_at DESC, rowid DESC LIMIT ?`;
-  const rows = (
-    origin
-      ? db.prepare(select.replace("%s", " AND origin = ?")).all(accountId, origin, limit)
-      : db.prepare(select.replace("%s", "")).all(accountId, limit)
-  ) as Array<{
+  const filters: Array<[sql: string, value: string]> = [];
+  if (origin) filters.push(["origin = ?", origin]);
+  // The origin beside the page, so the index narrows the rows before the page
+  // key is worked out for each.
+  if (opts?.url) filters.push(["origin = ?", originOf(opts.url)], ["page_key(url) = ?", pageKey(opts.url)]);
+  const rows = db
+    .prepare(
+      `SELECT id, url, origin, scanned_at, score, report_json, prev_score FROM (
+         SELECT id, url, origin, scanned_at, score, report_json, rowid,
+                LAG(score) OVER (PARTITION BY page_key(url) ORDER BY scanned_at, rowid) AS prev_score
+           FROM scans WHERE account_id = ?${filters.map(([sql]) => ` AND ${sql}`).join("")}
+       ) ORDER BY scanned_at DESC, rowid DESC LIMIT ?`
+    )
+    .all(accountId, ...filters.map(([, value]) => value), limit) as Array<{
     id: string;
     url: string;
     origin: string;
@@ -158,7 +151,7 @@ export function listScans(accountId: string, opts?: { origin?: string; limit?: n
       ruleIds,
       severity,
       conformanceFailed,
-      // Absent only when this really is the site's first scan.
+      // Absent only when this really is the page's first scan.
       ...(r.prev_score === null ? {} : { scoreChange: r.score - r.prev_score }),
     };
   });

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   condenseScreenReaderScript,
+  evaluateScreenReaderScript,
   type ScreenReaderLine,
   type ScreenReaderScript,
 } from "../src/services/screenReader/analyzeScreenReader.js";
@@ -68,5 +69,17 @@ describe("condenseScreenReaderScript", () => {
     condenseScreenReaderScript(original);
     expect(original.lines).toHaveLength(2);
     expect(original.lines[0].text).toBe("x");
+  });
+});
+
+describe("names past the lines the preview shows", () => {
+  it("are still judged", () => {
+    const line = (i: number): ScreenReaderScript["lines"][number] => ({ text: `text ${i}`, kind: "text", selector: `p:nth-of-type(${i})` });
+    const names: ScreenReaderScript = {
+      lines: [...Array.from({ length: 300 }, (_, i) => line(i)), { text: 'image, “IMG_2041.jpg”', kind: "image", selector: "#late", issueKind: "unhelpful" }],
+      truncated: false,
+    };
+    expect(condenseScreenReaderScript(names).lines).toHaveLength(120);
+    expect(evaluateScreenReaderScript(names).map((f) => f.selector)).toContain("#late");
   });
 });

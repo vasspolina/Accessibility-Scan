@@ -15,6 +15,18 @@ export interface PageReviewContext {
     hasVisibleText: boolean;
   }>;
   forms: RenderResult["domSignals"]["forms"];
+  // The words that came up when the scan submitted each form empty, a few a
+  // form. `forms` is read at load, before any error is on the page, so
+  // without these the review had nothing to judge 3.3.3 by. The probe records
+  // the form and not the field, so the form is what each is filed under.
+  // Absent when no form answered.
+  messagesAfterEmptySubmit?: Array<{
+    form: string;
+    formName?: string;
+    messages: string[];
+    // Said in an alert() instead of on the page.
+    alertMessage?: string;
+  }>;
   focusOrderSample: string[];
   animatedElements: RenderResult["domSignals"]["animatedElements"];
   respectsReducedMotion: boolean;
@@ -77,6 +89,20 @@ export function buildAutomatedFindingsSummary(axe: RenderResult["axe"]) {
   };
 }
 
+function messagesAfterEmptySubmit(
+  probes: RenderResult["formErrors"]
+): Pick<PageReviewContext, "messagesAfterEmptySubmit"> {
+  const answered = (probes ?? [])
+    .filter((p) => p.newText.length > 0 || p.dialog)
+    .map((p) => ({
+      form: p.form,
+      ...(p.formName ? { formName: p.formName } : {}),
+      messages: p.newText,
+      ...(p.dialog ? { alertMessage: p.dialog } : {}),
+    }));
+  return answered.length > 0 ? { messagesAfterEmptySubmit: answered } : {};
+}
+
 /**
  * Builds a compact, purpose-built JSON payload for the AI judgment layer
  * instead of sending raw HTML — cheaper, and it steers Claude toward the
@@ -90,6 +116,7 @@ export function extractContext(url: string, render: RenderResult): PageReviewCon
     images: render.domSignals.images,
     interactiveElements: render.domSignals.interactiveElements,
     forms: render.domSignals.forms,
+    ...messagesAfterEmptySubmit(render.formErrors),
     focusOrderSample: render.domSignals.focusOrderSample,
     animatedElements: render.domSignals.animatedElements,
     respectsReducedMotion: render.domSignals.respectsReducedMotion,

@@ -30,6 +30,11 @@ export interface MobileSignals {
     viewportWidth: number;
     documentScrollWidth: number;
     overflowingElements: Array<{ selector: string; snippet: string; overflowPx: number }>;
+    // The page scrolls sideways at 320px, and content 1.4.10 lets scroll both
+    // ways (a data table, a large picture, a video, a map) accounts for all of
+    // it. Without this an empty list above means "it scrolls and nothing could
+    // be named", which is reported against the page itself.
+    exemptContentOnly?: boolean;
     // Text cut off at 320px with no way to scroll to the rest: it runs past
     // the window on a page that does not scroll sideways, or past a box that
     // hides its overflow. The page-scroll measurement above cannot see this,
@@ -290,6 +295,11 @@ export function collectMobileSignalsInPage(): MobileSignals {
  * (tables, maps, code): the container scrolls, the page does not, and whether
  * that container is keyboard-reachable is axe's scrollable-region-focusable
  * rule's job, not this one's.
+ *
+ * The exception holds without such a container too. W3C's Understanding page
+ * for 1.4.10 passes a page whose one wide video makes the whole window scroll,
+ * because everything else on it still fits. It fails the page whose wide table
+ * pushes the paragraphs out with it.
  */
 export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]> {
   const vw = window.innerWidth;
@@ -310,6 +320,62 @@ export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]
     ? vw
     : Math.max(document.documentElement.scrollWidth, document.body ? document.body.scrollWidth : 0);
   const overflowingElements: NonNullable<MobileSignals["reflow320"]>["overflowingElements"] = [];
+
+  const TABLES = 'table, [role="table"], [role="grid"], [role="treegrid"]';
+  const TWO_WAY_MEDIA =
+    'svg, canvas, video, iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"], iframe[src*="player.vimeo.com"], ' +
+    'iframe[src*="google."][src*="/maps"], iframe[src*="openstreetmap.org"], .leaflet-container, .mapboxgl-map, .maplibregl-map, .gm-style';
+  // A table counts when it has header cells of its own. The headers of a
+  // table nested in it do not make a layout table a data table.
+  const dataTables = new Map<Element, boolean>();
+  const isDataTable = (table: Element): boolean => {
+    let known = dataTables.get(table);
+    if (known === undefined) {
+      known =
+        !/^(presentation|none)$/.test(table.getAttribute("role") ?? "") &&
+        Array.from(table.querySelectorAll('th, [role="columnheader"], [role="rowheader"]')).some(
+          (h) => h.closest(TABLES) === table
+        );
+      dataTables.set(table, known);
+    }
+    return known;
+  };
+  const isExempt = (el: Element): boolean => {
+    let table: Element | null = el.closest(TABLES);
+    while (table) {
+      if (isDataTable(table)) return true;
+      table = table.parentElement ? table.parentElement.closest(TABLES) : null;
+    }
+    // Large, and not marked as decoration: a diagram needs its width to be
+    // understood, a wavy divider or an icon strip does not. 100px is a rule
+    // of thumb for telling them apart, not a figure from the standard.
+    const media = el.closest(TWO_WAY_MEDIA);
+    return !!media && !media.closest('[aria-hidden="true"]') && media.getBoundingClientRect().height >= 100;
+  };
+  // A wrapper grown as wide as the table in it is excused only when all else
+  // in it stays on screen. Words the table pushed out are not covered by its
+  // exception, and then the wrapper is the thing to name.
+  const holdsOnlyExemptOverflow = (root: Element): boolean => {
+    let found = false;
+    for (const part of [root, ...Array.from(root.querySelectorAll("*"))]) {
+      const box = part.getBoundingClientRect();
+      if (box.width === 0 || box.height === 0 || box.right <= vw + 5) continue;
+      if (isExempt(part)) {
+        found = true;
+        continue;
+      }
+      if (part.matches("img, iframe, object, embed, svg, canvas, video, input, select, textarea, button")) return false;
+      for (const child of Array.from(part.childNodes)) {
+        if (child.nodeType !== 3 || !(child.textContent ?? "").trim()) continue;
+        const words = document.createRange();
+        words.selectNodeContents(child);
+        if (Array.from(words.getClientRects()).some((w) => w.width > 0 && w.right > vw + 5)) return false;
+      }
+    }
+    return found;
+  };
+  let exemptRight = 0;
+
   if (scrollWidth > vw + 3) {
     for (const el of Array.from(document.querySelectorAll("*"))) {
       if (overflowingElements.length >= 6) break;
@@ -334,6 +400,10 @@ export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]
           p = p.parentElement;
         }
         if (scrollAncestor) continue;
+        if (isExempt(el) || holdsOnlyExemptOverflow(el)) {
+          exemptRight = Math.max(exemptRight, r.right);
+          continue;
+        }
         const parts: string[] = [];
         let node: Element | null = el;
         while (node && node.nodeType === 1 && (parts.length < 6 || document.querySelectorAll(parts.join(" > ")).length > 1)) {
@@ -462,7 +532,15 @@ export function collectReflow320InPage(): NonNullable<MobileSignals["reflow320"]
     }
   }
 
-  return { viewportWidth: vw, documentScrollWidth: Math.round(scrollWidth), overflowingElements, clippedText };
+  return {
+    viewportWidth: vw,
+    documentScrollWidth: Math.round(scrollWidth),
+    overflowingElements,
+    // Only when that content reaches as far as the page scrolls. If the page
+    // goes on past it, something unnamed is also too wide.
+    exemptContentOnly: overflowingElements.length === 0 && exemptRight > 0 && exemptRight >= scrollWidth - 5,
+    clippedText,
+  };
 }
 
 const FIX_HSCROLL =
@@ -532,8 +610,11 @@ export function evaluateMobile(m: MobileSignals): AccessibilityFinding[] {
        the exception filter, the honest statement is one row on body: the
        page scrolls sideways and we could not name the element. */
     const measured = at320 ? at320.overflowingElements : m.overflowingElements;
+    // Wide content the criterion allows is no fault at any width, so it draws
+    // neither the row on body nor a phone-width note.
+    const allowed = measured.length === 0 && at320?.exemptContentOnly === true;
     const culprits =
-      measured.length > 0
+      measured.length > 0 || allowed
         ? measured
         : [
             {

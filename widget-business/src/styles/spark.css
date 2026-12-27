@@ -5004,7 +5004,7 @@
 }
 .a11y-widget-biz .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-fold-line {
   display: block;
-  color: var(--sp-ink-2);
+  color: var(--sp-ink);
   font-size: var(--sp-small);
   line-height: 1.35;
 }

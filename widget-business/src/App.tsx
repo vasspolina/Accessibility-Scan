@@ -58,7 +58,7 @@ import { SiteAuditView } from "./components/SiteAuditView";
 import { AccessibilityStatement } from "./components/AccessibilityStatement";
 import { AcrDraft } from "./components/AcrDraft";
 import { BlockedNotice } from "./components/BlockedNotice";
-import { ScanHistory } from "./components/ScanHistory";
+import { ScanHistory, serverHistoryEntries } from "./components/ScanHistory";
 import { ManualChecks } from "./components/ManualChecks";
 import { AccountKey } from "./components/AccountKey";
 import { ScheduleRow } from "./components/ScheduleRow";
@@ -69,7 +69,6 @@ import { PrintButton } from "./components/PrintButton";
 import { Button } from "./components/Button";
 import { WCAG_LINK } from "./lib/wcagPlain";
 import {
-  SCORING_VERSION,
   recordScan,
   getHistory,
   toHistoryEntry,
@@ -422,11 +421,11 @@ export function App({
       : () => {};
     try {
       if (mode === "site") {
-        const result = await auditSite(apiBase, url, maxPages);
+        const result = await auditSite(apiBase, url, maxPages, auth);
         setReport(null);
         setHistory([]);
         setAudit(result);
-        setResultPrivate(false);
+        setResultPrivate(Boolean(auth));
         setTookSeconds(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
         outcome = { kind: "audit", audit: result };
       } else {
@@ -445,24 +444,7 @@ export function App({
         // it exists; the local one stays the answer for anonymous scans.
         if (result.savedAs) {
           fetchServerHistory(apiBase, result.url)
-            .then((scans) =>
-              setHistory(
-                scans
-                  .filter((s) => s.id !== result.savedAs)
-                  .map((s) => ({
-                    url: s.url,
-                    scannedAt: s.scannedAt,
-                    score: s.score,
-                    critical: s.severity.critical,
-                    serious: s.severity.serious,
-                    moderate: s.severity.moderate,
-                    minor: s.severity.minor,
-                    conformanceFailed: s.conformanceFailed,
-                    ruleIds: s.ruleIds,
-                    scoringVersion: SCORING_VERSION,
-                  }))
-              )
-            )
+            .then((scans) => setHistory(serverHistoryEntries(scans, result.url, result.savedAs)))
             .catch(() => {
               // The local history is already showing; the server's is an
               // improvement, not a requirement.

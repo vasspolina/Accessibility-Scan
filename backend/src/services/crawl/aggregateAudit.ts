@@ -1,7 +1,7 @@
 import type { AccessibilityReport, LinkedDocument, Severity } from "../../types/report.js";
 import { buildConformance, type ConformanceSummary } from "../conformance/buildConformance.js";
 import { buildWcag22Readiness, type Wcag22Readiness } from "../conformance/wcag22Readiness.js";
-import { compareNavigation, type ConsistencyIssue } from "./consistency.js";
+import { compareNavigation, navigationCompared, type ConsistencyIssue } from "./consistency.js";
 import type { AccessibilityFinding } from "../../types/report.js";
 import { normalizeReportLang } from "../conformance/criteriaText.js";
 import type { FailureReason } from "../scanFailure.js";
@@ -306,13 +306,12 @@ export function aggregateAudit(
 
   // Pages that failed to render carry no menu, and a page with no menu is
   // silently skipped rather than counted as one that changed it.
-  const consistency = compareNavigation(
-    scanned.map((o) => ({
-      url: o.url,
-      label: o.label,
-      navigation: o.report!.navigation ?? [],
-    }))
-  );
+  const menus = scanned.map((o) => ({
+    url: o.url,
+    label: o.label,
+    navigation: o.report!.navigation ?? [],
+  }));
+  const consistency = compareNavigation(menus);
 
   return {
     entryUrl,
@@ -367,9 +366,8 @@ export function aggregateAudit(
         ],
         // The consistency pass compared these across every scanned page, so
         // the site table may say "no issues found" where a single page must
-        // say "needs a person". Only meaningful with two or more pages — a
-        // one-page crawl compared nothing.
-        measuredDespiteManual: scanned.length >= 2 ? ["3.2.3", "3.2.4"] : [],
+        // say "needs a person". Only where the menus gave it links to compare.
+        measuredDespiteManual: navigationCompared(menus),
         // Union of every page's axe incompletes. The comment that used to
         // stand here said they "stay in each page's own report" — which was
         // false for the audit reader, who only ever receives this aggregate.

@@ -23,6 +23,7 @@ export const ageEnrichmentSchema = z.object({
 });
 export type AgeEnrichment = z.infer<typeof ageEnrichmentSchema>;
 import { getClaudeClient, CLAUDE_MODEL } from "./claudeClient.js";
+import { cutLists } from "./cutLists.js";
 import { SYSTEM_PROMPT, FINDINGS_TOOL } from "./buildPrompt.js";
 
 export interface AiReviewResult {
@@ -124,7 +125,13 @@ async function callClaude(
     );
   }
 
-  const normalized = normalizeToolInput(toolUse.input);
+  return readReviewAnswer(toolUse.input);
+}
+
+/** The findings and notes in the model's answer. Throws when it is not the
+ *  shape asked for. Exported for testing. */
+export function readReviewAnswer(input: unknown): { findings: AiFinding[]; enrichments: AgeEnrichment[] } {
+  const normalized = cutLists(normalizeToolInput(input), ["findings", "enrichments"]);
 
   // Validate the envelope strictly, but each finding independently: one
   // malformed entry used to discard the entire review, so a single missing
@@ -136,7 +143,7 @@ async function callClaude(
     // describes the symptom ("expected array, received string") and gives no
     // way to tell which malformation produced it.
     throw new Error(
-      `Claude response failed schema validation: ${envelope.error.message}. Received: ${describeToolInput(toolUse.input)}`
+      `Claude response failed schema validation: ${envelope.error.message}. Received: ${describeToolInput(input)}`
     );
   }
 

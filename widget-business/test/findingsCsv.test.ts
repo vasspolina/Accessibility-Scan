@@ -105,6 +105,7 @@ describe("the findings as a spreadsheet", () => {
       "WCAG",
       "Level",
       "EN 301 549",
+      "ICT Baseline",
       "Issue",
       "What to do",
       "Element",
@@ -115,7 +116,7 @@ describe("the findings as a spreadsheet", () => {
   });
 
   it("writes one row for each finding, cell by cell", () => {
-    const rows = parse(findingsCsv(report([finding({ title: "Low contrast" })])));
+    const rows = parse(findingsCsv(report([finding({ title: "Low contrast", ictBaseline: "8.A" })])));
     expect(rows[1]).toEqual([
       "https://www.example.com/shop?page=2",
       "serious",
@@ -123,6 +124,7 @@ describe("the findings as a spreadsheet", () => {
       "1.4.3",
       "AA",
       "9.1.4.3",
+      "8.A",
       "Low contrast. Grey text on white measures 2.9:1.",
       "Darken the text to #595959.",
       "a.more",
@@ -135,7 +137,7 @@ describe("the findings as a spreadsheet", () => {
     const snippet = 'a[title="Read, then\nbuy"]';
     const csv = findingsCsv(report([finding({ selector: snippet })]));
     expect(csv).toContain('"a[title=""Read, then\nbuy""]"');
-    expect(parse(csv)[1][8]).toBe(snippet);
+    expect(parse(csv)[1][9]).toBe(snippet);
   });
 
   // These cells hold text from a stranger's page. A spreadsheet runs a cell
@@ -145,15 +147,15 @@ describe("the findings as a spreadsheet", () => {
     const rows = parse(
       findingsCsv(report([finding({ selector: hostile, description: hostile, suggestedFix: hostile, title: undefined })]))
     );
-    expect(rows[1][6]).toBe(`'${hostile}`);
     expect(rows[1][7]).toBe(`'${hostile}`);
     expect(rows[1][8]).toBe(`'${hostile}`);
+    expect(rows[1][9]).toBe(`'${hostile}`);
   });
 
   it("leaves a cell alone when the sign is not its first character", () => {
     const rows = parse(findingsCsv(report([finding({ selector: "a[href^=mailto]", suggestedFix: "Use 4.5:1 - or more." })])));
-    expect(rows[1][7]).toBe("Use 4.5:1 - or more.");
-    expect(rows[1][8]).toBe("a[href^=mailto]");
+    expect(rows[1][8]).toBe("Use 4.5:1 - or more.");
+    expect(rows[1][9]).toBe("a[href^=mailto]");
   });
 
   // EN 301 549 takes over Level A and AA only. A clause printed against a
@@ -192,7 +194,7 @@ describe("the findings as a spreadsheet", () => {
     expect(csv).not.toContain("undefined");
     const rows = parse(csv);
     expect(rows[1][2]).toBe("");
-    expect(rows[1][10]).toBe("");
+    expect(rows[1][11]).toBe("");
     expect(rows[1]).toHaveLength(FINDINGS_CSV_COLUMNS.length);
   });
 
@@ -206,6 +208,7 @@ describe("the findings as a spreadsheet", () => {
       "WCAG",
       "Stufe",
       "EN 301 549",
+      "ICT Baseline",
       "Problem",
       "Was zu tun ist",
       "Element",
@@ -213,7 +216,7 @@ describe("the findings as a spreadsheet", () => {
       "Fingerabdruck",
     ]);
     expect(rows[1][1]).toBe("serious");
-    expect(rows[1][9]).toBe("automated");
+    expect(rows[1][10]).toBe("automated");
   });
 });
 

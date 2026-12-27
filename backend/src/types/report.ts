@@ -56,6 +56,8 @@ export const accessibilityFindingSchema = z.object({
   // The finding's identity across scans — see services/merge/fingerprint.
   // Optional so older stored reports still parse.
   fingerprint: z.string().optional(),
+  // The US federal test this fails, as "6.A": see conformance/ictBaseline.
+  ictBaseline: z.string().optional(),
   // What the site's owner decided about this finding, when a signed-in
   // caller has said. Attached by the scan route from the triage table;
   // never produced by the pipeline itself.
@@ -584,6 +586,10 @@ export const accessibilityReportSchema = z.object({
     documentKind: z.literal("pdf").optional(),
     documentPages: z.number().optional(),
     aiReviewErrorKind: aiReviewErrorKindSchema.optional(),
+    // How many of the AI review's claims were refused before the report: the
+    // page did not bear them out, or the model was not sure. Absent when the
+    // review did not run. Never counted in the score.
+    aiClaimsDropped: z.number().optional(),
     model: z.string().optional(),
     plainLanguage: plainLanguageMetaSchema.optional(),
     // Accessibility overlays loaded on the page. Absent means none of the

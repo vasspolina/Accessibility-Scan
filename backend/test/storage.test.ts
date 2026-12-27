@@ -19,6 +19,7 @@ import { join } from "node:path";
 let dir: string;
 let accounts: typeof import("../src/storage/accounts.js");
 let scans: typeof import("../src/storage/scans.js");
+let audits: typeof import("../src/storage/audits.js");
 let verdicts: typeof import("../src/storage/verdicts.js");
 let db: typeof import("../src/storage/db.js");
 
@@ -26,9 +27,13 @@ beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "a11y-storage-"));
   process.env.DB_PATH = join(dir, "test.db");
   process.env.DB_DURABLE = "false";
+  // Low enough to reach, and no lower than the five scans the window case
+  // below keeps of one site.
+  process.env.SCANS_PER_SITE_MAX = "5";
   db = await import("../src/storage/db.js");
   accounts = await import("../src/storage/accounts.js");
   scans = await import("../src/storage/scans.js");
+  audits = await import("../src/storage/audits.js");
   verdicts = await import("../src/storage/verdicts.js");
 });
 
@@ -55,6 +60,10 @@ function report(url: string, score: number, criteria: unknown[] = []) {
       criteria,
     },
   } as never;
+}
+
+function audit(entryUrl: string, averageScore: number, scannedAt = new Date().toISOString()) {
+  return { entryUrl, scannedAt, pagesScanned: 2, pagesFailed: 0, averageScore, pages: [], siteWide: [], consistency: [] } as never;
 }
 
 describe("storage, when a deployer has configured it", () => {
@@ -117,11 +126,11 @@ describe("scan history", () => {
   it("keeps scans per account and reports the change since the previous one", () => {
     const account = accounts.createAccount("history@test.invalid");
     scans.saveScan(account.id, report("https://a.test/one", 70));
-    scans.saveScan(account.id, report("https://a.test/two", 82));
+    scans.saveScan(account.id, report("https://a.test/one", 82));
 
     const list = scans.listScans(account.id, {});
     expect(list).toHaveLength(2);
-    // Newest first, and the newest is +12 on the same origin.
+    // Newest first, and the newest is +12 on the same page.
     expect(list[0].score).toBe(82);
     expect(list[0].scoreChange).toBe(12);
     // Nothing came before the first one, so it carries no change at all —
@@ -244,6 +253,38 @@ describe("verdicts — the human half of the report", () => {
 });
 
 describe("the change since the previous scan", () => {
+  it("compares a page with itself, never with another page of the site", () => {
+    const account = accounts.createAccount("pages@test.invalid");
+    scans.saveScan(account.id, report("https://p.test/", 90));
+    scans.saveScan(account.id, report("https://p.test/pricing", 60));
+    // /pricing after the home page: a first scan, not a fall of 30.
+    expect(scans.listScans(account.id, {})[0].scoreChange).toBeUndefined();
+    scans.saveScan(account.id, report("https://p.test/", 92));
+    scans.saveScan(account.id, report("https://p.test/pricing", 65));
+    // The whole site is still listed, each row against its own page.
+    expect(scans.listScans(account.id, { origin: "https://p.test" }).map((s) => s.scoreChange)).toEqual([5, 2, undefined, undefined]);
+  });
+
+  it("takes a trailing slash and a fragment for the same page, and a query for another", () => {
+    const account = accounts.createAccount("pagekey@test.invalid");
+    scans.saveScan(account.id, report("https://k.test/about", 50));
+    scans.saveScan(account.id, report("https://k.test/about/#team", 55));
+    scans.saveScan(account.id, report("https://k.test/about?id=2", 70));
+    expect(scans.listScans(account.id, {}).map((s) => s.scoreChange)).toEqual([undefined, 5, undefined]);
+    // One page by its address, however it is written.
+    expect(scans.listScans(account.id, { url: "https://k.test/about/" }).map((s) => s.score)).toEqual([55, 50]);
+    expect(scans.listScans(account.id, { url: "https://k.test/about?id=2" }).map((s) => s.score)).toEqual([70]);
+  });
+
+  it("never compares a page with a site audit that starts on it", () => {
+    const account = accounts.createAccount("auditscan@test.invalid");
+    scans.saveScan(account.id, report("https://as.test/", 80));
+    audits.saveAudit(account.id, audit("https://as.test/", 40));
+    scans.saveScan(account.id, report("https://as.test/", 81));
+    const list = scans.listScans(account.id, { origin: "https://as.test" });
+    expect(list.map((s) => s.scoreChange)).toEqual([1, undefined]);
+  });
+
   it("looks at the whole of a site's history, not just the page returned", () => {
     const account = accounts.createAccount("window@test.invalid");
     for (let i = 0; i < 5; i++) {
@@ -265,6 +306,32 @@ describe("the change since the previous scan", () => {
     expect(scans.listScans(account.id, { origin: "https://o.test/pricing" })).toHaveLength(1);
     expect(scans.listScans(account.id, { origin: "https://o.test" })).toHaveLength(1);
     expect(scans.listScans(account.id, { origin: "https://elsewhere.test" })).toHaveLength(0);
+  });
+});
+
+describe("stored site audits", () => {
+  it("are held to the same two limits as scans, each on its own count", () => {
+    const account = accounts.createAccount("prune@test.invalid");
+    const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+    // Past the age limit (365 days), then one more than the count (5 here).
+    audits.saveAudit(account.id, audit("https://pr.test/", 10, day(400)));
+    expect(audits.listAudits(account.id)).toHaveLength(0);
+    for (let i = 0; i < 6; i++) audits.saveAudit(account.id, audit("https://pr.test/", 20 + i, day(10 - i)));
+    expect(audits.listAudits(account.id).map((a) => a.averageScore)).toEqual([25, 24, 23, 22, 21]);
+
+    // Page scans of the site, and audits of another, push nothing out.
+    for (let i = 0; i < 6; i++) scans.saveScan(account.id, report("https://pr.test/", 50 + i));
+    audits.saveAudit(account.id, audit("https://other.test/", 77));
+    expect(audits.listAudits(account.id, { origin: "https://pr.test" })).toHaveLength(5);
+    expect(audits.listAudits(account.id, { origin: "https://other.test" })).toHaveLength(1);
+  });
+
+  it("are exported in full, one account's only", () => {
+    const mine = accounts.createAccount("auditexport@test.invalid");
+    const theirs = accounts.createAccount("auditexport2@test.invalid");
+    audits.saveAudit(mine.id, audit("https://x.test/", 61));
+    audits.saveAudit(theirs.id, audit("https://y.test/", 62));
+    expect(audits.allAudits(mine.id).map((a) => a.entryUrl)).toEqual(["https://x.test/"]);
   });
 });
 
@@ -353,6 +420,38 @@ describe("a database from the first storage release", () => {
     expect(db3.storageStatus().schemaVersion).toBe(db3.SCHEMA_VERSION);
 
     db3.resetDbForTests();
+    process.env.DB_PATH = join(dir, "test.db");
+    vi.resetModules();
+  });
+});
+
+describe("a database from before schedules counted their failures", () => {
+  it("starts a schedule that is already failing at one, and a working one at nought", async () => {
+    const { DatabaseSync } = await import("node:sqlite");
+    const oldPath = join(dir, "v6.db");
+    const raw = new DatabaseSync(oldPath);
+    raw.exec(`
+      CREATE TABLE accounts (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, label TEXT, created_at TEXT NOT NULL);
+      CREATE TABLE schedules (id TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), url TEXT NOT NULL, every_hours INTEGER NOT NULL, notify_email TEXT, enabled INTEGER NOT NULL DEFAULT 1, next_run_at TEXT NOT NULL, last_run_at TEXT, last_score INTEGER, last_scan_id TEXT, last_error TEXT, created_at TEXT NOT NULL, notify_webhook TEXT, webhook_secret TEXT);
+      INSERT INTO accounts VALUES ('a', 'v6@test.invalid', NULL, '2026-01-01T00:00:00.000Z');
+      INSERT INTO schedules (id, account_id, url, every_hours, next_run_at, last_error, created_at) VALUES
+        ('dead', 'a', 'https://dead.test/', 24, '2026-01-01T00:00:00.000Z', 'Could not load', '2026-01-01T00:00:00.000Z'),
+        ('fine', 'a', 'https://fine.test/', 24, '2026-01-01T00:00:00.000Z', NULL, '2026-01-02T00:00:00.000Z');
+      PRAGMA user_version = 6;
+    `);
+    raw.close();
+
+    db.resetDbForTests();
+    process.env.DB_PATH = oldPath;
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    const db4 = await import("../src/storage/db.js");
+    const schedules4 = await import("../src/storage/schedules.js");
+    expect(db4.storageStatus().schemaVersion).toBe(db4.SCHEMA_VERSION);
+    expect(schedules4.getSchedule("a", "dead")).toMatchObject({ failureCount: 1, failureAlertedAt: null });
+    expect(schedules4.getSchedule("a", "fine")).toMatchObject({ failureCount: 0, failureAlertedAt: null });
+
+    db4.resetDbForTests();
     process.env.DB_PATH = join(dir, "test.db");
     vi.resetModules();
   });

@@ -66,6 +66,8 @@ describe("toSarif", () => {
     expect(sarif.version).toBe("2.1.0");
     expect(sarif.runs[0].results[0].partialFingerprints.primaryLocationLineHash).toBe(fingerprintFinding(f));
     expect(sarif.runs[0].results[0].properties).toEqual({ wcag: "2.4.4", en301549: "9.2.4.4" });
+    const tested = toSarif([report("https://example.com/", 80, [finding({ ictBaseline: "14.A" })])]) as any;
+    expect(tested.runs[0].results[0].properties).toEqual({ wcag: "2.4.4", en301549: "9.2.4.4", ictBaseline: "14.A" });
   });
 
   it("tells the same fault on two pages apart", () => {

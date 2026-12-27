@@ -57,7 +57,7 @@ async function scanFixture(name: string): Promise<AccessibilityFinding[]> {
       r.userPreferences
     )
   );
-  findings.push(...evaluateKeyboardNav(r.keyboardNav));
+  findings.push(...evaluateKeyboardNav(r.keyboardNav, r.dialogKeyboard));
   findings.push(...evaluateComponents(r.domSignals));
   findings.push(...evaluateDialogs(r.domSignals.dialogs, r.dialogKeyboard, r.dialogOpeners ?? []));
   findings.push(...evaluateForcedColors(r.keyboardNav.stops, r.userPreferences));
@@ -795,8 +795,9 @@ describe("qa-open-forms-good.html: open before measuring, done right", () => {
     findings = await scanFixture("qa-open-forms-good.html");
   }, 120_000);
 
-  it("stays silent about the panel and both forms", () => {
+  it("stays silent about the panel and the three forms", () => {
     expect(findings.filter((f) => f.ruleId === "image-alt" || f.ruleId?.startsWith("form-error"))).toEqual([]);
+    expect(lastRender!.formErrors?.find((p) => p.form === "#alerted")?.dialog).toBe("Enter your phone number.");
     expect(lastFormErrors?.undecided).toEqual([]);
   });
 });
@@ -1180,4 +1181,167 @@ describe("qa-overlay.html: an accessibility overlay on the page", () => {
     expect(quiet.markers).toEqual([]);
     expect(evaluateOverlay(quiet)).toEqual([]);
   }, 180_000);
+});
+
+// Three places where a correct page used to be failed: a pale line round a
+// button that already says what it is, a wide data table, and an open dialog
+// that keeps Tab inside. Each correct case stands beside the fault nearest to
+// it, so a rule that went quiet altogether fails here too.
+//
+// Pages with no fixture file of their own are written to a temporary folder,
+// so that "the same page plus a banner" is made from the page itself.
+describe("correct pages near a fault: borders, wide tables, open dialogs", () => {
+  async function scanHtml(name: string, html: string) {
+    const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const dir = mkdtempSync(path.join(tmpdir(), "a11y-fixture-"));
+    try {
+      writeFileSync(path.join(dir, name), html);
+      const findings = await scanFixture(path.relative(path.resolve("public"), path.join(dir, name)));
+      return { findings, render: lastRender! };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  const page = (style: string, body: string) =>
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A small page</title><style>${style}</style></head><body><main><h1>A small page</h1>${body}</main></body></html>`;
+
+  it("judges a control's border against what is really behind it, and only where the border is needed", async () => {
+    const { findings, render } = await scanHtml(
+      "borders.html",
+      page(
+        `body { margin: 0; background: #070452; color: #fff; font: 18px sans-serif; }
+         .panel { background: rgba(255, 255, 255, 0.1); padding: 24px; }
+         .fade { background: linear-gradient(#070452, #5a5a9a); padding: 24px; }
+         input, button { display: block; margin: 16px; height: 44px; min-width: 44px; background: transparent; color: #fff; border: 1px solid #3c3a7d; }
+         #clear { border-color: #aaaad2; }
+         .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }`,
+        `<div class="panel">
+           <input id="clear" aria-label="Name">
+           <input id="faint" aria-label="Email">
+           <button id="words" type="button">Save</button>
+           <button id="icon" type="button" aria-label="Search"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
+           <button id="blank" type="button"><span class="sr">Navy</span></button>
+         </div>
+         <div class="fade"><input id="over-gradient" aria-label="City"></div>`
+      )
+    );
+    const samples = render.controlBoundaries!.samples;
+    const read = (id: string) => samples.find((s) => s.selector === `#${id}`)!;
+    expect(read("faint").surfaceStack).toEqual(["rgba(255, 255, 255, 0.1)", "rgb(7, 4, 82)"]);
+    expect(["words", "icon"].map((id) => read(id).showsContent)).toEqual([true, true]);
+    expect(["faint", "blank"].map((id) => read(id).showsContent)).toEqual([false, false]);
+    expect(read("over-gradient").surfaceHasImage).toBe(true);
+
+    const cards = findings.filter((f) => f.ruleId === "control-faint-boundary");
+    expect(cards.map((f) => f.selector)).toEqual(["#faint"]);
+    // The pale field and the button with nothing in it.
+    expect(cards[0].description).toContain("2 form controls");
+    expect(render.incompleteChecks).not.toContain("control boundaries");
+  }, 180_000);
+
+  it("says the border check did not finish when a page has more fields than it reads", async () => {
+    const field = (i: number) => `<input aria-label="Field ${i}">`;
+    const { findings, render } = await scanHtml(
+      "many-fields.html",
+      page(
+        "input { border: 1px solid #555; background: #fff; }",
+        // Labelled buttons first: they are not judged and use up nothing.
+        `<button type="button">Save</button>${Array.from({ length: 41 }, (_, i) => field(i + 1)).join("\n")}`
+      )
+    );
+    expect(findings.find((f) => f.ruleId === "control-faint-boundary")).toBeUndefined();
+    expect(render.controlBoundaries!.limitReached).toBe(true);
+    expect(render.incompleteChecks).toContain("control boundaries");
+  }, 180_000);
+
+  it("lets a wide data table and a diagram make the page scroll at 320px", async () => {
+    const findings = await scanFixture("qa-mobile-good.html");
+    const reflow = lastRender!.mobileSignals.reflow320!;
+    // The page does scroll, so the silence below is a decision.
+    expect(reflow.documentScrollWidth).toBeGreaterThan(600);
+    expect(reflow.overflowingElements).toEqual([]);
+    expect(reflow.exemptContentOnly).toBe(true);
+    expect(findings.filter((f) => f.wcagCriterion === "1.4.10")).toEqual([]);
+  }, 180_000);
+
+  it("names a fixed 600px banner on that same page, and nothing else", async () => {
+    const { readFileSync } = await import("node:fs");
+    const good = readFileSync(path.resolve("public/qa-mobile-good.html"), "utf8");
+    const banner = '<div id="fixed-banner" style="width: 600px; background: #dde6f0">Free delivery this week</div>';
+    expect(good).toContain('<div class="actions">');
+    const { findings } = await scanHtml(
+      "banner.html",
+      good.replace('<div class="actions">', `${banner}<div class="actions">`)
+    );
+    const reflow = findings.filter((f) => f.wcagCriterion === "1.4.10");
+    expect(reflow).toHaveLength(1);
+    expect(reflow[0].ruleId).toBe("mobile-horizontal-scroll");
+    expect(reflow[0].elementSnippet).toContain("fixed-banner");
+  }, 180_000);
+
+  it("still fails a page whose wide table pushes its paragraphs out with it", async () => {
+    const cells = (tag: string) => Array.from({ length: 5 }, (_, i) => `<${tag}>Column ${i + 1}</${tag}>`).join("");
+    const { findings } = await scanHtml(
+      "pushed.html",
+      page(
+        "body { margin: 0; } .box { width: max-content; min-width: 100%; } table { width: 640px; } p { max-width: 640px; }",
+        `<div class="box" id="box"><p>${"These words run on past the edge of the screen. ".repeat(6)}</p>
+         <table><tr>${cells("th")}</tr><tr>${cells("td")}</tr></table></div>`
+      )
+    );
+    const reflow = findings.filter((f) => f.wcagCriterion === "1.4.10");
+    expect(reflow).toHaveLength(1);
+    expect(reflow[0].elementSnippet).toContain('id="box"');
+  }, 180_000);
+
+  it("draws no trap and no jump from a dialog that keeps Tab inside and closes on Escape", async () => {
+    await scanFixture("qa-dialog-good.html");
+    const { keyboardNav, dialogKeyboard } = lastRender!;
+    // The walk did go round the two buttons to the end.
+    expect(keyboardNav.reachedEnd).toBe(false);
+    expect([...new Set(keyboardNav.stops.slice(-6).map((s) => s.selector))].sort()).toEqual(["#close", "#ok"]);
+    expect(evaluateKeyboardNav(keyboardNav).map((f) => f.ruleId)).toContain("keyboard-focus-trap");
+
+    expect(dialogKeyboard.map((d) => [d.selector, d.closedByEscape])).toEqual([["#dlg", true]]);
+    const ids = evaluateKeyboardNav(keyboardNav, dialogKeyboard).map((f) => f.ruleId);
+    expect(ids).not.toContain("keyboard-focus-trap");
+    expect(ids).not.toContain("keyboard-focus-order");
+  }, 180_000);
+
+  it("draws no trap from a banner whose own button closes it", async () => {
+    await scanFixture("qa-dialog-exit.html");
+    const { keyboardNav, dialogKeyboard } = lastRender!;
+    expect(dialogKeyboard[0]?.keyboardExit).toBeTruthy();
+    expect(evaluateKeyboardNav(keyboardNav, dialogKeyboard).map((f) => f.ruleId)).not.toContain("keyboard-focus-trap");
+  }, 180_000);
+
+  it("gives the dialog nobody can leave exactly one critical card", async () => {
+    await scanFixture("qa-dialog-trap.html");
+    const { keyboardNav, dialogKeyboard, domSignals, dialogOpeners } = lastRender!;
+    const cards = [
+      ...evaluateKeyboardNav(keyboardNav, dialogKeyboard),
+      ...evaluateDialogs(domSignals.dialogs, dialogKeyboard, dialogOpeners ?? []),
+    ].filter((f) => f.severity === "critical");
+    expect(cards.map((f) => f.ruleId)).toEqual(["dialog-keyboard-trap"]);
+  }, 180_000);
+
+  it("does not call an editor that types a tab a trap, and does call a plain field one", async () => {
+    const holdTab = (id: string) =>
+      `<script>document.getElementById("${id}").addEventListener("keydown", function (e) { if (e.key === "Tab") e.preventDefault(); });</script>`;
+    const editor = await scanHtml(
+      "editor.html",
+      page("", `<a href="#code">Code</a><div id="code" contenteditable="true" role="textbox" aria-label="Code">let a = 1;</div>${holdTab("code")}`)
+    );
+    expect(editor.render.keyboardNav.stopContext?.editors).toEqual(["#code"]);
+    expect(editor.findings.map((f) => f.ruleId)).not.toContain("keyboard-focus-trap");
+    // The walk never got past it, and the report says so.
+    expect(editor.render.incompleteChecks).toContain("keyboard navigation");
+
+    const field = await scanHtml(
+      "field.html",
+      page("", `<a href="#name">Name</a><input id="name" aria-label="Name">${holdTab("name")}`)
+    );
+    expect(field.findings.find((f) => f.ruleId === "keyboard-focus-trap")?.selector).toBe("#name");
+  }, 240_000);
 });

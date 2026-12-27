@@ -9,7 +9,8 @@ import { describeScanFailure } from "../services/scanFailure.js";
 import { scanUrlToReport } from "../services/scanPipeline.js";
 import { selectPagesToAudit } from "../services/crawl/discoverPages.js";
 import { discoverFromSitemap, makeTextFetcher, type SiteMapDiscovery } from "../services/crawl/sitemap.js";
-import { aggregateAudit, type PageOutcome } from "../services/crawl/aggregateAudit.js";
+import { hasPatterns, pathFilter, patternsError } from "../services/crawl/urlPatterns.js";
+import { aggregateAudit, type PageOutcome, type SiteAudit } from "../services/crawl/aggregateAudit.js";
 import { accountForKey, bearerFrom } from "../storage/accounts.js";
 import { saveAudit } from "../storage/audits.js";
 import { authSchema, carriesAuth } from "./authSchema.js";
@@ -73,7 +74,23 @@ const auditBodySchema = z.object({
   // session (services/auth/session.ts). Same handling as a single scan's:
   // memory only, never stored, logged or put in the report.
   auth: authSchema.optional(),
+  // Which of the site's pages may be picked, as path patterns with * and **
+  // (services/crawl/urlPatterns.ts). The address in `url` is always scanned.
+  include: z.array(z.string()).optional(),
+  exclude: z.array(z.string()).optional(),
 });
+
+/** What the caller's patterns did, on the audit beside its pages. */
+export interface AuditPatterns {
+  include: string[];
+  exclude: string[];
+  /** Pages found on the site that the patterns let through, and the ones
+   *  they left out. The entry page is in neither. */
+  matched: number;
+  leftOut: number;
+  /** Set when the patterns left only the entry page. */
+  message?: string;
+}
 
 export async function auditRoutes(app: FastifyInstance) {
   app.post("/api/audit", async (request, reply) => {
@@ -85,6 +102,13 @@ export async function auditRoutes(app: FastifyInstance) {
         ...(carriesAuth(request.body) ? {} : { details: parsed.error.flatten() }),
       });
     }
+
+    // Its own answer, and not one of the schema's: a pattern that cannot be
+    // used is something the caller can put right, and the schema's details
+    // are withheld when sign-in details came in the same request.
+    const patterns = { include: parsed.data.include ?? [], exclude: parsed.data.exclude ?? [] };
+    const patternProblem = patternsError(patterns);
+    if (patternProblem) return reply.status(400).send({ error: patternProblem });
 
     let entryUrl: URL;
     try {
@@ -140,6 +164,9 @@ export async function auditRoutes(app: FastifyInstance) {
       logger.info({ err, url: resolvedEntry }, "Sitemap not read, continuing with the entry page's links");
     }
     let excludedByRobots = 0;
+    let matched = 0;
+    let leftOut = 0;
+    const passesPatterns = pathFilter(patterns);
     const pages = selectPagesToAudit(
       resolvedEntry,
       // The entry page's links first: the sort inside is stable, so between
@@ -155,7 +182,15 @@ export async function auditRoutes(app: FastifyInstance) {
       // Signed in, the crawl must never follow a link that signs out or
       // changes the account: a GET to /logout ends the customer's own
       // session when they gave us their cookies.
-      Boolean(session)
+      Boolean(session),
+      hasPatterns(patterns)
+        ? (path) => {
+            const passes = passesPatterns(path);
+            if (passes) matched += 1;
+            else leftOut += 1;
+            return passes;
+          }
+        : undefined
     );
     const deadline = Date.now() + AUDIT_BUDGET_MS;
     const outcomes: PageOutcome[] = [];
@@ -214,7 +249,7 @@ export async function auditRoutes(app: FastifyInstance) {
     const order = new Map(pages.map((p, i) => [p.url, i]));
     outcomes.sort((a, b) => (order.get(a.url) ?? 0) - (order.get(b.url) ?? 0));
 
-    const audit = aggregateAudit(resolvedEntry, outcomes, parsed.data.language);
+    const audit: SiteAudit & { patterns?: AuditPatterns } = aggregateAudit(resolvedEntry, outcomes, parsed.data.language);
     // Says that the pages were seen signed in, and nothing about how.
     if (session) audit.signedIn = true;
     session = undefined;
@@ -223,6 +258,22 @@ export async function auditRoutes(app: FastifyInstance) {
         ...(siteMap.sitemap ? { sitemap: siteMap.sitemap } : {}),
         sitemapUrls: siteMap.urls.length,
         excludedByRobots,
+      };
+    }
+    if (hasPatterns(patterns)) {
+      audit.patterns = {
+        ...patterns,
+        matched,
+        leftOut,
+        // One page scanned out of a site needs its reason beside it, or it
+        // reads as a site with one page.
+        ...(matched === 0
+          ? {
+              message: leftOut
+                ? `The patterns match none of the ${leftOut} other page${leftOut === 1 ? "" : "s"} found on this site, so only the address you gave was scanned.`
+                : "No other page was found on this site, so only the address you gave was scanned.",
+            }
+          : {}),
       };
     }
     // Saved for a caller who identified themselves, like a scan. An audit

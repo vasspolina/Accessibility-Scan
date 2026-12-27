@@ -522,6 +522,9 @@
     margin-top: 64px;
   }
 }
+:is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-fold-line {
+  color: var(--sp-ink-2);
+}
 @media (min-width: 672px) {
   :is(.a11y-widget-biz, .a11y-widget-biz:not([data-theme="light"])) .a11y-chat .a11y-pro-table .a11y-datatable .a11y-pro-title-cell > .a11y-pro-fold {
     margin-top: 0;

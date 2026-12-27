@@ -56,7 +56,8 @@ export function ProfessionalTable({
     const known = criterionNames[num];
     const name = known ? `${num} ${known.name} (${known.level})` : (rep.wcagCriterion ?? num);
     const en = enClauseFor(rep.wcagCriterion, rep.wcagLevel);
-    return en ? `${name} — ${en}` : name;
+    const also = [en, rep.ictBaseline && `ICT Baseline ${rep.ictBaseline}`].filter(Boolean).join(", ");
+    return also ? `${name} — ${also}` : name;
   };
 
   const rows = grouped.map((group) => {

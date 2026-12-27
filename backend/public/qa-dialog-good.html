@@ -7,7 +7,13 @@
   The control for the dialog keyboard probe. This modal does everything the
   ARIA Authoring Practices dialog pattern asks: it takes focus when it opens,
   Escape closes it, and closing puts focus somewhere sensible rather than
-  dropping it on the floor.
+  dropping it on the floor. While it is open, Tab goes round inside it: from
+  the last button back to the first.
+
+  Two buttons taking turns is also what a trap looks like to a walk that only
+  presses Tab, so this page holds the difference: Escape works here. It must
+  draw no keyboard-focus-trap, and no keyboard-focus-order for the step from
+  the last button back to the first.
 
   It must produce no keyboard dialog findings at all. Without this file the
   probe could report every modal it ever sees and the tests would still pass.
@@ -53,6 +59,16 @@
     if (e.key === "Escape") closeDialog();
   });
   document.getElementById("close").addEventListener("click", closeDialog);
+
+  // Tab stays inside while the dialog is open, in both directions.
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var first = document.getElementById("ok");
+    var last = document.getElementById("close");
+    if (document.activeElement !== (e.shiftKey ? first : last)) return;
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  });
 </script>
 </body>
 </html>

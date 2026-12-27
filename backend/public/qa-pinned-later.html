@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA: a header that is pinned only after the page scrolls</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The bar at the foot becomes fixed once the page has scrolled, and covers
+     whatever Tab brings to the bottom edge. The walk used to list the pinned
+     elements at its first stop, when there were none (2.4.11). -->
+<style>
+  body { font: 18px/1.5 sans-serif; color: #111; background: #fff; margin: 0; padding: 24px; }
+  p { margin: 0 0 260px; }
+  .bar { background: #0b2a8f; color: #fff; padding: 110px 24px; }
+  .bar.pinned { position: fixed; left: 0; right: 0; bottom: 0; }
+  :focus-visible { outline: 3px solid #1a3fd6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ten tests</h1>
+  <p><a href="qa-fixture.html?1">First test</a></p>
+  <p><a href="qa-fixture.html?2">Second test</a></p>
+  <p><a href="qa-fixture.html?3">Third test</a></p>
+  <p><a href="qa-fixture.html?4">Fourth test</a></p>
+  <p><a href="qa-fixture.html?5">Fifth test</a></p>
+  <p><a href="qa-fixture.html?6">Sixth test</a></p>
+  <p><a href="qa-fixture.html?7">Seventh test</a></p>
+  <p><a href="qa-fixture.html?8">Eighth test</a></p>
+  <p><a href="qa-fixture.html?9">Ninth test</a></p>
+  <p><a href="qa-fixture.html?10">Tenth test</a></p>
+</main>
+<div class="bar" id="offer">Kettles are half price today</div>
+<script>
+  addEventListener("scroll", function () { document.getElementById("offer").classList.toggle("pinned", scrollY > 40); });
+</script>
+</body>
+</html>

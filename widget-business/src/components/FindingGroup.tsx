@@ -906,7 +906,12 @@ export function FindingDetails({
                   <p className="a11y-pro-line">
                     <strong>{t("WCAG:")}</strong> {num}
                     {known ? ` ${known.name} (${known.level})` : rep.wcagLevel ? ` (${rep.wcagLevel})` : ""}
-                    {en ? <span className="a11y-pro-en"> — {en}</span> : null}
+                    {en ? (
+                      <span className="a11y-pro-en">
+                        {" "}
+                        — {[en, rep.ictBaseline && `ICT Baseline ${rep.ictBaseline}`].filter(Boolean).join(", ")}
+                      </span>
+                    ) : null}
                   </p>
                 )}
                 <p className="a11y-pro-line">

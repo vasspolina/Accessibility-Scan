@@ -11,6 +11,8 @@ import { readFileSync } from "node:fs";
 
 const widget = readFileSync(new URL("../../widget-business/src/components/ScoreGauge.tsx", import.meta.url), "utf8");
 const mail = readFileSync(new URL("../src/services/mail/sendReport.ts", import.meta.url), "utf8");
+const chatPrompt = readFileSync(new URL("../src/services/chat/chatPrompt.ts", import.meta.url), "utf8");
+const reviewPrompt = readFileSync(new URL("../src/services/aiReview/buildPrompt.ts", import.meta.url), "utf8");
 
 const block = /export const SCORE_POINTS = \[([\s\S]*?)\];/.exec(widget)?.[1] ?? "";
 const points = [...block.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
@@ -46,5 +48,28 @@ describe("how the score works", () => {
     expect(points.find((p) => /Not scored/.test(p))).toMatch(/AI findings/);
     expect(points.find((p) => /verify AI findings/.test(p))).toMatch(/person/);
     expect(widget).not.toMatch(/count too when/);
+  });
+
+  // The assistant answers questions about the score from its prompt, and the
+  // reviewer was told its findings counted, long after they stopped.
+  it("is told to both models the same way", () => {
+    expect(chatPrompt).toContain("AI review findings never change the score.");
+    for (const prompt of [chatPrompt, reviewPrompt]) {
+      expect(prompt).not.toMatch(/count only when they carry a criterion/);
+      expect(prompt).not.toMatch(/counts toward/);
+    }
+  });
+});
+
+describe("what the AI review is told to look for", () => {
+  it("does not say hover-only controls are measured elsewhere, which they are not", () => {
+    expect(reviewPrompt).not.toMatch(/hover-only controls/);
+  });
+
+  it("says one thing about icon-only buttons", () => {
+    expect(reviewPrompt.match(/icon-only (buttons|controls)[^.]*\./gi)).toEqual([
+      expect.stringMatching(/icon-only controls, information conveyed by position/),
+      "Icon-only controls are fine when they carry an accessible name.",
+    ]);
   });
 });
