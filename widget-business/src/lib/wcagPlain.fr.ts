@@ -584,6 +584,12 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     impact:
       "Les personnes aveugles qui utilisent un lecteur d’écran n’apprennent jamais qu’elle s’est ouverte. Les personnes au clavier doivent d’abord parcourir toute la page derrière elle.",
   },
+  "hover-content-stays-open": {
+    found: () => "Au passage de la souris ou à l’arrivée du clavier, un panneau s’est ouvert sur le contenu. Échap ne l’a pas fermé.",
+    plain: "Échap ne ferme pas un panneau ouvert",
+    impact:
+      "Les personnes qui agrandissent la page ou utilisent une loupe d’écran ne peuvent pas lire le texte caché dessous. Pour le découvrir, elles doivent déplacer la souris ou le clavier.",
+  },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Une fenêtre s’est fermée avec Échap, mais ensuite le clavier n’était plus sur aucun élément. Il est retombé sur la page entière." : "{n} fenêtres se sont fermées avec Échap, mais ensuite le clavier n’était plus sur aucun élément. Il est retombé sur la page entière.".replace("{n}", String(n))),
     plain: "Le clavier repart du début après la fenêtre",
@@ -902,6 +908,7 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "dialog-no-escape": "Laissez la touche Échap fermer la fenêtre.",
   "dialog-focus-not-moved":
     "À l’ouverture de la fenêtre, amenez-y le clavier.",
+  "hover-content-stays-open": "Laissez la touche Échap fermer le panneau sans déplacer la souris ni le clavier.",
   "dialog-focus-lost-on-close": "À la fermeture de la fenêtre, renvoyez le clavier sur le bouton ou le lien qui l’a ouverte.",
   "dialog-no-close": [
     "Donnez à chaque fenêtre un bouton de fermeture visible.",

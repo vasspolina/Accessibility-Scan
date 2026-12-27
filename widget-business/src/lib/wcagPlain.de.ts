@@ -524,6 +524,11 @@ export const PLAIN_DE: Record<string, PlainRule> = {
     plain: "Tastatur bleibt hinter dem geöffneten Pop-up",
     impact: "Blinde Menschen mit Screenreader erfahren nie, dass es sich geöffnet hat. Wer die Tastatur nutzt, muss erst durch die ganze Seite dahinter.",
   },
+  "hover-content-stays-open": {
+    found: () => "Beim Zeigen mit der Maus oder beim Ansteuern mit der Tastatur öffnete sich ein Feld über dem Inhalt. Escape schloss es nicht.",
+    plain: "Escape schließt ein aufgeklapptes Feld nicht",
+    impact: "Wer die Seite vergrößert oder eine Bildschirmlupe nutzt, kann den Text darunter nicht lesen. Erst wenn Maus oder Tastatur weiterwandern, wird er wieder frei.",
+  },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Ein Pop-up schloss sich mit Escape, aber danach stand die Tastatur auf keinem Element mehr. Sie fiel auf die Seite als Ganzes zurück." : "{n} Pop-ups schlossen sich mit Escape, aber danach stand die Tastatur jeweils auf keinem Element mehr. Sie fiel auf die Seite als Ganzes zurück.".replace("{n}", String(n))),
     plain: "Tastatur beginnt nach dem Pop-up von vorn",
@@ -817,6 +822,7 @@ export const FIXES_DE: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Lassen Sie die Escape-Taste das Pop-up schließen.",
   "dialog-focus-not-moved": "Holen Sie die Tastatur beim Öffnen in das Pop-up.",
+  "hover-content-stays-open": "Lassen Sie die Escape-Taste das Feld schließen, während Maus oder Tastatur an ihrem Platz bleiben.",
   "dialog-focus-lost-on-close": "Schicken Sie die Tastatur beim Schließen zurück zu dem Knopf oder Link, der das Pop-up geöffnet hat.",
   "dialog-no-close": [
     "Geben Sie jedem Pop-up einen sichtbaren Schließen-Knopf.",

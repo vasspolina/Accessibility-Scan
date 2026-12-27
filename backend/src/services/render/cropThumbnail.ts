@@ -16,8 +16,8 @@ const PADDING_PX = 12;
 // never scaled up.
 const MIN_CROP_WIDTH = 260;
 const MIN_CROP_HEIGHT = 120;
-const MAX_THUMB_WIDTH = 480;
-const JPEG_QUALITY = 60;
+const MAX_THUMB_WIDTH = 960;
+const JPEG_QUALITY = 76;
 // High so every element the report points at is pictured: whatever this cap
 // leaves goes on to the second visit, which is capped far lower and costs a
 // page load. Crops are cheap, measured at 297ms for seventy four at a time (see
@@ -252,7 +252,13 @@ export async function attachElementScreenshots(
     // marks which part is the link. These skipped this function altogether
     // before, and only reached a picture by spending a slot of the capped
     // second visit.
-    if (finding.ruleId === "link-name" || finding.ruleId === "link-text-vague") {
+    //
+    // A capture that came with a box is already that padded frame, and twice
+    // as sharp as the crop, so it is used.
+    if (
+      (finding.ruleId === "link-name" || finding.ruleId === "link-text-vague") &&
+      !precapturedBoxes[finding.selector]
+    ) {
       needsCrop.push(finding);
       continue;
     }

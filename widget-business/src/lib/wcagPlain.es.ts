@@ -582,6 +582,12 @@ export const PLAIN_ES: Record<string, PlainRule> = {
     impact:
       "A las personas ciegas que usan un lector de pantalla nunca se les dice que se ha abierto. Quienes usan el teclado deben recorrer antes toda la página de detrás.",
   },
+  "hover-content-stays-open": {
+    found: () => "Al pasar el ratón o llegar con el teclado se abrió un panel sobre el contenido. Escape no lo cerró.",
+    plain: "Escape no cierra un panel desplegado",
+    impact:
+      "Quien amplía la página o usa una lupa de pantalla no puede leer el texto que queda debajo. Para descubrirlo tiene que mover el ratón o el teclado a otro sitio.",
+  },
   "dialog-focus-lost-on-close": {
     found: (n) => (n === 1 ? "Una ventana emergente se cerró con Escape, pero después el teclado no quedó en ningún elemento. Volvió a la página en su conjunto." : "{n} ventanas emergentes se cerraron con Escape, pero después el teclado no quedó en ningún elemento. Volvió a la página en su conjunto.".replace("{n}", String(n))),
     plain: "El teclado empieza de nuevo tras la ventana emergente",
@@ -895,6 +901,7 @@ export const FIXES_ES: Record<string, string | string[]> = {
   ],
   "dialog-no-escape": "Deje que la tecla Escape cierre la ventana emergente.",
   "dialog-focus-not-moved": "Cuando la ventana emergente se abra, lleve el teclado a ella.",
+  "hover-content-stays-open": "Deje que la tecla Escape cierre el panel sin mover el ratón ni el teclado de su sitio.",
   "dialog-focus-lost-on-close": "Cuando la ventana emergente se cierre, devuelva el teclado al botón o enlace que la abrió.",
   "dialog-no-close": [
     "Dé a cada ventana emergente un botón de cerrar visible.",

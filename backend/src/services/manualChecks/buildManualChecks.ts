@@ -1,6 +1,7 @@
 import type { DomSignals } from "../render/renderPage.js";
 import type { KeyboardNavResult } from "../keyboard/analyzeKeyboard.js";
 import type { FormErrorProbe } from "../interaction/openAndMeasure.js";
+import type { HoverContentResult } from "../interaction/hoverContent.js";
 import type { CaptionState } from "../media/captionTracks.js";
 import type { ManualCheck, ManualCheckTarget } from "../../types/report.js";
 import { WCAG_21_AA_CRITERIA } from "../conformance/wcagCriteria.js";
@@ -51,6 +52,8 @@ export interface ManualCheckSignals {
   dialogsProbed?: number;
   /** Disclosure controls the scan pressed and put back. */
   disclosuresPressed?: number;
+  /** What opened on hover or focus, and what Escape did to it. */
+  hoverContent?: HoverContentResult[];
   /** Elements the report already states a fault for. An image whose
    *  description is a file name is a finding, not a question. */
   statedSelectors?: ReadonlySet<string>;
@@ -67,6 +70,7 @@ export const MANUAL_CHECK_ORDER: readonly string[] = [
   "focus-visible",
   "dialog-keyboard",
   "widget-menu",
+  "hover-content",
   "widget-tabs",
   "widget-carousel",
   "widget-combobox",
@@ -597,6 +601,41 @@ function componentChecks(s: ManualCheckSignals): ManualCheck[] {
       ],
       pass: "Each menu opens and closes from the keyboard, and every item in it is reached. It stays open while the pointer is on it.",
       fail: "A menu opens only on mouse hover, an item is skipped by Tab and the arrow keys, Escape does not close it, or it closes before the pointer reaches it.",
+    });
+  }
+
+  // Content that opens on hover or focus. The scan settles the Escape test
+  // where it can; a button it would have had to press is left to a person,
+  // and so is resting the pointer on what opened, which it does not try.
+  const hover = (s.hoverContent ?? []).filter((r) => r.outcome !== "stays-open");
+  const hovered = [...new Map(hover.map((r) => [r.selector, r])).values()].filter((r) => !s.statedSelectors?.has(r.selector));
+  if (hovered.length > 0) {
+    const open = hovered.filter((r) => r.outcome === "undecided").length;
+    const targets = hovered.map((r) => ({
+      selector: r.selector,
+      label: r.text ? `the control ${q(r.text, 40)}` : "a control with no text",
+      detail: `Opens ${q(r.content, 60)} on ${r.trigger === "hover" ? "hover" : "focus"}.`,
+    }));
+    out.push({
+      id: "hover-content",
+      title: "Close what opens on hover or focus",
+      criteria: criteria("1.4.13"),
+      found:
+        `The scan found ${plural(hovered.length, "control that opens", "controls that open")} something over the page on hover or focus.` +
+        (open > 0 ? ` Escape did not close it on ${open === hovered.length ? (open === 1 ? "that control" : "any of them") : `${open} of them`}.` : " Escape closed it each time."),
+      why: "The scan does not press a button to see whether a click closes what it opened, and does not move the pointer onto it.",
+      needs: "You need a mouse and a keyboard.",
+      ...firstTargets(targets),
+      steps: [
+        `Rest the pointer on ${named(targets[0], "the control")} until something opens.`,
+        "Keep the pointer still and press Escape. What opened should close.",
+        "If it stays open, click without moving the pointer. It should close and nothing else should happen.",
+        "Open it again and move the pointer onto it. It should stay open for as long as the pointer is there.",
+        "Move the pointer away, then press Tab until the focus is on the same control. If something opens, press Escape. It should close and the focus should stay where it is.",
+        ...(targets.length > 1 ? ["Repeat for each control in the list."] : []),
+      ],
+      pass: "What opens can be closed without moving the pointer or the focus, and it stays open while the pointer is on it.",
+      fail: "It covers part of the page until you move the pointer or the focus away, or it closes when you move the pointer onto it.",
     });
   }
 

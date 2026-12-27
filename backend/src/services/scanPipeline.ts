@@ -37,6 +37,7 @@ import { evaluateTiming } from "./interaction/analyzeTiming.js";
 import { evaluateKeyboardNav } from "./keyboard/analyzeKeyboard.js";
 import { evaluateComponents, formErrorAssociationUndecided } from "./components/analyzeComponents.js";
 import { evaluateDialogs } from "./dialog/analyzeDialogs.js";
+import { evaluateHoverContent } from "./interaction/hoverContent.js";
 import { evaluateForcedColors } from "./forcedColors/analyzeForcedColors.js";
 import { evaluateReadingOrder } from "./readingOrder/analyzeReadingOrder.js";
 import { evaluateReadability } from "./readability/analyzeReadability.js";
@@ -529,6 +530,7 @@ export async function scanUrlToReport(
   deterministic.push(...evaluateKeyboardNav(renderResult.keyboardNav));
   deterministic.push(...evaluateComponents(renderResult.domSignals));
   deterministic.push(...evaluateDialogs(renderResult.domSignals.dialogs, renderResult.dialogKeyboard, renderResult.dialogOpeners ?? []));
+  deterministic.push(...evaluateHoverContent(renderResult.hoverContent));
   deterministic.push(
     ...evaluateForcedColors(renderResult.keyboardNav.stops, renderResult.userPreferences)
   );
@@ -716,6 +718,7 @@ export async function scanUrlToReport(
     embedCaptions,
     dialogsProbed: renderResult.dialogKeyboard.length,
     disclosuresPressed: renderResult.activation?.results.length,
+    hoverContent: renderResult.hoverContent,
     statedSelectors: new Set(findings.filter((f) => f.category === "accessibility").map((f) => f.selector)),
   });
 
@@ -758,7 +761,10 @@ export async function scanUrlToReport(
         ...documentUndecidedRows(documents),
       ]
     ),
-    pagePreview: await downscalePreview(renderResult.screenshotBase64),
+    pagePreview:
+      (await downscalePreview(renderResult.previewShot?.toString("base64") ?? "")) ??
+      (await downscalePreview(renderResult.screenshotBase64)),
+    phonePreview: await downscalePreview(renderResult.phoneShot?.toString("base64") ?? ""),
     pagePreviewBehindConsent: renderResult.screenshotBehindConsentBase64
       ? await downscalePreview(renderResult.screenshotBehindConsentBase64)
       : undefined,
