@@ -179,6 +179,8 @@ export function digestReport(report: AccessibilityReport, shown: number = FINDIN
     );
     if (f.selector) lines.push(`   Element: ${oneLine(f.selector, 200)}`);
     if (f.elementSnippet) lines.push(`   Markup: ${oneLine(f.elementSnippet, 240)}`);
+    for (const note of f.codeNotes ?? []) lines.push(`   In the markup, at ${oneLine(note.mark, 80)}: ${note.note}`);
+    if (f.measured?.length) lines.push(`   Measured: ${oneLine(f.measured.join(" "), 400)}`);
     lines.push(`   Problem: ${oneLine(f.title ? `${f.title}. ${f.description}` : f.description, 500)}`);
     if (f.suggestedFix) lines.push(`   Fix: ${oneLine(f.suggestedFix, 500)}`);
     if (f.suggestedColour) {

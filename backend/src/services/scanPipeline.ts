@@ -62,6 +62,7 @@ import { checkPdfDocument } from "./documents/checkPdf.js";
 import { inventoryDocuments } from "./documents/inventoryDocuments.js";
 import { checkLinkedPdfs, documentUndecidedRows, LINKED_PDF_SAMPLE } from "./documents/linkedDocuments.js";
 import { downscalePreview } from "./render/downscalePreview.js";
+import { withCodeEvidence } from "./evidence/findingEvidence.js";
 import { attachElementScreenshots, selectorTargetsOneElement } from "./render/cropThumbnail.js";
 import type { AccessibilityFinding, AccessibilityReport } from "../types/report.js";
 import type { AuthConfig } from "./auth/authenticate.js";
@@ -754,7 +755,7 @@ export async function scanUrlToReport(
     score,
     summary,
     categorySummary,
-    findings: findings.map((f) => {
+    findings: withCodeEvidence(findings).map((f) => {
       const ictBaseline = ictBaselineTestOf(f);
       return { ...f, fingerprint: fingerprintFinding(f), ...(ictBaseline ? { ictBaseline } : {}) };
     }),

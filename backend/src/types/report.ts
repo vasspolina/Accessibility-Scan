@@ -74,6 +74,20 @@ export const accessibilityFindingSchema = z.object({
   // guidance. Rendered as a "Learn more" link in the widgets.
   helpUrl: z.string().optional(),
   confidence: z.enum(["high", "medium", "low"]).optional(),
+  // What the check read off this one element (services/evidence): the two
+  // colours and their ratio for contrast, the failed checks in axe's own
+  // words for every other axe rule. Facts, not advice.
+  measured: z.array(z.string().max(300)).max(6).optional(),
+  // The part of elementSnippet the fault sits in, and what is wrong there.
+  // `mark` is a substring of the snippet. Written only when the captured
+  // markup itself shows the fault.
+  codeNotes: z
+    .array(z.object({ mark: z.string().max(300), note: z.string().max(240) }))
+    .max(6)
+    .optional(),
+  // Two or three words from the first code note, for the label a client
+  // draws on the screenshot beside the element's tag.
+  pin: z.string().max(60).optional(),
   // Base64 JPEG thumbnail of the flagged element, cropped from a full-page
   // screenshot server-side. Omitted when the element couldn't be located
   // or the thumbnail cap for this scan was reached — see routes/scan.ts.

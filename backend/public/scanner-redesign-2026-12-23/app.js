@@ -167,29 +167,61 @@ const SHOWS = {container:"The element is hidden here until it opens.", focused:"
 const PHONE = /^(mobile-|reflow-|meta-viewport|color-contrast-mobile)/;
 // Every problem gets a picture: the element, or the page it is on.
 function pictureOf(x){
-  if (x.elementScreenshot) return {src: shotSrc(x.elementScreenshot), box: x.elementBox, note: SHOWS[x.pictureShows], alt: `Screenshot of the element: ${x.elementSnippet || x.selector}`};
+  if (x.elementScreenshot) return {own: true, src: shotSrc(x.elementScreenshot), box: x.elementBox, note: SHOWS[x.pictureShows], alt: `Screenshot of the element: ${x.elementSnippet || x.selector}`};
   const phone = PHONE.test(x.ruleId || "") && data.phonePreview, b = phone || data.pagePreview;
   if (!b) return null;
   const whole = x.selector === "html" || x.selector === "body", at = phone ? "The top of the page on a phone." : "The top of the page.";
   return {src: shotSrc(b), note: whole ? at : `${at} The element has no picture of its own.`, alt: phone ? "Screenshot of the page on a phone" : "Screenshot of the page"};
 }
 
+// The element's tag as written, for the label on its picture.
+const tagOf = x => (/^<([a-z][\w-]*)/i.exec((x.elementSnippet || "").trim()) || [])[1];
+// The notes whose marked words are in the code, in the order they come there.
+const notesIn = (code, x) => (x.codeNotes || []).map(n => ({...n, at: code.indexOf(n.mark)})).filter(n => n.mark && n.at >= 0).sort((a,b) => a.at - b.at)
+  .filter((n, i, all) => !i || n.at >= all[i-1].at + all[i-1].mark.length);
+// The code with each faulty part marked, numbered where there is more than one.
+function marked(code, notes){
+  let out = "", pos = 0;
+  notes.forEach((n, i) => {
+    out += esc(code.slice(pos, n.at)) + `<mark>${esc(n.mark)}${notes.length > 1 ? `<sup>${i + 1}</sup>` : ""}</mark>`;
+    pos = n.at + n.mark.length;
+  });
+  return out + esc(code.slice(pos));
+}
+// The label on the picture: the tag and the fault in two or three words.
+// It sits over the outline, or under it where the element is at the top;
+// where the picture is the element itself, it sits on the picture's top edge.
+function pinOf(x, box){
+  const tag = tagOf(x);
+  if (!tag && !x.pin) return "";
+  const text = `${tag ? `<code>&lt;${esc(tag.toLowerCase())}&gt;</code>` : ""}${x.pin ? ` ${esc(x.pin)}` : ""}`;
+  const pc = n => `${(Math.max(0, Math.min(1, n)) * 100).toFixed(2)}%`;
+  if (!box) return `<b class="pin flat">${text}</b>`;
+  const side = box.x + box.width / 2 > .5 ? `right:${pc(1 - box.x - box.width)}` : `left:${pc(box.x)}`;
+  const edge = box.y > .3 ? `bottom:calc(${pc(1 - box.y)} + 8px)` : `top:calc(${pc(box.y + box.height)} + 8px)`;
+  return `<b class="pin" style="${side};${edge}">${text}</b>`;
+}
+
 function card(x){
   const [sl, sc] = SEV[x.severity] || [x.severity, "var(--min)"];
   const r = RULES[x.ruleId], code = x.elementSnippet || x.selector || "", st = fixFor(x);
   const pic = pictureOf(x), box = pic?.box, pc = n => `${(n * 100).toFixed(2)}%`;
+  const notes = x.elementSnippet ? notesIn(code, x) : [];
+  const said = new Set(notes.map(n => n.note)), meas = (x.measured || []).filter(m => !said.has(m));
   return `<article class="card">
     <div class="shot"><span class="sev sevc" style="background:${sc}">${esc(sl)}</span>
-      ${pic?.src ? `<span class="pic"><img loading="lazy" alt="${esc(pic.alt)}" src="${pic.src}">${box ? `<i style="left:${pc(box.x)};top:${pc(box.y)};width:${pc(box.width)};height:${pc(box.height)}"></i>` : ""}</span>` : ""}
+      ${pic?.src ? `<span class="pic">${pic.own && !box ? pinOf(x) : ""}<img loading="lazy" alt="${esc(pic.alt)}" src="${pic.src}">${box ? `<i style="left:${pc(box.x)};top:${pc(box.y)};width:${pc(box.width)};height:${pc(box.height)}"></i>${pinOf(x, box)}` : ""}</span>` : ""}
       ${pic?.note ? `<span class="cap">${esc(pic.note)}</span>` : ""}</div>
     <div class="code"><span class="sel">${esc(x.selector)}</span>
       ${code ? `<button type="button" class="copy" data-id="${esc(x.id)}" aria-label="Copy code for: ${esc(titleFor(x))}">Copy code</button>` : ""}
-      <pre>${esc(code)}</pre></div>
+      <pre>${marked(code, notes)}</pre>
+      ${notes.length ? `<${notes.length > 1 ? "ol" : "ul"} class="notes">${notes.map(n => `<li>${esc(n.note)}</li>`).join("")}</${notes.length > 1 ? "ol" : "ul"}>` : ""}</div>
     <h4>${esc(titleFor(x))}</h4>
     ${r?.impact ? `<p class="found">${esc(r.impact)}</p>` : ""}
     <details><summary>How to fix</summary><div class="fix">
       ${r?.plain && x.description ? `<p>${esc(x.description)}</p>` : ""}
-      ${st.length ? `<ol>${st.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
+      ${meas.length ? `<p class="lab">Measured on this element</p><ul class="meas">${meas.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+      ${st.length ? `${meas.length ? `<p class="lab">Steps</p>` : ""}<ol>${st.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
       <div class="tags">${x.ruleId?`<span class="tag">${esc(x.ruleId)}</span>`:""}${x.wcagCriterion && !/see rule/i.test(x.wcagCriterion)?`<span class="tag">WCAG ${esc(x.wcagCriterion)}</span>`:""}${x.helpUrl && /^https?:/.test(x.helpUrl)?`<a class="tag" href="${esc(x.helpUrl)}" target="_blank" rel="noopener">Rule help ↗</a>`:""}</div>
       <button type="button" class="askit" data-id="${esc(x.id)}">Ask how to fix this</button>
     </div></details>
@@ -214,8 +246,14 @@ function renderFindings(){
 }
 
 // A picture is never drawn larger than it stays sharp at on this screen.
+// Its label is then moved sideways where it would leave the card.
 $("grid").addEventListener("load", e => {
-  const i = e.target; if (i.tagName === "IMG") i.style.width = `${Math.round(Math.min(i.naturalWidth / Math.min(devicePixelRatio || 1, 1.5), 420 * i.naturalWidth / i.naturalHeight))}px`;
+  const i = e.target; if (i.tagName !== "IMG") return;
+  i.style.width = `${Math.round(Math.min(i.naturalWidth / Math.min(devicePixelRatio || 1, 1.5), 420 * i.naturalWidth / i.naturalHeight))}px`;
+  const pin = i.parentElement.querySelector(".pin:not(.flat)"); if (!pin) return;
+  const r = pin.getBoundingClientRect(), c = i.closest(".shot").getBoundingClientRect();
+  const dx = r.left < c.left + 8 ? c.left + 8 - r.left : r.right > c.right - 8 ? c.right - 8 - r.right : 0;
+  if (dx) pin.style.transform = `translateX(${Math.round(dx)}px)`;
 }, true);
 
 // Copy buttons: a finding's code, or the code block the button sits on.
@@ -294,7 +332,7 @@ function md(src){
 const summary = d => ({
   kind: "page report", url: d.url, scannedAt: d.scannedAt, score: `${d.score} out of 100`,
   issuesBySeverity: d.summary,
-  findings: (d.findings || []).slice(0, 40).map(f => ({severity: f.severity, category: f.category, title: titleFor(f), found: f.description, rule: f.ruleId, criterion: f.wcagCriterion, element: f.selector, whatToDo: fixFor(f).join(" ").slice(0, 400)})),
+  findings: (d.findings || []).slice(0, 40).map(f => ({severity: f.severity, category: f.category, title: titleFor(f), found: f.description, rule: f.ruleId, criterion: f.wcagCriterion, element: f.selector, measured: (f.measured || []).join(" ").slice(0, 300) || undefined, inTheMarkup: (f.codeNotes || []).map(n => `${n.mark.slice(0, 80)}: ${n.note}`).join(" ").slice(0, 300) || undefined, whatToDo: fixFor(f).join(" ").slice(0, 400)})),
   checksToDoByHand: (d.manualChecks || []).map(m => m.title),
   conformance: d.conformance && {standard: d.conformance.standard, failed: d.conformance.failed, needsReview: d.conformance.needsReview,
     failing: (d.conformance.criteria || []).filter(c => c.status === "failed").map(c => `${c.id} ${c.name}`)}
@@ -415,7 +453,7 @@ $("grid").addEventListener("click", e => {
   const b = e.target.closest(".askit"); if (!b || busy || chatBusy) return;
   const f = (data?.findings || []).find(x => x.id === b.dataset.id); if (!f) return;
   $("top").scrollIntoView({behavior: smooth()});
-  ask(`How do I fix this on ${new URL(data.url).host}? Problem: ${titleFor(f)}. ${f.description}\nRule: ${f.ruleId}${f.wcagCriterion && !/see rule/i.test(f.wcagCriterion) ? `, WCAG ${f.wcagCriterion}` : ""}\nElement (${f.selector}):\n${(f.elementSnippet || "").slice(0, 800)}\nShow me the corrected code for this element.`);
+  ask(`How do I fix this on ${new URL(data.url).host}? Problem: ${titleFor(f)}. ${f.description}\nRule: ${f.ruleId}${f.wcagCriterion && !/see rule/i.test(f.wcagCriterion) ? `, WCAG ${f.wcagCriterion}` : ""}\nElement (${f.selector}):\n${(f.elementSnippet || "").slice(0, 800)}${f.measured?.length ? `\nMeasured: ${f.measured.join(" ").slice(0, 400)}` : ""}${f.codeNotes?.length ? `\nIn the markup: ${f.codeNotes.map(n => `${n.mark.slice(0, 80)}: ${n.note}`).join(" ").slice(0, 400)}` : ""}\nShow me the corrected code for this element.`);
 });
 $("asks").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || busy || chatBusy) return; ask(b.textContent.trim()); });
 $("clear").addEventListener("click", () => {

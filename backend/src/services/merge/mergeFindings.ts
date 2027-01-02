@@ -1,3 +1,4 @@
+import { axeNodeEvidence } from "../evidence/findingEvidence.js";
 import { randomUUID } from "node:crypto";
 import { normalizeCriterionId } from "../conformance/wcagCriteria.js";
 import type { AxeRunResult } from "../render/renderPage.js";
@@ -116,6 +117,7 @@ export function axeToFindings(axe: AxeRunResult): AccessibilityFinding[] {
     const severity = violation.impact ? impactToSeverity[violation.impact] : "minor";
     const override = AXE_CRITERION_OVERRIDES[violation.id];
     for (const node of violation.nodes) {
+      const measured = axeNodeEvidence(violation.id, node);
       findings.push({
         id: randomUUID(),
         source: "automated",
@@ -132,6 +134,7 @@ export function axeToFindings(axe: AxeRunResult): AccessibilityFinding[] {
         ...(violation.id === "color-contrast"
           ? { suggestedColour: contrastSuggestionFor(node) }
           : {}),
+        ...(measured ? { measured } : {}),
       });
     }
   }

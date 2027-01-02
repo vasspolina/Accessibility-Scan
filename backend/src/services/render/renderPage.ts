@@ -286,7 +286,11 @@ export interface AxeRunResult {
       // axe attaches per-check data here. For color-contrast it is the pair of
       // colours and the ratio required, which is everything needed to work out
       // a colour that would pass — see services/contrast.
-      any?: Array<{ id: string; data?: unknown }>;
+      any?: Array<{ id: string; data?: unknown; message?: string }>;
+      // The checks that failed on this element, with axe's sentence for each:
+      // the per-element evidence behind the rule's headline.
+      all?: Array<{ id: string; data?: unknown; message?: string }>;
+      none?: Array<{ id: string; data?: unknown; message?: string }>;
     }>;
   }>;
   /**
