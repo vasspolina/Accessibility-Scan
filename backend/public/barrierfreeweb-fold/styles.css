@@ -67,13 +67,8 @@ h2.intro__title { font-weight: 500; font-size: var(--fs-prose); max-width: 13em;
 .prose ul { padding-left: 1.1em; }
 .prose--under { grid-column: 2; margin-top: clamp(32px, 3.4vw, 64px); }
 .ruled::before { content: ""; grid-column: 1 / -1; border-top: var(--line) solid var(--ink); margin-bottom: clamp(32px, 3.4vw, 64px); }
-.pair > .rows, .pair > .table, .doors, .ask { grid-column: 1 / -1; margin-top: clamp(40px, 4vw, 80px); }
+.pair > .rows, .pair > .table, .ask { grid-column: 1 / -1; margin-top: clamp(40px, 4vw, 80px); }
 
-.doors { display: flex; gap: max(6px, 1.1vw); height: clamp(240px, 44vw, 900px); }
-.door { flex: 1 1 0; min-width: 0; border-radius: clamp(20px, 3.4vw, 64px) clamp(20px, 3.4vw, 64px) 0 0; padding: clamp(12px, 2.4vw, 48px) clamp(8px, 2.4vw, 48px); background: var(--fill); color: var(--mark); }
-.door--1 { --fill: #08783a; --mark: #a9f0c0; } .door--2 { --fill: #001ffd; --mark: #b9c8ff; } .door--3 { --fill: #d3261b; --mark: #ffc4d3; } .door--4 { --fill: #ffdf33; --mark: #000; flex-grow: 2.6; }
-.door svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.door path { fill: none; stroke: currentColor; stroke-width: clamp(9px, 2.9vw, 60px); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 .ask__label { display: block; margin-bottom: 14px; font-weight: 500; }
 .ask__line { display: flex; border: var(--line) solid var(--ink); }
@@ -97,19 +92,6 @@ h2.intro__title { font-weight: 500; font-size: var(--fs-prose); max-width: 13em;
 .row__name { font-weight: 300; font-size: var(--fs-row); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
 .row__text { padding-top: 0.3em; }
 
-.half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
-.half--flip .half__art { order: 2; aspect-ratio: 600 / 432; }
-.half__text .prose { margin-top: clamp(24px, 2.4vw, 48px); }
-.half__art { aspect-ratio: 1; position: sticky; top: 24px; align-self: start; }
-.screen { --t: 0.35; height: 100%; display: flex; align-items: flex-start; }
-.screen__page { width: calc(38% + 62% * var(--t)); height: calc(92% - 24% * var(--t)); padding: 4%; display: flex; flex-wrap: wrap; align-content: stretch; gap: 3%; border-radius: clamp(20px, 2.6vw, 52px); background: #d3261b; overflow: hidden; container-type: size; }
-.screen__page i { flex: 1 1 24cqmin; min-width: 100%; border-radius: clamp(8px, 0.9vw, 18px); background: #ffc4d3; }
-@container (min-aspect-ratio: 4 / 5) { .screen__page i { min-width: 40%; } }
-@container (min-aspect-ratio: 11 / 10) { .screen__page i { min-width: 28%; } }
-.screen__page i:first-child { min-width: 100%; background: #ffdf33; }
-.kerb { display: block; width: 100%; height: 100%; overflow: hidden; }
-.kerb__ground { fill: #08783a; }
-.kerb__ball { fill: #ffdf33; transform: translate(310px, 304px); }
 
 .fold + .fold { margin-top: clamp(28px, 3vw, 64px); }
 .fold__button { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; width: 100%; padding: 0; border: 0; background: none; color: var(--tone); text-align: left; cursor: pointer; }
@@ -163,7 +145,6 @@ html:has(.window[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .door { transition: flex-grow 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .fold__panel { transition: grid-template-rows 420ms cubic-bezier(0.3, 0, 0.1, 1); }
   .fold__sign::after { transition: transform 300ms ease; }
   .window[open] { animation: slide 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -191,12 +172,10 @@ html:has(.window[open]) { overflow: hidden; }
   .open__foot .tag { margin-left: 0; width: 100%; }
   .open__name { margin: 0 auto 20px; }
   .open__title { font-size: clamp(40px, 13.2vw, 88px); padding-block: 48px; }
-  .intro, .pair, .half { grid-template-columns: minmax(0, 1fr); }
+  .intro, .pair { grid-template-columns: minmax(0, 1fr); }
   .intro__title { font-size: 20px; max-width: none; margin-bottom: 28px; }
   .prose { padding-top: 24px; }
-  .half__text .prose { margin-top: 0; }
   .prose--under { grid-column: 1; padding-top: 0; }
-  .half__art, .half--flip .half__art { position: static; order: 2; margin-top: 36px; }
   .row { grid-template-columns: minmax(0, 1fr); }
   .fold__lead { margin-left: 0; padding-top: 12px; }
   .fold__word { font-size: calc(80cqw / var(--w2)); max-width: calc(var(--w2) * 1em + 0.1em); }

@@ -36,54 +36,6 @@
 (function () {
   "use strict";
 
-  /* The drawings move only with the reader: the doors widen under the pointer, and on a touch screen with the scroll; the page frame and the ball follow the scroll. With reduced motion they keep the state the stylesheet gives them. */
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var row = document.querySelector("[data-doors]");
-  var doors = Array.prototype.slice.call(row.children);
-  var screen = document.querySelector(".screen");
-  var kerb = document.querySelector(".kerb");
-  var ball = kerb.querySelector(".kerb__ball");
-  var touch = window.matchMedia("(hover: none)");
-
-  function widen(at) {
-    doors.forEach(function (d, i) {
-      var far = Math.abs(at * doors.length - (i + 0.5));
-      d.style.flexGrow = ((touch.matches ? 0.8 : 0.55) + (touch.matches ? 1.3 : 2.4) * Math.max(0, 1 - far / 1.5)).toFixed(3);
-    });
-  }
-  row.addEventListener("pointermove", function (e) {
-    if (still.matches || e.pointerType === "touch") return;
-    var box = row.getBoundingClientRect();
-    widen((e.clientX - box.left) / box.width);
-  });
-
-  function passed(el) {
-    var box = el.getBoundingClientRect();
-    var t = (window.innerHeight - box.top - box.height * 0.45) / (window.innerHeight * 0.75);
-    return Math.min(1, Math.max(0, t));
-  }
-  function draw() {
-    if (still.matches) return;
-    screen.style.setProperty("--t", passed(screen.parentNode).toFixed(3));
-    var x = 80 + 440 * passed(kerb);
-    var slope = Math.min(1, Math.max(0, (x - 220) / 234));
-    ball.style.transform = "translate(" + x.toFixed(1) + "px," + (234 + 170 * slope).toFixed(1) + "px)";
-    if (touch.matches) widen(passed(row));
-  }
-  var waiting = false;
-  function later() {
-    if (waiting) return;
-    waiting = true;
-    window.requestAnimationFrame(function () { waiting = false; draw(); });
-  }
-  window.addEventListener("scroll", later, { passive: true });
-  window.addEventListener("resize", later);
-  draw();
-})();
-
-(function () {
-  "use strict";
-
   /* Send posts the form to the studio's request endpoint; once it has gone, the form gives way to a short line. Where the service has no mail set up (503 not_configured), the visitor's own mail app opens with the message written out, and the line says so. Any other failure keeps the form and names the address to write to. */
   var root = document.querySelector("[data-ask]");
   if (!root) return;
