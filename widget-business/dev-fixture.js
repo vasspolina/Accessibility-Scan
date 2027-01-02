@@ -93,6 +93,13 @@
         elementScreenshot: TINY_JPEG,
         elementBox: { x: 0.12, y: 0.34, width: 0.5, height: 0.3 },
         suggestedColour: { from: "#8a9bb0", to: "#4a617f", background: "#ffffff", ratio: 4.6, required: 4.5 },
+        measured: [
+          "Contrast 2.9:1. This text needs 4.5:1.",
+          "Text colour #8a9bb0 on background #ffffff.",
+          "Text size 12pt (16px), weight normal.",
+        ],
+        codeNotes: [{ mark: "See pricing", note: "Contrast 2.9:1. This text needs 4.5:1." }],
+        pin: "contrast 2.9:1",
         ageNote: "Contrast this faint sits below what reduced contrast sensitivity, a common change past sixty, can reliably resolve.",
       }),
       finding({
@@ -128,6 +135,14 @@
         elementScreenshot: TINY_JPEG,
         elementBox: { x: 0.04, y: 0.18, width: 0.9, height: 0.7 },
         suggestedAltText: "A red bicycle leaning against a brick wall",
+        measured: ["Element does not have an alt attribute.", "aria-label attribute does not exist or is empty."],
+        codeNotes: [
+          {
+            mark: '<img src="/bike.jpg">',
+            note: "No alt, aria-label, aria-labelledby or title here, so the image has no text alternative.",
+          },
+        ],
+        pin: "no alt",
         // An AI card about this same image, folded in on the server.
         aiSupport: "Gallery photo is announced only as 'image'. A screen reader user hears nothing about the bicycle the section is selling.",
         helpUrl: "https://dequeuniversity.com/rules/axe/4.10/image-alt",
