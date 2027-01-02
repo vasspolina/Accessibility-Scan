@@ -1,0 +1,29 @@
+body > header { display: none; }
+html, body { background: transparent; }
+html { overflow: hidden; scroll-padding-top: 0; }
+body { overflow: hidden; }
+main { padding: 3px 3px 6px; }
+main > h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+form, .opts, .asks, .chat { max-width: none; }
+.opts, .asks { justify-content: flex-start; }
+.err { text-align: left; }
+body > footer { display: block; padding: 48px 3px 0; }
+body > footer .mark { display: none; }
+body > footer p { text-align: left; }
+html.idle form { background: #fff; color: #000; }
+html.idle form input::placeholder { color: #5f605a; }
+html.idle form:focus-within { box-shadow: 0 0 0 3px #ffd98f; }
+html.idle .go { background: #000; color: #fff; }
+html.idle .opts { color: #fff; }
+html.idle .opts label { background: rgba(5, 10, 44, .72); }
+html.idle .opts .try, html.idle .opts .try button { color: #fff; }
+html.idle .opts .try { padding: 0 10px; border-radius: 999px; background: rgba(5, 10, 44, .72); }
+html.idle .opts :focus-visible { outline-color: #fff; }
+html.idle .asks, html.idle body > footer { display: none; }
+html.idle .err { width: fit-content; margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #fff; color: #b52a10; }
+@media (max-width: 671px) {
+  form #q { padding: 0 8px 0 10px; }
+  .go { padding: 0 18px; }
+  html.idle .opts .try { display: flex; flex-wrap: wrap; align-items: center; margin-left: 0; padding: 0 9px; border-radius: 22px; font-size: 16px; }
+  html.idle .opts .try button { padding: 0 3px; font-size: 16px; }
+}
