@@ -5,7 +5,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.boundsPen import BoundsPen
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "../../backend/public/fonts/")
-FILES = {"G": "PPNeueGstaad-CompactBold.woff2", "P": "PanellCompressed-TRIAL-Bold.woff2", "T": "PPTelegraf-Medium.otf"}
+FILES = {"B": "PPTelegraf-Ultrabold.otf", "T": "PPTelegraf-Medium.otf", "R": "PPTelegraf-Regular.otf"}
 _f = {}
 K, W = "#000", "#fff"
 n = lambda v: f"{v:.1f}".rstrip("0").rstrip(".") if "." in f"{v:.1f}" else f"{v:.1f}"
@@ -37,18 +37,20 @@ def path(glyphs, fn):
                     d.append(f"Q{n(c[0])} {n(c[1])} {n(e[0])} {n(e[1])}")
             else: d.append("Z")
     return "".join(d)
-def fit(text, x, y, w, h, k="G", fill=K, arch=0, lean=0, track=0):
-    """Lettering stretched to fill a box. arch lifts the middle, lean slants it."""
-    g, lo, hi = outline(text, k, track)
-    def fn(a, b):
-        u = (a - lo[0]) / (hi[0] - lo[0]); v = (hi[1] - b) / (hi[1] - lo[1])
-        return x + u * w + lean * (1 - v) * h, y + v * h - arch * (1 - (2 * u - 1) ** 2)
+def fit(text, x, y, w, h, k="B", fill=K, arch=0, lean=0, track=-.02, side=0, low=.9, high=1.06):
+    """Lettering as large as a box allows, near its own proportions (it may narrow to low or widen to high). side: -1 left, 0 middle, 1 right. arch lifts the middle, lean slants it."""
+    g, lo, hi = outline(text, k, track); a, b = hi[0] - lo[0], hi[1] - lo[1]; sy = min(h / b, w / (a * low)); sx = min(w / a, sy * high)
+    W_, H_ = a * sx, b * sy; x += (w - W_) * (side + 1) / 2; y += (h - H_) / 2
+    def fn(p, q):
+        u = (p - lo[0]) / a; v = (hi[1] - q) / b
+        return x + u * W_ + lean * (1 - v) * H_, y + v * H_ - arch * (1 - (2 * u - 1) ** 2)
     return f'<path fill="{fill}" d="{path(g, fn)}"/>'
+def width(text, size, k="T", track=0): g, lo, hi = outline(text, k, track); return hi[0] * size / font(k)[0]["head"].unitsPerEm
 def line(text, x, y, size, k="T", fill=K, mid=False, track=0):
     """Lettering at its own proportions, its baseline at y."""
     g, lo, hi = outline(text, k, track); s = size / font(k)[0]["head"].unitsPerEm; x -= (hi[0] + lo[0]) / 2 * s if mid else 0
     return f'<path fill="{fill}" d="{path(g, lambda a, b: (x + a * s, y - b * s))}"/>'
-def ring(text, cx, cy, r, size, k="G", fill=K, mid=-90, track=0, inside=False):
+def ring(text, cx, cy, r, size, k="B", fill=K, mid=-90, track=0, inside=False):
     """Lettering round a circle, centred on the angle mid. inside reads from below."""
     g, lo, hi = outline(text, k, track); s = size / font(k)[0]["head"].unitsPerEm; L = hi[0] * s; d = ""
     for x, val, adv in g:
@@ -94,6 +96,26 @@ def box(w, h, d, front, side, top, yaw=-30, pitch=22):
     ed = P("M" + "L".join(f"{n(x)} {n(y)}" for x, y in edge), s=K, w=4) + P(sil, s=K, w=4)
     return tp + sd + fr + ed, sil
 
+def small(text, x, y, w, size, k="T", fill=K, lead=1.16, mid=False):
+    """Small print: text broken into lines no wider than w, the first line's top at y."""
+    rows, row = [], ""
+    for t in text.split():
+        if row and width(row + " " + t, size, k) > w: rows.append(row); row = t
+        else: row = (row + " " + t).strip()
+    return "".join(line(r, x + (w / 2 if mid else 0), y + size * .78 + i * size * lead, size, k, fill, mid) for i, r in enumerate(rows + [row]))
+def barcode(x, y, w, h, fill=K, paper=None):
+    b = [3, 1, 1, 2, 1, 3, 2, 1, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 1, 1, 3, 2, 1, 1, 2, 3, 1, 1]; u = w / sum(b); o = R(x - 5, y - 5, w + 10, h + 10, paper) if paper else ""
+    for i, t in enumerate(b): o += R(x, y, t * u, h, fill) if i % 2 == 0 else ""; x += t * u
+    return o
+def dots(w, h, n_, seed=1, fill=(W,), lo=4, hi=17, keep=None):
+    """Loose discs of many sizes that never touch. keep(x, y, r) says where one may sit."""
+    import random; g = random.Random(seed); put = []
+    for _ in range(n_ * 40):
+        r = lo + (hi - lo) * g.random() ** 2; x, y = g.random() * w, g.random() * h
+        if len(put) < n_ and all(math.hypot(x - a, y - b) > r + c + 4 for a, b, c in put) and (not keep or keep(x, y, r)): put.append((x, y, r))
+    return "".join(C(x, y, r, fill[i % len(fill)]) for i, (x, y, r) in enumerate(put))
+def hatch(shape, x, y, w, h, gap=7, ink=K, wd=2, slope=.6): return clip(shape, "".join(P(f"M{n(x + i * gap - h * slope)} {n(y + h)}L{n(x + i * gap)} {n(y)}", s=ink, w=wd) for i in range(int((w + h * slope) / gap) + 2)))
+def plate(x, y, w, h, c, fill=W, s=K, wd=4): return P(f"M{x+c} {y}H{x+w-c}L{x+w} {y+c}V{y+h-c}L{x+w-c} {y+h}H{x+c}L{x} {y+h-c}V{y+c}Z", fill, s, wd)
 def save(name, w, h, art, cut, out, edge=15, x=0, y=0):
     """cut is the outline of the drawing (shapes as path data); the sticker's white margin and its fine cut line are drawn round it."""
     c = "".join(cut if isinstance(cut, list) else [cut]); m = lambda col, wd: f'<g fill="{col}" stroke="{col}" stroke-width="{wd}">{"".join(f"<path d=%s/>" % chr(34).join(["", q, ""]) for q in (cut if isinstance(cut, list) else [cut]))}</g>'
