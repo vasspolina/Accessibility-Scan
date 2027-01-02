@@ -1,3 +1,4 @@
+import { INCOMPLETE_CHECKS } from "../src/services/render/incompleteChecks.js";
 import { describe, it, expect } from "vitest";
 import { normalizeReportLang } from "../src/services/conformance/criteriaText.js";
 import { buildConformance } from "../src/services/conformance/buildConformance.js";
@@ -222,28 +223,20 @@ describe("not-measured: a check that did not run must not read as a pass", () =>
     expect(c.notMeasured).toBeGreaterThan(0);
   });
 
-  it("maps every incompleteChecks label renderPage can emit", () => {
-    // The map's keys are strings renderPage builds by hand. If one is renamed
-    // there, the mapping dies silently — this pins the contract.
-    const labels = [
-      "keyboard navigation",
-      "mouse-only controls",
-      "phone layout",
-      "text resizing",
-      "display preferences",
-      "reading order",
-      "control boundaries",
-      "state changes",
-      "dark-scheme contrast",
-      "phone-width contrast",
-    ];
-    for (const label of labels) {
-      const c = buildConformance([], { incompleteChecks: [label] });
+  it("marks a criterion not measured for every check that can fail to finish", () => {
+    // "reading level" answers only 3.1.5, which is AAA and has no row.
+    for (const label of INCOMPLETE_CHECKS.filter((l) => l !== "reading level")) {
+      const c = buildConformance([], { aiRan: true, incompleteChecks: [label] });
       expect(
         c.criteria.some((x) => x.status === "not-measured"),
-        `"${label}" maps to no criterion — renamed in renderPage?`
+        `"${label}" leaves every row as it was`
       ).toBe(true);
     }
+  });
+
+  it("does not call 1.4.10 clean when only the 256px half failed to run", () => {
+    const c = buildConformance([], { incompleteChecks: ["256px-tall reflow"] });
+    expect(c.criteria.find((x) => x.id === "1.4.10")!.status).toBe("not-measured");
   });
 
   it("a real finding outranks a dead probe", () => {
@@ -303,5 +296,16 @@ describe("the crawl can vouch for criteria a single page cannot", () => {
       measuredDespiteManual: ["3.2.3", "3.2.4"],
     });
     expect(c.criteria.find((x) => x.id === "3.2.3")!.status).toBe("failed");
+  });
+});
+
+describe("a fault that bears on a second criterion", () => {
+  const status = (ruleId: string, wcagCriterion: string, id: string) =>
+    buildConformance([finding({ ruleId, wcagCriterion })]).criteria.find((c) => c.id === id)?.status;
+
+  it("fails its own row and leaves the second to a person", () => {
+    expect(status("label", "4.1.2", "4.1.2")).toBe("failed");
+    expect(status("label", "4.1.2", "3.3.2")).toBe("needs-review");
+    expect(status("reading-order-mismatch", "2.4.3", "1.3.2")).toBe("needs-review");
   });
 });

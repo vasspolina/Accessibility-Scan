@@ -1,4 +1,4 @@
-import type { AccessibilityFinding, AccessibilityReport, ManualCheck, SiteAudit } from "../api/scanClient";
+import type { AccessibilityFinding, AccessibilityReport, ManualCheck, SiteAudit, SiteDocuments } from "../api/scanClient";
 import { groupFindings } from "../components/FindingsList";
 import { TRIAGE_BADGE } from "../components/FindingGroup";
 import { plainForRule } from "./wcagPlain";
@@ -179,6 +179,28 @@ export function digestReport(report: AccessibilityReport) {
   };
 }
 
+// Enough to answer "which PDFs?", and short of a file archive's whole index:
+// the total says how many there are.
+const DOCUMENTS_LISTED = 20;
+
+/** The documents a site's pages link to. Said to be unopened every time, or
+ *  "14 PDFs, no faults listed" would be read as 14 accessible PDFs. */
+function digestSiteDocuments(documents: SiteDocuments | undefined) {
+  if (!documents?.total) return undefined;
+  const unread = documents.pagesWithLinksNotRead;
+  return {
+    checked: "none: a site audit counts linked documents and opens none, so nothing is known about whether they are accessible",
+    total: documents.total,
+    byKind: documents.counts,
+    onOtherSites: documents.otherSites,
+    ...(unread ? { countIsAFloor: `${unread} of the pages have more links than the scan reads` } : {}),
+    ...(documents.items.length > DOCUMENTS_LISTED ? { listed: `the first ${DOCUMENTS_LISTED}` } : {}),
+    documents: documents.items
+      .slice(0, DOCUMENTS_LISTED)
+      .map((d) => ({ url: d.url, kind: d.kind, linkWords: d.text || undefined, onPages: d.pageCount })),
+  };
+}
+
 export function digestAudit(audit: SiteAudit) {
   return {
     kind: "site audit",
@@ -220,6 +242,7 @@ export function digestAudit(audit: SiteAudit) {
       criterion: s.wcagCriterion,
     })),
     conformance: digestConformance(audit.conformance),
+    linkedDocuments: digestSiteDocuments(audit.documents),
     checksToDoByHand: audit.manualChecks?.length
       ? audit.manualChecks.map((c) => ({ ...digestManualCheck(c), stepsWrittenFor: c.writtenFor, pages: c.pages.map((p) => p.url) }))
       : undefined,

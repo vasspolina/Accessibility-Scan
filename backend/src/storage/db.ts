@@ -3,6 +3,7 @@ import { mkdirSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 import { env } from "../config/env.js";
 import { logger } from "../utils/logger.js";
+import { pageKey } from "./pageKey.js";
 
 /**
  * Storage, opt-in and self-declaring.
@@ -142,7 +143,11 @@ CREATE TABLE IF NOT EXISTS schedules (
   last_error    TEXT,
   created_at    TEXT NOT NULL,
   notify_webhook TEXT,
-  webhook_secret TEXT
+  webhook_secret TEXT,
+  -- Migration 7: failed runs since the last one that worked, and when that
+  -- was said to the schedule's owner. Both are cleared by a run that works.
+  failure_count      INTEGER NOT NULL DEFAULT 0,
+  failure_alerted_at TEXT
 );
 CREATE INDEX IF NOT EXISTS schedules_due ON schedules(enabled, next_run_at);
 
@@ -231,6 +236,19 @@ const MIGRATIONS: Array<{ version: number; sql: string; run?: (handle: DatabaseS
       addColumnIfMissing(handle, "schedules", "webhook_secret", "TEXT");
     },
   },
+  // 7: a schedule counts its failed runs in a row, so its owner is told once
+  //    when it keeps failing. A row that already holds an error has failed at
+  //    least once, and one that has failed for a month is why this exists: it
+  //    starts at one, so its next failure is the one that is reported.
+  {
+    version: 7,
+    sql: "",
+    run: (handle) => {
+      addColumnIfMissing(handle, "schedules", "failure_count", "INTEGER NOT NULL DEFAULT 0");
+      addColumnIfMissing(handle, "schedules", "failure_alerted_at", "TEXT");
+      handle.exec("UPDATE schedules SET failure_count = 1 WHERE last_error IS NOT NULL");
+    },
+  },
 ];
 export const SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version;
 
@@ -263,6 +281,10 @@ function open(): DatabaseSync | null {
     // once behind the render queue.
     handle.exec("PRAGMA journal_mode = WAL");
     handle.exec("PRAGMA foreign_keys = ON");
+    // Lets listScans partition by page in SQL. A function and not a stored
+    // column: the addresses are already there, so the rule can change without
+    // a migration that rewrites every row.
+    handle.function("page_key", { deterministic: true }, (url) => pageKey(String(url)));
     // Fresh means NO TABLES, not "no version". The first storage release
     // never set user_version, so its files read 0 exactly like an empty
     // file — and were stamped as current, skipped every migration, and

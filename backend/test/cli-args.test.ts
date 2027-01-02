@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { parseArgs } from "../src/cli.js";
 
 /**
@@ -63,5 +63,59 @@ describe("a threshold never goes missing quietly", () => {
     const r = ok(["https://a.test", "https://b.test"]);
     expect(r.url).toBe("https://a.test");
     expect(r.urls).toEqual(["https://a.test", "https://b.test"]);
+  });
+});
+
+describe("choosing a sitemap's pages", () => {
+  const MAP = ["--sitemap", "https://x.test/sitemap.xml"];
+
+  it("takes each option as often as it is given", () => {
+    const r = ok([...MAP, "--include", "/shop/**", "--include", "/contact", "--exclude", "/**/print"]);
+    expect([r.include, r.exclude]).toEqual([["/shop/**", "/contact"], ["/**/print"]]);
+  });
+
+  it("refuses them where they would filter nothing", () => {
+    expect(err(["https://x.test", "--include", "/shop/**"])).toContain("--sitemap");
+    expect(err(["https://x.test", "--exclude", "/shop/**"])).toContain("--sitemap");
+  });
+
+  it("refuses a pattern that could match nothing", () => {
+    expect(err([...MAP, "--exclude", "blog/**"])).toContain("starts with /");
+    expect(err([...MAP, "--exclude"])).toContain("--exclude needs a value");
+  });
+});
+
+describe("signing in", () => {
+  const NAMES = ["A11Y_COOKIES", "A11Y_USERNAME", "A11Y_PASSWORD"] as const;
+  const withEnv = (env: Partial<Record<(typeof NAMES)[number], string>>, check: () => void) => {
+    for (const name of NAMES) vi.stubEnv(name, env[name]);
+    try {
+      check();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  };
+
+  it("takes the account from the environment", () => {
+    withEnv({ A11Y_USERNAME: "me", A11Y_PASSWORD: "hunter2" }, () => {
+      const r = ok(["https://x.test/account", "--login-url", "https://x.test/login", "--username-selector", "#user"]);
+      expect(r.signIn?.auth).toEqual({ kind: "form", loginUrl: "https://x.test/login", username: "me", password: "hunter2", usernameSelector: "#user" });
+    });
+  });
+
+  it("does not scan signed out when half of the sign-in is there", () => {
+    withEnv({}, () => expect(err(["https://x.test", "--login-url", "https://x.test/login"])).toContain("A11Y_PASSWORD"));
+    withEnv({ A11Y_COOKIES: "" }, () => expect(err(["https://x.test"])).toContain("A11Y_COOKIES is set and empty"));
+  });
+
+  it("has no option for a secret, and does not print one it is given", () => {
+    withEnv({}, () => {
+      for (const argv of [["--password", "hunter2"], ["--password=hunter2"], ["--cookies=sid=hunter2"], ["--token=hunter2"]]) {
+        const message = err(["https://x.test", ...argv]);
+        expect(message).toContain(argv[0].split("=")[0]);
+        expect(message).not.toContain("hunter2");
+      }
+      expect(err(["https://x.test", "--password", "hunter2"])).toContain("read from the environment");
+    });
   });
 });

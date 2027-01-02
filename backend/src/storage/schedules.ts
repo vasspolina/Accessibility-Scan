@@ -24,6 +24,10 @@ export interface Schedule {
   lastScore: number | null;
   lastScanId: string | null;
   lastError: string | null;
+  // Failed runs since the last one that worked, and when the owner was told.
+  // Both go back to nothing when a run works.
+  failureCount: number;
+  failureAlertedAt: string | null;
   createdAt: string;
 }
 
@@ -33,7 +37,7 @@ export const MAX_EVERY_HOURS = 24 * 90;
 type Row = {
   id: string; account_id?: string; url: string; every_hours: number; notify_email: string | null; enabled: number;
   next_run_at: string; last_run_at: string | null; last_score: number | null; last_scan_id: string | null; last_error: string | null; created_at: string;
-  notify_webhook: string | null; webhook_secret?: string | null;
+  notify_webhook: string | null; webhook_secret?: string | null; failure_count: number; failure_alerted_at: string | null;
 };
 
 const toSchedule = (r: Row): Schedule => ({
@@ -48,10 +52,24 @@ const toSchedule = (r: Row): Schedule => ({
   lastScore: r.last_score,
   lastScanId: r.last_scan_id,
   lastError: r.last_error,
+  failureCount: r.failure_count,
+  failureAlertedAt: r.failure_alerted_at,
   createdAt: r.created_at,
 });
 
-const COLS = "id, account_id, url, every_hours, notify_email, enabled, next_run_at, last_run_at, last_score, last_scan_id, last_error, created_at, notify_webhook";
+const COLS = "id, account_id, url, every_hours, notify_email, enabled, next_run_at, last_run_at, last_score, last_scan_id, last_error, created_at, notify_webhook, failure_count, failure_alerted_at";
+
+function hoursError(hours: number): string | null {
+  return Number.isFinite(hours) && hours >= MIN_EVERY_HOURS && hours <= MAX_EVERY_HOURS
+    ? null
+    : `everyHours must be between ${MIN_EVERY_HOURS} and ${MAX_EVERY_HOURS}.`;
+}
+
+// Made here and shown once, in the answer to the request that set the
+// webhook: the receiver keeps it to check each alert's x-a11y-signature.
+const newWebhookSecret = () => randomBytes(24).toString("hex");
+
+const hoursAfter = (from: string | Date, hours: number) => new Date(new Date(from).getTime() + hours * 3_600_000).toISOString();
 
 export function createSchedule(
   accountId: string,
@@ -60,9 +78,8 @@ export function createSchedule(
   const db = getDb();
   if (!db) return { error: "storage not configured" };
   const hours = Math.round(input.everyHours);
-  if (!Number.isFinite(hours) || hours < MIN_EVERY_HOURS || hours > MAX_EVERY_HOURS) {
-    return { error: `everyHours must be between ${MIN_EVERY_HOURS} and ${MAX_EVERY_HOURS}.` };
-  }
+  const wrongHours = hoursError(hours);
+  if (wrongHours) return { error: wrongHours };
   const now = new Date();
   const schedule: Schedule = {
     id: randomUUID(),
@@ -78,14 +95,15 @@ export function createSchedule(
     lastScore: null,
     lastScanId: null,
     lastError: null,
+    failureCount: 0,
+    failureAlertedAt: null,
     createdAt: now.toISOString(),
   };
   const webhook = input.notifyWebhook?.trim() || null;
-  // Made here and shown once, in the answer to this request: the receiver
-  // keeps it to check each alert's x-a11y-signature.
-  const webhookSecret = webhook ? randomBytes(24).toString("hex") : undefined;
+  const webhookSecret = webhook ? newWebhookSecret() : undefined;
   db.prepare(
-    `INSERT INTO schedules (${COLS}, webhook_secret) VALUES (?, ?, ?, ?, ?, 1, ?, NULL, NULL, NULL, NULL, ?, ?, ?)`
+    `INSERT INTO schedules (id, account_id, url, every_hours, notify_email, enabled, next_run_at, created_at, notify_webhook, webhook_secret)
+     VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?)`
   ).run(
     schedule.id, accountId, schedule.url, schedule.everyHours, schedule.notifyEmail, schedule.nextRunAt, schedule.createdAt,
     webhook, webhookSecret ?? null
@@ -104,6 +122,51 @@ export function getSchedule(accountId: string, id: string): Schedule | null {
   if (!db) return null;
   const row = db.prepare(`SELECT ${COLS} FROM schedules WHERE id = ? AND account_id = ?`).get(id, accountId) as Row | undefined;
   return row ? toSchedule(row) : null;
+}
+
+/**
+ * Changes how often a schedule runs and who it tells. A field left out stays
+ * as it is; null takes an email or a webhook away.
+ *
+ * A new interval counts from the last run, so a weekly schedule made daily
+ * runs today if its last run was three days ago. A run already due stays due:
+ * it may be one the owner asked for with "run it now".
+ *
+ * A new webhook address gets a new signing secret, returned this once. The
+ * old one was given to whoever ran the old address. The same address again
+ * keeps its secret, so saving a form unchanged breaks no receiver.
+ */
+export function updateSchedule(
+  accountId: string,
+  id: string,
+  input: { everyHours?: number; notifyEmail?: string | null; notifyWebhook?: string | null },
+  now = new Date()
+): { schedule?: Schedule; webhookSecret?: string; error?: string } {
+  const db = getDb();
+  if (!db) return { error: "storage not configured" };
+  const row = db.prepare(`SELECT ${COLS}, webhook_secret FROM schedules WHERE id = ? AND account_id = ?`).get(id, accountId) as Row | undefined;
+  if (!row) return {};
+
+  let hours = row.every_hours;
+  let nextRunAt = row.next_run_at;
+  if (input.everyHours !== undefined) {
+    hours = Math.round(input.everyHours);
+    const wrongHours = hoursError(hours);
+    if (wrongHours) return { error: wrongHours };
+    const nowIso = now.toISOString();
+    if (hours !== row.every_hours && row.last_run_at && nextRunAt > nowIso) {
+      const next = hoursAfter(row.last_run_at, hours);
+      nextRunAt = next > nowIso ? next : nowIso;
+    }
+  }
+  const email = input.notifyEmail === undefined ? row.notify_email : input.notifyEmail?.trim() || null;
+  const webhook = input.notifyWebhook === undefined ? row.notify_webhook : input.notifyWebhook?.trim() || null;
+  const webhookSecret = webhook && webhook !== row.notify_webhook ? newWebhookSecret() : undefined;
+
+  db.prepare(
+    "UPDATE schedules SET every_hours = ?, next_run_at = ?, notify_email = ?, notify_webhook = ?, webhook_secret = ? WHERE id = ? AND account_id = ?"
+  ).run(hours, nextRunAt, email, webhook, webhook ? webhookSecret ?? row.webhook_secret ?? null : null, id, accountId);
+  return { schedule: getSchedule(accountId, id) ?? undefined, ...(webhookSecret ? { webhookSecret } : {}) };
 }
 
 export function setScheduleEnabled(accountId: string, id: string, enabled: boolean): boolean {
@@ -155,21 +218,35 @@ export function scheduleSecrets(accountId: string, id: string): ScheduleSecrets 
  * Records a run — and advances next_run_at either way. A failing schedule
  * that stayed due would be retried every tick, which is how a dead site
  * turns into a browser pool doing nothing else.
+ *
+ * The interval is read here and not taken from the caller: a scan runs for a
+ * minute or more, and its owner may have changed the interval meanwhile.
+ *
+ * Returns how many runs in a row have now failed, 0 after one that worked.
  */
-export function markRun(
-  id: string,
-  result: { scanId: string; score: number } | { error: string },
-  everyHours: number,
-  now = new Date()
-): void {
+export function markRun(id: string, result: { scanId: string; score: number } | { error: string }, now = new Date()): number {
   const db = getDb();
-  if (!db) return;
-  const next = new Date(now.getTime() + everyHours * 3_600_000).toISOString();
+  if (!db) return 0;
+  const row = db.prepare("SELECT every_hours, failure_count FROM schedules WHERE id = ?").get(id) as
+    | { every_hours: number; failure_count: number }
+    | undefined;
+  // Deleted while it ran.
+  if (!row) return 0;
+  const next = hoursAfter(now, row.every_hours);
   if ("error" in result) {
-    db.prepare("UPDATE schedules SET last_run_at = ?, next_run_at = ?, last_error = ? WHERE id = ?").run(now.toISOString(), next, result.error, id);
-  } else {
-    db.prepare(
-      "UPDATE schedules SET last_run_at = ?, next_run_at = ?, last_score = ?, last_scan_id = ?, last_error = NULL WHERE id = ?"
-    ).run(now.toISOString(), next, result.score, result.scanId, id);
+    db.prepare("UPDATE schedules SET last_run_at = ?, next_run_at = ?, last_error = ?, failure_count = ? WHERE id = ?").run(
+      now.toISOString(), next, result.error, row.failure_count + 1, id
+    );
+    return row.failure_count + 1;
   }
+  db.prepare(
+    `UPDATE schedules SET last_run_at = ?, next_run_at = ?, last_score = ?, last_scan_id = ?, last_error = NULL,
+            failure_count = 0, failure_alerted_at = NULL WHERE id = ?`
+  ).run(now.toISOString(), next, result.score, result.scanId, id);
+  return 0;
+}
+
+/** The owner has been told that this schedule keeps failing. */
+export function markFailureAlerted(id: string, now = new Date()): void {
+  getDb()?.prepare("UPDATE schedules SET failure_alerted_at = ? WHERE id = ?").run(now.toISOString(), id);
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { DomSignals } from "../render/renderPage.js";
 import type { AccessibilityFinding } from "../../types/report.js";
+import { SKIP_LINK_PATTERN } from "./skipLinkWords.js";
 
 // Component-level design suggestions for the common building blocks of a
 // site — sign-up / contact / login forms and navigation menus. Grounded in
@@ -27,14 +28,50 @@ const AUTOCOMPLETE_HINTS: Array<{ test: RegExp; token: string; label: string }> 
   { test: /\borganization|company\b/i, token: "organization", label: "company" },
 ];
 
+// The same fields in German, French, Spanish, Italian and Dutch. A German form
+// with Vorname, Nachname and PLZ read "no issues found" on 1.3.5, because the
+// list above is English. The finding is scored, so these are matched against
+// the whole name or the whole label and never inside a longer one: "Ort" is a
+// city on its own and a venue in "Ort der Veranstaltung", and "Nombre" is a
+// person's name on its own and a product's in "Nombre del producto".
+const AUTOCOMPLETE_WORDS: Array<{ words: string[]; token: string; label: string }> = [
+  { words: ["e-mail-adresse", "emailadresse", "adresse e-mail", "adresse mail", "courriel", "correo", "correo electrónico", "indirizzo e-mail", "indirizzo email", "e-mailadres"], token: "email", label: "email address" },
+  { words: ["vorname", "prénom", "prenom", "voornaam"], token: "given-name", label: "first name" },
+  { words: ["nachname", "familienname", "nom de famille", "apellido", "apellidos", "cognome", "achternaam"], token: "family-name", label: "last name" },
+  { words: ["vor- und nachname", "vollständiger name", "nom complet", "nombre", "nombre completo", "nome e cognome", "nome completo", "volledige naam"], token: "name", label: "full name" },
+  { words: ["telefon", "telefonnummer", "handynummer", "mobilnummer", "teléfono", "telefono", "número de teléfono", "numero di telefono", "telefoon", "telefoonnummer"], token: "tel", label: "phone number" },
+  { words: ["plz", "postleitzahl", "código postal", "codigo postal", "codice postale", "postcode"], token: "postal-code", label: "postal code" },
+  { words: ["straße", "strasse", "straße und hausnummer", "straße, hausnummer", "calle", "rue", "indirizzo", "straat", "straat en huisnummer"], token: "address-line1", label: "street address" },
+  { words: ["ort", "wohnort", "stadt", "ville", "ciudad", "città", "citta", "plaats", "woonplaats"], token: "address-level2", label: "city" },
+];
+
+/** A label or a field name with its decoration off: the asterisk, the colon, "(optional)". */
+function bareWords(s: string | null): string {
+  return (s ?? "")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[*:_[\].]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function fieldPurpose(field: Field): { token: string; label: string } | null {
   const haystack = `${field.name ?? ""} ${field.accessibleLabel ?? ""}`;
   if (!haystack.trim()) return null;
   for (const hint of AUTOCOMPLETE_HINTS) {
     if (hint.test.test(haystack)) return { token: hint.token, label: hint.label };
   }
+  const whole = [bareWords(field.accessibleLabel), bareWords(field.name)].filter(Boolean);
+  for (const hint of AUTOCOMPLETE_WORDS) {
+    if (whole.some((w) => hint.words.includes(w))) return { token: hint.token, label: hint.label };
+  }
   return null;
 }
+
+// A place on its own is a search: a shop finder asks for a town or a postcode
+// that need not be the visitor's. With a name, an email or a street beside it,
+// it is the visitor's address, which is what 1.3.5 is about.
+const PLACE_TOKENS = new Set(["postal-code", "address-level2", "country-name"]);
 
 function looksLike(field: Field, re: RegExp): boolean {
   return re.test(`${field.name ?? ""} ${field.accessibleLabel ?? ""}`);
@@ -144,14 +181,23 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   // A data table with no header cell anywhere (WCAG 1.3.1). Two rows and
   // two columns of text with no <th> is the commonest table fault there
   // is, and nothing carded it: axe's table rules check headers that exist,
-  // not their absence. Layout tables are excluded by role upstream; a
-  // one-row or one-column grid is not a table in the sense that matters.
-  for (const t of (dom.tables ?? []).filter((t) => !t.hasHeaderCells && t.rows >= 2 && t.cols >= 2 && t.textCells >= 3)) {
+  // not their absence. Layout tables are left out: by their role upstream,
+  // and here by what they hold. A table round another table, a form control
+  // or a cell's worth of headings, lists or paragraphs is a page grid, and
+  // a scored 1.3.1 on it was a false one. A one-row or one-column grid is
+  // not a table in the sense that matters.
+  const headerless = (dom.tables ?? []).filter(
+    (t) => !t.hasHeaderCells && !t.holdsLayout && t.rows >= 2 && t.cols >= 2 && t.textCells >= 3
+  );
+  if (headerless.length > 0) {
+    const t = headerless[0];
+    // One card for the fault, on the first table, with the count beside it.
+    const others = headerless.length - 1;
     findings.push(
       makeFinding(
         "component-table-no-headers",
         t.selector,
-        `A table of ${t.rows} rows and ${t.cols} columns has no header cells. A screen reader reads each cell as a bare value with no column or row name attached.`,
+        `A table of ${t.rows} rows and ${t.cols} columns has no header cells. A screen reader reads each cell as a bare value with no column or row name attached.${others > 0 ? ` ${others === 1 ? "One more table" : `${others} more tables`} on this page ${others === 1 ? "has" : "have"} none either.` : ""}`,
         `Mark the header row's cells as <th scope="col">, and the first column's cells as <th scope="row"> if the rows have names. If the table is only used for layout, give it role="presentation".`,
         "https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html",
         "accessibility",
@@ -159,7 +205,6 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
         "A"
       )
     );
-    break; // one card for the fault; the count is in the description
   }
   const allFields = dom.forms.flatMap((f) => f.fields);
 
@@ -209,7 +254,13 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   const textEntryFields = allFields.filter(
     (f) => f.visible !== false && !NOT_TEXT_ENTRY.has((f.type ?? "").toLowerCase())
   );
-  const missingAutocomplete = textEntryFields.filter((f) => fieldPurpose(f) && !f.autocomplete);
+  const missingAutocomplete = dom.forms.flatMap((form) => {
+    const purposes = form.fields.filter((f) => textEntryFields.includes(f)).map((f) => ({ f, purpose: fieldPurpose(f) }));
+    const aboutThePerson = purposes.some(({ purpose }) => purpose && !PLACE_TOKENS.has(purpose.token));
+    return purposes
+      .filter(({ f, purpose }) => purpose && !f.autocomplete && (aboutThePerson || !PLACE_TOKENS.has(purpose.token)))
+      .map(({ f }) => f);
+  });
   if (missingAutocomplete.length > 0) {
     const worst = missingAutocomplete[0];
     const purpose = fieldPurpose(worst)!;
@@ -324,28 +375,7 @@ export function evaluateComponents(dom: DomSignals): AccessibilityFinding[] {
   // 6. No skip link: a keyboard user has to Tab through the whole menu on
   //    every page before reaching the content (WCAG 2.4.1 Bypass Blocks).
   //    Heuristic: none of the first several links is a "skip to…" anchor.
-  //
-  //    The name is matched in the page's own language, whatever language the
-  //    report is in. /\bskip\b/i alone failed "Zum Inhalt springen", "Aller
-  //    au contenu" and "Naar de inhoud" — a Level A row decided by an
-  //    English-only regex, on a product that ships a German site. The list
-  //    covers the conventional skip-link phrasings of the EU languages this
-  //    product is likely to scan; a language it misses fails toward a false
-  //    finding, which the landmark check below then usually clears.
-  const SKIP_LINK_RE = new RegExp(
-    [
-      "\\bskip\\b|\\bjump to\\b", // en
-      "springen|überspringen|zum inhalt|zum hauptinhalt", // de
-      "aller au contenu|passer au contenu|contenu principal", // fr
-      "saltar|ir al contenido|contenido principal", // es
-      "salta il|vai al contenuto", // it
-      "naar de inhoud|overslaan|direct naar", // nl
-      "pular para|ir para o conteúdo", // pt
-      "przejdź do treści|pomiń", // pl
-      "hoppa till|hopp til|spring til|gå til indhold", // sv/no/da
-    ].join("|"),
-    "i"
-  );
+  const SKIP_LINK_RE = new RegExp(SKIP_LINK_PATTERN, "i");
   // A skip link whose target does not exist (WCAG 2.4.1). axe's rule looks
   // only at skip links hidden offscreen; a visible one aiming at a missing
   // id was "inapplicable" to it, measured on a ground-truth page.

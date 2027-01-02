@@ -65,7 +65,7 @@ export interface OpenAndMeasureResult {
 }
 
 const MAX_PANELS = 6;
-const MAX_FORMS = 2;
+const MAX_FORMS = 3;
 
 function selectorScript() {
   return (el: Element): string => {
@@ -324,8 +324,11 @@ export function evaluateFormErrors(probes: FormErrorProbe[] | undefined): { find
       continue;
     }
     if (!said) continue; // It tried to send; the server's answer is unknown (it was not let through).
+    // Said in an alert() and nowhere on the page: it is read out as it opens,
+    // and there is no text on the page to tie to a field.
+    if (p.dialog && p.newText.length === 0) continue;
     if (p.markedInvalid + p.linked === 0) unlinked++;
-    if (!p.announced && !p.focusMoved) unannounced++;
+    if (!p.announced && !p.focusMoved && !p.dialog) unannounced++;
   }
   const undecided: UndecidedRow[] = [];
   if (unlinked > 0) {

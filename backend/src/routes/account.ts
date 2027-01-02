@@ -14,7 +14,10 @@ import {
   revokeApiKey,
   type Account,
 } from "../storage/accounts.js";
+import { allAudits } from "../storage/audits.js";
 import { allScans } from "../storage/scans.js";
+import { listSchedules } from "../storage/schedules.js";
+import { allFindingDecisions } from "../storage/triage.js";
 import { allVerdicts } from "../storage/verdicts.js";
 
 /**
@@ -135,7 +138,10 @@ export async function accountRoutes(app: FastifyInstance) {
   });
 
   /** Everything this account holds, in one document. The GDPR Article 15
-   *  answer, and a backup a person can take without asking the operator. */
+   *  answer, and a backup a person can take without asking the operator.
+   *  The file gets mailed and kept, so nothing in it opens a door: a key is
+   *  its prefix, and a schedule's webhook is masked and without its secret,
+   *  as listSchedules gives it. */
   app.get("/api/account/export", { config: storedRouteLimit }, async (request, reply) => {
     const account = await requireAccount(request, reply);
     if (!account) return;
@@ -144,7 +150,10 @@ export async function accountRoutes(app: FastifyInstance) {
       account,
       keys: listApiKeys(account.id),
       verdicts: allVerdicts(account.id),
+      findingDecisions: allFindingDecisions(account.id),
       scans: allScans(account.id),
+      audits: allAudits(account.id),
+      schedules: listSchedules(account.id),
     };
   });
 

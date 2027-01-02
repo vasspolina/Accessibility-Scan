@@ -41,6 +41,8 @@ export interface AccessibilityFinding {
   ruleId?: string;
   // The finding's identity across scans — minted on the server.
   fingerprint?: string;
+  /** The US federal test this fails, as "6.A". Set on the server. */
+  ictBaseline?: string;
   // What the site's owner decided about this finding, for a signed-in scan.
   triage?: { state: TriageState; note: string | null; decidedBy: string; decidedAt: string };
   // Link to the official explanation of the rule (axe help page or W3C
@@ -320,7 +322,23 @@ export interface SiteManualCheck extends ManualCheck {
   pages: Array<{ url: string; targetCount: number; targets: ManualCheckTarget[] }>;
 }
 
+/** The documents the scanned pages link to, each counted once (backend
+ *  aggregateAudit.ts). A site audit opens none of them, so pdfChecked is 0. */
+export interface SiteDocuments {
+  counts: Record<"pdf" | "word" | "excel" | "powerpoint", number>;
+  total: number;
+  otherSites: number;
+  pdfChecked: number;
+  /** Pages with more links than were read: the counts are a floor. */
+  pagesWithLinksNotRead?: number;
+  items: Array<{ url: string; kind: "pdf" | "word" | "excel" | "powerpoint"; sameOrigin: boolean; text: string; pageCount: number }>;
+}
+
 export interface SiteAudit {
+  // Absent when no scanned page links to a document, and on older audits.
+  documents?: SiteDocuments;
+  // Optional: older audits carry none.
+  wcag22?: Wcag22Readiness;
   // Checks to do by hand across the scanned pages. Optional: older audits
   // carry none.
   manualChecks?: SiteManualCheck[];
@@ -491,10 +509,11 @@ export async function scanUrl(
 export async function auditSite(
   apiBase: string,
   url: string,
-  maxPages: number
+  maxPages: number,
+  auth?: AuthConfig
 ): Promise<SiteAudit> {
   const endpoint = `${apiBase.replace(/\/$/, "")}/api/audit`;
-  const body = JSON.stringify({ url, maxPages, language: getLang() });
+  const body = JSON.stringify({ url, maxPages, language: getLang(), ...(auth ? { auth } : {}) });
 
   // No retry loop here, unlike scanUrl: an audit is minutes of server work,
   // so silently firing a second one on a blip would be expensive and could
@@ -637,8 +656,10 @@ export const fetchAccount = (apiBase: string) =>
 export const fetchQuestions = (apiBase: string, origin: string) =>
   authed<QuestionsResult>(apiBase, `/api/verdicts/questions?origin=${encodeURIComponent(origin)}`);
 
-export const fetchServerHistory = (apiBase: string, origin: string) =>
-  authed<{ scans: StoredScanSummary[] }>(apiBase, `/api/scans?origin=${encodeURIComponent(origin)}&limit=20`).then((r) => r.scans);
+/** The account's scans of one page, newest first. By page and not by site:
+ *  twenty scans of other pages would push this page's own out of the answer. */
+export const fetchServerHistory = (apiBase: string, url: string) =>
+  authed<{ scans: StoredScanSummary[] }>(apiBase, `/api/scans?url=${encodeURIComponent(url)}&limit=20`).then((r) => r.scans);
 
 export interface VerdictInput {
   origin: string;
@@ -683,6 +704,14 @@ export const fetchSchedules = (apiBase: string) =>
 
 export const createSchedule = (apiBase: string, input: { url: string; everyHours: number; notifyEmail?: string }) =>
   authed<{ schedule: Schedule; scheduler: SchedulerStatus; warnings?: string[] }>(apiBase, "/api/schedules", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+
+/** Changes the interval or the email. What is left out stays; null takes the
+ *  email away. */
+export const updateSchedule = (apiBase: string, id: string, input: { everyHours?: number; notifyEmail?: string | null }) =>
+  authed<{ schedule: Schedule; scheduler: SchedulerStatus; warnings?: string[] }>(apiBase, `/api/schedules/${encodeURIComponent(id)}`, {
     method: "POST",
     body: JSON.stringify(input),
   });

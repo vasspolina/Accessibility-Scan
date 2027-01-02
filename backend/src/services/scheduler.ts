@@ -1,11 +1,13 @@
 import { env } from "../config/env.js";
 import { logger } from "../utils/logger.js";
 import { storageStatus } from "../storage/db.js";
-import { dueSchedules, markRun } from "../storage/schedules.js";
+import { dueSchedules, markFailureAlerted, markRun } from "../storage/schedules.js";
 import { getScan, saveScan } from "../storage/scans.js";
 import { scanUrlToReport } from "./scanPipeline.js";
 import { sendReportEmail } from "./mail/sendReport.js";
-import { alertFromReport, sendWebhook, type WebhookAlert } from "./notify/webhook.js";
+import { describeScanFailure } from "./scanFailure.js";
+import { sendFailureEmail } from "./notify/failureEmail.js";
+import { alertFromReport, sendWebhook, type AnyWebhookAlert, type ScanFailedAlert } from "./notify/webhook.js";
 import type { AccessibilityReport } from "../types/report.js";
 
 /**
@@ -26,6 +28,9 @@ import type { AccessibilityReport } from "../types/report.js";
  * "Worse" is measured, not felt: the score fell, or a finding appeared
  * whose fingerprint the previous saved scan did not have. A schedule that
  * emailed on every run would be unsubscribed from in a week.
+ *
+ * A schedule that keeps failing is reported too, once: while it fails it
+ * finds nothing worse, so its silence reads as good news. See alertFailure.
  */
 export interface RunOutcome {
   scheduleId: string;
@@ -38,25 +43,33 @@ export interface RunOutcome {
   // Whether the webhook took the alert; absent when none was sent.
   webhooked?: boolean;
   error?: string;
+  // How many runs in a row have failed, on a failed run.
+  failures?: number;
 }
+
+// One failure can be a passing outage. Two in a row, a whole interval apart,
+// is a site or a schedule that needs looking at.
+const FAILURES_BEFORE_ALERT = 2;
 
 // Injectable so the tick can be tested without a browser.
 type Runner = (url: string) => Promise<AccessibilityReport>;
 type Mailer = (to: string, report: AccessibilityReport, heading?: string) => Promise<{ ok: boolean }>;
-type Hook = (url: string, alert: WebhookAlert, secret?: string | null) => Promise<{ ok: boolean }>;
+type Hook = (url: string, alert: AnyWebhookAlert, secret?: string | null) => Promise<{ ok: boolean }>;
+type FailureMailer = (to: string, alert: ScanFailedAlert) => Promise<{ ok: boolean }>;
 
 let timer: NodeJS.Timeout | null = null;
 let running = false;
 let lastTickAt: string | null = null;
-let lastOutcome: RunOutcome | null = null;
 
+/** Sent to every account that lists its schedules, so it holds nothing about
+ *  a run: the last outcome used to be here, with another account's address
+ *  and error in it. Each schedule carries its own. */
 export function schedulerStatus() {
   return {
     enabled: env.SCHEDULER_ENABLED && storageStatus().configured,
     running: timer !== null,
     tickSeconds: env.SCHEDULER_TICK_SECONDS,
     lastTickAt,
-    lastOutcome,
     mail: Boolean(env.MAIL_API_KEY && env.MAIL_FROM),
   };
 }
@@ -71,12 +84,52 @@ function newFingerprints(previous: AccessibilityReport | null, current: Accessib
   );
 }
 
+/**
+ * Why a run failed, for the person who set it up.
+ *
+ * The scan route's own classifier, so the alert names a cause in the words
+ * the widget uses for it. Its last resort names none ("Couldn't load or scan
+ * the page"). There the browser's own code is added where the error has one,
+ * because it is the answer the alert exists to give: a certificate that ran
+ * out, for one. The code alone: the rest of the error can hold a path on
+ * this server, and the alert goes to an inbox or a channel.
+ */
+function failureReason(err: unknown, message: string): string {
+  const failure = describeScanFailure(err);
+  const unexplained = failure.status === 502 && failure.logLevel === "warn";
+  const code = unexplained ? /net::ERR_[A-Z0-9_]+/.exec(message)?.[0] : undefined;
+  return code ? `${failure.message} (${code})` : failure.message;
+}
+
+/**
+ * Says once that a schedule keeps failing.
+ *
+ * Once means delivered once. This server being offline fails the scan and
+ * the alert alike, so an alert nobody received is still owed and goes with
+ * the next failure.
+ */
+async function alertFailure(
+  due: ReturnType<typeof dueSchedules>[number],
+  alert: ScanFailedAlert,
+  mailer: FailureMailer,
+  hook: Hook,
+  now: Date
+): Promise<Pick<RunOutcome, "notified" | "webhooked">> {
+  if (alert.failures < FAILURES_BEFORE_ALERT || due.failureAlertedAt) return {};
+  const told: Pick<RunOutcome, "notified" | "webhooked"> = {};
+  if (due.notifyEmail) told.notified = (await mailer(due.notifyEmail, alert)).ok;
+  if (due.webhookUrl) told.webhooked = (await hook(due.webhookUrl, alert, due.webhookSecret)).ok;
+  if (told.notified || told.webhooked) markFailureAlerted(due.id, now);
+  return told;
+}
+
 /** One pass over what is due. Exported for the tests; the timer calls it. */
 export async function tick(
   runner: Runner = (url) => scanUrlToReport(url, false, undefined, true, undefined, false),
   mailer: Mailer = sendReportEmail,
   now = new Date(),
-  hook: Hook = sendWebhook
+  hook: Hook = sendWebhook,
+  failureMailer: FailureMailer = sendFailureEmail
 ): Promise<RunOutcome | null> {
   if (running) return null;
   running = true;
@@ -108,14 +161,20 @@ export async function tick(
         const alert = alertFromReport(report, due.lastScore, fresh, scanId || undefined, fresh > 0 ? freshPrints : undefined);
         webhooked = (await hook(due.webhookUrl, alert, due.webhookSecret)).ok;
       }
-      markRun(due.id, { scanId, score: report.score }, due.everyHours, now);
+      markRun(due.id, { scanId, score: report.score }, now);
       outcome = { scheduleId: due.id, url: due.url, ok: true, score: report.score, scoreChange, newFindings: fresh, notified, ...(webhooked !== undefined ? { webhooked } : {}) };
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      markRun(due.id, { error: message }, due.everyHours, now);
-      outcome = { scheduleId: due.id, url: due.url, ok: false, error: message };
+      const failures = markRun(due.id, { error: message }, now);
+      const told = await alertFailure(
+        due,
+        { event: "scan.failed", url: due.url, error: failureReason(err, message), failures },
+        failureMailer,
+        hook,
+        now
+      );
+      outcome = { scheduleId: due.id, url: due.url, ok: false, error: message, failures, ...told };
     }
-    lastOutcome = outcome;
     logger.info({ outcome }, "scheduled scan");
     return outcome;
   } finally {

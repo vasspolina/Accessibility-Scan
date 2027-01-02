@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./Button";
 import { Input } from "./Input";
 import { Select } from "./Select2";
@@ -9,6 +9,7 @@ import {
   deleteSchedule,
   fetchSchedules,
   setScheduleEnabled,
+  updateSchedule,
   ScanError,
   type Schedule,
   type SchedulerStatus,
@@ -19,8 +20,8 @@ import {
  *
  * The server has had schedules since the third audit; until now they were
  * reachable only with curl. This is the screen: for the page just
- * scanned, the schedule that exists — next run, last score, pause, delete
- * — or a form to make one. Shown only for a saved scan, because a schedule
+ * scanned, the schedule that exists — next run, last score, pause, change,
+ * delete — or a form to make one. Shown only for a saved scan, because a schedule
  * belongs to an account.
  *
  * What the server warns about is shown, never swallowed: a scheduler that
@@ -34,6 +35,15 @@ const everyOptions = (): Array<{ value: string; label: string }> => [
   { value: "168", label: t("Every week") },
   { value: "6", label: t("Every 6 hours") },
 ];
+
+/** The choices, with the schedule's own interval among them: one made with
+ *  curl can run every 12 hours, and a list without it would show, and on
+ *  Save set, a frequency nobody chose. */
+export function everyOptionsFor(current?: number): Array<{ value: string; label: string }> {
+  const options = everyOptions();
+  if (current === undefined || options.some((o) => o.value === String(current))) return options;
+  return [{ value: String(current), label: `${current} h` }, ...options];
+}
 
 /** The frequency label ("Every day") sits mid-sentence after "Runs", so it
  *  is lowercased there. Not in German: nouns keep their capital, and
@@ -61,6 +71,19 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
   const [busy, setBusy] = useState(false);
   const [every, setEvery] = useState("24");
   const [email, setEmail] = useState("");
+  // The form that made the schedule, open again over it to change it.
+  const [editing, setEditing] = useState(false);
+  // The form replaces the button that opened it, and the button comes back
+  // when it shuts. Focus goes with them, or it would fall to the page.
+  const formRef = useRef<HTMLFormElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const wasEditing = useRef(false);
+  useEffect(() => {
+    if (editing) formRef.current?.querySelector("select")?.focus();
+    // Pause, Change, Delete: the second is the one that opened the form.
+    else if (wasEditing.current) actionsRef.current?.querySelectorAll("button")[1]?.focus();
+    wasEditing.current = editing;
+  }, [editing]);
 
   async function load() {
     try {
@@ -72,6 +95,9 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
     }
   }
   useEffect(() => {
+    // Another page's schedule: shut, and with no focus to give back.
+    wasEditing.current = false;
+    setEditing(false);
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apiBase, url]);
@@ -107,6 +133,29 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
       setBusy(false);
     }
   }
+  function startEditing() {
+    if (!mine) return;
+    setError(null);
+    setEvery(String(mine.everyHours));
+    setEmail(mine.notifyEmail ?? "");
+    setEditing(true);
+  }
+  async function change(e: React.FormEvent) {
+    e.preventDefault();
+    if (!mine) return;
+    setBusy(true);
+    setError(null);
+    try {
+      // An emptied field takes the email away; left out, it would stay.
+      await updateSchedule(apiBase, mine.id, { everyHours: Number(every), notifyEmail: email.trim() || null });
+      await load();
+      setEditing(false);
+    } catch (err) {
+      setError(err instanceof ScanError ? err.message : t("Couldn't change the schedule."));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function remove() {
     if (!mine) return;
     setBusy(true);
@@ -123,6 +172,20 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
   }
 
   const when = (iso: string) => new Date(iso).toLocaleString(getLang() === "en" ? "en-GB" : getLang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+  const fields = (
+    <>
+      <Select id={`${id}-every`} label={t("How often")} options={everyOptionsFor(editing ? mine?.everyHours : undefined)} value={every} onChange={(e) => setEvery(e.target.value)} />
+      <Input
+        id={`${id}-email`}
+        label={t("Email me if the score drops, a new finding appears or two scans in a row fail (optional)")}
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        inputProps={{ autoComplete: "email" }}
+      />
+    </>
+  );
 
   return (
     <div className="a11y-settings-row">
@@ -144,31 +207,40 @@ export function ScheduleRow({ apiBase, url }: { apiBase: string; url: string }) 
               : `${t("Not run yet.")} `}
             {mine.enabled ? `${t("Next run")} ${when(mine.nextRunAt)}.` : ""}
             {mine.lastError ? ` ${t("Last run failed:")} ${mine.lastError}` : ""}
-            {mine.notifyEmail ? ` ${t("Emails")} ${mine.notifyEmail} ${t("if the score drops or a new finding appears.")}` : ""}
+            {mine.notifyEmail ? ` ${t("Emails")} ${mine.notifyEmail} ${t("if the score drops, a new finding appears or two scans in a row fail.")}` : ""}
           </span>
           {status && !status.enabled && <span className="a11y-settings-state">{t("The scheduler is off on this server, so this schedule will not run.")}</span>}
           {status && mine.notifyEmail && !status.mail && <span className="a11y-settings-state">{t("Mail is not set up on this server. No email will be sent.")}</span>}
-          <div className="a11y-manual-form-actions">
-            <Button variant="secondary" size="sm" onClick={toggle} disabled={busy}>
-              {mine.enabled ? t("Pause") : t("Resume")}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={remove} disabled={busy}>
-              {t("Delete the schedule")}
-            </Button>
-          </div>
+          {editing ? (
+            <form ref={formRef} className="a11y-manual-form a11y-schedule-form" onSubmit={change} aria-label={t("Change the schedule")}>
+              {fields}
+              <div className="a11y-manual-form-actions">
+                <Button variant="secondary" size="sm" type="submit" disabled={busy}>
+                  {busy ? t("Saving…") : t("Save")}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => { setError(null); setEditing(false); }} disabled={busy}>
+                  {t("Cancel")}
+                </Button>
+              </div>
+            </form>
+          ) : (
+            <div ref={actionsRef} className="a11y-manual-form-actions">
+              <Button variant="secondary" size="sm" onClick={toggle} disabled={busy}>
+                {mine.enabled ? t("Pause") : t("Resume")}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={startEditing} disabled={busy}>
+                {t("Change the schedule")}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={remove} disabled={busy}>
+                {t("Delete the schedule")}
+              </Button>
+            </div>
+          )}
         </>
       ) : all !== null ? (
         <form className="a11y-manual-form a11y-schedule-form" onSubmit={create} aria-labelledby={`${id}-label`}>
           <span className="a11y-settings-state">{t("Scan this page on a schedule. The latest score shows here.")}</span>
-          <Select id={`${id}-every`} label={t("How often")} options={everyOptions()} value={every} onChange={(e) => setEvery(e.target.value)} />
-          <Input
-            id={`${id}-email`}
-            label={t("Email me if the score drops or a new finding appears (optional)")}
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            inputProps={{ autoComplete: "email" }}
-          />
+          {fields}
           {warnings.map((w) => (
             <span key={w} className="a11y-settings-state">{w}</span>
           ))}

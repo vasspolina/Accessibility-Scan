@@ -584,6 +584,24 @@ export const PLAIN_FR: Record<string, PlainRule> = {
     impact:
       "Les personnes aveugles qui utilisent un lecteur d’écran n’apprennent jamais qu’elle s’est ouverte. Les personnes au clavier doivent d’abord parcourir toute la page derrière elle.",
   },
+  "form-changes-page": {
+    found: () => "Un champ de formulaire a, de lui-même, quitté la page, ouvert une fenêtre ou déplacé le clavier ailleurs. Son étiquette ne l’annonce pas.",
+    plain: "Un champ de formulaire change la page tout seul",
+    impact:
+      "Les personnes aveugles qui utilisent un lecteur d’écran perdent leur place sans en être averties. Celles qui utilisent le clavier sont emmenées ailleurs avant d’avoir fini de choisir.",
+  },
+  "keyboard-field-skipped": {
+    found: (n) => (n === 1 ? "La touche Tab saute un champ de formulaire visible et utilisable." : `La touche Tab saute ${n} champs de formulaire visibles et utilisables.`),
+    plain: "La touche Tab saute un champ de formulaire",
+    impact:
+      "Les personnes qui utilisent un clavier au lieu d’une souris ne peuvent pas le remplir. Si le champ est obligatoire, elles ne peuvent pas envoyer le formulaire.",
+  },
+  "color-contrast-state": {
+    found: () => "Du texte perd son contraste quand la souris ou le clavier est dessus.",
+    plain: "Du texte pâlit au passage de la souris",
+    impact:
+      "Les personnes malvoyantes perdent les mots au moment où elles vont appuyer dessus.",
+  },
   "hover-content-stays-open": {
     found: () => "Au passage de la souris ou à l’arrivée du clavier, un panneau s’est ouvert sur le contenu. Échap ne l’a pas fermé.",
     plain: "Échap ne ferme pas un panneau ouvert",
@@ -908,6 +926,12 @@ export const FIXES_FR: Record<string, string | string[]> = {
   "dialog-no-escape": "Laissez la touche Échap fermer la fenêtre.",
   "dialog-focus-not-moved":
     "À l’ouverture de la fenêtre, amenez-y le clavier.",
+  "form-changes-page": [
+    "Laissez le champ recevoir la réponse, et ajoutez un bouton qui agit.",
+    "Si le champ doit agir tout de suite, dites-le dans son étiquette.",
+  ],
+  "keyboard-field-skipped": "Retirez tabindex=\"-1\" du champ.",
+  "color-contrast-state": "Donnez aux couleurs du survol et du clavier la même force qu’aux couleurs ordinaires.",
   "hover-content-stays-open": "Laissez la touche Échap fermer le panneau sans déplacer la souris ni le clavier.",
   "dialog-focus-lost-on-close": "À la fermeture de la fenêtre, renvoyez le clavier sur le bouton ou le lien qui l’a ouverte.",
   "dialog-no-close": [

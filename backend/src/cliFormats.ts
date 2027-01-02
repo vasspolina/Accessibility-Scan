@@ -109,7 +109,7 @@ export function toSarif(
             partialFingerprints: {
               primaryLocationLineHash: several ? `${keyOf(report.url)}|${fingerprintOf(f)}` : fingerprintOf(f),
             },
-            ...(wcag ? { properties: { wcag, ...(en ? { en301549: en } : {}) } } : {}),
+            ...(wcag ? { properties: { wcag, ...(en ? { en301549: en } : {}), ...(f.ictBaseline ? { ictBaseline: f.ictBaseline } : {}) } } : {}),
           };
         }),
       },
@@ -227,6 +227,7 @@ export const CSV_COLUMNS = [
   "WCAG",
   "Level",
   "EN 301 549",
+  "ICT Baseline",
   "Issue",
   "What to do",
   "Element",
@@ -251,6 +252,7 @@ export function toCsv(reports: AccessibilityReport[]): string {
         criterionOf(f) ?? "",
         f.wcagLevel ?? "",
         enClauseOf(f) ?? "",
+        f.ictBaseline ?? "",
         f.title ? `${f.title}. ${f.description}` : f.description,
         f.suggestedFix ?? "",
         f.selector ?? "",

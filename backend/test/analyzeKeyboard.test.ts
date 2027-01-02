@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { evaluateKeyboardNav, type TabStop, type FocusStyles } from "../src/services/keyboard/analyzeKeyboard.js";
+import { evaluateDialogs } from "../src/services/dialog/analyzeDialogs.js";
+import type { DialogKeyboardResult } from "../src/services/render/renderPage.js";
 
 const base: FocusStyles = {
   outlineStyle: "none",
@@ -254,5 +256,126 @@ describe("an empty walk is not a clean pass", () => {
       failed: true,
     });
     expect(findings.map((f) => f.ruleId)).toContain("keyboard-mouse-only");
+  });
+});
+
+const ringed = (selector: string) => stop(selector, { outlineStyle: "auto", outlineWidth: "1px" });
+const walk = (path: string) => path.split(" ").map(ringed);
+const back = (earlierStop: string, laterStop: string) => ({ earlierStop, laterStop });
+
+describe("2.4.3: going round an open dialog is not a jump backwards", () => {
+  const rulesFor = (path: string, domInversions: Array<{ earlierStop: string; laterStop: string }>, reachedEnd = false) =>
+    evaluateKeyboardNav({
+      mouseOnly: [],
+      stops: walk(path),
+      reachedEnd,
+      orderAnomalies: { positiveTabindex: [], domInversions },
+    }).filter((f) => f.ruleId === "keyboard-focus-order");
+
+  it("counts nothing for a-b-c-a-b-c", () => {
+    expect(rulesFor("a b c a b c", [back("c", "a")])).toEqual([]);
+  });
+
+  it("counts nothing however many laps were walked, or where the first began", () => {
+    expect(rulesFor("x b c a b c a b c a", [back("c", "a"), back("c", "a"), back("c", "a")])).toEqual([]);
+    expect(rulesFor("b a b a b a", [back("b", "a"), back("b", "a"), back("b", "a")])).toEqual([]);
+  });
+
+  it("still reports a dialog whose own order is wrong, once and not once per lap", () => {
+    // On the page the order is a, b, c, d. Tab goes a, c, b, d.
+    const lap = [back("c", "b"), back("d", "a")];
+    const f = rulesFor("a c b d a c b d a c b d", [...lap, ...lap, back("c", "b")]);
+    expect(f).toHaveLength(1);
+    expect(f[0].selector).toBe("b");
+    expect(f[0].description).toContain("jumps backwards once");
+  });
+
+  it("still reports a jump on a page the walk went through to the end", () => {
+    expect(rulesFor("a c b d", [back("c", "b")], true)).toHaveLength(1);
+    // Back to a control already visited, then on to the end: no lap there.
+    expect(rulesFor("a b c a", [back("c", "a")], true)).toHaveLength(1);
+  });
+
+  it("still reports a jump made before the dialog took focus", () => {
+    const f = rulesFor("p r q a b a b a b", [back("r", "q"), back("b", "a"), back("b", "a")]);
+    expect(f.map((x) => x.selector)).toEqual(["q"]);
+  });
+
+  it("counts a positive tabindex once per control", () => {
+    const f = evaluateKeyboardNav({
+      mouseOnly: [],
+      stops: walk("a b c a b c"),
+      reachedEnd: false,
+      orderAnomalies: {
+        positiveTabindex: [{ selector: "b", tabindex: 3 }, { selector: "b", tabindex: 3 }],
+        domInversions: [back("c", "a")],
+      },
+    });
+    const card = f.find((x) => x.ruleId === "keyboard-positive-tabindex-advisory");
+    expect(card?.description).toMatch(/^A control uses/);
+    expect(f.find((x) => x.ruleId === "keyboard-positive-tabindex")).toBeUndefined();
+  });
+});
+
+describe("2.1.2: a dialog that holds focus is a trap only when nothing gets out of it", () => {
+  const probed = (o: Partial<DialogKeyboardResult> = {}): DialogKeyboardResult => ({
+    selector: "#dlg",
+    role: "dialog",
+    focusMovedIn: true,
+    closedByEscape: false,
+    focusEscapes: false,
+    focusLostAfterClose: false,
+    ...o,
+  });
+  const nav = (path: string, inside: string[], editors: string[] = []) => ({
+    mouseOnly: [],
+    stops: walk(path),
+    reachedEnd: false,
+    stopContext: { dialogsOf: Object.fromEntries(inside.map((s) => [s, ["#dlg"]])), editors },
+  });
+  const twoButtons = nav("#ok #close #ok #close #ok #close", ["#ok", "#close"]);
+  const traps = (n: Parameters<typeof evaluateKeyboardNav>[0], d: DialogKeyboardResult[]) =>
+    evaluateKeyboardNav(n, d).filter((f) => f.ruleId === "keyboard-focus-trap");
+
+  it("says nothing about two buttons in a dialog with a way out", () => {
+    expect(traps(twoButtons, [probed({ closedByEscape: true, focusEscapes: true })])).toEqual([]);
+    expect(traps(twoButtons, [probed({ focusEscapes: true, keyboardExit: "Decline" })])).toEqual([]);
+    expect(traps(twoButtons, [probed({ focusEscapes: true, tabLeftFromInside: true })])).toEqual([]);
+  });
+
+  it("says nothing about the only button of such a dialog", () => {
+    expect(traps(nav("#ok #ok #ok #ok", ["#ok"]), [probed({ closedByEscape: true, focusEscapes: true })])).toEqual([]);
+  });
+
+  it("gives a proven trap one critical card, on the dialog", () => {
+    const result = [probed()];
+    const cards = [...evaluateKeyboardNav(twoButtons, result), ...evaluateDialogs([], result)].filter(
+      (f) => f.wcagCriterion === "2.1.2"
+    );
+    expect(cards.map((f) => [f.ruleId, f.severity, f.selector])).toEqual([["dialog-keyboard-trap", "critical", "#dlg"]]);
+  });
+
+  it("keeps the trap when no way out was measured", () => {
+    // Not probed, probed only from outside, or a different dialog.
+    expect(traps(twoButtons, [])).toHaveLength(1);
+    expect(traps(twoButtons, [probed({ focusEscapes: true, tabLeftFromInside: false })])).toHaveLength(1);
+    expect(traps(twoButtons, [probed({ selector: "#other", closedByEscape: true, focusEscapes: true })])).toHaveLength(1);
+    expect(traps({ ...twoButtons, stopContext: undefined }, [probed({ closedByEscape: true, focusEscapes: true })])).toHaveLength(1);
+  });
+
+  it("keeps the trap when only one of the two controls is in the dialog", () => {
+    const half = nav("#ok #page #ok #page #ok #page", ["#ok"]);
+    expect(traps(half, [probed({ closedByEscape: true, focusEscapes: true })])).toHaveLength(1);
+  });
+
+  it("finds a trap elsewhere on the page after passing over an open dialog", () => {
+    const later = nav("#ok #ok #ok #stuck #stuck #stuck", ["#ok"]);
+    const f = traps(later, [probed({ closedByEscape: true, focusEscapes: true })]);
+    expect(f.map((x) => x.selector)).toEqual(["#stuck"]);
+  });
+
+  it("does not call an editor a trap because it keeps the Tab key", () => {
+    expect(traps(nav("a #code #code #code", [], ["#code"]), [])).toEqual([]);
+    expect(traps(nav("a #field #field #field", [], ["#code"]), [])).toHaveLength(1);
   });
 });

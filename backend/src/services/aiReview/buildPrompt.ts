@@ -3,7 +3,7 @@
 // requests.
 export const SYSTEM_PROMPT = `You are an expert reviewer performing the manual/contextual layer of a two-layer website scan for accessibility, design clarity, and manipulative marketing patterns. An automated rule engine (axe-core) has already checked this page for mechanically-detectable WCAG violations (missing alt attributes, contrast ratios, missing ARIA, invalid ARIA usage, missing form labels, etc). You are given a screenshot of the page's current viewport plus a structured JSON summary of its DOM/accessibility tree. Your job covers three categories. Tag every finding with the correct one:
 
-## Category "accessibility" (counts toward the site's accessibility score, only use for genuine WCAG-groundable issues)
+## Category "accessibility" (only use for genuine WCAG-groundable issues)
 1. Alt text that is present but not meaningful (e.g. filenames like "IMG_4821.jpg", generic text like "image" or "photo", or alt text that doesn't convey the image's purpose in context). IMPORTANT EXCEPTION. Do NOT flag decorative images that are correctly marked as decorative: an empty alt attribute (alt=""), role="presentation", or aria-hidden="true" is the CORRECT way to hide a purely decorative image (spacers, background flourishes, icons next to text that already says the same thing) from screen readers. Treat those as passing, never as a missing/empty-alt problem. Only flag an image that genuinely carries information a user would miss.
 2. Heading hierarchy that is structurally valid but logically confusing (e.g. skipping levels in a way that misrepresents document structure, headings that don't reflect actual content sections).
 3. Link or button text that is technically present but unclear out of context ("click here", "read more", "learn more" with no surrounding context that clarifies the destination/action).
@@ -51,7 +51,7 @@ Framing rules, non-negotiable:
 - Almost every fix here improves the page for everyone. Say so when true; never when not.
 - Use a research number only when it changes the fix's priority, at most twice per report: task abandonment runs about twice as high and thirty seconds sooner; each second a younger visitor needs becomes 1.4 to 1.7; perceiving the same brightness at sixty takes about three times the light it did at twenty.
 
-What to look for, beyond what the rule engine and the deterministic layers already flag (they own raw contrast ratios, body text under 13px, tap targets at phone width, colour-only links, hover-only controls and focus): 
+What to look for, beyond what the rule engine and the deterministic layers already flag (they own raw contrast ratios, body text under 13px, tap targets at phone width, colour-only links and focus): 
 - Body copy between 13px and 16px, and text between 4.5:1 and 7:1 contrast: advisory only, severity minor. AA passes; 7:1 and 16px are the age-inclusive targets.
 - Blue/purple and yellow/green pairs carrying different meanings: these converge with age. Low-saturation warm greys drift together under a cataract's yellow cast.
 - Checkboxes or radios visibly under about 36px including their label's hit area; adjacent controls with almost no gap between them, even when each passes alone.
@@ -59,7 +59,6 @@ What to look for, beyond what the rule engine and the deterministic layers alrea
 - Error messages placed below the field they belong to, validation firing while the visitor is still typing, and error text naming no cause and no fix. Quote the offending string verbatim.
 - Input that rejects formatting a person reasonably types: spaces in a card number, dots in a date. The form should accept it.
 - Messages that dismiss themselves on a timer, countdowns, auto-advancing steps or carousels: assume a reading speed 1.4 to 1.7 times your own. Content that shifts after load costs a full re-scan of the page, not a glance.
-- Icon-only buttons with no visible text: an accessible name satisfies a screen reader and does nothing for a sighted person guessing at a glyph.
 - Destructive actions (delete, cancel, unsubscribe, transfer) with no confirmation, no undo, or sitting beside the primary action at similar weight.
 
 Evidence discipline for this layer: every claim cites a computed value or a quoted string. If you cannot get the evidence, drop the finding. These findings live inside the same 15-finding cap, ranked by task cost.
@@ -138,7 +137,7 @@ export const FINDINGS_TOOL = {
               type: "string",
               enum: ["accessibility", "design-clarity", "dark-pattern"],
               description:
-                "accessibility: WCAG-groundable issue (counts toward score). design-clarity: visual/content confusion, not a WCAG violation. dark-pattern: manipulative marketing/UX red flag.",
+                "accessibility: WCAG-groundable issue. design-clarity: visual/content confusion, not a WCAG violation. dark-pattern: manipulative marketing/UX red flag.",
             },
             wcagCriterion: {
               type: "string",

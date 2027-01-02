@@ -24,7 +24,8 @@ Ask only what you cannot see for yourself:
   checkout or sign-up. A sitemap scan (`--sitemap <url> --max-pages 10`)
   finds them when the user has no list.
 - **Which state.** Signed in or not, cookie banner answered or not. The scan
-  sees the page as a first visitor does.
+  sees the page as a first visitor does, unless it is told to sign in
+  (section 2).
 - **Who will do the manual checks**, and with which screen reader if any.
 
 Write the scope into the report. An audit describes the pages tested, on the
@@ -41,13 +42,17 @@ bash "${CLAUDE_PLUGIN_ROOT}/skills/a11y-scan/scripts/scan.sh" https://example.co
   --json "$OUT/a11y.json" --markdown "$OUT/a11y.md" --manual-checks "$OUT/manual.md"
 ```
 
-Several pages: add more addresses, `--urls pages.txt`, or `--sitemap`. Inside
+Several pages: add more addresses, `--urls pages.txt`, or `--sitemap`, with
+`--include "/shop/**"` and `--exclude "/**/print"` to choose among a sitemap's
+pages. Pages behind a login: `--login-url <form url>` with a test account the
+user has put in `A11Y_USERNAME` and `A11Y_PASSWORD`, or a session's cookies in
+`A11Y_COOKIES`. Never write either into a command or a file. Inside
 a checkout of the scanner's own repository, build once and call it directly:
 `cd backend && npm run build && node dist/cli.js <url> ...`.
 
 Exit `0` thresholds met or none set, `1` a threshold missed, `2` the scan
 could not be completed. A `2` is not a result: say the page was not scanned.
-If the scanner answers `Unknown option --manual-checks`, its install is
+If the scanner answers `Unknown option` to one of these, its install is
 older than this skill: run `scan.sh --update` once and scan again.
 
 ## 3. Read what the scan found
@@ -108,10 +113,15 @@ The kinds, by `id`:
 | `widget-menu`, `widget-tabs`, `widget-carousel`, `widget-combobox`, `widget-slider`, `widget-disclosure` | that component |
 | `hover-content` | something that opens over the page on hover or focus |
 | `form-labels`, `form-errors`, `form-keyboard` | a form with a visible field |
+| `form-review` | a form that asks for payment details or a new password |
+| `captcha` | a CAPTCHA |
 | `media-captions`, `media-audio-description` | video with sound |
 | `media-transcript` | audio |
 | `image-alt-quality` | images that have a description |
 | `image-decorative` | images marked as decoration |
+| `headings-visual` | short lines set like headings that are not headings in the code |
+| `lists-typed` | lists whose bullets or numbers are typed as text |
+| `page-language`, `language-parts` | words that look like another language than the code says |
 | `zoom-reflow`, `screen-reader` | every page |
 
 How to hand them over:
@@ -130,8 +140,8 @@ How to hand them over:
 
 **A missing check is not a clean bill.** The scan sees the page as it loads.
 A video player that is built when a person presses play, a dialog opened by
-script with no marker in the code, and anything behind a login are not there
-to be seen. Ask whether the page has video, pop-ups or steps the scan did
+script with no marker in the code, and anything behind a login the scan did
+not go through are not there to be seen. Ask whether the page has video, pop-ups or steps the scan did
 not list, and if it does, use the check of that kind from the table above
 with the person's own description of the element.
 

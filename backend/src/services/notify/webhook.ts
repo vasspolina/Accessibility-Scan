@@ -4,7 +4,8 @@ import { logger } from "../../utils/logger.js";
 import type { AccessibilityFinding, AccessibilityReport } from "../../types/report.js";
 
 // Tells a chat channel or any other endpoint that a scheduled scan found the
-// site worse, beside (or instead of) the email. Mail can be off on a server
+// site worse, or that the schedule keeps failing, beside (or instead of) the
+// email. Mail can be off on a server
 // (no MAIL_API_KEY) and a team usually watches a channel, not an inbox.
 //
 // One POST per alert, in the shape the receiving service reads:
@@ -34,6 +35,22 @@ export interface WebhookAlert {
   scanId?: string;
   findings: Array<Pick<AccessibilityFinding, "severity" | "title" | "description" | "wcagCriterion">>;
 }
+
+/**
+ * A schedule whose runs keep failing. A shape of its own, with no score and
+ * no findings in it: nothing was measured, and a receiver that reads numbers
+ * must not find a zero here and take it for a result.
+ */
+export interface ScanFailedAlert {
+  event: "scan.failed";
+  url: string;
+  /** Why, in words that are safe to show. */
+  error: string;
+  /** How many runs in a row have failed. */
+  failures: number;
+}
+
+export type AnyWebhookAlert = WebhookAlert | ScanFailedAlert;
 
 export type WebhookFlavour = "slack" | "discord" | "teams" | "generic";
 
@@ -82,7 +99,22 @@ export function maskWebhook(raw: string | null): string | null {
   }
 }
 
-function sentence(alert: WebhookAlert): string {
+const NOT_A_RESULT = "This says nothing about how accessible the site is.";
+
+/** The failure in sentences, the same in the channel and in the email. */
+export function failureSentences(alert: ScanFailedAlert): string[] {
+  const error = alert.error.replace(/\s+/g, " ").trim();
+  return [
+    `${alert.url} could not be scanned. The last ${alert.failures} scheduled scans failed.`,
+    `Reason: ${error}${/[.!?]$/.test(error) ? "" : "."}`,
+    // A site that refused the scanner already says so in its reason.
+    ...(error.includes(NOT_A_RESULT) ? [] : [NOT_A_RESULT]),
+    "The schedule keeps trying. This alert is sent once, until a scan has worked again.",
+  ];
+}
+
+function sentence(alert: AnyWebhookAlert): string {
+  if (alert.event === "scan.failed") return `Accessible Scan: ${failureSentences(alert).join(" ")}`;
   if (alert.event === "test") {
     return `Accessible Scan: this webhook works. Alerts for ${alert.url} will arrive here when a scheduled scan finds the site worse.`;
   }
@@ -99,9 +131,9 @@ function findingLine(f: WebhookAlert["findings"][number]): string {
 }
 
 /** The request body for the receiving service. Pure; exported for tests. */
-export function webhookBody(alert: WebhookAlert, flavour: WebhookFlavour): Record<string, unknown> {
+export function webhookBody(alert: AnyWebhookAlert, flavour: WebhookFlavour): Record<string, unknown> {
   const text = sentence(alert);
-  const lines = alert.findings.slice(0, TOP_FINDINGS).map(findingLine);
+  const lines = alert.event === "scan.failed" ? [] : alert.findings.slice(0, TOP_FINDINGS).map(findingLine);
   const long = lines.length ? `${text}\n${lines.map((l) => `• ${l}`).join("\n")}` : text;
   if (flavour === "discord") return { content: long.slice(0, 2000) };
   if (flavour === "teams") {
@@ -122,6 +154,9 @@ export function webhookBody(alert: WebhookAlert, flavour: WebhookFlavour): Recor
         },
       ],
     };
+  }
+  if (alert.event === "scan.failed") {
+    return { text, event: alert.event, url: alert.url, error: alert.error, failures: alert.failures };
   }
   return {
     text: long,
@@ -160,7 +195,7 @@ export function alertFromReport(
  */
 export async function sendWebhook(
   rawUrl: string,
-  alert: WebhookAlert,
+  alert: AnyWebhookAlert,
   secret?: string | null,
   fetcher: typeof fetch = fetch,
   checkUrl: (u: string) => Promise<unknown> = assertSafeUrl
