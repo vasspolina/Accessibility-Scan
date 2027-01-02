@@ -1,5 +1,4 @@
-"""Parts shared by the drawings of the packaging site: lettering set as outlines, boxes in parallel perspective, faces,
-gloves, hoses and shoes. Two inks only, black and white. A drawing is a string of SVG; y runs down."""
+"""Parts shared by the drawings of the packaging site: lettering set as outlines, boxes in parallel perspective. Two inks only, black and white. A drawing is a string of SVG; y runs down."""
 import math, os
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -95,21 +94,6 @@ def box(w, h, d, front, side, top, yaw=-30, pitch=22):
     ed = P("M" + "L".join(f"{n(x)} {n(y)}" for x, y in edge), s=K, w=4) + P(sil, s=K, w=4)
     return tp + sd + fr + ed, sil
 
-def hose(d, w=11): return P(d, s=K, w=w)
-def glove(pose="wave", flip=False):
-    """A white glove whose wrist sits at 0 0 and whose fingers point up."""
-    F = {"wave": ["M-15-34L-31-66", "M-4-38L-8-78", "M8-37L16-75", "M17-26L42-50"], "point": ["M-2-36L-4-88", "M10-34Q24-44 16-24", "M17-26Q30-30 20-14", "M-14-26Q-30-42-8-38"],
-         "thumb": ["M-6-36L-14-82", "M12-38L30-38", "M14-27L33-26", "M13-16L30-14"], "fist": ["M-14-36L-14-42", "M-4-38L-4-46", "M7-37L7-45", "M17-30L18-36"]}[pose]
-    d = "".join(F); s = P(d, s=K, w=23) + E(0, -24, 23, 22, K) + P(d, s=W, w=14) + E(0, -24, 18.5, 17.5, W) + R(-16, -9, 32, 15, W, 7, K, 4.5) + P("M-6-30V-20M4-31V-21", s=K, w=3)
-    return G(s, "scale(-1 1)") if flip else s
-def shoe(flip=False):
-    """A boot standing on y = 0, its leg coming in at 0 -34."""
-    s = P("M-15-36H13V-20C26-20 46-16 46 0H-15Z", K) + P("M-8-10H36", s=W, w=3)
-    return G(s, "scale(-1 1)") if flip else s
-def eye(x, y, r=17, look=0, tall=1.35): return E(x, y, r, r * tall, W, K, 4.5) + E(x + look, y + r * .28, r * .55, r * .86, K) + P(f"M{n(x+look)} {n(y+r*.1)}l{n(r*.6)} {n(-r*.66)} {n(0)} {n(r*.72)}Z", W)
-def grin(x, y, w, h, tongue=True):
-    a = f"M{n(x-w)} {n(y)}Q{n(x)} {n(y+h*.35)} {n(x+w)} {n(y)}C{n(x+w*.8)} {n(y+h*1.25)} {n(x-w*.8)} {n(y+h*1.25)} {n(x-w)} {n(y)}Z"
-    return P(a, K) + (clip(P(a), E(x, y + h * 1.02, w * .5, h * .38, W)) if tongue else "") + P(f"M{n(x-w-7)} {n(y+4)}q5-9 13-7M{n(x+w+7)} {n(y+4)}q-5-9-13-7", s=K, w=4)
 def save(name, w, h, art, cut, out, edge=15, x=0, y=0):
     """cut is the outline of the drawing (shapes as path data); the sticker's white margin and its fine cut line are drawn round it."""
     c = "".join(cut if isinstance(cut, list) else [cut]); m = lambda col, wd: f'<g fill="{col}" stroke="{col}" stroke-width="{wd}">{"".join(f"<path d=%s/>" % chr(34).join(["", q, ""]) for q in (cut if isinstance(cut, list) else [cut]))}</g>'
