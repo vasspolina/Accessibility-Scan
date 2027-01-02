@@ -16,6 +16,7 @@ import { learnMoreClick, useReportView } from "./ReportViewContext";
 import { enClauseFor } from "../lib/audienceMode";
 import { DataTable } from "./DataTable";
 import { ElementShot } from "./ElementShot";
+import { codeParts, measuredLines, notesIn } from "../lib/evidence";
 import {
   fixKindForFinding,
   fixHint,
@@ -636,6 +637,10 @@ export function FindingDetails({
   const worded = modelPlain(rep);
   const entries = dedupeOccurrences(findings);
   const measured = whatWeFound(rep, plain, count, title);
+  // The evidence for the first element: the marked parts of its markup and
+  // what the check read off it.
+  const codeNotes = notesIn(rep);
+  const readings = measuredLines(rep, professional ? codeNotes : []);
   const locatesSomething = entries.some(
     // An AI fix is shown in the element's row, so a row that carries one is
     // kept even when its label and picture identify nothing on their own.
@@ -929,9 +934,33 @@ export function FindingDetails({
                     role="group"
                     aria-label={t("Element markup")}
                   >
-                    <code>{rep.elementSnippet}</code>
+                    <code>
+                      {codeParts(rep.elementSnippet, codeNotes).map((part, i) =>
+                        part.note ? (
+                          <mark key={i} className="a11y-code-mark">
+                            {part.text}
+                            {codeNotes.length > 1 && <sup>{part.note}</sup>}
+                          </mark>
+                        ) : (
+                          part.text
+                        )
+                      )}
+                    </code>
                   </pre>
                 )}
+                {/* What is wrong at each marked part, in the order the marks
+                    stand in the code. Numbered only where there are several. */}
+                {codeNotes.length > 0 &&
+                  (codeNotes.length > 1 ? (
+                    <ol className="a11y-code-notes">
+                      {codeNotes.map((n, i) => (
+                        <li key={i}>{n.note}</li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="a11y-code-notes">{codeNotes[0].note}</p>
+                  ))}
+                <MeasuredList lines={readings} />
                 {rep.helpUrl && (
                   <p className="a11y-pro-line">
                     <a className="a11y-learn-more" href={rep.helpUrl}>
@@ -961,6 +990,7 @@ export function FindingDetails({
           )}
           {/* The rule and each element are grey fields to copy from, like the
               suggested alt text. */}
+          <MeasuredList lines={readings} />
           {rep.ruleId && <TechField label={unColon(t("Rule:"))} value={rep.ruleId} />}
           <ul className="a11y-tech-elements" role="list">
             {devElementRefs(findings).map((ref, i, all) => (
@@ -1384,7 +1414,7 @@ function Occurrence({
           {repeatCount > 1 && <span className="a11y-occurrence-count">{repeatCount}×</span>}
         </div>
       )}
-      <ElementShot finding={finding} showLocator={professional} />
+      <ElementShot finding={finding} showLocator={professional} labelled />
       {finding.elementScreenshot && <p className="a11y-occurrence-caption">{label}</p>}
       {hasAlt && <AltTextSuggestion value={finding.suggestedAltText!} />}
       {finding.suggestedColour && <ColourSuggestion suggestion={finding.suggestedColour} />}
@@ -1546,6 +1576,23 @@ function unColon(label: string): string {
 /* One line of the technical version as a grey field to copy from: its name
    and Copy on a bar at the top, the value under it, as the suggested alt
    text's card. Copy writes the value exactly as shown. */
+/* What the check read off the element, as the server wrote it. */
+function MeasuredList({ lines }: { lines: string[] }) {
+  if (lines.length === 0) return null;
+  return (
+    <div className="a11y-measured">
+      <p className="a11y-measured-title">
+        <strong>{t("Measured on this element:")}</strong>
+      </p>
+      <ul className="a11y-measured-list" role="list">
+        {lines.map((line, i) => (
+          <li key={i}>{line}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function TechField({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false);
 

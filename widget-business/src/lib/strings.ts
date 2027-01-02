@@ -609,6 +609,7 @@ export const CHROME_KEYS: string[] = [
   "These all come from the same component, {component} (most of them).",
   "Selector:",
   "Element markup",
+  "Measured on this element:",
   "Fix technique",
   "The technical version",
   "What we found:",

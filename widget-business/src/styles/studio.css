@@ -901,3 +901,18 @@
 .a11y-widget-biz .a11y-prompt-ask { flex: 1; }
 .a11y-widget-biz .a11y-legal-cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .a11y-widget-biz .a11y-barrier-picks > button { max-width: 100%; height: auto; padding: 8px 16px; line-height: 1.25; white-space: normal; text-align: start; }
+
+.a11y-widget-biz .a11y-shot-pin { position: absolute; z-index: 1; box-sizing: border-box; max-width: 100%; padding: 2px 8px; background: var(--ink); color: var(--paper); font-size: inherit; line-height: 1.25; text-align: start; overflow-wrap: anywhere; }
+.a11y-widget-biz .a11y-shot-pin-flat { position: static; display: block; width: fit-content; margin: 0 0 4px; }
+.a11y-widget-biz .a11y-shot-pin > code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+.a11y-widget-biz .a11y-code-mark { padding: 0 1px; background: var(--note); color: #000; }
+.a11y-widget-biz .a11y-code-mark > sup { padding-inline-start: 0.25em; font-size: inherit; font-weight: 700; line-height: 1; vertical-align: baseline; }
+.a11y-widget-biz .a11y-code-notes { margin: 8px 0; padding: 0; overflow-wrap: anywhere; }
+.a11y-widget-biz ol.a11y-code-notes { padding-inline-start: 1.5em; list-style: decimal; }
+.a11y-widget-biz .a11y-measured { margin: 8px 0; overflow-wrap: anywhere; }
+.a11y-widget-biz .a11y-measured-title { margin: 0; }
+.a11y-widget-biz .a11y-measured-list { margin: 4px 0 0; padding: 0; list-style: none; }
+@media (forced-colors: active) {
+  .a11y-widget-biz .a11y-shot-pin { border: 1px solid CanvasText; }
+  .a11y-widget-biz .a11y-code-mark { outline: 1px solid Highlight; }
+}

@@ -198,23 +198,8 @@ a.def { display: block; }
 .defs:not(.defs--plain) > li:nth-child(odd) i { font-style: normal; }
 
 /* A digit on a grey tile ties a sentence to its picture. */
-.num {
-  display: inline-block; min-width: 1.15em; padding: 0 0.2em; line-height: 1.1; text-align: center; font-style: normal;
-  background: var(--tile); color: var(--ink); text-indent: 0; text-decoration: none !important;
-}
-.text a.num { padding: 0 0.2em; }
 
 /* Small pictures of one element, floating beside the text, with a line that explains them. */
-.bit { display: flex; align-items: flex-start; gap: 14px; width: fit-content; max-width: 330px; margin: 40px 0 0; font-size: 16px; line-height: 1.2; }
-.bit--r { margin-left: auto; }
-.bit img { flex: none; display: block; height: auto; }
-.bit figcaption { max-width: 11em; text-wrap: pretty; }
-.bit:target .num { background: var(--ink); color: var(--bg); }
-.bits { margin-top: 160px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
-.bits .bit { margin-top: 0; }
-.bits .bit:nth-child(2) { margin-top: 88px; justify-self: center; }
-.bits .bit:nth-child(3) { margin-top: 32px; justify-self: end; }
-.map { display: block; width: 100%; height: auto; margin-top: 120px; }
 
 /* The last entry on Accessibility takes two columns: the answer and its list, then the notes. */
 @media (min-width: 1056px) {
@@ -223,7 +208,6 @@ a.def { display: block; }
   .entry[aria-labelledby="applies"] .entry__body { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: var(--gap); }
   .entry[aria-labelledby="applies"] .defs { grid-column: 1; margin: 0; padding-top: 14px; }
   .entry[aria-labelledby="applies"] .text--notes { grid-column: 2; grid-row: 1 / span 3; }
-  .entry[aria-labelledby="applies"] .bit { grid-column: 1; }
   .entry[aria-labelledby="applies"] .text--notes p:first-child::before { content: none; }
 }
 
@@ -316,11 +300,6 @@ main:has(> .spread) + .foot { margin-top: 0; }
 }
 
 @media (max-width: 671px) {
-  .bits { display: block; margin-top: 96px; }
-  .bits .bit, .bits .bit:nth-child(n) { margin-top: 40px; }
-  .bits .bit:nth-child(2) { margin-left: auto; }
-  .map { width: calc(100% + 2 * var(--m)); height: 340px; margin: 72px calc(-1 * var(--m)) 0; object-fit: cover; }
-  .text a.num, .defs a.num { padding: 0 0.2em; }
 }
 
 @media (max-width: 419px) {

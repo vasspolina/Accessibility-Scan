@@ -618,6 +618,7 @@ export const STRINGS_ES: Record<string, string> = {
   "These all come from the same component, {component} (most of them).": "La mayoría vienen del mismo componente, {component}.",
   "Selector:": "Selector:",
   "Element markup": "Marcado del elemento",
+  "Measured on this element:": "Medido en este elemento:",
   "Fix technique": "Técnica de corrección",
   "The technical version": "La versión técnica",
   "What we found:": "Lo que encontramos:",

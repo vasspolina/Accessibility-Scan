@@ -45,31 +45,7 @@
 (function () {
   "use strict";
 
-  /* A service's picture moves while it is pointed at or focused; on a touch screen, while it is in the middle of the window. */
-  var tiles = Array.prototype.slice.call(document.querySelectorAll(".tile"));
-  if (!tiles.length) return;
-  if (window.matchMedia("(hover: hover)").matches) {
-    tiles.forEach(function (t) {
-      var link = t.querySelector("a");
-      function on() { t.setAttribute("data-on", ""); }
-      function off() { t.removeAttribute("data-on"); }
-      link.addEventListener("pointerenter", on);
-      link.addEventListener("pointerleave", off);
-      link.addEventListener("focus", on);
-      link.addEventListener("blur", off);
-    });
-  } else {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { e.target.toggleAttribute("data-on", e.isIntersecting); });
-    }, { rootMargin: "-35% 0px -35% 0px" });
-    tiles.forEach(function (t) { seen.observe(t); });
-  }
-})();
-
-(function () {
-  "use strict";
-
-  /* The scanner page is framed in the room under the headline. It is served from this site, so this script can dress it for the room (scan-frame.css), keep the frame as tall as what it holds, and read when a conversation has begun: then the door opens and the room gives way to the page. Clear chat brings the room back where no report is open. */
+  /* The scanner page is framed in the blue panel under the headline. It is served from this site, so this script can dress it for the panel (scan-frame.css), keep the frame as tall as what it holds, and read when a conversation has begun: then the panel gives way to the page. Clear chat brings the panel back where no report is open. */
   var film = document.querySelector("[data-film]");
   if (!film) return;
   var frame = film.querySelector("[data-scan]");
