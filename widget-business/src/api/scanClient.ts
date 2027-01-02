@@ -49,6 +49,14 @@ export interface AccessibilityFinding {
   // guidance), shown as a "Learn more" link.
   helpUrl?: string;
   confidence?: "high" | "medium" | "low";
+  // What the check read off this element: for contrast the ratio, the two
+  // colours and the text size; for other rule checks the checks that failed.
+  measured?: string[];
+  // The part of elementSnippet the fault sits in (mark, a substring of it)
+  // and a sentence on what is wrong there. Written on the server in English.
+  codeNotes?: { mark: string; note: string }[];
+  // The fault in two or three words, for the label on the picture.
+  pin?: string;
   // Base64 JPEG (no data: prefix) — a cropped screenshot of the flagged
   // element, when the backend could locate and capture it.
   elementScreenshot?: string;
